@@ -50,6 +50,7 @@ export function createAiGateway(
   }
 
   return {
+    available: provider.available,
     async run<T>({ userId, request, check }: AiCall<T>): Promise<AiCallResult<T>> {
       if (!provider.available) return { status: AiCallStatus.Unavailable };
       const at = now();
@@ -101,7 +102,7 @@ export function createAiGateway(
       );
       return code === null
         ? { status: AiCallStatus.Accepted, object: result.object, model: result.model }
-        : { status: AiCallStatus.Rejected, code };
+        : { status: AiCallStatus.Rejected, code, model: result.model };
     },
   };
 }

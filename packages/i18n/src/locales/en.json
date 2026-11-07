@@ -958,6 +958,15 @@
       "actionLabel": "{action}: {meal}, {time}",
       "choices": "Log {meal}",
       "noIdea": "No idea for this meal with your preferences. Eat to your targets.",
+      "suggestedByAi": "Suggested by AI",
+      "anotherIdea": "Another idea",
+      "anotherIdeaLabel": "Another idea for {meal}",
+      "anotherIdeaBusy": "Finding another idea…",
+      "anotherIdeaAnnounced": "New idea for {meal}: {next}.",
+      "anotherIdeaSame": "Here is the same idea again for {meal}: {next}.",
+      "anotherIdeaSlotLogged": "That meal is already logged, so it keeps its idea.",
+      "anotherIdeaFailed": "We could not find another idea. Please try again.",
+      "anotherIdeaOffline": "Another idea needs a connection. Please try again when you are online.",
       "macros": "{kcal} kcal · Protein {protein} g · Carbohydrate {carbs} g · Fat {fat} g",
       "errors": {
         "failed": "We could not save that. Please try again."

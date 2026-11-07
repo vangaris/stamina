@@ -1,15 +1,22 @@
 import { readFileSync } from 'node:fs';
-import { PickProblem } from '@stamina/domain';
+import { MealIdeaProblem, PickProblem } from '@stamina/domain';
 import { describe, expect, it } from 'vitest';
 import { AiCallError, AiCallFailure, type AiProvider } from '../src/ai/index.ts';
 import { EXERCISE_DATA_DIR, loadExerciseLibrary } from '../src/exercises/node.ts';
-import { SESSION_PICKS_CASES_FILE } from '../eval/config.ts';
+import {
+  MEAL_IDEAS_CASES_FILE,
+  MEAL_IDEAS_REPORT_TITLE,
+  SESSION_PICKS_CASES_FILE,
+  SESSION_PICKS_REPORT_TITLE,
+} from '../eval/config.ts';
 import { evalCasesSchema } from '../eval/eval-case-schema.ts';
 import { EvalProvider } from '../eval/enums/eval-provider.ts';
 import { formatReport } from '../eval/format-report.ts';
 import { harnessProvider } from '../eval/harness-provider.ts';
 import { meetsThreshold } from '../eval/meets-threshold.ts';
 import { passRate } from '../eval/pass-rate.ts';
+import { mealIdeasCasesSchema } from '../eval/meal-ideas-case-schema.ts';
+import { runMealIdeasEval } from '../eval/run-meal-ideas-eval.ts';
 import { runSessionPicksEval } from '../eval/run-session-picks-eval.ts';
 import type { EvalReport } from '../eval/types.ts';
 
@@ -32,7 +39,9 @@ describe('the evaluation set', () => {
     const report = await reportOf(harnessProvider, false);
     expect(passRate(report.results)).toBe(1);
     expect(meetsThreshold(report)).toBe(true);
-    expect(formatReport(report)).toContain('says nothing about a model');
+    expect(formatReport(report, SESSION_PICKS_REPORT_TITLE)).toContain(
+      'says nothing about a model',
+    );
   });
 
   it('counts an invalid first answer as a failure with its problem, per locale', async () => {
@@ -57,7 +66,7 @@ describe('the evaluation set', () => {
     ).toBe(true);
     expect(passRate(report.results)).toBe(0);
     expect(meetsThreshold(report)).toBe(false);
-    const text = formatReport(report);
+    const text = formatReport(report, SESSION_PICKS_REPORT_TITLE);
     expect(text).toContain('NOT met');
     expect(text).toMatch(/\| en \| 6 \| 0 \| 0.0 % \|/);
   });
@@ -85,7 +94,7 @@ describe('the evaluation set', () => {
       Array.from({ length: total }, (_, i) => ({
         id: String(i),
         locale: cases[0]!.locale,
-        focus: cases[0]!.focus,
+        group: cases[0]!.focus,
         failure: i < valid ? null : PickProblem.WrongCount,
         costMicroUsd: 0,
       }));
@@ -97,5 +106,90 @@ describe('the evaluation set', () => {
     };
     expect(meetsThreshold({ ...base, results: results(49, 50) })).toBe(true);
     expect(meetsThreshold({ ...base, results: results(48, 50) })).toBe(false);
+  });
+});
+
+const mealCases = mealIdeasCasesSchema.parse(
+  JSON.parse(readFileSync(MEAL_IDEAS_CASES_FILE, 'utf8')),
+);
+
+const mealReportOf = async (provider: AiProvider, measuresModel: boolean): Promise<EvalReport> => {
+  const run = await runMealIdeasEval(mealCases, provider);
+  return { provider: EvalProvider.Harness, measuresModel, ...run };
+};
+
+/** The harness answer with its first meal changed by `change`. */
+const tampered = (
+  change: (meal: { title: string; proteinEstimateG: number }) => Record<string, unknown>,
+): AiProvider => ({
+  available: true,
+  async generateObject(request) {
+    const { object, ...rest } = await harnessProvider.generateObject(request);
+    const meals = (object as { meals: { title: string; proteinEstimateG: number }[] }).meals;
+    return {
+      ...rest,
+      object: {
+        meals: meals.map((meal, i) => (i === 0 ? { ...meal, ...change(meal) } : meal)),
+      } as typeof object,
+    };
+  },
+});
+
+describe('the meal ideas evaluation set', () => {
+  it('has twelve English and Greek cases that vary pattern, effort, meals, allergens and dislikes', () => {
+    expect(mealCases.filter(({ locale }) => locale === 'en')).toHaveLength(6);
+    expect(mealCases.filter(({ locale }) => locale === 'el')).toHaveLength(6);
+    expect(new Set(mealCases.map(({ pattern }) => pattern)).size).toBe(4);
+    expect(new Set(mealCases.map(({ effort }) => effort)).size).toBe(2);
+    expect(new Set(mealCases.map(({ mealsPerDay }) => mealsPerDay))).toEqual(new Set([3, 4, 5]));
+    expect(mealCases.some(({ allergens }) => allergens.length > 0)).toBe(true);
+    expect(mealCases.some(({ dislikes }) => dislikes.length > 0)).toBe(true);
+  });
+
+  it('passes every case for the offline harness, which says it measures no model', async () => {
+    const report = await mealReportOf(harnessProvider, false);
+    expect(report.results).toHaveLength(mealCases.length);
+    expect(report.results.filter(({ failure }) => failure !== null)).toEqual([]);
+    expect(meetsThreshold(report)).toBe(true);
+    expect(formatReport(report, MEAL_IDEAS_REPORT_TITLE)).toContain(
+      `## ${MEAL_IDEAS_REPORT_TITLE}`,
+    );
+  });
+
+  it('counts an off-target protein estimate and a claim in the title as failures with their problem', async () => {
+    const offTarget = await mealReportOf(
+      tampered(() => ({ proteinEstimateG: 500 })),
+      true,
+    );
+    expect(offTarget.results.every(({ failure }) => failure === MealIdeaProblem.EstimateOff)).toBe(
+      true,
+    );
+    expect(meetsThreshold(offTarget)).toBe(false);
+
+    const claim = await mealReportOf(
+      tampered(() => ({ title: 'This cures everything' })),
+      true,
+    );
+    expect(claim.results.every(({ failure }) => failure === MealIdeaProblem.NeverAdvise)).toBe(
+      true,
+    );
+  });
+
+  it('counts a failed call as a failure with its cause and cost', async () => {
+    const down: AiProvider = {
+      available: true,
+      async generateObject() {
+        throw new AiCallError(AiCallFailure.Http, 'm', {
+          inputTokens: 1,
+          outputTokens: 1,
+          costMicroUsd: 7,
+        });
+      },
+    };
+    const report = await mealReportOf(down, true);
+    expect(
+      report.results.every(({ failure, costMicroUsd }) => failure === 'http' && costMicroUsd === 7),
+    ).toBe(true);
+    expect(meetsThreshold(report)).toBe(false);
   });
 });

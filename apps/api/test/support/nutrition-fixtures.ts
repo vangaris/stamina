@@ -3,11 +3,14 @@ import {
   HttpMethod,
   NutritionStatus,
   NutritionSubpath,
+  anotherIdeaResultSchema,
   logMealResultSchema,
   logWaterResultSchema,
   nutritionPath,
   nutritionStateSchema,
   saveNutritionSetupResultSchema,
+  type AnotherIdea,
+  type AnotherIdeaResult,
   type LogMeal,
   type LogWater,
   type NutritionSetup,
@@ -103,4 +106,22 @@ export async function foodUser(api: TestApi, setup: Partial<NutritionSetup> = {}
   const saved = await putSetup(user, setupOf(setup));
   if (saved.status !== 200) throw new Error(`setup failed: ${saved.status}`);
   return user;
+}
+
+/** Calls `POST /nutrition/another-idea`; the result is parsed when the answer is `200` or `422`. */
+export async function postAnotherIdea(
+  user: FixtureUser,
+  body: Partial<AnotherIdea> | Record<string, unknown>,
+): Promise<{ status: number; result: AnotherIdeaResult | null }> {
+  const response = await user.call(
+    HttpMethod.Post,
+    nutritionPath(NutritionSubpath.AnotherIdea),
+    body,
+  );
+  return {
+    status: response.status,
+    result: [200, 422].includes(response.status)
+      ? anotherIdeaResultSchema.parse(await response.json())
+      : null,
+  };
 }

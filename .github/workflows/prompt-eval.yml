@@ -1,6 +1,7 @@
 name: Prompt evaluation
 
-# Runs the evaluation set when a prompt, its schema or the set itself changes, and reports the
+# Runs the evaluation sets (Session picks and meal ideas) when a prompt, its schema, its validators
+# or the sets themselves change, and reports the
 # validator pass rate in the job summary. Without the `ANTHROPIC_API_KEY` secret (Phase A) the
 # offline harness answers: the job checks the harness only and cannot fail on quality. With the
 # secret it asks the real model and fails below 98 % valid first answers.
@@ -10,6 +11,23 @@ on:
       - apps/api/src/picks/build-picks-prompt.ts
       - apps/api/src/picks/picks-schema.ts
       - apps/api/src/picks/config.ts
+      - apps/api/src/meals/build-meal-ideas-prompt.ts
+      - apps/api/src/meals/meal-ideas-answer-schema.ts
+      - apps/api/src/meals/config.ts
+      - apps/api/src/meals/generate-meal-ideas.ts
+      - packages/domain/src/utils/validate-meal-idea.ts
+      - packages/domain/src/utils/allowed-ingredients.ts
+      - packages/domain/src/utils/avoid-terms.ts
+      - packages/domain/src/utils/find-never-advise-term.ts
+      - packages/domain/src/data/never-advise-terms.ts
+      - packages/domain/src/data/ingredients/**
+      - packages/domain/src/data/ingredients.ts
+      - packages/domain/src/config.ts
+      - packages/domain/src/utils/fold-text.ts
+      - packages/domain/src/utils/matches-dislike.ts
+      - packages/domain/src/utils/origins-allowed-by.ts
+      - packages/domain/src/utils/stem-text.ts
+      - packages/domain/src/utils/get-ingredient.ts
       - apps/api/src/sports/build-sport-draft-prompt.ts
       - packages/domain/src/utils/validate-picks.ts
       - packages/domain/src/utils/build-pick-spec.ts
@@ -27,7 +45,7 @@ permissions:
 
 jobs:
   eval:
-    name: session picks evaluation set
+    name: prompt evaluation sets
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

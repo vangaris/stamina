@@ -165,4 +165,31 @@ describe('createApiClient Meals calls', () => {
     });
     expect(methods).toEqual(['PUT']);
   });
+
+  it('asks for another idea with POST to /nutrition/another-idea, a 422 being a result', async () => {
+    const calls: { url: string; method: string | undefined; body: unknown }[] = [];
+    const client = createApiClient({
+      baseUrl: 'https://api.example',
+      fetch: (async (input: URL | RequestInfo, init?: RequestInit) => {
+        calls.push({
+          url: String(input),
+          method: init?.method,
+          body: JSON.parse(String(init?.body)),
+        });
+        return Response.json({ status: 'rejected', reason: 'locked' }, { status: 422 });
+      }) as typeof fetch,
+    });
+
+    expect(await client.anotherIdea({ date: '2026-11-06', slotIndex: 1 })).toEqual({
+      status: 'rejected',
+      reason: 'locked',
+    });
+    expect(calls).toEqual([
+      {
+        url: 'https://api.example/nutrition/another-idea',
+        method: 'POST',
+        body: { date: '2026-11-06', slotIndex: 1 },
+      },
+    ]);
+  });
 });

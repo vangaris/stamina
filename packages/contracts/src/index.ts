@@ -3,6 +3,9 @@ export { createApiClient } from './create-api-client.ts';
 export { profileRejectionFor } from './utils/profile-rejection-for.ts';
 export { consentGrantSchema, consentStateSchema } from './consent-schema.ts';
 export { ApiPath } from './enums/api-path.ts';
+export { AnotherIdeaRejection } from './enums/another-idea-rejection.ts';
+export { AnotherIdeaStatus } from './enums/another-idea-status.ts';
+export { anotherIdeaResultSchema, anotherIdeaSchema } from './another-idea-schema.ts';
 export { NutritionStatus } from './enums/nutrition-status.ts';
 export { NutritionSubpath } from './enums/nutrition-subpath.ts';
 export { nutritionPath } from './utils/nutrition-path.ts';
@@ -18,8 +21,16 @@ export {
 } from './nutrition-schema.ts';
 export { exportedWaterLogSchema, logWaterResultSchema, logWaterSchema } from './water-schema.ts';
 export { exportedMealLogSchema, logMealResultSchema, logMealSchema } from './meal-log-schema.ts';
-export { FOOD_ID_MAX_LENGTH } from './config.ts';
-export { mealIdeaSchema } from './meal-idea-schema.ts';
+export {
+  FOOD_ID_MAX_LENGTH,
+  MEAL_IDEA_NOTE_MAX_LENGTH,
+  MEAL_IDEA_TITLE_MAX_LENGTH,
+} from './config.ts';
+export {
+  exportedMealIdeaDaySchema,
+  mealIdeaSchema,
+  storedMealIdeaSchema,
+} from './meal-idea-schema.ts';
 export { AdaptationRejection } from './enums/adaptation-rejection.ts';
 export { AdaptationSubpath } from './enums/adaptation-subpath.ts';
 export { adaptationPath } from './utils/adaptation-path.ts';
@@ -144,6 +155,8 @@ export type {
   AcceptAdaptationResult,
   Adaptation,
   AdaptationChange,
+  AnotherIdea,
+  AnotherIdeaResult,
   AdaptationList,
   DeclineAdaptationResult,
   ExportedAdaptation,
@@ -172,11 +185,13 @@ export type {
   LogWaterResult,
   LogWeighIn,
   LogWeighInResult,
+  ExportedMealIdeaDay,
   ExportedMealLog,
   LogMeal,
   LogMealResult,
   NutritionMeal,
   NutritionMealIdea,
+  StoredMealIdea,
   NutritionSetup,
   NutritionState,
   Progress,

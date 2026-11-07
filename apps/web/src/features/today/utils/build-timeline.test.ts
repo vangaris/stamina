@@ -28,7 +28,14 @@ function activity(key: string): ActivityRowView {
 }
 
 function meal(id: string, at: number): TimelineMeal {
-  return { id, slot: MealSlotKind.Lunch, at, title: undefined, status: null };
+  return {
+    id,
+    slot: MealSlotKind.Lunch,
+    at,
+    title: undefined,
+    suggestedByAi: false,
+    status: null,
+  };
 }
 
 const kinds = (input: Parameters<typeof buildTimeline>[0]) =>

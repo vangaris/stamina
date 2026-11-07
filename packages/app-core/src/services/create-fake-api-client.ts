@@ -374,6 +374,7 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
         nutritionSetup: nutrition.setup(userId),
         waterLogs: nutrition.allWater(userId),
         mealLogs: nutrition.allMeals(userId),
+        mealIdeaDays: [],
         consents: [...(consents.get(userId) ?? [])],
         sportRequests: sportRequests.has(userId) ? [sportRequests.get(userId)!] : [],
         adaptations: adaptations.all(userId),
@@ -450,6 +451,7 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
     },
     logWater: async (water) => nutrition.logWater(await nutritionContext(), water),
     logMeal: async (meal) => nutrition.logMeal(await nutritionContext(), meal),
+    anotherIdea: async (input) => nutrition.anotherIdea(await nutritionContext(), input),
     getAdaptations: async () => ({ adaptations: adaptations.pending(await adaptationContext()) }),
     acceptAdaptation: async (id, accept) =>
       adaptations.accept(await adaptationContext(), id, accept),

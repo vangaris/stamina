@@ -5,14 +5,14 @@ import type { EvalReport } from './types.ts';
 
 const percent = (rate: number): string => `${(rate * 100).toFixed(1)} %`;
 
-/** The report as Markdown, for the console and the CI job summary. */
-export function formatReport(report: EvalReport): string {
+/** One evaluation set's report as Markdown, for the console and the CI job summary. */
+export function formatReport(report: EvalReport, title: string): string {
   const rate = passRate(report.results);
   const locales = [...new Set(report.results.map(({ locale }) => locale))].sort();
   const failures = report.results.filter(({ failure }) => failure !== null);
   const cost = report.results.reduce((sum, { costMicroUsd }) => sum + costMicroUsd, 0);
   return [
-    `## Session picks evaluation (${report.promptVersion})`,
+    `## ${title} (${report.promptVersion})`,
     '',
     `Provider: ${report.provider}, model: ${report.model}`,
     ...(report.measuresModel

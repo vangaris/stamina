@@ -23,6 +23,8 @@ export interface TimelineMeal {
   at: number;
   /** The meal idea for the slot, if there is one. */
   title: string | undefined;
+  /** True when the idea was suggested by AI, which is then labelled. */
+  suggestedByAi: boolean;
   /** What the person said about it, if they have. */
   status: MealLogStatus | null;
 }

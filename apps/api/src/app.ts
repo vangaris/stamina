@@ -105,7 +105,7 @@ export function createApp({
   app.route(ApiPath.Adaptations, adaptationRoutes({ db, auth, now }));
   app.route(ApiPath.Progress, progressRoutes({ db, auth, now }));
   app.route(ApiPath.WeighIns, weighInRoutes({ db, auth, now }));
-  app.route(ApiPath.Nutrition, nutritionRoutes({ db, auth, now }));
+  app.route(ApiPath.Nutrition, nutritionRoutes({ db, ai, auth, now }));
   app.route(ApiPath.Water, waterRoutes({ db, auth, now }));
   app.route(ApiPath.MealLogs, mealLogRoutes({ db, auth, now }));
   app.route(ApiPath.Checkins, checkinRoutes({ db, auth, now }));

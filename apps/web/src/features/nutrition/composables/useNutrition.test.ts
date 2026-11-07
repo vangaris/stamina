@@ -1,12 +1,14 @@
 import { AppError, AppErrorCode, RequestType } from '@stamina/app-core';
-import { NutritionStatus } from '@stamina/contracts';
+import { AnotherIdeaRejection, NutritionStatus } from '@stamina/contracts';
 import { MealLogStatus, TEMPLATES, WaterAmount } from '@stamina/domain';
 import { describe, expect, it } from 'vitest';
 import { RoutePath } from '../../../enums/route-path.ts';
 import { NutritionLoadStatus } from '../enums/nutrition-load-status.ts';
 import { NutritionMessageKey } from '../enums/nutrition-message-key.ts';
+import { AnotherIdeaMessageKey } from '../enums/another-idea-message-key.ts';
 import { MealMessageKey } from '../enums/meal-message-key.ts';
 import { WaterMessageKey } from '../enums/water-message-key.ts';
+import { makeAiIdea, makeTemplateIdea } from '../testing/make-idea.ts';
 import { makeReadyNutrition } from '../testing/make-ready-nutrition.ts';
 import { setupNutrition } from '../testing/setup-nutrition.ts';
 
@@ -120,14 +122,7 @@ describe('useNutrition', () => {
   describe('meals', () => {
     function readyWithIdeas() {
       const base = makeReadyNutrition();
-      const idea = {
-        templateId: TEMPLATES[0]!.id,
-        portions: [],
-        kcal: 450,
-        proteinG: 28,
-        carbsG: 52,
-        fatG: 14,
-      };
+      const idea = makeTemplateIdea(0, { portions: [] });
       return makeReadyNutrition({
         meals: base.meals.map((meal, index) => (index === 0 ? { ...meal, idea } : meal)),
       });
@@ -194,6 +189,91 @@ describe('useNutrition', () => {
       await ready.flow.load();
       await ready.flow.addMeal(9, MealLogStatus.Ate);
       expect(ready.mealLogs).toEqual([]);
+    });
+
+    it('logs an AI idea without a dish', async () => {
+      const setup = setupNutrition();
+      const base = makeReadyNutrition();
+      setup.state.nutrition = makeReadyNutrition({
+        meals: base.meals.map((meal, index) =>
+          index === 0 ? { ...meal, idea: makeAiIdea() } : meal,
+        ),
+      });
+      await setup.flow.load();
+
+      await setup.flow.addMeal(0, MealLogStatus.Ate);
+
+      expect(setup.mealLogs[0]?.templateId).toBeNull();
+    });
+  });
+
+  describe('another idea', () => {
+    function readyWithIdea() {
+      const base = makeReadyNutrition();
+      return makeReadyNutrition({
+        meals: base.meals.map((meal, index) =>
+          index === 0 ? { ...meal, idea: makeTemplateIdea(0) } : meal,
+        ),
+      });
+    }
+
+    it('asks for the slot on the persons day, then reads the day again', async () => {
+      const setup = setupNutrition();
+      setup.state.nutrition = readyWithIdea();
+      await setup.flow.load();
+
+      await setup.flow.anotherIdea(0);
+
+      expect(setup.anotherRequests).toEqual([{ date: '2026-11-07', slotIndex: 0 }]);
+      expect(setup.requests.map((request) => request.type)).toEqual([
+        RequestType.GetNutrition,
+        RequestType.AnotherIdea,
+        RequestType.GetNutrition,
+      ]);
+      const day = setup.flow.nutrition.value;
+      expect(day?.status === NutritionStatus.Ready && day.meals[0]?.idea?.templateId).toBe(
+        TEMPLATES[1]!.id,
+      );
+      expect(setup.flow.anotherBusy.value).toBe(false);
+    });
+
+    it('says so, and keeps the idea, when it fails or the phone is offline', async () => {
+      const setup = setupNutrition();
+      setup.state.nutrition = readyWithIdea();
+      await setup.flow.load();
+      setup.state.anotherError = new Error('boom');
+      await setup.flow.anotherIdea(0);
+      expect(setup.flow.anotherMessageKey.value).toBe(AnotherIdeaMessageKey.Failed);
+
+      setup.state.anotherError = new AppError(AppErrorCode.Offline);
+      await setup.flow.anotherIdea(0);
+      expect(setup.flow.anotherMessageKey.value).toBe(AnotherIdeaMessageKey.Offline);
+      expect(setup.flow.anotherBusy.value).toBe(false);
+      const day = setup.flow.nutrition.value;
+      expect(day?.status === NutritionStatus.Ready && day.meals[0]?.idea?.templateId).toBe(
+        TEMPLATES[0]!.id,
+      );
+    });
+
+    it('says the meal is already logged when the server refuses for that', async () => {
+      const setup = setupNutrition();
+      setup.state.nutrition = readyWithIdea();
+      await setup.flow.load();
+      setup.state.anotherRejection = AnotherIdeaRejection.SlotLogged;
+
+      await setup.flow.anotherIdea(0);
+
+      expect(setup.flow.anotherMessageKey.value).toBe(AnotherIdeaMessageKey.SlotLogged);
+      expect(setup.flow.anotherBusy.value).toBe(false);
+    });
+
+    it('asks nothing while Meals is locked', async () => {
+      const setup = setupNutrition();
+      await setup.flow.load();
+
+      await setup.flow.anotherIdea(0);
+
+      expect(setup.anotherRequests).toEqual([]);
     });
   });
 });

@@ -27,6 +27,7 @@ export enum RequestType {
   SaveNutritionSetup = 'SaveNutritionSetup',
   LogWater = 'LogWater',
   LogMeal = 'LogMeal',
+  AnotherIdea = 'AnotherIdea',
   SubmitCheckin = 'SubmitCheckin',
   GetLatestCheckin = 'GetLatestCheckin',
   ReportStopFlag = 'ReportStopFlag',

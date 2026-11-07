@@ -7,7 +7,7 @@ import {
   buildPicksPrompt,
   sessionPicksSchema,
 } from '../src/picks/index.ts';
-import type { CaseResult, EvalCase } from './types.ts';
+import type { CaseResult, EvalCase, EvalRun } from './types.ts';
 
 /** The case's Session spec: the real library's candidates, with the first `recentCount` already used. */
 function specFor(testCase: EvalCase, library: readonly Exercise[]) {
@@ -38,7 +38,7 @@ export async function runSessionPicksEval(
   cases: readonly EvalCase[],
   library: readonly Exercise[],
   provider: AiProvider,
-): Promise<{ results: CaseResult[]; model: string; promptVersion: string }> {
+): Promise<EvalRun> {
   const results: CaseResult[] = [];
   let model = UNKNOWN_MODEL;
   for (const testCase of cases) {
@@ -51,7 +51,7 @@ export async function runSessionPicksEval(
       sport: testCase.sport,
       sportMovements: testCase.sportMovements,
     });
-    const base = { id: testCase.id, locale: testCase.locale, focus: testCase.focus };
+    const base = { id: testCase.id, locale: testCase.locale, group: testCase.focus };
     try {
       const answer = await provider.generateObject({
         purpose: AiPurpose.SessionPicks,

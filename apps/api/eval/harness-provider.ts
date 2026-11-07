@@ -1,23 +1,30 @@
-import { dataOfPrompt } from './prompt-data.ts';
+import { AiPurpose, type AiProvider } from '../src/ai/index.ts';
 import { HARNESS_MODEL } from './config.ts';
-import type { AiProvider } from '../src/ai/index.ts';
+import { harnessMealIdeasAnswer } from './harness-meal-ideas-answer.ts';
+import { harnessPicksAnswer } from './harness-picks-answer.ts';
 
 /**
- * Stands in for a model when no API key is configured (Phase A, CI without secrets): answers every
- * prompt with the first candidates of each slot, never repeating an id. It exercises the
- * harness, the prompt builder and the validators end to end, and proves nothing about a model.
+ * Stands in for a model when no API key is configured (Phase A, CI without secrets): answers a
+ * Session picks prompt with the first candidates of each slot and a meal-ideas prompt with a
+ * valid idea built from the prompt's catalogue. It exercises the harness, the prompt builders and
+ * the validators end to end, and proves nothing about a model.
  */
 export const harnessProvider: AiProvider = {
   available: true,
-  async generateObject({ prompt, schema }) {
-    const used = new Set<string>();
-    const picks = dataOfPrompt(prompt).slots.flatMap(({ slot, count, candidates }) => {
-      const chosen = candidates.filter((id) => !used.has(id)).slice(0, count);
-      for (const id of chosen) used.add(id);
-      return chosen.map((exerciseId) => ({ slot, exerciseId, reason: 'First candidate.' }));
-    });
+  async generateObject({ purpose, prompt, schema }) {
+    let answer: unknown;
+    switch (purpose) {
+      case AiPurpose.SessionPicks:
+        answer = harnessPicksAnswer(prompt);
+        break;
+      case AiPurpose.MealIdea:
+        answer = harnessMealIdeasAnswer(prompt);
+        break;
+      default:
+        throw new Error(`the harness answers no ${purpose} prompt`);
+    }
     return {
-      object: schema.parse({ picks }),
+      object: schema.parse(answer),
       model: HARNESS_MODEL,
       usage: { inputTokens: 0, outputTokens: 0, costMicroUsd: 0 },
     };

@@ -460,6 +460,12 @@ describe('Screening data: encryption, export, deletion, logs', () => {
       await send(HttpMethod.Put, setupPath, { ...setup, note: SENTINELS.nutrition });
       await send(HttpMethod.Get, `${ApiPath.Nutrition}?date=${SENTINELS.nutrition}`);
       await send(HttpMethod.Get, `${ApiPath.Nutrition}?date=${today}&q=${SENTINELS.nutrition}`);
+      const anotherPath = nutritionPath(NutritionSubpath.AnotherIdea);
+      await send(HttpMethod.Post, `${anotherPath}?q=${SENTINELS.nutrition}`, {
+        date: SENTINELS.nutrition,
+        slotIndex: SENTINELS.nutrition,
+      });
+      await send(HttpMethod.Post, anotherPath, { slotIndex: 0, note: SENTINELS.nutrition });
       await send(HttpMethod.Post, `${ApiPath.Water}?q=${SENTINELS.nutrition}`, {
         id: SENTINELS.nutrition,
         ml: SENTINELS.nutrition,
@@ -479,7 +485,7 @@ describe('Screening data: encryption, export, deletion, logs', () => {
       });
       await send(HttpMethod.Get, ApiPath.MeExport);
 
-      expect(lines).toHaveLength(9);
+      expect(lines).toHaveLength(11);
       expectNoSentinel(lines);
       expectNoSentinel(bodies);
       const text = lines.join('\n');

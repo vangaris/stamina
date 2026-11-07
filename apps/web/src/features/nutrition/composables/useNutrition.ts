@@ -1,5 +1,17 @@
-import { AppError, AppErrorCode, getNutrition, logMeal, logWater } from '@stamina/app-core';
-import { NutritionStatus, type NutritionState } from '@stamina/contracts';
+import {
+  anotherIdea as requestAnotherIdea,
+  AppError,
+  AppErrorCode,
+  getNutrition,
+  logMeal,
+  logWater,
+} from '@stamina/app-core';
+import {
+  AnotherIdeaRejection,
+  AnotherIdeaStatus,
+  NutritionStatus,
+  type NutritionState,
+} from '@stamina/contracts';
 import { toLocalDate } from '@stamina/dates';
 import type { MealLogStatus, WaterAmount } from '@stamina/domain';
 import { newId } from '@stamina/ids';
@@ -10,6 +22,7 @@ import { LOAD_ERROR_KEYS, ROUTE_WHEN_SIGNED_OUT } from '../config.ts';
 import { NutritionLoadStatus } from '../enums/nutrition-load-status.ts';
 import { NutritionMessageKey } from '../enums/nutrition-message-key.ts';
 import { MealMessageKey } from '../enums/meal-message-key.ts';
+import { AnotherIdeaMessageKey } from '../enums/another-idea-message-key.ts';
 import { WaterMessageKey } from '../enums/water-message-key.ts';
 import type { UseNutritionOptions } from '../types.ts';
 import { minuteOfDay } from '../utils/minute-of-day.ts';
@@ -31,6 +44,11 @@ export function useNutrition(options: UseNutritionOptions) {
   const messageKey = ref<NutritionMessageKey | undefined>();
   const waterMessageKey = ref<WaterMessageKey | undefined>();
   const mealMessageKey = ref<MealMessageKey | undefined>();
+  const anotherMessageKey = ref<AnotherIdeaMessageKey | undefined>();
+  /** True while another idea is being asked for. */
+  const anotherBusy = ref(false);
+  /** Counts the ideas that landed, so a card can say so even when the dish is the same. */
+  const anotherDone = ref(0);
   const nutrition = shallowRef<NutritionState | undefined>();
   /** The minute of the person's day at the last read, to pick the next meal. */
   const minute = ref(minuteOfDay(now()));
@@ -105,15 +123,53 @@ export function useNutrition(options: UseNutritionOptions) {
     await load();
   }
 
+  /**
+   * Asks for another idea for one slot (never offline), then reads the day again so the card
+   * shows it. A slot that is logged, or a day that is not ready, is left alone.
+   */
+  async function anotherIdea(slotIndex: number) {
+    const current = nutrition.value;
+    if (current?.status !== NutritionStatus.Ready || anotherBusy.value) return;
+    anotherMessageKey.value = undefined;
+    anotherBusy.value = true;
+    try {
+      const result = await mediator.send(
+        requestAnotherIdea({ date: toLocalDate(now()), slotIndex }),
+      );
+      if (result.status !== AnotherIdeaStatus.Ok) {
+        anotherMessageKey.value =
+          result.reason === AnotherIdeaRejection.SlotLogged
+            ? AnotherIdeaMessageKey.SlotLogged
+            : AnotherIdeaMessageKey.Failed;
+        if (result.reason === AnotherIdeaRejection.SlotLogged) await load();
+        return;
+      }
+      await load();
+      anotherDone.value += 1;
+    } catch (error) {
+      if (leaveIfSignedOut(error)) return;
+      anotherMessageKey.value =
+        error instanceof AppError && error.code === AppErrorCode.Offline
+          ? AnotherIdeaMessageKey.Offline
+          : AnotherIdeaMessageKey.Failed;
+    } finally {
+      anotherBusy.value = false;
+    }
+  }
+
   return {
     status,
     messageKey,
     waterMessageKey,
     mealMessageKey,
+    anotherMessageKey,
+    anotherBusy,
+    anotherDone,
     nutrition,
     minute,
     load,
     addWater,
     addMeal,
+    anotherIdea,
   };
 }

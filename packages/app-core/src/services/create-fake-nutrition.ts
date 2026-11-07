@@ -1,9 +1,13 @@
 import {
+  AnotherIdeaRejection,
+  AnotherIdeaStatus,
   ApiError,
   HttpStatus,
   NutritionStatus,
   SaveNutritionSetupRejection,
   SaveNutritionSetupStatus,
+  type AnotherIdea,
+  type AnotherIdeaResult,
   type ExportedMealLog,
   type ExportedWaterLog,
   type ExportedWeighIn,
@@ -22,18 +26,26 @@ import {
   Goal,
   Intensity,
   MAX_ACTIVITY_FUTURE_DAYS,
+  MEAL_ROTATION_EPOCH,
   RECALCULATE_AT_KG_CHANGE,
   SESSION_MET,
   TrainingKind,
+  anotherTemplate,
   daysBetween,
   dayTargets,
+  eligibleTemplates,
+  getTemplate,
   mealIdeas,
   mealSlots,
   plannedActivities,
   rateCheck,
+  scaleTemplate,
+  slotTargets,
   toWeeklyWeights,
   weekStartOf,
+  type MealIdea,
   type MealLogStatus,
+  type SlotTargets,
   type TrainingBlock,
 } from '@stamina/domain';
 
@@ -64,7 +76,8 @@ export interface FakeNutritionContext {
  * the stored row, another person's id is a `409`); both are refused with an `ApiError` 422 while
  * Nutrition is off, and a day more than `MAX_ACTIVITY_FUTURE_DAYS` ahead is an `ApiError` 400.
  * Meals carry the idea the real `mealIdeas` rule builds from the setup and the day's targets, and
- * the latest status logged per slot. Saving the setup is the caller's to pair with a weigh-in of
+ * the latest status logged per slot. 'Another idea' serves the next template the real
+ * `anotherTemplate` rule picks (the fake has no AI) and remembers it for that day and slot. Saving the setup is the caller's to pair with a weigh-in of
  * that weight (only when the weight is new).
  */
 export function createFakeNutrition() {
@@ -73,6 +86,10 @@ export function createFakeNutrition() {
   const readWater = (userId: string) => waterLogs.get(userId) ?? [];
   const mealLogs = new Map<string, ExportedMealLog[]>();
   const readMeals = (userId: string) => mealLogs.get(userId) ?? [];
+  /** The template 'another idea' chose, by user, day and slot. */
+  const chosen = new Map<string, string>();
+  const chosenKey = (userId: string, date: string, slotIndex: number) =>
+    `${userId}|${date}|${slotIndex}`;
 
   const assertDayInRange = (today: string, date: string) => {
     if (daysBetween(today, date) > MAX_ACTIVITY_FUTURE_DAYS) {
@@ -118,7 +135,17 @@ export function createFakeNutrition() {
     return blocks;
   };
 
-  return {
+  const chosenIdea = (
+    userId: string,
+    date: string,
+    slotIndex: number,
+    target: SlotTargets | undefined,
+  ): MealIdea | undefined => {
+    const template = getTemplate(chosen.get(chosenKey(userId, date, slotIndex)) ?? '');
+    return template && target ? scaleTemplate(template, target) : undefined;
+  };
+
+  const fake = {
     /** The setup as saved (basis weight included), for the data export. */
     setup: (userId: string): NutritionSetup | null => setups.get(userId) ?? null,
     /** Every water log of the user, oldest first (the data export). */
@@ -130,6 +157,7 @@ export function createFakeNutrition() {
       setups.delete(userId);
       waterLogs.delete(userId);
       mealLogs.delete(userId);
+      for (const key of chosen.keys()) if (key.startsWith(`${userId}|`)) chosen.delete(key);
     },
     read(context: FakeNutritionContext, date: string): NutritionState {
       assertDayInRange(context.today, date);
@@ -165,6 +193,7 @@ export function createFakeNutrition() {
         mealsPerDay: setup.mealsPerDay,
         targets,
       });
+      const targetsOfSlots = slotTargets(targets, setup.mealsPerDay);
       // The latest log of a slot wins: logs are in the order they were made.
       const statuses = new Map<number, MealLogStatus>();
       for (const log of readMeals(userId)) {
@@ -183,7 +212,7 @@ export function createFakeNutrition() {
         },
         meals: mealSlots(setup.mealsPerDay).map((meal, index) => ({
           ...meal,
-          idea: ideas[index] ?? null,
+          idea: chosenIdea(userId, date, index, targetsOfSlots[index]) ?? ideas[index] ?? null,
           status: statuses.get(index) ?? null,
         })),
         rateCheck: { deficitHalved: targets.deficitHalved, prompt: check.prompt },
@@ -262,5 +291,47 @@ export function createFakeNutrition() {
       mealLogs.set(userId, [...readMeals(userId), stored]);
       return { id: stored.id, date, slotIndex: stored.slotIndex, status: stored.status };
     },
+    /**
+     * The next template for the slot (never the dish it shows nor one another slot shows while
+     * another fits), remembered for that day; the fake has no AI. Nutrition off, the setup not
+     * saved or a slot with a meal logged is a `Rejected` result; a slot the day does not have is
+     * an `ApiError` 400.
+     */
+    anotherIdea(context: FakeNutritionContext, input: AnotherIdea): AnotherIdeaResult {
+      const date = input.date ?? context.today;
+      const state = fake.read(context, date);
+      if (state.status === NutritionStatus.Off) {
+        return { status: AnotherIdeaStatus.Rejected, reason: AnotherIdeaRejection.NutritionOff };
+      }
+      if (state.status === NutritionStatus.Locked) {
+        return { status: AnotherIdeaStatus.Rejected, reason: AnotherIdeaRejection.Locked };
+      }
+      const meal = state.meals[input.slotIndex];
+      if (!meal) throw new ApiError(HttpStatus.BadRequest);
+      if (meal.status !== null) {
+        return { status: AnotherIdeaStatus.Rejected, reason: AnotherIdeaRejection.SlotLogged };
+      }
+      const { setup } = state;
+      const slots = slotTargets(state.targets, setup.mealsPerDay);
+      const target = slots[input.slotIndex]!;
+      const shown = state.meals.map(({ idea }) => idea?.templateId ?? null);
+      const template = anotherTemplate({
+        candidates: eligibleTemplates(
+          { pattern: setup.eatingPattern, allergens: setup.allergens, dislikes: setup.dislikes },
+          target.slot,
+        ),
+        effort: setup.cookingEffort,
+        dayNumber: daysBetween(MEAL_ROTATION_EPOCH, date),
+        slotIndex: input.slotIndex,
+        slotsOfKind: slots.filter(({ slot }) => slot === target.slot).length,
+        taken: new Set(shown.filter((id): id is string => id !== null)),
+        current: shown[input.slotIndex] ?? null,
+      });
+      if (template) chosen.set(chosenKey(context.userId, date, input.slotIndex), template.id);
+      const updated = fake.read(context, date);
+      if (updated.status !== NutritionStatus.Ready) throw new ApiError(HttpStatus.BadRequest);
+      return { status: AnotherIdeaStatus.Ok, meal: updated.meals[input.slotIndex]! };
+    },
   };
+  return fake;
 }
