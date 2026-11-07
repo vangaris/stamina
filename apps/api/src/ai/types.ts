@@ -1,5 +1,6 @@
 import type { z } from 'zod';
 import type { AiCallStatus } from './enums/ai-call-status.ts';
+import type { AiProviderName } from './enums/ai-provider-name.ts';
 import type { AiPurpose } from './enums/ai-purpose.ts';
 
 export interface AiRequest<T> {
@@ -97,3 +98,25 @@ export interface AnthropicPrice {
   inputMicroUsdPerMillion: number;
   outputMicroUsdPerMillion: number;
 }
+
+export interface WorkersAiProviderOptions {
+  /** The Cloudflare account the Workers AI calls are made (and counted) on. */
+  accountId: string;
+  /** A dedicated Workers AI API token (Workers AI Read and Edit); never the deploy token. */
+  apiToken: string;
+  /** Defaults to Llama 3.3 70B. A model outside `WORKERS_AI_FREE_JSON_MODELS` is refused. */
+  model?: string;
+  /** Defaults to `globalThis.fetch`; tests pass a stub. */
+  fetch?: typeof globalThis.fetch;
+  baseUrl?: string;
+}
+
+/** The AI settings after validation: which provider, with its credentials. Never logged. */
+export type AiConfig =
+  | { provider: AiProviderName.Anthropic; apiKey: string; model?: string }
+  | {
+      provider: AiProviderName.WorkersAi;
+      accountId: string;
+      apiToken: string;
+      model?: string;
+    };

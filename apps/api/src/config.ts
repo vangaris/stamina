@@ -1,3 +1,4 @@
+import { loadAiConfig, type AiConfig } from './ai/index.ts';
 import { isEuSentryDsn } from '@stamina/safe-log';
 import { z } from 'zod';
 import { isValidFieldKey } from './crypto/index.ts';
@@ -32,10 +33,11 @@ const envSchema = z.object({
     )
     .optional(),
   /**
-   * Secret. The Anthropic API key. Unset or empty keeps the "unavailable" AI provider: Sessions
-   * are picked by the rules. Setting it is the launch switch for AI (Phase B).
+   * The AI settings (`AI_PROVIDER`, `AI_MODEL`, `ANTHROPIC_API_KEY`, `CLOUDFLARE_ACCOUNT_ID`,
+   * `WORKERS_AI_API_TOKEN`) are validated by `loadAiConfig`: `AI_PROVIDER` unset keeps the
+   * "unavailable" provider (rules and templates), and a selected provider without its
+   * credentials fails fast.
    */
-  ANTHROPIC_API_KEY: z.string().trim().optional(),
   SENTRY_ENVIRONMENT: z.enum(SentryEnvironment).default(SentryEnvironment.Production),
 });
 
@@ -52,8 +54,8 @@ export interface Config {
   /** Base64 of the 32-byte Screening encryption key. Never logged. */
   screeningEncryptionKey: string;
   neonAuth: NeonAuthConfig;
-  /** Present only when `ANTHROPIC_API_KEY` is set. */
-  anthropicApiKey?: string;
+  /** Present only when `AI_PROVIDER` is set (and its credentials are valid). Never logged. */
+  ai?: AiConfig;
   /** Present only when `SENTRY_DSN` is set. */
   sentry?: { dsn: string; environment: SentryEnvironment };
 }
@@ -68,6 +70,7 @@ function neonAuthConfig(baseUrl: string): NeonAuthConfig {
 
 export function loadConfig(env: Record<string, string | undefined>): Config {
   const parsed = envSchema.parse(env);
+  const ai = loadAiConfig(env);
   return {
     databaseUrl: parsed.DATABASE_URL,
     screeningEncryptionKey: parsed.SCREENING_ENCRYPTION_KEY,
@@ -75,7 +78,7 @@ export function loadConfig(env: Record<string, string | undefined>): Config {
     corsOrigins: parsed.CORS_ORIGINS.split(',')
       .map((o) => o.trim())
       .filter(Boolean),
-    ...(parsed.ANTHROPIC_API_KEY ? { anthropicApiKey: parsed.ANTHROPIC_API_KEY } : {}),
+    ...(ai ? { ai } : {}),
     ...(parsed.SENTRY_DSN
       ? { sentry: { dsn: parsed.SENTRY_DSN, environment: parsed.SENTRY_ENVIRONMENT } }
       : {}),

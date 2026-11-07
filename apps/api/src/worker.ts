@@ -15,8 +15,16 @@ export interface WorkerEnv {
   SCREENING_ENCRYPTION_KEY?: string;
   /** Secret, optional. */
   SENTRY_DSN?: string;
-  /** Secret, optional: its presence turns AI on (Phase B); without it the rules pick. */
+  /** Optional: `workers-ai` (free, Phase A) or `anthropic` (paid); unset means rules and templates only. */
+  AI_PROVIDER?: string;
+  /** Optional: a model name from the selected provider's allowlist. */
+  AI_MODEL?: string;
+  /** Secret, required with `AI_PROVIDER=anthropic`; on its own it enables nothing. */
   ANTHROPIC_API_KEY?: string;
+  /** Var, required with `AI_PROVIDER=workers-ai`. */
+  CLOUDFLARE_ACCOUNT_ID?: string;
+  /** Secret, required with `AI_PROVIDER=workers-ai`: a dedicated Workers AI token, not the deploy token. */
+  WORKERS_AI_API_TOKEN?: string;
   NEON_AUTH_BASE_URL?: string;
   CORS_ORIGINS?: string;
   SENTRY_ENVIRONMENT?: string;

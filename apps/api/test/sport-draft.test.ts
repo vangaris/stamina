@@ -211,17 +211,17 @@ describe('drafting a sport profile', () => {
     expect((await row(id)).profile).toEqual(approvedProfile.profile);
   });
 
-  it('exits non-zero from the sports:draft script, saying ANTHROPIC_API_KEY is not set', async () => {
+  it('exits non-zero from the sports:draft script, saying AI_PROVIDER is not set', async () => {
     const error = await run(
       'pnpm',
       ['exec', 'tsx', 'scripts/draft-sport.ts', LaunchSport.Padel, '--overwrite'],
-      { env: { ...process.env, DATABASE_URL: scratch.url, ANTHROPIC_API_KEY: '' } },
+      { env: { ...process.env, DATABASE_URL: scratch.url, AI_PROVIDER: '' } },
     ).then(
       () => undefined,
       (e: unknown) => e as { code: number; stderr: string },
     );
     expect(error?.code).toBe(1);
-    expect(error?.stderr).toContain('ANTHROPIC_API_KEY is not set');
+    expect(error?.stderr).toContain('AI_PROVIDER is not set');
     expect((await row(LaunchSport.Padel)).status).toBe(SportStatus.Draft);
   }, 30_000);
 

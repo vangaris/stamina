@@ -19,7 +19,7 @@ export function formatReport(report: EvalReport, title: string): string {
       ? []
       : [
           '',
-          '> No `ANTHROPIC_API_KEY`: the offline harness answered. This checks the harness, prompt',
+          '> No `AI_PROVIDER`: the offline harness answered. This checks the harness, prompt',
           '> builder and validators only. It says nothing about a model and cannot fail the job.',
         ]),
     '',

@@ -2,9 +2,10 @@ name: Prompt evaluation
 
 # Runs the evaluation sets (Session picks and meal ideas) when a prompt, its schema, its validators
 # or the sets themselves change, and reports the
-# validator pass rate in the job summary. Without the `ANTHROPIC_API_KEY` secret (Phase A) the
-# offline harness answers: the job checks the harness only and cannot fail on quality. With the
-# secret it asks the real model and fails below 98 % valid first answers.
+# validator pass rate in the job summary. CI sets no `AI_PROVIDER` (and holds no AI secret), so the
+# offline harness answers: the job checks the harness only and cannot fail on quality. Measure a
+# real model locally instead (`AI_PROVIDER=workers-ai ... pnpm --filter @stamina/api eval`, see
+# docs/ai.md); it fails below 98 % valid first answers.
 on:
   pull_request:
     paths:
@@ -57,5 +58,3 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @stamina/api eval
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
