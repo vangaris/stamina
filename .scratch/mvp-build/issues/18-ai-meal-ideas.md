@@ -4,7 +4,7 @@
 
 **Blocked by:** 10: AI exercise picks, 17: Ingredient list, meal templates and meal log
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 **Roadmap week:** 6
 
