@@ -41,6 +41,7 @@ export { getSessionDetail } from './handlers/get-session-detail.ts';
 export { getWeekLoad } from './handlers/get-week-load.ts';
 export { getProgress } from './handlers/get-progress.ts';
 export { logWeighIn } from './handlers/log-weigh-in.ts';
+export { anotherIdea } from './handlers/another-idea.ts';
 export { getNutrition } from './handlers/get-nutrition.ts';
 export { logWater } from './handlers/log-water.ts';
 export { logMeal } from './handlers/log-meal.ts';
@@ -114,6 +115,7 @@ export type {
   Queued,
   QueuedRequest,
   LogWaterRequest,
+  AnotherIdeaRequest,
   LogMealRequest,
   LogWeighInRequest,
   SaveNutritionSetupRequest,

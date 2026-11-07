@@ -36,6 +36,7 @@ const rulesWeek = generateWeek(input)!;
 function slowFailingGateway(clock: { ms: number }, callMs: number) {
   let calls = 0;
   const gateway: AiGateway = {
+    available: true,
     async run() {
       calls += 1;
       clock.ms += callMs;

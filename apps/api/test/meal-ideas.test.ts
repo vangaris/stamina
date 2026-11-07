@@ -32,6 +32,7 @@ import {
   setupOf,
 } from './support/nutrition-fixtures.ts';
 import type { FixtureUser, TestApi } from './support/safety-fixtures.ts';
+import { unavailableAiProvider } from '../src/ai/index.ts';
 import { createScratchDatabase, type ScratchDatabase } from './support/scratch-database.ts';
 import { startTestApi } from './support/test-api.ts';
 
@@ -54,7 +55,11 @@ describe('Meal ideas on Meals', () => {
 
   beforeAll(async () => {
     scratch = await createScratchDatabase(EXERCISE_DATA_DIR);
-    api = await startTestApi({ databaseUrl: scratch.url, now: () => NOW });
+    api = await startTestApi({
+      databaseUrl: scratch.url,
+      now: () => NOW,
+      aiProvider: unavailableAiProvider,
+    });
   });
   afterAll(async () => {
     await api.close();
@@ -72,7 +77,7 @@ describe('Meal ideas on Meals', () => {
   ) => {
     const { idea } = meal;
     expect(idea).not.toBeNull();
-    const template = getTemplate(idea!.templateId);
+    const template = getTemplate(idea!.templateId!);
     expect(template).toBeDefined();
     expect(template!.slot).toBe(meal.slot);
     expect(idea!.portions.map((portion) => portion.ingredientId)).toEqual(
@@ -109,7 +114,7 @@ describe('Meal ideas on Meals', () => {
               pattern: EatingPattern.Vegan,
               allergens: [Allergen.TreeNuts],
             });
-            const template = getTemplate(meal.idea!.templateId)!;
+            const template = getTemplate(meal.idea!.templateId!)!;
             expect(templateAllergens(template)).not.toContain(Allergen.TreeNuts);
             expect(templateOrigins(template).filter((origin) => origin !== Origin.Plant)).toEqual(
               [],
@@ -202,7 +207,7 @@ describe('Meal ideas on Meals', () => {
       expect(
         baseline.some(({ meals }) =>
           meals.some((meal) =>
-            namesOf(meal.idea!.templateId).some((name) => name.includes(fold(english))),
+            namesOf(meal.idea!.templateId!).some((name) => name.includes(fold(english))),
           ),
         ),
       ).toBe(true);
@@ -214,7 +219,7 @@ describe('Meal ideas on Meals', () => {
           for (const meal of meals) {
             if (meal.idea === null) continue;
             expect(
-              namesOf(meal.idea.templateId).filter((name) => name.includes(fold(dislike))),
+              namesOf(meal.idea.templateId!).filter((name) => name.includes(fold(dislike))),
             ).toEqual([]);
           }
         }
@@ -251,7 +256,7 @@ describe('Meal ideas on Meals', () => {
         await putSetup(user, setupOf({ mealsPerDay: 5, dislikes: [dislike] }));
         for (const { meals } of await mealsOnEveryDate(user)) {
           for (const meal of meals) {
-            expect(usesAny(meal.idea!.templateId, ingredientIds)).toBe(false);
+            expect(usesAny(meal.idea!.templateId!, ingredientIds)).toBe(false);
           }
         }
       }
@@ -302,7 +307,7 @@ describe('Meal ideas on Meals', () => {
           for (const [index, meal] of meals.entries()) {
             const target = slots[index]!;
             const idea = meal.idea!;
-            const template = getTemplate(idea.templateId)!;
+            const template = getTemplate(idea.templateId!)!;
             expect(target.slot).toBe(meal.slot);
 
             // Every amount is the template's amount times one factor inside the clamp: the nearest
@@ -447,7 +452,7 @@ describe('Meal ideas on Meals', () => {
             const fits = eligibleTemplates(person, meal.slot).some(
               (template) => template.effort === effort,
             );
-            const picked = getTemplate(meal.idea!.templateId)!;
+            const picked = getTemplate(meal.idea!.templateId!)!;
             if (fits) {
               expect(picked.effort).toBe(effort);
               preferred += 1;
@@ -483,7 +488,17 @@ describe('Meal ideas on Meals', () => {
       expect(state.status).toBe(NutritionStatus.Ready);
       const idea = state.status === NutritionStatus.Ready ? state.meals[0]!.idea! : null;
       expect(Object.keys(idea!).sort()).toEqual(
-        ['carbsG', 'fatG', 'kcal', 'portions', 'proteinG', 'templateId'].sort(),
+        [
+          'carbsG',
+          'fatG',
+          'kcal',
+          'note',
+          'portions',
+          'proteinG',
+          'source',
+          'templateId',
+          'title',
+        ].sort(),
       );
       for (const portion of idea!.portions) {
         expect(Object.keys(portion).sort()).toEqual(['grams', 'ingredientId']);

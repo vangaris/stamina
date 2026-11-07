@@ -958,6 +958,15 @@
       "actionLabel": "{action}: {meal}, {time}",
       "choices": "Καταγραφή: {meal}",
       "noIdea": "Καμία ιδέα για αυτό το γεύμα με τις προτιμήσεις σου. Φάε σύμφωνα με τους στόχους σου.",
+      "suggestedByAi": "Πρόταση από AI",
+      "anotherIdea": "Άλλη ιδέα",
+      "anotherIdeaLabel": "Άλλη ιδέα για {meal}",
+      "anotherIdeaBusy": "Ψάχνουμε άλλη ιδέα…",
+      "anotherIdeaAnnounced": "Νέα ιδέα για {meal}: {next}.",
+      "anotherIdeaSame": "Ξανά η ίδια ιδέα για {meal}: {next}.",
+      "anotherIdeaSlotLogged": "Αυτό το γεύμα έχει ήδη καταγραφεί, οπότε κρατά την ιδέα του.",
+      "anotherIdeaFailed": "Δεν βρήκαμε άλλη ιδέα. Δοκίμασε ξανά.",
+      "anotherIdeaOffline": "Η άλλη ιδέα χρειάζεται σύνδεση. Δοκίμασε ξανά όταν είσαι online.",
       "macros": "{kcal} kcal · Πρωτεΐνη {protein} g · Υδατάνθρακες {carbs} g · Λιπαρά {fat} g",
       "errors": {
         "failed": "Δεν μπορέσαμε να το αποθηκεύσουμε. Δοκίμασε ξανά."

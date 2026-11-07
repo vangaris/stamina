@@ -54,6 +54,7 @@ import {
   type FixtureUser,
   type TestApi,
 } from './support/safety-fixtures.ts';
+import { unavailableAiProvider } from '../src/ai/index.ts';
 import { createScratchDatabase, type ScratchDatabase } from './support/scratch-database.ts';
 import { sessionsOf } from './support/session-fixtures.ts';
 import { startTestApi } from './support/test-api.ts';
@@ -85,7 +86,11 @@ describe('Nutrition targets and water', () => {
 
   beforeAll(async () => {
     scratch = await createScratchDatabase(EXERCISE_DATA_DIR);
-    api = await startTestApi({ databaseUrl: scratch.url, now: () => clock });
+    api = await startTestApi({
+      databaseUrl: scratch.url,
+      now: () => clock,
+      aiProvider: unavailableAiProvider,
+    });
     await approveSport(api, LaunchSport.Padel, (sportProfile) => ({
       ...sportProfile,
       metsPerIntensity: { easy: 4, moderate: 6, hard: 8 },

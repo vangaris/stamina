@@ -11,6 +11,8 @@ import type {
   FinishSession as FinishSessionBody,
   FinishSessionResult,
   InviteCheckResponse,
+  AnotherIdea,
+  AnotherIdeaResult,
   LogActivity as LogActivityBody,
   LogActivityResult,
   LogSet as LogSetBody,
@@ -661,6 +663,11 @@ export interface SaveNutritionSetupRequest extends Request<SaveNutritionSetupRes
 export interface LogWaterRequest extends Request<LogWaterResult | Queued> {
   readonly type: RequestType.LogWater;
   readonly water: LogWaterBody;
+}
+
+export interface AnotherIdeaRequest extends Request<AnotherIdeaResult> {
+  readonly type: RequestType.AnotherIdea;
+  readonly input: AnotherIdea;
 }
 
 /** (`Request` suffix: `LogMeal` is the contract's body type.) */

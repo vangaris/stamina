@@ -1,6 +1,7 @@
 import {
   ProfileStatus,
   RequestType,
+  type AnotherIdeaRequest,
   type GetNutritionRequest,
   type LogMealRequest,
   type LogWaterRequest,
@@ -10,8 +11,11 @@ import {
   type SaveNutritionSetupRequest,
 } from '@stamina/app-core';
 import {
+  AnotherIdeaRejection,
+  AnotherIdeaStatus,
   NutritionStatus,
   SaveNutritionSetupStatus,
+  type AnotherIdea,
   type LogMeal,
   type LogWater,
   type NutritionSetup,
@@ -19,6 +23,8 @@ import {
   type SaveNutritionSetupResult,
   type SavedProfile,
 } from '@stamina/contracts';
+import { TEMPLATES } from '@stamina/domain';
+import { makeTemplateIdea } from './make-idea.ts';
 import { makeReadyNutrition, LOCKED } from './make-ready-nutrition.ts';
 import { makeSavedProfile } from './make-saved-profile.ts';
 
@@ -38,12 +44,16 @@ export function createMockMediator() {
     saveOutcome: undefined as SaveNutritionSetupResult | Error | undefined,
     waterError: undefined as Error | undefined,
     mealError: undefined as Error | undefined,
+    anotherError: undefined as Error | undefined,
+    /** Set: another idea answers with this rejection. */
+    anotherRejection: undefined as AnotherIdeaRejection | undefined,
   };
   const requests: Request[] = [];
   const dates: string[] = [];
   const setups: NutritionSetup[] = [];
   const waterLogs: LogWater[] = [];
   const mealLogs: LogMeal[] = [];
+  const anotherRequests: AnotherIdea[] = [];
 
   async function answer(request: Request): Promise<unknown> {
     switch (request.type) {
@@ -85,6 +95,27 @@ export function createMockMediator() {
         }
         return { id: meal.id, date: meal.date, slotIndex: meal.slotIndex, status: meal.status };
       }
+      case RequestType.AnotherIdea: {
+        const { input } = request as AnotherIdeaRequest;
+        anotherRequests.push(input);
+        if (state.anotherError) throw state.anotherError;
+        if (state.anotherRejection) {
+          return { status: AnotherIdeaStatus.Rejected, reason: state.anotherRejection };
+        }
+        if (state.nutrition.status !== NutritionStatus.Ready) throw new Error('not ready');
+        const day = state.nutrition;
+        const shown = day.meals[input.slotIndex]?.idea?.templateId;
+        // The next dish after the one shown, as the server rotates templates once AI is spent.
+        const next = TEMPLATES.findIndex(({ id }) => id === shown) + 1;
+        const idea = makeTemplateIdea(next);
+        state.nutrition = {
+          ...day,
+          meals: day.meals.map((entry, index) =>
+            index === input.slotIndex ? { ...entry, idea } : entry,
+          ),
+        };
+        return { status: AnotherIdeaStatus.Ok, meal: state.nutrition.meals[input.slotIndex] };
+      }
       default:
         throw new Error(`unexpected request ${request.type}`);
     }
@@ -101,5 +132,15 @@ export function createMockMediator() {
     state.profile = { status: ProfileStatus.Present, profile };
   }
 
-  return { mediator, state, requests, dates, setups, waterLogs, mealLogs, setProfile };
+  return {
+    mediator,
+    state,
+    requests,
+    dates,
+    setups,
+    waterLogs,
+    mealLogs,
+    anotherRequests,
+    setProfile,
+  };
 }

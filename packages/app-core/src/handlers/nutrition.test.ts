@@ -1,4 +1,6 @@
 import {
+  AnotherIdeaRejection,
+  AnotherIdeaStatus,
   ApiError,
   NutritionStatus,
   SaveNutritionSetupRejection,
@@ -18,7 +20,9 @@ import {
   EnergySex,
   EverydayActivity,
   Goal,
+  IdeaSource,
   MealLogStatus,
+  MealSlot,
   Origin,
   ScreeningQuestion,
   TEMPLATES,
@@ -37,6 +41,7 @@ import { createServices } from '../create-services.ts';
 import { ServicesMode } from '../enums/services-mode.ts';
 import {
   AppErrorCode,
+  anotherIdea,
   getNutrition,
   logMeal,
   logWater,
@@ -408,7 +413,7 @@ describe('Meals through the mediator', () => {
         }),
       );
       for (const { idea, slot } of state.meals) {
-        const template = getTemplate(idea!.templateId)!;
+        const template = getTemplate(idea!.templateId!)!;
         expect(template.slot).toBe(slot);
         expect(templateAllergens(template)).not.toContain(Allergen.TreeNuts);
         expect(templateOrigins(template).every((origin) => origin === Origin.Plant)).toBe(true);
@@ -425,6 +430,99 @@ describe('Meals through the mediator', () => {
 
       expect(offline.meals).toEqual(online.meals);
       expect(offline.meals.every(({ idea }) => idea !== null)).toBe(true);
+    });
+  });
+
+  describe('another idea', () => {
+    it('serves the next template for the slot and shows it when the day is read again', async () => {
+      const { mediator } = await setup();
+      await mediator.send(saveNutritionSetup(setupOf()));
+      const before = await mediator.send(getNutrition(today()));
+      if (before.status !== NutritionStatus.Ready) throw new Error('not ready');
+      const shown = before.meals[0]!.idea!;
+
+      const result = await mediator.send(anotherIdea({ slotIndex: 0 }));
+
+      if (result.status !== AnotherIdeaStatus.Ok) throw new Error('rejected');
+      expect(result.meal.idea).toMatchObject({ source: IdeaSource.Template, title: null });
+      expect(result.meal.idea!.templateId).not.toBe(shown.templateId);
+      const after = await mediator.send(getNutrition(today()));
+      expect(after.status === NutritionStatus.Ready && after.meals[0]!.idea).toEqual(
+        result.meal.idea,
+      );
+    });
+
+    it('walks through different dishes before showing one again, and never the dish another slot shows', async () => {
+      const { mediator } = await setup();
+      await mediator.send(saveNutritionSetup(setupOf({ mealsPerDay: 5 })));
+      const before = await mediator.send(getNutrition(today()));
+      if (before.status !== NutritionStatus.Ready) throw new Error('not ready');
+      const snacks = before.meals.flatMap(({ slot }, index) =>
+        slot === MealSlot.Snack ? [index] : [],
+      );
+      const [first, second] = snacks as [number, number];
+      const seen = [before.meals[first]!.idea!.templateId!];
+
+      for (let tap = 0; tap < 3; tap += 1) {
+        const result = await mediator.send(anotherIdea({ slotIndex: first }));
+        if (result.status !== AnotherIdeaStatus.Ok) throw new Error('rejected');
+        seen.push(result.meal.idea!.templateId!);
+      }
+
+      expect(new Set(seen).size).toBe(seen.length);
+      const after = await mediator.send(getNutrition(today()));
+      if (after.status !== NutritionStatus.Ready) throw new Error('not ready');
+      expect(after.meals[second]!.idea!.templateId).toBe(before.meals[second]!.idea!.templateId);
+      expect(seen.slice(1)).not.toContain(before.meals[second]!.idea!.templateId);
+    });
+
+    it('rejects Offline: another idea is never queued', async () => {
+      const { mediator, network } = await setup();
+      await mediator.send(saveNutritionSetup(setupOf()));
+      network.online = false;
+
+      await expect(mediator.send(anotherIdea({ slotIndex: 0 }))).rejects.toMatchObject({
+        code: AppErrorCode.Offline,
+      });
+    });
+
+    it('refuses a slot outside 0 to 4 before anything is sent', async () => {
+      const { mediator } = await setup();
+      await mediator.send(saveNutritionSetup(setupOf()));
+
+      await expect(mediator.send(anotherIdea({ slotIndex: 5 }))).rejects.toBeDefined();
+    });
+
+    it('answers Locked before the setup is saved and NutritionOff while Nutrition is off, as results', async () => {
+      const locked = await setup();
+      expect(await locked.mediator.send(anotherIdea({ slotIndex: 0 }))).toEqual({
+        status: AnotherIdeaStatus.Rejected,
+        reason: AnotherIdeaRejection.Locked,
+      });
+
+      const off = await setup(undefined, [ScreeningQuestion.EatingDisorder]);
+      expect(await off.mediator.send(anotherIdea({ slotIndex: 0 }))).toEqual({
+        status: AnotherIdeaStatus.Rejected,
+        reason: AnotherIdeaRejection.NutritionOff,
+      });
+    });
+
+    it('answers SlotLogged for a slot with a meal logged, and keeps the dish it showed', async () => {
+      const { mediator } = await setup();
+      await mediator.send(saveNutritionSetup(setupOf()));
+      await mediator.send(logMeal(mealOf({ slotIndex: 1, status: MealLogStatus.Ate })));
+      const before = await mediator.send(getNutrition(today()));
+      if (before.status !== NutritionStatus.Ready) throw new Error('not ready');
+
+      expect(await mediator.send(anotherIdea({ slotIndex: 1 }))).toEqual({
+        status: AnotherIdeaStatus.Rejected,
+        reason: AnotherIdeaRejection.SlotLogged,
+      });
+
+      const after = await mediator.send(getNutrition(today()));
+      expect(after.status === NutritionStatus.Ready && after.meals[1]!.idea).toEqual(
+        before.meals[1]!.idea,
+      );
     });
   });
 

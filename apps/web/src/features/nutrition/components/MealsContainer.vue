@@ -27,6 +27,7 @@ const onNavigate = (path: RoutePath) => void router.replace(path);
 const flow = useNutrition({ onNavigate });
 const unlock = useUnlockMeals({ onNavigate, onSaved: flow.load });
 const { status, messageKey, waterMessageKey, mealMessageKey, nutrition } = flow;
+const { anotherMessageKey, anotherBusy, anotherDone } = flow;
 const { draft, askDirection, missing, messageKey: unlockMessageKey } = unlock;
 
 const meals = computed(() =>
@@ -80,9 +81,24 @@ onMounted(() => {
         <p class="text-base text-text">{{ t('screening.outcome.nutritionOff') }}</p>
       </Card>
       <template v-else>
-        <NextMealCard :meal="nextMeal" :locale="locale" @log="flow.addMeal" />
+        <NextMealCard
+          :meal="nextMeal"
+          :locale="locale"
+          :another-busy="anotherBusy"
+          :another-done="anotherDone"
+          @log="flow.addMeal"
+          @another="flow.anotherIdea"
+        />
         <p v-if="mealMessageKey" role="alert" class="text-sm text-text" data-testid="meal-error">
           {{ t(mealMessageKey) }}
+        </p>
+        <p
+          v-if="anotherMessageKey"
+          role="alert"
+          class="text-sm text-text"
+          data-testid="another-idea-error"
+        >
+          {{ t(anotherMessageKey) }}
         </p>
         <TargetsCard :nutrition="nutrition" :locale="locale" />
         <DietitianPromptCard v-if="nutrition.rateCheck.prompt" />
@@ -92,7 +108,13 @@ onMounted(() => {
           :failed-key="waterMessageKey"
           @log="flow.addWater"
         />
-        <MealDayList :meals="meals" @log="flow.addMeal" />
+        <MealDayList
+          :meals="meals"
+          :another-busy="anotherBusy"
+          :another-done="anotherDone"
+          @log="flow.addMeal"
+          @another="flow.anotherIdea"
+        />
         <RedsCard />
         <p class="text-sm text-text-muted" data-testid="meals-guidance">
           {{ t('meals.guidance') }}

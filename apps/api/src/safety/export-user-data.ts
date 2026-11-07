@@ -5,6 +5,7 @@ import {
   activity,
   checkin,
   consent,
+  mealIdeaDay,
   mealLog,
   profile,
   screening,
@@ -29,7 +30,7 @@ import { storedAnswersSchema } from './stored-answers-schema.ts';
 import { toSavedScreening } from './to-saved-screening.ts';
 
 /**
- * Everything held about the user: profile, every consent row, the Program week, every logged set, finished Session, Activity, Check-in, Adaptation (with its decision), stop flag, weigh-in, water log and meal log, the Unlock Meals setup, every sport they asked for and every Screening with its
+ * Everything held about the user: profile, every consent row, the Program week, every logged set, finished Session, Activity, Check-in, Adaptation (with its decision), stop flag, weigh-in, water log, meal log and the stored meal ideas of each day, the Unlock Meals setup, every sport they asked for and every Screening with its
  * answers decrypted, oldest first. The one place answers leave the server.
  */
 export async function exportUserData(
@@ -51,6 +52,7 @@ export async function exportUserData(
     weighInRows,
     waterRows,
     mealRows,
+    mealIdeaDayRows,
   } = await withUser(db, userId, async (tx) => ({
     profileRow: (await tx.select().from(profile).where(eq(profile.userId, userId)))[0],
     consentRows: await tx
@@ -105,6 +107,11 @@ export async function exportUserData(
       .from(mealLog)
       .where(eq(mealLog.userId, userId))
       .orderBy(asc(mealLog.createdAt)),
+    mealIdeaDayRows: await tx
+      .select()
+      .from(mealIdeaDay)
+      .where(eq(mealIdeaDay.userId, userId))
+      .orderBy(asc(mealIdeaDay.date)),
   }));
 
   // As the table owner, filtered by the user: a rejected sport is hidden from its requesters by
@@ -186,6 +193,16 @@ export async function exportUserData(
       status: row.status,
       templateId: row.templateId,
       loggedAt: row.createdAt.toISOString(),
+    })),
+    mealIdeaDays: mealIdeaDayRows.map((row) => ({
+      date: row.date,
+      dayType: row.dayType,
+      ideas: row.ideas,
+      model: row.model,
+      promptVersion: row.promptVersion,
+      anotherCount: row.anotherCount,
+      createdAt: row.createdAt.toISOString(),
+      updatedAt: row.updatedAt.toISOString(),
     })),
     sportRequests: sportRequestRows.map((row) => ({
       sportId: row.sportId,

@@ -7,6 +7,7 @@ import {
   TEMPLATE_SCALE_MAX,
   TEMPLATE_SCALE_MIN,
 } from '../config.ts';
+import { IdeaSource } from '../enums/idea-source.ts';
 import type { MealIdea, MealTemplate, SlotTargets } from '../types.ts';
 import { templateIngredients } from './template-ingredients.ts';
 
@@ -56,7 +57,10 @@ export function scaleTemplate(template: MealTemplate, target: SlotTargets): Meal
   }
 
   const idea: MealIdea = {
+    source: IdeaSource.Template,
     templateId: template.id,
+    title: null,
+    note: null,
     portions: [],
     kcal: 0,
     proteinG: 0,

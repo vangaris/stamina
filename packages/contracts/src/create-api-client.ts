@@ -43,6 +43,7 @@ import { progressSchema } from './progress-schema.ts';
 import { logWeighInResultSchema } from './weigh-in-schema.ts';
 import { nutritionStateSchema, saveNutritionSetupResultSchema } from './nutrition-schema.ts';
 import { logMealResultSchema } from './meal-log-schema.ts';
+import { anotherIdeaResultSchema } from './another-idea-schema.ts';
 import { logWaterResultSchema } from './water-schema.ts';
 import { nutritionPath } from './utils/nutrition-path.ts';
 import { userExportSchema } from './user-export-schema.ts';
@@ -197,6 +198,12 @@ export function createApiClient({
     async logMeal(meal) {
       const response = await postJson(ApiPath.MealLogs, meal);
       return logMealResultSchema.parse(await response.json());
+    },
+    async anotherIdea(input) {
+      const response = await postJson(nutritionPath(NutritionSubpath.AnotherIdea), input, [
+        HttpStatus.UnprocessableEntity,
+      ]);
+      return anotherIdeaResultSchema.parse(await response.json());
     },
     async getAdaptations() {
       const response = await send(adaptationPath(), {});

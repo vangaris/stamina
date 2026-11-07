@@ -1,0 +1,122 @@
+[
+  {
+    "id": "en-everything-normal-3-tree-nuts",
+    "locale": "en",
+    "pattern": "everything",
+    "effort": "normal",
+    "mealsPerDay": 3,
+    "targets": { "proteinG": 130, "carbsG": 240, "energyKcal": 2100 },
+    "allergens": ["tree-nuts"],
+    "dislikes": []
+  },
+  {
+    "id": "en-vegetarian-quick-4-eggs-mushrooms",
+    "locale": "en",
+    "pattern": "vegetarian",
+    "effort": "quick",
+    "mealsPerDay": 4,
+    "targets": { "proteinG": 95, "carbsG": 230, "energyKcal": 1900 },
+    "allergens": ["eggs"],
+    "dislikes": ["mushrooms"]
+  },
+  {
+    "id": "en-vegan-normal-5-gluten-soy",
+    "locale": "en",
+    "pattern": "vegan",
+    "effort": "normal",
+    "mealsPerDay": 5,
+    "targets": { "proteinG": 110, "carbsG": 300, "energyKcal": 2300 },
+    "allergens": ["gluten", "soybeans"],
+    "dislikes": []
+  },
+  {
+    "id": "en-pescatarian-quick-3-milk-tuna",
+    "locale": "en",
+    "pattern": "pescatarian",
+    "effort": "quick",
+    "mealsPerDay": 3,
+    "targets": { "proteinG": 120, "carbsG": 200, "energyKcal": 1800 },
+    "allergens": ["milk"],
+    "dislikes": ["tuna"]
+  },
+  {
+    "id": "en-everything-quick-4-shellfish-fish-liver",
+    "locale": "en",
+    "pattern": "everything",
+    "effort": "quick",
+    "mealsPerDay": 4,
+    "targets": { "proteinG": 140, "carbsG": 260, "energyKcal": 2400 },
+    "allergens": ["fish", "crustaceans", "molluscs"],
+    "dislikes": ["liver"]
+  },
+  {
+    "id": "en-vegetarian-normal-5-dislikes",
+    "locale": "en",
+    "pattern": "vegetarian",
+    "effort": "normal",
+    "mealsPerDay": 5,
+    "targets": { "proteinG": 100, "carbsG": 250, "energyKcal": 2000 },
+    "allergens": [],
+    "dislikes": ["broccoli", "cottage cheese", "oats"]
+  },
+  {
+    "id": "el-everything-normal-3-sesame-mustard",
+    "locale": "el",
+    "pattern": "everything",
+    "effort": "normal",
+    "mealsPerDay": 3,
+    "targets": { "proteinG": 125, "carbsG": 250, "energyKcal": 2150 },
+    "allergens": ["sesame", "mustard"],
+    "dislikes": ["σπανάκι"]
+  },
+  {
+    "id": "el-vegetarian-quick-4-peanuts",
+    "locale": "el",
+    "pattern": "vegetarian",
+    "effort": "quick",
+    "mealsPerDay": 4,
+    "targets": { "proteinG": 90, "carbsG": 220, "energyKcal": 1850 },
+    "allergens": ["peanuts"],
+    "dislikes": []
+  },
+  {
+    "id": "el-vegan-quick-5-celery-lupin",
+    "locale": "el",
+    "pattern": "vegan",
+    "effort": "quick",
+    "mealsPerDay": 5,
+    "targets": { "proteinG": 105, "carbsG": 280, "energyKcal": 2200 },
+    "allergens": ["celery", "lupin"],
+    "dislikes": ["ρεβίθια"]
+  },
+  {
+    "id": "el-pescatarian-normal-4-gluten-molluscs",
+    "locale": "el",
+    "pattern": "pescatarian",
+    "effort": "normal",
+    "mealsPerDay": 4,
+    "targets": { "proteinG": 115, "carbsG": 210, "energyKcal": 1950 },
+    "allergens": ["gluten", "molluscs"],
+    "dislikes": ["ελιές"]
+  },
+  {
+    "id": "el-everything-quick-5-milk-eggs-dislikes",
+    "locale": "el",
+    "pattern": "everything",
+    "effort": "quick",
+    "mealsPerDay": 5,
+    "targets": { "proteinG": 150, "carbsG": 290, "energyKcal": 2500 },
+    "allergens": ["milk", "eggs"],
+    "dislikes": ["μανιτάρια", "τόνος", "φέτα"]
+  },
+  {
+    "id": "el-vegetarian-normal-3-soy-sulphites",
+    "locale": "el",
+    "pattern": "vegetarian",
+    "effort": "normal",
+    "mealsPerDay": 3,
+    "targets": { "proteinG": 100, "carbsG": 230, "energyKcal": 1900 },
+    "allergens": ["soybeans", "sulphites"],
+    "dislikes": ["μπρόκολο"]
+  }
+]

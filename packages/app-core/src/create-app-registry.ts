@@ -25,6 +25,7 @@ import { logActivityDefinition } from './handlers/log-activity.ts';
 import { logMealDefinition } from './handlers/log-meal.ts';
 import { logWaterDefinition } from './handlers/log-water.ts';
 import { logWeighInDefinition } from './handlers/log-weigh-in.ts';
+import { anotherIdeaDefinition } from './handlers/another-idea.ts';
 import { saveNutritionSetupDefinition } from './handlers/save-nutrition-setup.ts';
 import { logSetDefinition } from './handlers/log-set.ts';
 import { grantConsentDefinition } from './handlers/grant-consent.ts';
@@ -66,6 +67,7 @@ export function createAppRegistry(): RequestRegistry<Services, Stores> {
     [RequestType.LogWeighIn]: logWeighInDefinition,
     [RequestType.GetNutrition]: getNutritionDefinition,
     [RequestType.SaveNutritionSetup]: saveNutritionSetupDefinition,
+    [RequestType.AnotherIdea]: anotherIdeaDefinition,
     [RequestType.LogWater]: logWaterDefinition,
     [RequestType.LogMeal]: logMealDefinition,
     [RequestType.SubmitCheckin]: submitCheckinDefinition,

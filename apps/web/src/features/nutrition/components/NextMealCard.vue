@@ -6,6 +6,8 @@ import { MealScope } from '../enums/meal-scope.ts';
 import type { MealLogStatus } from '@stamina/domain';
 import type { NextMealCardEmits, NextMealCardProps } from '../types.ts';
 import { formatNumber } from '../utils/format-number.ts';
+import { useAnotherIdeaAnnouncement } from '../composables/useAnotherIdeaAnnouncement.ts';
+import AnotherIdeaButton from './AnotherIdeaButton.vue';
 import MealButtons from './MealButtons.vue';
 
 const props = defineProps<NextMealCardProps>();
@@ -19,14 +21,28 @@ const headingEl = ref<HTMLElement>();
 const pending = ref<{ status: MealLogStatus; name: string }>();
 /** What the polite status region reads out after a log. */
 const announcement = ref('');
+const another = useAnotherIdeaAnnouncement(
+  () => props.anotherDone,
+  (index) => (props.meal?.index === index ? props.meal : undefined),
+  (text) => {
+    announcement.value = text;
+  },
+);
 
 function mealName(meal: { title: string | undefined; slot: string }): string {
   return meal.title ?? t(`today.meal.slot.${meal.slot}`);
 }
 
 function log(index: number, status: MealLogStatus) {
+  another.clear();
   if (props.meal) pending.value = { status, name: mealName(props.meal) };
   emit('log', index, status);
+}
+
+function askAnother(index: number) {
+  if (!props.meal) return;
+  another.ask(props.meal);
+  emit('another', index);
 }
 
 // The card moves on once the log lands: say what happened, and when the focused button is gone
@@ -68,9 +84,19 @@ const when = computed(() =>
       </p>
       <template v-else>
         <p class="text-sm text-text-muted" data-testid="next-meal-when">{{ when }}</p>
+        <p
+          v-if="meal.suggestedByAi"
+          class="text-sm text-text-muted"
+          data-testid="next-meal-ai-label"
+        >
+          {{ t('meals.meal.suggestedByAi') }}
+        </p>
         <template v-if="meal.title">
           <p class="text-lg font-semibold text-text" data-testid="next-meal-title">
             {{ meal.title }}
+          </p>
+          <p v-if="meal.note" class="text-base text-text" data-testid="next-meal-note">
+            {{ meal.note }}
           </p>
           <ul class="flex flex-col gap-1 text-base text-text" data-testid="next-meal-portions">
             <li v-for="line in meal.portions" :key="line">{{ line }}</li>
@@ -94,6 +120,13 @@ const when = computed(() =>
           {{ t('meals.meal.noIdea') }}
         </p>
         <MealButtons :meal="meal" :scope="MealScope.NextMeal" @log="log" />
+        <AnotherIdeaButton
+          v-if="!meal.status"
+          :meal="meal"
+          :scope="MealScope.NextMeal"
+          :busy="anotherBusy"
+          @another="askAnother"
+        />
       </template>
       <p role="status" aria-live="polite" class="sr-only" data-testid="next-meal-announcement">
         {{ announcement }}

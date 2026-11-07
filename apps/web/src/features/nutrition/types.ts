@@ -98,8 +98,12 @@ export interface MealView {
   slot: MealSlot;
   /** Clock time, "08:00". */
   time: string;
-  /** The dish name, or undefined when there is no idea for the slot. */
+  /** The dish name (an AI idea's own title), or undefined when there is no idea for the slot. */
   title: string | undefined;
+  /** One short preparation sentence of an AI idea; undefined for a template. */
+  note: string | undefined;
+  /** True when the idea was suggested by AI, which is then labelled. */
+  suggestedByAi: boolean;
   /** Ingredient lines, "2 tablespoons olive oil (20 g)"; empty without an idea. */
   portions: readonly string[];
   macros: { kcal: number; proteinG: number; carbsG: number; fatG: number } | undefined;
@@ -116,20 +120,41 @@ export interface MealButtonsEmits {
   (event: 'log', index: number, status: MealLogStatus): void;
 }
 
+export interface AnotherIdeaButtonProps {
+  meal: MealView;
+  scope: MealScope;
+  /** True while another idea is being fetched; a tap is ignored (the button stays focusable). */
+  busy: boolean;
+}
+
+export interface AnotherIdeaButtonEmits {
+  (event: 'another', index: number): void;
+}
+
 export interface NextMealCardProps {
   /** The meal to eat next, or undefined when every meal is logged. */
   meal: MealView | undefined;
   locale: Locale;
+  /** True while another idea is being fetched for a slot. */
+  anotherBusy: boolean;
+  /** Changes each time another idea lands, to announce it even when the dish is the same. */
+  anotherDone: number;
 }
 
 export interface NextMealCardEmits {
   (event: 'log', index: number, status: MealLogStatus): void;
+  (event: 'another', index: number): void;
 }
 
 export interface MealDayListProps {
   meals: readonly MealView[];
+  /** True while another idea is being fetched for a slot. */
+  anotherBusy: boolean;
+  /** Changes each time another idea lands, to announce it even when the dish is the same. */
+  anotherDone: number;
 }
 
 export interface MealDayListEmits {
   (event: 'log', index: number, status: MealLogStatus): void;
+  (event: 'another', index: number): void;
 }

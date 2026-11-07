@@ -86,7 +86,12 @@ import type {
   logMealResultSchema,
   logMealSchema,
 } from './meal-log-schema.ts';
-import type { mealIdeaSchema } from './meal-idea-schema.ts';
+import type {
+  exportedMealIdeaDaySchema,
+  mealIdeaSchema,
+  storedMealIdeaSchema,
+} from './meal-idea-schema.ts';
+import type { anotherIdeaResultSchema, anotherIdeaSchema } from './another-idea-schema.ts';
 import type {
   exportedWaterLogSchema,
   logWaterResultSchema,
@@ -188,6 +193,10 @@ export type LogMeal = z.infer<typeof logMealSchema>;
 export type LogMealResult = z.infer<typeof logMealResultSchema>;
 export type ExportedMealLog = z.infer<typeof exportedMealLogSchema>;
 export type NutritionMealIdea = z.infer<typeof mealIdeaSchema>;
+export type StoredMealIdea = z.infer<typeof storedMealIdeaSchema>;
+export type ExportedMealIdeaDay = z.infer<typeof exportedMealIdeaDaySchema>;
+export type AnotherIdea = z.infer<typeof anotherIdeaSchema>;
+export type AnotherIdeaResult = z.infer<typeof anotherIdeaResultSchema>;
 export type SessionRevisionRef = z.infer<typeof sessionRevisionRefSchema>;
 export type AdaptationChange = z.infer<typeof adaptationChangeSchema>;
 export type Adaptation = z.infer<typeof adaptationSchema>;
@@ -262,6 +271,8 @@ export interface ApiClient {
   logWater(water: LogWater): Promise<LogWaterResult>;
   /** A repeat of a meal log id the server has returns the stored row and stores nothing new; the latest log of a slot wins. A day too far ahead is an `ApiError` 400; while the latest Screening has Nutrition off it is an `ApiError` 422 and nothing is stored. */
   logMeal(meal: LogMeal): Promise<LogMealResult>;
+  /** Another idea for one meal slot: the first three a day ask the AI (templates when it fails or is capped), later ones rotate to the next unseen template. `422` (Nutrition off, the setup not saved, or the slot has a meal logged) is a `Rejected` result, not an error; a slot the day does not have or a date other than yesterday, today or tomorrow is an `ApiError` 400. */
+  anotherIdea(input: AnotherIdea): Promise<AnotherIdeaResult>;
   /** The pending Adaptation suggestions that still apply, oldest first. The server evaluates the rules first. */
   getAdaptations(): Promise<AdaptationList>;
   /**

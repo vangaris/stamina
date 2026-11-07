@@ -82,6 +82,13 @@ export {
   VOLUME_FLEX,
   EMERGENCY_NUMBER,
   MAX_ACTIVITY_FUTURE_DAYS,
+  MEAL_IDEA_MAX_PORTIONS,
+  MEAL_IDEA_MAX_UNITS,
+  MEAL_IDEA_ENERGY_TOLERANCE,
+  MEAL_IDEA_MIN_PORTIONS,
+  MEAL_IDEA_PROTEIN_TOLERANCE,
+  MEAL_IDEA_UNIT_STEP,
+  MEAL_ROTATION_EPOCH,
   MAX_WEIGH_IN_PAST_DAYS,
   MAX_CHECKIN_SCORE,
   MIN_CHECKIN_SCORE,
@@ -173,6 +180,8 @@ export { TrainingWeekProblem } from './enums/training-week-problem.ts';
 export { Units } from './enums/units.ts';
 export { Weekday } from './enums/weekday.ts';
 export { VerdictKind } from './enums/verdict-kind.ts';
+export { IdeaSource } from './enums/idea-source.ts';
+export { MealIdeaProblem } from './enums/meal-idea-problem.ts';
 export type {
   Ingredient,
   IngredientUnit,
@@ -185,6 +194,10 @@ export type {
   DayTargetsInput,
   MealSlotTime,
   MealIdea,
+  AiMealDraft,
+  AnotherTemplateInput,
+  MealIdeaCheckInput,
+  MealIdeaValidation,
   MealIdeasInput,
   MealTemplate,
   PickTemplateInput,
@@ -272,6 +285,11 @@ export { plannedActivities } from './utils/planned-activities.ts';
 export { plannedSessionLoad } from './utils/planned-session-load.ts';
 export { summariseProgress } from './utils/summarise-progress.ts';
 export { summariseWeeklyLoad } from './utils/summarise-weekly-load.ts';
+export { allowedIngredients } from './utils/allowed-ingredients.ts';
+export { anotherTemplate } from './utils/another-template.ts';
+export { avoidTerms } from './utils/avoid-terms.ts';
+export { findNeverAdviseTerm } from './utils/find-never-advise-term.ts';
+export { validateMealIdea } from './utils/validate-meal-idea.ts';
 export { weekStartOf } from './utils/week-start-of.ts';
 export { weekVerdict } from './utils/week-verdict.ts';
 export { isTrainingBlocked } from './utils/is-training-blocked.ts';

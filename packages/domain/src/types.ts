@@ -14,6 +14,8 @@ import type { AdaptationStatus } from './enums/adaptation-status.ts';
 import type { BodyHalf } from './enums/body-half.ts';
 import type { ProgressionOutcome } from './enums/progression-outcome.ts';
 import type { PickProblem } from './enums/pick-problem.ts';
+import type { IdeaSource } from './enums/idea-source.ts';
+import type { MealIdeaProblem } from './enums/meal-idea-problem.ts';
 import type { BodyArea } from './enums/body-area.ts';
 import type { Emphasis } from './enums/emphasis.ts';
 import type { Equipment } from './enums/equipment.ts';
@@ -756,14 +758,66 @@ export interface SlotTargets {
 /** What the rules need of the day's targets to split them across the meals. */
 export type SlotTargetsDay = Pick<DayTargets, 'proteinG' | 'carbsG' | 'energyKcal'>;
 
-/** A template scaled to a slot; names and household measures are rendered from domain data. */
+/**
+ * A meal suggestion for a slot. A template idea is a template scaled to the slot (names and household
+ * measures are rendered from domain data); an AI idea carries its own title and note and no template.
+ */
 export interface MealIdea {
-  templateId: string;
+  source: IdeaSource;
+  /** The template of a template idea; `null` for an AI idea. */
+  templateId: string | null;
+  /** AI ideas only; `null` for a template idea. */
+  title: string | null;
+  /** AI ideas only: one short preparation sentence; `null` for a template idea. */
+  note: string | null;
   portions: { ingredientId: string; grams: number }[];
   kcal: number;
   proteinG: number;
   carbsG: number;
   fatG: number;
+}
+
+/** What the AI answers for one slot: portions are household units of the unit the prompt listed. */
+export interface AiMealDraft {
+  slotIndex: number;
+  title: string;
+  note: string;
+  /** The AI's own protein estimate; only validated, never stored. */
+  proteinEstimateG: number;
+  portions: { ingredientId: string; units: number; unitIndex: number }[];
+}
+
+export interface MealIdeaCheckInput extends TemplateEligibilityInput {
+  draft: AiMealDraft;
+  slot: SlotTargets;
+  /** Ids of the ingredients offered to the AI (`allowedIngredients`). */
+  allowedIngredientIds: ReadonlySet<string>;
+}
+
+export type MealIdeaValidation =
+  { valid: true; idea: MealIdea } | { valid: false; problem: MealIdeaProblem };
+
+/** A term the app never advises on; matched in the AI's text in either language. */
+export interface NeverAdviseTerm {
+  /** Stable code returned on a match, never the matched text. */
+  id: string;
+  /** Forms in English; words end in `*` to match any ending. Folded before matching. */
+  en: readonly string[];
+  /** Forms in Greek, same notation. */
+  el: readonly string[];
+}
+
+export interface AnotherTemplateInput {
+  /** The eligible templates of the slot kind. */
+  candidates: readonly MealTemplate[];
+  effort: CookingEffort;
+  dayNumber: number;
+  slotIndex: number;
+  slotsOfKind: number;
+  /** Ids of the templates shown that day, including the current one. */
+  taken: ReadonlySet<string>;
+  /** The template now shown for the slot, or `null` when it shows an AI idea. */
+  current: string | null;
 }
 
 /** The person facts a template must respect. */

@@ -79,6 +79,26 @@ test('unlock Meals, see the targets, log water, and Today shows the meal slots a
   await expect(page.getByTestId('meal-day').getByRole('listitem')).toHaveCount(DEFAULT_MEAL_SLOTS);
   await expectNoAccessibilityViolations(page);
 
+  // Phase A has no AI provider: no idea is labelled as AI. Another idea swaps the dish for a
+  // different template and Today shows the new title.
+  await expect(page.getByTestId('next-meal-ai-label')).toHaveCount(0);
+  await expect(page.getByTestId('meal-day-ai-label')).toHaveCount(0);
+  const first = (await page.getByTestId('next-meal-title').innerText()).trim();
+  await nextMeal.getByRole('button', { name: `Another idea for ${first}` }).click();
+  await expect(page.getByTestId('next-meal-title')).not.toHaveText(first);
+  await expect(page.getByTestId('another-idea-error')).toHaveCount(0);
+  await expect(page.getByTestId('next-meal-ai-label')).toHaveCount(0);
+  const swapped = (await page.getByTestId('next-meal-title').innerText()).trim();
+  await expect(page.getByTestId('next-meal-announcement')).toContainText(swapped);
+  await expect(page.getByTestId('meal-day-title').filter({ hasText: swapped })).toHaveCount(1);
+  await expect(page.getByTestId('meal-day').getByRole('listitem')).toHaveCount(DEFAULT_MEAL_SLOTS);
+  await expectNoAccessibilityViolations(page);
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Today' }).click();
+  await expect(page).toHaveURL(/\/today$/);
+  await expect(page.locator('[data-kind="meal-slot"]').filter({ hasText: swapped })).toHaveCount(1);
+  await openMeals(page);
+  await expect(page.getByTestId('next-meal-title')).toHaveText(swapped);
+
   // One tap on Ate it: the day list marks it and the card moves on to another meal.
   const dish = (await page.getByTestId('next-meal-title').innerText()).trim();
   await nextMeal.getByRole('button', { name: `Ate it: ${dish}` }).click();

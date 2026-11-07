@@ -3,6 +3,7 @@ import {
   type ExerciseImage,
   type SportProfile,
   type SportSource,
+  type StoredMealIdea,
 } from '@stamina/contracts';
 import {
   AdaptationRule,
@@ -11,6 +12,7 @@ import {
   BodyArea,
   BodyDirection,
   CookingEffort,
+  DayType,
   EatingPattern,
   EnergySex,
   EverydayActivity,
@@ -81,6 +83,8 @@ import {
   numeric,
   pgPolicy,
   pgTable,
+  primaryKey,
+  smallint,
   text,
   timestamp,
   unique,
@@ -1004,6 +1008,67 @@ export const mealLog = pgTable(
       for: 'insert',
       to: APP_ROLE,
       withCheck: sql`user_id = app_user_id()::uuid`,
+    }),
+  ],
+).enableRLS();
+
+/**
+ * The meal ideas of one day that differ from what the rules compute (spec "AI layer"): one row
+ * per person and date, made on the first open of a day that can use AI (a row also says when the
+ * AI tried and failed, so a failing provider is not asked on every read). `ideas` has one entry
+ * per meal slot: an AI idea in full, a template picked by 'another idea', or `null` where the
+ * slot shows the template the rules compute. `day_type` and `inputs_hash` (food setup,
+ * language and the slot targets, rounded) say what the ideas were made for; a change regenerates
+ * the slots with no meal log. `another_count` is how many of the day's AI 'another idea' taps
+ * are used. `claimed_at` is set while one request is making the day's ideas (the first claim wins,
+ * so two simultaneous opens make one call) and cleared when it stores them; a claim older than
+ * `MEAL_IDEAS_CLAIM_TTL_MS` is dead and may be taken over. The app role reads, inserts and
+ * updates its own rows, and deletes only a claim nothing settled; rows go with their user.
+ * Health data: never logged, returned only by the user's own Meals read and export.
+ */
+export const mealIdeaDay = pgTable(
+  'meal_idea_day',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => appUser.id, { onDelete: 'cascade' }),
+    date: date('date', { mode: 'string' }).notNull(),
+    dayType: text('day_type').$type<DayType>().notNull(),
+    inputsHash: text('inputs_hash').notNull(),
+    ideas: jsonb('ideas').$type<(StoredMealIdea | null)[]>().notNull(),
+    /** The model that made the AI ideas; null when none did. */
+    model: text('model'),
+    promptVersion: text('prompt_version').notNull(),
+    anotherCount: smallint('another_count').notNull().default(0),
+    /** Set while a request makes the day's ideas; null once they are stored. */
+    claimedAt: timestamp('claimed_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.userId, table.date] }),
+    check('meal_idea_day_day_type_valid', isOneOf(table.dayType, Object.values(DayType))),
+    check('meal_idea_day_another_count_valid', sql`${table.anotherCount} >= 0`),
+    pgPolicy('meal_idea_day_owner_select', {
+      for: 'select',
+      to: APP_ROLE,
+      using: sql`user_id = app_user_id()::uuid`,
+    }),
+    pgPolicy('meal_idea_day_owner_insert', {
+      for: 'insert',
+      to: APP_ROLE,
+      withCheck: sql`user_id = app_user_id()::uuid`,
+    }),
+    pgPolicy('meal_idea_day_owner_update', {
+      for: 'update',
+      to: APP_ROLE,
+      using: sql`user_id = app_user_id()::uuid`,
+      withCheck: sql`user_id = app_user_id()::uuid`,
+    }),
+    pgPolicy('meal_idea_day_owner_delete_claim', {
+      for: 'delete',
+      to: APP_ROLE,
+      using: sql`user_id = app_user_id()::uuid AND claimed_at IS NOT NULL`,
     }),
   ],
 ).enableRLS();

@@ -1,5 +1,5 @@
 import { NutritionStatus, type NutritionState } from '@stamina/contracts';
-import { getTemplate, MealSlot } from '@stamina/domain';
+import { getTemplate, IdeaSource, MealSlot } from '@stamina/domain';
 import type { Locale } from '@stamina/i18n';
 import { MealSlotKind } from '../enums/meal-slot-kind.ts';
 import type { TimelineExtras } from '../types.ts';
@@ -22,13 +22,19 @@ export function toTimelineExtras(
 ): TimelineExtras {
   if (nutrition?.status !== NutritionStatus.Ready) return {};
   return {
-    meals: nutrition.meals.map(({ slot, at, idea, status }) => ({
-      id: `${slot}-${at}`,
-      slot: SLOT_KIND[slot],
-      at,
-      title: idea ? getTemplate(idea.templateId)?.names[locale] : undefined,
-      status,
-    })),
+    meals: nutrition.meals.map(({ slot, at, idea, status }) => {
+      const title = idea
+        ? (idea.title ?? getTemplate(idea.templateId ?? '')?.names[locale])
+        : undefined;
+      return {
+        id: `${slot}-${at}`,
+        slot: SLOT_KIND[slot],
+        at,
+        title,
+        suggestedByAi: idea?.source === IdeaSource.Ai && title !== undefined,
+        status,
+      };
+    }),
     water: { ml: nutrition.water.ml, targetMl: nutrition.water.targetMl },
   };
 }

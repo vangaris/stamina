@@ -19,8 +19,9 @@ export const foodIdSchema = z.string().min(1).max(FOOD_ID_MAX_LENGTH);
 /**
  * One tap on a meal slot: ate it, ate something else, or skipped. The id is made on the device,
  * so a replay is recognised and never stored twice; the day defaults to UTC today. `slotIndex`
- * is the slot's place in the day's list (0 is the first meal). `templateId` is the idea the
- * person saw, kept so the log says which dish "ate it" meant. Health data: never logged.
+ * is the slot's place in the day's list (0 is the first meal). `templateId` is the template the
+ * person saw, kept so the log says which dish "ate it" meant; absent or `null` for an AI
+ * idea. Health data: never logged.
  */
 export const logMealSchema = z.object({
   id: z.uuid(),
@@ -28,7 +29,7 @@ export const logMealSchema = z.object({
   date: isoDate.optional(),
   slotIndex,
   status: z.enum(MealLogStatus),
-  templateId: foodIdSchema.optional(),
+  templateId: foodIdSchema.nullish(),
 });
 
 /** `POST /meal-logs` answers `200` with the stored row (the same row for a replay of an id). */

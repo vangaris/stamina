@@ -12,6 +12,7 @@ import { exportedFinishSchema, exportedSetSchema } from './session-schema.ts';
 import { exportedWeighInSchema } from './weigh-in-schema.ts';
 import { nutritionSetupSchema } from './nutrition-schema.ts';
 import { exportedMealLogSchema } from './meal-log-schema.ts';
+import { exportedMealIdeaDaySchema } from './meal-idea-schema.ts';
 import { exportedWaterLogSchema } from './water-schema.ts';
 
 /**
@@ -60,6 +61,8 @@ export const userExportSchema = z.object({
   waterLogs: z.array(exportedWaterLogSchema),
   /** Every meal log the person made (status and the dish they saw), oldest first. */
   mealLogs: z.array(exportedMealLogSchema),
+  /** The meal ideas stored per day (AI ideas in full, 'another idea' templates), oldest day first. */
+  mealIdeaDays: z.array(exportedMealIdeaDaySchema),
   screenings: z.array(
     savedScreeningSchema.extend({
       answers: z.record(z.enum(ScreeningQuestion), z.boolean()),

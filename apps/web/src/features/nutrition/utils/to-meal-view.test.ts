@@ -1,18 +1,12 @@
 import { MealLogStatus, MealSlot, TEMPLATES } from '@stamina/domain';
 import { Locale } from '@stamina/i18n';
 import { describe, expect, it } from 'vitest';
+import { makeAiIdea, makeTemplateIdea } from '../testing/make-idea.ts';
 import type { ReadyNutrition } from '../types.ts';
 import { toMealView } from './to-meal-view.ts';
 
 const template = TEMPLATES[0]!;
-const idea = {
-  templateId: template.id,
-  portions: template.ingredients.map(({ ingredientId, grams }) => ({ ingredientId, grams })),
-  kcal: 450,
-  proteinG: 28,
-  carbsG: 52,
-  fatG: 14,
-};
+const idea = makeTemplateIdea(0);
 const meal = (overrides: Partial<ReadyNutrition['meals'][number]>) => ({
   slot: MealSlot.Breakfast,
   at: 480,
@@ -63,5 +57,21 @@ describe('toMealView', () => {
 
     expect(view.title).toBeUndefined();
     expect(view.portions).toEqual([]);
+  });
+
+  it('shows an AI idea by its own title and note, labelled as suggested by AI', () => {
+    const view = toMealView(meal({ idea: makeAiIdea() }), 0, Locale.En);
+
+    expect(view.title).toBe('Lemon chicken bowl');
+    expect(view.note).toBe('Grill the chicken and serve it over rice.');
+    expect(view.suggestedByAi).toBe(true);
+    expect(view.portions).toHaveLength(template.ingredients.length);
+  });
+
+  it('does not label or add a note to a template idea', () => {
+    const view = toMealView(meal({}), 0, Locale.En);
+
+    expect(view.suggestedByAi).toBe(false);
+    expect(view.note).toBeUndefined();
   });
 });

@@ -864,6 +864,141 @@ export const SCORE_EPSILON = 1e-9;
 /** Meal ideas count days from this date, so the same date always gives the same rotation. */
 export const MEAL_ROTATION_EPOCH = '1970-01-01';
 
+/** An AI meal has at least this many and at most this many portions (distinct ingredients). */
+export const MEAL_IDEA_MIN_PORTIONS = 2;
+export const MEAL_IDEA_MAX_PORTIONS = 10;
+/** An AI portion is whole multiples of this many units, up to the maximum. */
+export const MEAL_IDEA_UNIT_STEP = 0.5;
+export const MEAL_IDEA_MAX_UNITS = 20;
+/** The AI's protein estimate and the recomputed protein stay within this fraction of the slot's protein target. */
+export const MEAL_IDEA_PROTEIN_TOLERANCE = 0.3;
+
+/**
+ * The recomputed energy of an AI meal stays within this fraction of the slot's kcal target; carbs
+ * and fat are left unbounded, kcal alone bounds a meal made mostly of oil. [INFERENCE for
+ * dietitian review]
+ */
+export const MEAL_IDEA_ENERGY_TOLERANCE = 0.4;
+
+/** Number words (folded, English and Greek) that make "two capsules" a dose like "2 capsules". */
+const DOSE_NUMBER_WORDS = [
+  'one',
+  'two',
+  'three',
+  'four',
+  'five',
+  'six',
+  'seven',
+  'eight',
+  'nine',
+  'ten',
+  'eleven',
+  'twelve',
+  'ενα',
+  'ενας',
+  'μια',
+  'μιας',
+  'δυο',
+  'τρια',
+  'τρεις',
+  'τεσσερα',
+  'τεσσερις',
+  'πεντε',
+  'εξι',
+  'επτα',
+  'εφτα',
+  'οκτω',
+  'οχτω',
+  'εννια',
+  'εννεα',
+  'δεκα',
+];
+const DOSE_NUMBER = '\\p{Nd}+(?:[.,]\\p{Nd}+)?';
+
+/**
+ * A supplement dose in text, matched on canonical text: a number and a mass unit (`mg`, `mcg`,
+ * `µg`, `iu`, Greek `μγ`), or a number or number word and a capsule, tablet or pill (English or
+ * Greek). Food volumes and measures ("200 ml", "2 scoops") and plain gram amounts are not doses.
+ */
+export const SUPPLEMENT_DOSE_PATTERN = new RegExp(
+  '(?<![\\p{L}\\p{N}])(?:' +
+    `${DOSE_NUMBER}\\s*(?:mg|mcg|[µμ]g|iu|μγ)` +
+    `|(?:${DOSE_NUMBER}|${DOSE_NUMBER_WORDS.join('|')})\\s*(?:capsules?|tablets?|pills?|καψουλ\\p{L}*|χαπι\\p{L}*|δισκι\\p{L}*|ταμπλετ\\p{L}*)` +
+    ')(?![\\p{L}\\p{N}])',
+  'u',
+);
+
+/** Characters removed before matching: format and control characters (zero-width, soft hyphen) but not whitespace. */
+export const INVISIBLE_CHARACTERS = /(?!\s)[\p{Cf}\p{Cc}]/gu;
+/** What reads as a gap between words in matching: whitespace, dashes, slashes, underscores, dots, middle dots, bars. */
+export const TEXT_SEPARATORS = /[\s\p{Pd}\p{Zs}/\\_.·•|]+/gu;
+/** Letters (lower case) of Cyrillic, and the Turkish dotless i, that look like a Latin letter and are always read as it. */
+export const LATIN_LOOKALIKES: Readonly<Record<string, string>> = {
+  ı: 'i',
+  а: 'a',
+  в: 'b',
+  с: 'c',
+  ԁ: 'd',
+  е: 'e',
+  к: 'k',
+  м: 'm',
+  н: 'h',
+  о: 'o',
+  р: 'p',
+  т: 't',
+  у: 'y',
+  х: 'x',
+  і: 'i',
+  ј: 'j',
+  ѕ: 's',
+  ӏ: 'l',
+};
+/** Greek letters (lower case, no accent) that look like a Latin letter, for a mostly Latin word. */
+export const GREEK_TO_LATIN_LOOKALIKES: Readonly<Record<string, string>> = {
+  α: 'a',
+  β: 'b',
+  γ: 'y',
+  ε: 'e',
+  ζ: 'z',
+  η: 'n',
+  ι: 'i',
+  κ: 'k',
+  μ: 'm',
+  ν: 'v',
+  ο: 'o',
+  ρ: 'p',
+  τ: 't',
+  υ: 'u',
+  χ: 'x',
+  ω: 'w',
+};
+/** Latin letters that look like a Greek letter, for a mostly Greek word. */
+export const LATIN_TO_GREEK_LOOKALIKES: Readonly<Record<string, string>> = {
+  a: 'α',
+  b: 'β',
+  e: 'ε',
+  h: 'η',
+  i: 'ι',
+  k: 'κ',
+  m: 'μ',
+  n: 'ν',
+  o: 'ο',
+  p: 'ρ',
+  t: 'τ',
+  u: 'υ',
+  v: 'ν',
+  w: 'ω',
+  x: 'χ',
+  y: 'υ',
+  z: 'ζ',
+};
+/** A Latin letter, to tell which script a word is mostly written in. */
+export const LATIN_LETTER = /[a-z]/u;
+/** The term id returned for a dose match. */
+export const NEVER_ADVISE_DOSE_ID = 'dose';
+/** Marks a form that matches any ending of its last word. */
+export const NEVER_ADVISE_PREFIX_MARK = '*';
+
 /** The unit literal of an amount too small for a household measure. */
 export const GRAMS_UNIT = 'g';
 /** Decimal separator of each ingredient-name language. */

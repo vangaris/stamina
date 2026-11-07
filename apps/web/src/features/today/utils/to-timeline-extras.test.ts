@@ -29,10 +29,25 @@ describe('toTimelineExtras', () => {
           slot: MealSlotKind.Breakfast,
           at: 480,
           title: TEMPLATES[0]!.names.en,
+          suggestedByAi: false,
           status: MealLogStatus.Ate,
         },
-        { id: 'snack-630', slot: MealSlotKind.Snack, at: 630, title: undefined, status: null },
-        { id: 'snack-990', slot: MealSlotKind.Snack, at: 990, title: undefined, status: null },
+        {
+          id: 'snack-630',
+          slot: MealSlotKind.Snack,
+          at: 630,
+          title: undefined,
+          suggestedByAi: false,
+          status: null,
+        },
+        {
+          id: 'snack-990',
+          slot: MealSlotKind.Snack,
+          at: 990,
+          title: undefined,
+          suggestedByAi: false,
+          status: null,
+        },
       ],
       water: { ml: 250, targetMl: 2200 },
     });
@@ -49,6 +64,23 @@ describe('toTimelineExtras', () => {
     } as unknown as NutritionState;
 
     expect(toTimelineExtras(unknown, Locale.En).meals?.[0]?.title).toBeUndefined();
+  });
+
+  it('titles an AI idea by its own title', () => {
+    const ai = {
+      ...ready,
+      meals: [
+        {
+          slot: 'lunch',
+          at: 780,
+          idea: { source: 'ai', templateId: null, title: 'Lemon chicken bowl' },
+          status: null,
+        },
+      ],
+    } as unknown as NutritionState;
+
+    expect(toTimelineExtras(ai, Locale.En).meals?.[0]?.title).toBe('Lemon chicken bowl');
+    expect(toTimelineExtras(ai, Locale.En).meals?.[0]?.suggestedByAi).toBe(true);
   });
 
   it('adds nothing when Meals is locked, off or not read yet', () => {

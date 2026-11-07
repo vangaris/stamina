@@ -65,7 +65,7 @@ export interface AiCall<T> {
 
 export type AiCallResult<T> =
   | { status: AiCallStatus.Accepted; object: T; model: string }
-  | { status: AiCallStatus.Rejected; code: string }
+  | { status: AiCallStatus.Rejected; code: string; model: string }
   | { status: AiCallStatus.Failed; cause: unknown }
   | {
       status: AiCallStatus.Unavailable | AiCallStatus.UserCapReached | AiCallStatus.KillSwitch;
@@ -78,6 +78,8 @@ export type AiCallResult<T> =
  * the caller falls back to rules.
  */
 export interface AiGateway {
+  /** False while the provider is the Phase A "unavailable" one: callers skip work that only feeds a call. */
+  readonly available: boolean;
   run<T>(call: AiCall<T>): Promise<AiCallResult<T>>;
 }
 

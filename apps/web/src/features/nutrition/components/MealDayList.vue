@@ -1,16 +1,31 @@
 <script setup lang="ts">
 import { Card, CardElement } from '@stamina/ui-card';
-import { useId } from 'vue';
+import { ref, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { MealDayListEmits, MealDayListProps } from '../types.ts';
+import { useAnotherIdeaAnnouncement } from '../composables/useAnotherIdeaAnnouncement.ts';
+import type { MealDayListEmits, MealDayListProps, MealView } from '../types.ts';
 import { MealScope } from '../enums/meal-scope.ts';
+import AnotherIdeaButton from './AnotherIdeaButton.vue';
 import MealButtons from './MealButtons.vue';
 
-defineProps<MealDayListProps>();
+const props = defineProps<MealDayListProps>();
 const emit = defineEmits<MealDayListEmits>();
 
 const { t } = useI18n();
 const headingId = useId();
+const announcement = ref('');
+const another = useAnotherIdeaAnnouncement(
+  () => props.anotherDone,
+  (index) => props.meals.find((meal) => meal.index === index),
+  (text) => {
+    announcement.value = text;
+  },
+);
+
+function askAnother(meal: MealView, index: number) {
+  another.ask(meal);
+  emit('another', index);
+}
 </script>
 
 <template>
@@ -38,6 +53,16 @@ const headingId = useId();
             {{ meal.title }}
           </p>
           <p v-else class="text-base text-text">{{ t('meals.meal.noIdea') }}</p>
+          <p
+            v-if="meal.suggestedByAi"
+            class="text-sm text-text-muted"
+            data-testid="meal-day-ai-label"
+          >
+            {{ t('meals.meal.suggestedByAi') }}
+          </p>
+          <p v-if="meal.note" class="text-sm text-text" data-testid="meal-day-note">
+            {{ meal.note }}
+          </p>
           <p v-if="meal.status" class="text-sm text-text-muted" data-testid="meal-day-status">
             {{ t('meals.meal.logged', { status: t(`meals.meal.status.${meal.status}`) }) }}
           </p>
@@ -46,8 +71,18 @@ const headingId = useId();
             :scope="MealScope.MealDay"
             @log="(index, status) => emit('log', index, status)"
           />
+          <AnotherIdeaButton
+            v-if="!meal.status"
+            :meal="meal"
+            :scope="MealScope.MealDay"
+            :busy="anotherBusy"
+            @another="(index) => askAnother(meal, index)"
+          />
         </li>
       </ul>
     </div>
+    <p role="status" aria-live="polite" class="sr-only" data-testid="meal-day-announcement">
+      {{ announcement }}
+    </p>
   </Card>
 </template>

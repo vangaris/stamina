@@ -1,5 +1,5 @@
 import { NutritionStatus, type LogMeal, type NutritionState } from '@stamina/contracts';
-import { MealLogStatus } from '@stamina/domain';
+import { IdeaSource, MealLogStatus } from '@stamina/domain';
 import { describe, expect, it } from 'vitest';
 import { buildReadyNutrition } from '../testing/build-nutrition.ts';
 import type { LocalMeal } from '../types.ts';
@@ -62,7 +62,10 @@ describe('mergeLocalMeals', () => {
 
   it('keeps the idea of the slot', () => {
     const idea = {
+      source: IdeaSource.Template,
       templateId: 'vegan-breakfast-1',
+      title: null,
+      note: null,
       portions: [{ ingredientId: 'banana', grams: 100 }],
       kcal: 100,
       proteinG: 1,

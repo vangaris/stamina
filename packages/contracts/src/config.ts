@@ -9,3 +9,7 @@ export const INVISIBLE_CHARACTER = /[\p{Cc}\p{Cf}\p{Zl}\p{Zp}\u115f\u1160\u3164\
  * the bundled food data: a newer app may log a dish this server's data does not have yet.
  */
 export const FOOD_ID_MAX_LENGTH = 64;
+
+/** Longest title and longest preparation note an AI meal idea carries. */
+export const MEAL_IDEA_TITLE_MAX_LENGTH = 80;
+export const MEAL_IDEA_NOTE_MAX_LENGTH = 200;
