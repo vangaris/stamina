@@ -64,3 +64,29 @@ export const SCHEMA_MAP_KEYWORDS: readonly string[] = [
   '$defs',
   'definitions',
 ];
+
+export const WORKERS_AI_BASE_URL = 'https://api.cloudflare.com/client/v4';
+/** Llama 3.3 70B: about 470 Neurons per meal-day call, so about 21 calls a day inside the free 10,000. */
+export const WORKERS_AI_DEFAULT_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
+/**
+ * The Workers AI models that support JSON mode and are included in the Workers Free plan. Any
+ * other name is refused at construction: the paid-only models (`@cf/moonshotai/kimi-*`,
+ * `@cf/zai-org/glm-5*`, `@cf/deepseek-ai/deepseek-v4*`) must never be reachable by a typo.
+ */
+export const WORKERS_AI_FREE_JSON_MODELS: readonly string[] = [
+  WORKERS_AI_DEFAULT_MODEL,
+  '@cf/meta/llama-3.1-8b-instruct',
+  '@cf/meta/llama-3-8b-instruct',
+  '@hf/nousresearch/hermes-2-pro-mistral-7b',
+  '@cf/deepseek-ai/deepseek-r1-distill-qwen-32b',
+];
+/** Headroom for the answer; it also bounds what one call can use of the daily Neurons. */
+export const WORKERS_AI_MAX_OUTPUT_TOKENS = 4096;
+/** The 70B model is slower than a hosted Haiku; a call that takes longer is a failure to fall back from. */
+export const WORKERS_AI_TIMEOUT_MS = 30_000;
+/** What Workers AI says when the model could not produce output matching the schema. */
+export const WORKERS_AI_JSON_MODE_FAILURE = /json mode/i;
+/** What Workers AI says when the free daily allocation is gone (besides its error code). */
+export const WORKERS_AI_EXHAUSTED_MESSAGE = /neurons|daily free allocation/i;
+/** HTTP status for "too many requests". */
+export const HTTP_TOO_MANY_REQUESTS = 429;

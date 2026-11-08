@@ -1,3 +1,5 @@
+import { AiProviderName } from '../src/ai/index.ts';
+import { EvalProvider } from './enums/eval-provider.ts';
 import { fileURLToPath } from 'node:url';
 import { Locale } from '@stamina/i18n';
 
@@ -43,3 +45,9 @@ export const HARNESS_MEAL_TEXT: Record<Locale, { title: string; note: string }> 
 export const MICRO_USD_PER_USD = 1_000_000;
 /** Decimal places of the cost line of a report (millionths of a dollar). */
 export const REPORT_COST_DECIMALS = 6;
+
+/** The evaluation provider label for each AI provider the selector can build. */
+export const EVAL_PROVIDER_OF: Readonly<Record<AiProviderName, EvalProvider>> = {
+  [AiProviderName.WorkersAi]: EvalProvider.WorkersAi,
+  [AiProviderName.Anthropic]: EvalProvider.Anthropic,
+};

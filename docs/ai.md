@@ -57,8 +57,37 @@ Change the prompt or `meal-ideas-answer-schema.ts` and you change `MEAL_IDEAS_PR
 
 ## Switching it on
 
-Phase A production runs the "unavailable" provider: no key, no card, rules only. Setting the Worker secret `ANTHROPIC_API_KEY` is the launch switch (Phase B; needs a card and a monthly cap at the provider, see [infra.md](infra.md)). The adapter (`create-anthropic-provider.ts`) uses the Messages API with `claude-haiku-5-5`, structured output (`output_config.format`) and low effort. It is tested against the documented request and response shapes with a stubbed `fetch`; it has not been run against the live API because no key exists yet. Do that first at launch: `ANTHROPIC_API_KEY=... pnpm --filter @stamina/api eval`.
+Without `AI_PROVIDER` set, production runs the "unavailable" provider: no key, no card, rules only. The free way to turn AI on in Phase A is below. `AI_PROVIDER=anthropic` plus `ANTHROPIC_API_KEY` is the paid launch switch (Phase B; needs prepaid credit and a monthly cap at the provider, see [infra.md](infra.md)); the key alone enables nothing. The adapter (`create-anthropic-provider.ts`) uses the Messages API with `claude-haiku-5-5`, structured output (`output_config.format`) and low effort. It is tested against the documented request and response shapes with a stubbed `fetch`; it has not been run against the live API because no key exists yet. Do that first at launch: `AI_PROVIDER=anthropic ANTHROPIC_API_KEY=... pnpm --filter @stamina/api eval`.
+
+## Free provider (Phase A)
+
+Phase A may not need a card, and Claude Haiku is paid. Cloudflare Workers AI is the free provider: it sits behind the same `AiProvider` seam (`create-workers-ai-provider.ts`), so gateway, caps, logging and fallbacks are unchanged. It is included in the Workers Free plan with **10,000 Neurons a day at no charge**. The default model is `@cf/meta/llama-3.3-70b-instruct-fp8-fast` (about 470 Neurons per meal-day call, so about 21 calls a day); `@cf/meta/llama-3.1-8b-instruct` costs about 270 per call. Only free models with JSON mode are accepted (`WORKERS_AI_FREE_JSON_MODELS` in `ai/config.ts`); any other `AI_MODEL`, in particular the paid-only `@cf/moonshotai/kimi-*`, `@cf/zai-org/glm-5*` and `@cf/deepseek-ai/deepseek-v4*`, is refused at startup, so a typo can never cost money. Calls are recorded in `llm_call` with cost 0.
+
+**One switch.** `AI_PROVIDER` is `workers-ai` or `anthropic`; unset means no AI (rules and templates, no calls). An `ANTHROPIC_API_KEY` on its own enables nothing, so a stray key can never start paid calls. A selected provider without its credentials fails fast: the API answers 500 and logs the names of the offending settings (the `ConfigError` line), the scripts print them and exit non-zero.
+
+**Create the token.** Cloudflare dashboard > Workers AI > Use REST API > Create a Workers AI API Token (permissions Workers AI Read and Edit). It is a dedicated token: never reuse the deploy token (`CLOUDFLARE_API_TOKEN`). Note the Account ID shown on the same page.
+
+**Locally** (`apps/api/.env`, see `.env.example`):
+
+```
+AI_PROVIDER=workers-ai
+CLOUDFLARE_ACCOUNT_ID=<account id>
+WORKERS_AI_API_TOKEN=<the token>
+# AI_MODEL=@cf/meta/llama-3.1-8b-instruct   (optional)
+```
+
+**On the Worker.** Set all three as secrets, not plain vars: `scripts/workers-deploy.mjs` runs `wrangler deploy` with its own `--var` list, which would drop vars it does not know, while secrets persist across deploys.
+
+```
+pnpm --filter @stamina/api exec wrangler secret put AI_PROVIDER --name stamina-api            # workers-ai
+pnpm --filter @stamina/api exec wrangler secret put CLOUDFLARE_ACCOUNT_ID --name stamina-api
+pnpm --filter @stamina/api exec wrangler secret put WORKERS_AI_API_TOKEN --name stamina-api
+```
+
+**Beyond the free limit.** On the Workers Free plan, once the 10,000 Neurons of the day are used (the allowance resets at 00:00 UTC), Workers AI answers with an error. The adapter reports it as a failed call (HTTP 429 or the neurons-exhausted error), the gateway logs it, and the caller falls back to rules and templates. It is never a charge. That holds only on the Workers Free plan: moving the account to Workers Paid, or funding AI Gateway credits, makes overage billable. Do neither while Phase A has to stay free. The per-user cap (15 calls a day) and the kill switch stay in force, but they are measured in dollars and calls, not Neurons, so the daily Neuron allowance is the real ceiling.
+
+**Measure it before relying on it.** The 98 % first-answer gate was set for Claude Haiku; a Llama model must meet it too, and JSON mode can fail ("JSON Mode couldn't be met", logged as `malformed`). Run `AI_PROVIDER=workers-ai CLOUDFLARE_ACCOUNT_ID=... WORKERS_AI_API_TOKEN=... pnpm --filter @stamina/api eval` and read the report (it names the provider and the model). The eval makes one call per case, so it spends from the same daily Neurons: run it on a day you do not need them. CI stays on the offline harness and holds no AI secret.
 
 ## Evaluation set
 
-`apps/api/eval/` holds cases (`cases/session-picks.json`, English and Greek personas) and a runner: `pnpm --filter @stamina/api eval`. It builds the real prompt for each case from the real exercise library, asks the model once and checks the first answer with the production validators. With `ANTHROPIC_API_KEY` it exits non-zero below 98 % valid; without it an offline harness answers and the report says it measures no model. `.github/workflows/prompt-eval.yml` runs it when a prompt, schema or the set changes and posts the pass rate in the job summary. Session picks are language-neutral today (the prompt has no locale), so the Greek cases run the same prompt as the English ones; the locale field and per-locale report are there for the meal-idea prompts. The runner calls the provider directly, so its spend is not in `llm_call` and does not count toward the kill switch: the provider's own cap covers it. The set has 12 cases; the spec's target is 50 (25 EN + 25 EL), to grow with the meal-idea prompts.
+`apps/api/eval/` holds cases (`cases/session-picks.json`, English and Greek personas) and a runner: `pnpm --filter @stamina/api eval`. It builds the real prompt for each case from the real exercise library, asks the model once and checks the first answer with the production validators. With `AI_PROVIDER` set (plus its credentials) it asks that provider, names it and the model in the report, and exits non-zero below 98 % valid; without it an offline harness answers and the report says it measures no model. `.github/workflows/prompt-eval.yml` runs it when a prompt, schema or the set changes and posts the pass rate in the job summary. Session picks are language-neutral today (the prompt has no locale), so the Greek cases run the same prompt as the English ones; the locale field and per-locale report are there for the meal-idea prompts. The runner calls the provider directly, so its spend is not in `llm_call` and does not count toward the kill switch: the provider's own cap covers it. The set has 12 cases; the spec's target is 50 (25 EN + 25 EL), to grow with the meal-idea prompts.

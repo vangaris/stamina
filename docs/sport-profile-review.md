@@ -31,7 +31,7 @@ shown to people until Vang approves it**. This page is how that review works.
   profile and sources, from the sport's name only, and stores them on the **draft** row (it never
   approves, refuses a sport that is not a draft, and refuses one that already has a profile unless
   you pass `--overwrite`). The call goes through the AI gateway (logged in `llm_call`, counted in the
-  monthly spend) and needs `ANTHROPIC_API_KEY`. Phase A has none, so the script exits with a message
+  monthly spend when the provider is paid) and needs `AI_PROVIDER` with its credentials (the free Workers AI provider works, see [ai.md](ai.md)). Without `AI_PROVIDER` the script exits with a message
   and profiles are written by hand in the table editor.
 - **Limits.** A person can have at most 5 requests on sports that are not approved
   (`MAX_SPORT_REQUESTS_PER_USER`); the sixth is turned away with a message. Renaming their sport

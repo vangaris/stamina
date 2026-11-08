@@ -1,7 +1,8 @@
 import { appendFileSync, readFileSync } from 'node:fs';
 import { loadExerciseLibrary } from '../src/exercises/node.ts';
-import { createAnthropicProvider } from '../src/ai/index.ts';
+import { loadAiConfig, selectAiProvider } from '../src/ai/index.ts';
 import {
+  EVAL_PROVIDER_OF,
   MEAL_IDEAS_CASES_FILE,
   MEAL_IDEAS_REPORT_TITLE,
   SESSION_PICKS_CASES_FILE,
@@ -19,17 +20,18 @@ import type { EvalReport } from './types.ts';
 
 /**
  * Runs both evaluation sets, Session picks and meal ideas: `pnpm --filter @stamina/api eval`. With
- * `ANTHROPIC_API_KEY` it asks the real model once per case and exits non-zero when fewer than 98 %
- * of first answers pass the validators in EITHER set; without it the offline harness answers, the
- * reports say so, and the exit is 0. Prints the reports and, under GitHub Actions, appends them to
+ * `AI_PROVIDER` set (and its credentials: see `docs/ai.md`) it asks the real model once per case
+ * and exits non-zero when fewer than 98 % of first answers pass the validators in EITHER set;
+ * without it the offline harness answers, the reports say so, and the exit is 0. The reports
+ * name the provider and the model. Prints the reports and, under GitHub Actions, appends them to
  * the job summary.
  */
-const apiKey = process.env.ANTHROPIC_API_KEY?.trim();
-const provider = apiKey ? createAnthropicProvider({ apiKey }) : harnessProvider;
+const aiConfig = loadAiConfig(process.env);
+const provider = aiConfig ? selectAiProvider(aiConfig) : harnessProvider;
 
 const reportOf = (run: Omit<EvalReport, 'provider' | 'measuresModel'>): EvalReport => ({
-  provider: apiKey ? EvalProvider.Anthropic : EvalProvider.Harness,
-  measuresModel: Boolean(apiKey),
+  provider: aiConfig ? EVAL_PROVIDER_OF[aiConfig.provider] : EvalProvider.Harness,
+  measuresModel: Boolean(aiConfig),
   ...run,
 });
 
