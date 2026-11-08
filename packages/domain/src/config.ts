@@ -1019,3 +1019,9 @@ export const ENGLISH_FINAL_E = /e$/;
 export const WORD_SEPARATOR = /[^\p{L}\p{N}]+/u;
 /** A food name's main words stop at the first comma ("Tuna, canned in oil" is about tuna). */
 export const NAME_QUALIFIER_SEPARATOR = ',';
+
+/** A reminder time is `HH:MM` on a quarter hour: the sender runs every `REMINDER_SLOT_MINUTES`. */
+export const REMINDER_SLOT_MINUTES = 15;
+export const REMINDER_TIME_PATTERN = /^([01]\d|2[0-3]):(00|15|30|45)$/;
+/** Longest an IANA time zone name is (`America/Argentina/ComodRivadavia`, with room to spare). */
+export const MAX_TIME_ZONE_LENGTH = 64;
