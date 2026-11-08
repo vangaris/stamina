@@ -1,5 +1,6 @@
 // Offline tests for the setup scripts OpenTofu cannot replace: infra/bootstrap.sh,
-// scripts/ops/{uptimerobot,brevo}-setup.sh, scripts/ops/neon-auth-setup.mjs and scripts/workers-deploy.mjs
+// scripts/ops/{uptimerobot,brevo}-setup.sh, scripts/ops/neon-auth-setup.mjs, scripts/ops/vapid-keys.mjs
+// and scripts/workers-deploy.mjs
 // (with a stub wrangler on PATH). Each script runs for real against a mock HTTP server started
 // here, so argument handling, find-or-create idempotency and secret hygiene are exercised without
 // any vendor account.
@@ -8,7 +9,7 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { once } from 'node:events';
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -712,6 +713,7 @@ describe('workers-deploy.mjs', () => {
         'SENTRY_ENVIRONMENT:preview',
       ],
     );
+    assert.ok(!deploy.argv.includes('--triggers'), 'a preview Worker gets no cron trigger');
     assert.equal(bulk.argv[0], 'secret');
     assert.equal(bulk.argv[1], 'bulk');
     assert.deepEqual(bulk.argv.slice(3), ['--name', 'stamina-api-pr-7']);
@@ -744,6 +746,14 @@ describe('workers-deploy.mjs', () => {
     const [deploy, bulk] = result.calls;
     assert.deepEqual(deploy.argv.slice(0, 3), ['deploy', '--name', 'stamina-api']);
     assert.ok(deploy.argv.includes('SENTRY_ENVIRONMENT:production'));
+    const trigger = deploy.argv.indexOf('--triggers');
+    assert.ok(trigger > 0, 'production attaches the reminder cron trigger');
+    assert.equal(deploy.argv[trigger + 1], '*/15 * * * *');
+    assert.equal(deploy.argv.filter((arg) => arg === '--triggers').length, 1);
+    assert.ok(
+      trigger < deploy.argv.indexOf('--message'),
+      'the trigger is a deploy flag, not part of the message',
+    );
     assert.deepEqual(Object.keys(bulk.secrets), ['DATABASE_URL', 'SCREENING_ENCRYPTION_KEY']);
     assert.match(result.githubOutput, /^url=https:\/\/stamina-api\.vang\.workers\.dev\n/);
     noSecrets(result);
@@ -756,6 +766,14 @@ describe('workers-deploy.mjs', () => {
       assert.equal(result.calls.length, 0, 'wrangler must not run');
       assert.equal(result.api.requests.length, 0, 'no HTTP request');
       assert.equal(result.githubOutput, '');
+      if (mode === 'production') {
+        assert.match(result.stdout, /--triggers "\*\/15 \* \* \* \*"/);
+      } else {
+        assert.ok(
+          !result.stdout.includes('--triggers'),
+          'a preview is planned without a cron trigger',
+        );
+      }
       assert.match(result.stdout, /DATABASE_URL, SCREENING_ENCRYPTION_KEY, SENTRY_DSN/);
       for (const value of [authUrl, 'stamina-web.pages.dev']) {
         assert.ok(!result.all.includes(value), `leaked ${value}`);
@@ -856,6 +874,74 @@ describe('workers-deploy.mjs', () => {
   it('rejects an unknown mode', async () => {
     const result = await runWith(['promote']);
     assert.equal(result.code, 2);
+  });
+});
+
+describe('vapid-keys.mjs', () => {
+  const script = join(root, 'scripts/ops/vapid-keys.mjs');
+  const keysOf = (stdout) =>
+    Object.fromEntries(
+      stdout
+        .trim()
+        .split('\n')
+        .map((line) => [line.slice(0, line.indexOf('=')), line.slice(line.indexOf('=') + 1)]),
+    );
+  const ecdsa = { name: 'ECDSA', namedCurve: 'P-256' };
+  const sha256 = { name: 'ECDSA', hash: 'SHA-256' };
+
+  it('prints a public and a private key in the format the API reads, and they belong together', async () => {
+    const result = await runNode(script, []);
+    assert.equal(result.code, 0, result.all);
+    assert.equal(result.stdout.trim().split('\n').length, 2, 'stdout is exactly the two keys');
+    const keys = keysOf(result.stdout);
+    assert.deepEqual(Object.keys(keys), ['VAPID_PUBLIC_KEY', 'VAPID_PRIVATE_KEY']);
+    for (const key of Object.values(keys)) assert.match(key, /^[A-Za-z0-9_-]+$/);
+    const point = Buffer.from(keys.VAPID_PUBLIC_KEY, 'base64url');
+    assert.equal(point.length, 65);
+    assert.equal(point[0], 0x04, 'an uncompressed point');
+    assert.equal(Buffer.from(keys.VAPID_PRIVATE_KEY, 'base64url').length, 32);
+
+    // A signature made with the private key verifies with the public key: one pair, not two keys.
+    const signing = await crypto.subtle.importKey(
+      'jwk',
+      {
+        kty: 'EC',
+        crv: 'P-256',
+        d: keys.VAPID_PRIVATE_KEY,
+        x: point.subarray(1, 33).toString('base64url'),
+        y: point.subarray(33).toString('base64url'),
+      },
+      ecdsa,
+      false,
+      ['sign'],
+    );
+    const verifying = await crypto.subtle.importKey('raw', point, ecdsa, false, ['verify']);
+    const data = Buffer.from('stamina');
+    const signature = await crypto.subtle.sign(sha256, signing, data);
+    assert.equal(await crypto.subtle.verify(sha256, verifying, signature, data), true);
+  });
+
+  it('makes a new pair each run, writes nothing to disk and keeps the private key off stderr', async () => {
+    const cwd = mkdtempSync(join(tmpdir(), 'vapid-keys-'));
+    const run = () =>
+      new Promise((resolve) => {
+        execFile(
+          'node',
+          [script],
+          { cwd, env: { PATH: process.env.PATH, HOME: cwd } },
+          (error, stdout, stderr) => resolve({ code: error ? error.code : 0, stdout, stderr }),
+        );
+      });
+
+    const first = await run();
+    const second = await run();
+
+    assert.equal(first.code, 0);
+    assert.equal(second.code, 0);
+    assert.notEqual(first.stdout, second.stdout);
+    assert.deepEqual(readdirSync(cwd), [], 'nothing is written to the working directory');
+    assert.ok(!first.stderr.includes(keysOf(first.stdout).VAPID_PRIVATE_KEY));
+    assert.match(first.stderr, /wrangler secret put VAPID_PRIVATE_KEY --name stamina-api/);
   });
 });
 

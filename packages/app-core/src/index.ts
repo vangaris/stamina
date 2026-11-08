@@ -56,6 +56,11 @@ export { saveScreening } from './handlers/save-screening.ts';
 export { signOut } from './handlers/sign-out.ts';
 export { startGoogleSignIn } from './handlers/start-google-sign-in.ts';
 export { verifyEmailCode } from './handlers/verify-email-code.ts';
+export { getAccountEmail } from './handlers/get-account-email.ts';
+export { getReminders } from './handlers/get-reminders.ts';
+export { removePushSubscription } from './handlers/remove-push-subscription.ts';
+export { savePushSubscription } from './handlers/save-push-subscription.ts';
+export { saveReminders } from './handlers/save-reminders.ts';
 export { createBetterAuthService } from './services/create-better-auth-service.ts';
 export type {
   AcceptAdaptationRequest,
@@ -76,10 +81,12 @@ export type {
   FakeApiClient,
   ExportData,
   FinishSessionRequest,
+  GetAccountEmailRequest,
   GetAdaptationsRequest,
   GetHealth,
   GetLatestCheckinRequest,
   GetProfile,
+  GetRemindersRequest,
   GetSafety,
   GetSession,
   GetNutritionRequest,
@@ -121,6 +128,7 @@ export type {
   SaveNutritionSetupRequest,
   RecheckScreeningRequest,
   RecordDoctorOk,
+  RemovePushSubscriptionRequest,
   ReportStopFlagRequest,
   Request,
   RequestDefinition,
@@ -129,6 +137,8 @@ export type {
   ResultOf,
   SafetyState,
   SaveProfile,
+  SavePushSubscriptionRequest,
+  SaveRemindersRequest,
   SaveScreening,
   Services,
   ServicesEnv,

@@ -25,8 +25,9 @@ async function setup(
   }
   const onNavigate = vi.fn();
   const save = vi.fn();
-  const flow = useReferred({ onNavigate, mediator, save });
-  return { flow, onNavigate, save, services };
+  const unsubscribePush = vi.fn(() => Promise.resolve(true));
+  const flow = useReferred({ onNavigate, mediator, save, unsubscribePush });
+  return { flow, onNavigate, save, services, unsubscribePush };
 }
 
 describe('useReferred: arriving', () => {
@@ -128,6 +129,30 @@ describe('useReferred: export and delete', () => {
 
   it('signs out from the referral', async () => {
     const { flow, onNavigate, services } = await setup();
+    await flow.load();
+
+    await flow.signOut();
+
+    expect(onNavigate).toHaveBeenCalledWith(RoutePath.Start);
+    expect(await services.auth.getSession()).toBeUndefined();
+  });
+
+  it('ends the browser push subscription when signing out, and when deleting everything', async () => {
+    const out = await setup();
+    await out.flow.load();
+    await out.flow.signOut();
+    expect(out.unsubscribePush).toHaveBeenCalledTimes(1);
+
+    const deleted = await setup();
+    await deleted.flow.load();
+    deleted.flow.askToDelete();
+    await deleted.flow.confirmDelete();
+    expect(deleted.unsubscribePush).toHaveBeenCalledTimes(1);
+  });
+
+  it('signs out even when the browser will not end its push subscription', async () => {
+    const { flow, onNavigate, services, unsubscribePush } = await setup();
+    unsubscribePush.mockRejectedValue(new Error('refused'));
     await flow.load();
 
     await flow.signOut();

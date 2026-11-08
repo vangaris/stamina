@@ -164,6 +164,7 @@ describe('Screening data: encryption, export, deletion, logs', () => {
         profile: null,
         consents: [],
         sportRequests: [],
+        reminder: null,
         screenings: [],
       });
     });

@@ -22,6 +22,8 @@ export enum ApiPath {
   StopFlags = '/safety/stop-flags',
   /** `POST /checkins` sends the daily Check-in; `GET /checkins/latest` reads the latest. */
   Checkins = '/checkins',
+  /** The daily Check-in reminder: `GET` reads it, `PUT` saves it; `PUT`/`DELETE /reminders/push-subscription` register or remove this device. */
+  Reminders = '/reminders',
   /** The signed-in user's Program: `GET` reads the week, `POST` creates it if there is none. */
   Program = '/program',
   /** One Session: `GET /sessions/{id}`, `POST /sessions/{id}/sets`, `POST /sessions/{id}/finish`. */

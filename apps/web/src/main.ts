@@ -5,7 +5,9 @@ import App from './App.vue';
 import { i18n } from './i18n.ts';
 import { useMediator, useServices, useStores } from './mediator.ts';
 import { router } from './router.ts';
+import { useSessionStore } from './stores/session.ts';
 import { startAppSync } from './utils/start-app-sync.ts';
+import { startPersistentStorageRequest } from './utils/start-persistent-storage-request.ts';
 import './style.css';
 
 const app = createApp(App).use(createPinia()).use(router).use(i18n);
@@ -14,6 +16,9 @@ const app = createApp(App).use(createPinia()).use(router).use(i18n);
 watchEffect(() => {
   document.documentElement.lang = i18n.global.locale.value;
 });
+
+// Once signed in, ask the browser to keep this phone's data from being evicted.
+startPersistentStorageRequest({ status: () => useSessionStore().state.status, host: window });
 
 async function start() {
   // Sentry must be ready before the first component runs so mount errors are captured. A build

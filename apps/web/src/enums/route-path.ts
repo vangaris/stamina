@@ -8,6 +8,7 @@ export enum RoutePath {
   Progress = '/progress',
   Settings = '/settings',
   SettingsSafety = '/settings/safety',
+  SettingsReminders = '/settings/reminders',
   SignIn = '/sign-in',
   Start = '/start',
   Onboarding = '/onboarding',
@@ -17,5 +18,6 @@ export enum RoutePath {
   Paused = '/paused',
   Reveal = '/reveal',
   Week = '/week',
+  InstallGuide = '/install',
   DevUi = '/dev/ui',
 }

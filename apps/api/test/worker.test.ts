@@ -61,3 +61,36 @@ describe('Worker entry with invalid bindings', () => {
     expect(background.waitUntil).not.toHaveBeenCalled();
   });
 });
+
+describe('Worker scheduled entry with invalid bindings', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it('names the broken reminder settings, never their values, and sends nothing', async () => {
+    const logged: string[] = [];
+    vi.spyOn(console, 'error').mockImplementation((line: string) => {
+      logged.push(line);
+    });
+    const background = { waitUntil: vi.fn() };
+    // Well formed (32 bytes, base64url), so only the two settings missing beside it are named.
+    const privateKey = 'AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8';
+
+    await worker.scheduled(
+      { scheduledTime: Date.parse('2026-11-08T07:00:00Z') },
+      {
+        DATABASE_URL: SECRET,
+        SCREENING_ENCRYPTION_KEY: TEST_ENCRYPTION_KEY,
+        NEON_AUTH_BASE_URL: 'https://ep.neonauth.example/neondb/auth',
+        VAPID_PRIVATE_KEY: privateKey,
+      },
+      background,
+    );
+
+    expect(JSON.parse(logged[0]!)).toEqual({
+      error_type: 'ConfigError',
+      settings: ['VAPID_PUBLIC_KEY', 'VAPID_SUBJECT'],
+    });
+    expect(logged.join('')).not.toContain(privateKey);
+    expect(logged.join('')).not.toContain('hunter2');
+    expect(background.waitUntil).not.toHaveBeenCalled();
+  });
+});

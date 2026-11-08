@@ -97,3 +97,53 @@ describe('deleting the account with Session logs still waiting', () => {
     expect((await services.sessionLog.read(sessionId)).sets).toEqual([]);
   });
 });
+
+describe('signing out forgets the push device', () => {
+  /** An API that counts `removePushSubscription` calls; the fake one only succeeds while signed in. */
+  function countingRemoval(failWith?: ApiError) {
+    const calls = { made: 0, succeeded: 0 };
+    const wrapApi = (api: ApiClient): ApiClient => ({
+      ...api,
+      removePushSubscription: async () => {
+        calls.made += 1;
+        if (failWith) throw failWith;
+        const state = await api.removePushSubscription();
+        calls.succeeded += 1;
+        return state;
+      },
+    });
+    return { calls, wrapApi };
+  }
+
+  it('removes the device on the server before the session ends', async () => {
+    const { calls, wrapApi } = countingRemoval();
+    const { mediator, services } = await setupSession({ wrapApi });
+
+    await mediator.send(signOut());
+
+    expect(calls).toEqual({ made: 1, succeeded: 1 });
+    expect(await services.auth.getSession()).toBeUndefined();
+  });
+
+  it('still signs out when the server cannot be reached', async () => {
+    const { calls, wrapApi } = countingRemoval(new ApiError(SERVICE_UNAVAILABLE));
+    const { mediator, services, sessionWrites } = await setupSession({ wrapApi });
+
+    await mediator.send(signOut());
+
+    expect(calls.made).toBe(1);
+    expect(await services.auth.getSession()).toBeUndefined();
+    expect(sessionWrites.at(-1)).toEqual({ status: SessionStatus.SignedOut });
+  });
+
+  it('keeps the device registered when sign-out is refused for waiting logs', async () => {
+    const { calls, wrapApi } = countingRemoval();
+    const { mediator } = await withQueuedSet((api) => unavailable(wrapApi(api)));
+
+    await expect(mediator.send(signOut())).rejects.toMatchObject({
+      code: AppErrorCode.UnsyncedData,
+    });
+
+    expect(calls.made).toBe(0);
+  });
+});

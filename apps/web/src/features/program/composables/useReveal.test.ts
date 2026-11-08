@@ -2,6 +2,7 @@ import { ApiError, ProgramRejection, RecordStatus } from '@stamina/contracts';
 import { Need, ScreeningQuestion } from '@stamina/domain';
 import { describe, expect, it, vi } from 'vitest';
 import { RoutePath } from '../../../enums/route-path.ts';
+import type { DeviceHost } from '../../reminders/index.ts';
 import { ProgramMessageKey } from '../enums/program-message-key.ts';
 import { ProgramPhase } from '../enums/program-phase.ts';
 import {
@@ -11,10 +12,24 @@ import {
 } from '../testing/setup-program.ts';
 import { useReveal } from './useReveal.ts';
 
-async function setup(options: SetupProgramOptions = {}) {
+/** A phone's browser, as far as the reveal asks: who it is and whether the app is installed. */
+function makeDevice(userAgent: string, standalone = false): DeviceHost {
+  return {
+    navigator: { userAgent, maxTouchPoints: 0, standalone },
+    matchMedia: () => ({ matches: false }),
+  };
+}
+
+const ANDROID = makeDevice(
+  'Mozilla/5.0 (Linux; Android 15; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36',
+);
+const IPHONE_USER_AGENT =
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1';
+
+async function setup(options: SetupProgramOptions = {}, device: DeviceHost = ANDROID) {
   const { mediator, services } = await setupProgram(options);
   const onNavigate = vi.fn();
-  return { flow: useReveal({ onNavigate, mediator }), onNavigate, services };
+  return { flow: useReveal({ onNavigate, mediator, device }), onNavigate, services };
 }
 
 describe('useReveal', () => {
@@ -114,6 +129,22 @@ describe('useReveal', () => {
 
   it('continues to Today', async () => {
     const { flow, onNavigate } = await setup();
+
+    flow.continueOn();
+
+    expect(onNavigate).toHaveBeenCalledWith(RoutePath.Today);
+  });
+
+  it('continues to the install guide on an iPhone in a browser tab', async () => {
+    const { flow, onNavigate } = await setup({}, makeDevice(IPHONE_USER_AGENT));
+
+    flow.continueOn();
+
+    expect(onNavigate).toHaveBeenCalledWith(RoutePath.InstallGuide);
+  });
+
+  it('continues to Today on an iPhone that already runs the app from the Home Screen', async () => {
+    const { flow, onNavigate } = await setup({}, makeDevice(IPHONE_USER_AGENT, true));
 
     flow.continueOn();
 

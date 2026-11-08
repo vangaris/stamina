@@ -14,11 +14,16 @@ const router = useRouter();
 const checkin = useCheckin({ onNavigate: (path) => void router.replace(path) });
 const { position, question, selected, sent, messageKey, asking, done, sending, canGoBack } =
   checkin;
+const { hasCheckin } = checkin;
 const { errorKey, unusualOpen, unusualDone } = checkin;
 
 onMounted(checkin.load);
 watch(checkin.status, (now) => {
-  if (now === CheckinStatus.Saved) emit('saved');
+  if (now !== CheckinStatus.Saved) return;
+  emit('saved');
+});
+watch(hasCheckin, (now) => {
+  if (now) emit('exists');
 });
 </script>
 

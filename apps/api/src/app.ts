@@ -32,6 +32,7 @@ import { sessionRoutes } from './routes/session-routes.ts';
 import { nutritionRoutes } from './routes/nutrition-routes.ts';
 import { progressRoutes } from './routes/progress-routes.ts';
 import { profileRoutes } from './routes/profile-routes.ts';
+import { reminderRoutes } from './routes/reminder-routes.ts';
 import { safetyRoutes } from './routes/safety-routes.ts';
 import { screeningRoutes } from './routes/screening-routes.ts';
 import { sportRoutes } from './routes/sport-routes.ts';
@@ -55,6 +56,8 @@ export interface AppDeps {
   errorReporter?: ErrorReporter;
   /** The clock; a Program starts the day after it. Defaults to the system clock. */
   now?: () => Date;
+  /** What a browser subscribes to push with (the VAPID public key); omitted when push is not configured. */
+  vapidPublicKey?: string;
 }
 
 export function createApp({
@@ -66,6 +69,7 @@ export function createApp({
   log = (line) => console.log(line),
   errorReporter,
   now = () => new Date(),
+  vapidPublicKey,
 }: AppDeps) {
   const app = new Hono<AppEnv>();
 
@@ -109,6 +113,10 @@ export function createApp({
   app.route(ApiPath.Water, waterRoutes({ db, auth, now }));
   app.route(ApiPath.MealLogs, mealLogRoutes({ db, auth, now }));
   app.route(ApiPath.Checkins, checkinRoutes({ db, auth, now }));
+  app.route(
+    ApiPath.Reminders,
+    reminderRoutes({ db, auth, vapidPublicKey: vapidPublicKey ?? null }),
+  );
   app.route(ApiPath.Safety, safetyRoutes({ db, auth }));
   app.route(ApiPath.StopFlags, stopFlagRoutes({ db, auth, now }));
   app.route(ApiPath.Consent, consentRoutes({ db, auth }));

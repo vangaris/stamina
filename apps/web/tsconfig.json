@@ -16,5 +16,5 @@
     "playwright.ui-kit.config.ts",
     "pwa-assets.config.ts"
   ],
-  "exclude": ["functions/auth/[[path]].ts"]
+  "exclude": ["functions/auth/[[path]].ts", "src/sw.ts"]
 }

@@ -8,6 +8,7 @@ import {
   mealIdeaDay,
   mealLog,
   profile,
+  reminder,
   screening,
   sessionLog,
   setLog,
@@ -23,6 +24,7 @@ import { toLoggedActivity } from '../activities/index.ts';
 import { readAdaptationRows, toExportedAdaptation } from '../adaptations/index.ts';
 import { toCheckin } from '../checkins/index.ts';
 import { readProgram } from '../program/index.ts';
+import { toExportedReminder } from '../reminders/index.ts';
 import { toFinishedSession } from '../sessions/index.ts';
 import { toNutritionSetup } from '../nutrition/index.ts';
 import { toSavedProfile } from '../profile/to-saved-profile.ts';
@@ -30,7 +32,7 @@ import { storedAnswersSchema } from './stored-answers-schema.ts';
 import { toSavedScreening } from './to-saved-screening.ts';
 
 /**
- * Everything held about the user: profile, every consent row, the Program week, every logged set, finished Session, Activity, Check-in, Adaptation (with its decision), stop flag, weigh-in, water log, meal log and the stored meal ideas of each day, the Unlock Meals setup, every sport they asked for and every Screening with its
+ * Everything held about the user: profile, every consent row, the Program week, every logged set, finished Session, Activity, Check-in, Adaptation (with its decision), stop flag, weigh-in, water log, meal log and the stored meal ideas of each day, the Unlock Meals setup, the reminder settings (never the push keys), every sport they asked for and every Screening with its
  * answers decrypted, oldest first. The one place answers leave the server.
  */
 export async function exportUserData(
@@ -53,6 +55,7 @@ export async function exportUserData(
     waterRows,
     mealRows,
     mealIdeaDayRows,
+    reminderRow,
   } = await withUser(db, userId, async (tx) => ({
     profileRow: (await tx.select().from(profile).where(eq(profile.userId, userId)))[0],
     consentRows: await tx
@@ -112,6 +115,7 @@ export async function exportUserData(
       .from(mealIdeaDay)
       .where(eq(mealIdeaDay.userId, userId))
       .orderBy(asc(mealIdeaDay.date)),
+    reminderRow: (await tx.select().from(reminder).where(eq(reminder.userId, userId)))[0],
   }));
 
   // As the table owner, filtered by the user: a rejected sport is hidden from its requesters by
@@ -204,6 +208,7 @@ export async function exportUserData(
       createdAt: row.createdAt.toISOString(),
       updatedAt: row.updatedAt.toISOString(),
     })),
+    reminder: toExportedReminder(reminderRow),
     sportRequests: sportRequestRows.map((row) => ({
       sportId: row.sportId,
       name: row.name,

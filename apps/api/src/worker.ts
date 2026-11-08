@@ -1,6 +1,6 @@
 import { ZodError } from 'zod';
 import { composeApi, type Api, type BackgroundTasks } from './compose.ts';
-import { configErrorResponse } from './config-error-response.ts';
+import { configErrorResponse, logConfigError } from './config-error-response.ts';
 import { loadConfig } from './config.ts';
 import { createNeonDb } from './db/neon-client.ts';
 
@@ -25,9 +25,27 @@ export interface WorkerEnv {
   CLOUDFLARE_ACCOUNT_ID?: string;
   /** Secret, required with `AI_PROVIDER=workers-ai`: a dedicated Workers AI token, not the deploy token. */
   WORKERS_AI_API_TOKEN?: string;
+  /** Optional, with the other two `VAPID_*` settings: base64url VAPID public key; turns Web Push on. */
+  VAPID_PUBLIC_KEY?: string;
+  /** Secret, with `VAPID_PUBLIC_KEY`: base64url VAPID private key. */
+  VAPID_PRIVATE_KEY?: string;
+  /** With `VAPID_PUBLIC_KEY`: a `mailto:` address or `https:` URL the push services can reach the operator at. */
+  VAPID_SUBJECT?: string;
+  /** Secret, optional, with `SENDER_EMAIL`: a Brevo API key; turns reminder emails on. */
+  BREVO_API_KEY?: string;
+  /** With `BREVO_API_KEY`: the verified Brevo sender address. */
+  SENDER_EMAIL?: string;
+  /** Optional: the sender's display name (default "Stamina"). */
+  SENDER_NAME?: string;
   NEON_AUTH_BASE_URL?: string;
   CORS_ORIGINS?: string;
   SENTRY_ENVIRONMENT?: string;
+}
+
+/** The slice of a Worker's `ScheduledController` the API needs: when the cron trigger was due. */
+export interface ScheduledTrigger {
+  /** Milliseconds since the epoch. */
+  scheduledTime: number;
 }
 
 /** Bindings are fixed for the life of an isolate, so everything not per-request is built once. */
@@ -51,5 +69,21 @@ export default {
       throw error;
     }
     return ready.fetch(request, ctx);
+  },
+
+  /**
+   * The cron trigger (every 15 minutes, set by `scripts/workers-deploy.mjs` in production): sends
+   * the daily Check-in reminders that are due at the trigger's scheduled time. Bad bindings are
+   * logged by setting name only, as for a request; the run then does nothing.
+   */
+  async scheduled(trigger: ScheduledTrigger, env: WorkerEnv, ctx: BackgroundTasks): Promise<void> {
+    let ready: Api;
+    try {
+      ready = apiFor(env);
+    } catch (error) {
+      if (error instanceof ZodError) return logConfigError(error);
+      throw error;
+    }
+    await ready.runScheduled(new Date(trigger.scheduledTime), ctx);
   },
 };

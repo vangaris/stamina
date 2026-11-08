@@ -847,3 +847,21 @@ export interface MealIdeasInput extends TemplateEligibilityInput {
   mealsPerDay: number;
   targets: SlotTargetsDay;
 }
+
+/** The wall clock of one time zone at one instant. */
+export interface LocalMoment {
+  /** The calendar day there, `YYYY-MM-DD`. */
+  date: string;
+  /** Minutes since local midnight, 0 to 1439. */
+  minutes: number;
+}
+
+export interface ReminderDueInput {
+  now: Date;
+  /** An IANA zone, `Europe/Athens`. */
+  timeZone: string;
+  /** The person's chosen time, `HH:MM` on a quarter hour. */
+  time: string;
+  /** The local day a reminder was last sent for, `YYYY-MM-DD`; null when none was. */
+  lastSentOn: string | null;
+}

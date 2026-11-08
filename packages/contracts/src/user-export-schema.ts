@@ -14,6 +14,7 @@ import { nutritionSetupSchema } from './nutrition-schema.ts';
 import { exportedMealLogSchema } from './meal-log-schema.ts';
 import { exportedMealIdeaDaySchema } from './meal-idea-schema.ts';
 import { exportedWaterLogSchema } from './water-schema.ts';
+import { exportedReminderSchema } from './reminder-schema.ts';
 
 /**
  * Everything Stamina holds about the signed-in user, as JSON. Screening answers are decrypted
@@ -63,6 +64,8 @@ export const userExportSchema = z.object({
   mealLogs: z.array(exportedMealLogSchema),
   /** The meal ideas stored per day (AI ideas in full, 'another idea' templates), oldest day first. */
   mealIdeaDays: z.array(exportedMealIdeaDaySchema),
+  /** The daily reminder: its settings and whether a device is registered (never the push keys), or `null` before the person saved any. */
+  reminder: exportedReminderSchema.nullable(),
   screenings: z.array(
     savedScreeningSchema.extend({
       answers: z.record(z.enum(ScreeningQuestion), z.boolean()),

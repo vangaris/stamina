@@ -12,6 +12,7 @@ import { RecordStatus } from '@stamina/contracts';
 import { ReferralKind } from '@stamina/domain';
 import { computed, ref } from 'vue';
 import { RoutePath } from '../../../enums/route-path.ts';
+import { unsubscribeFromPush } from '../../reminders/index.ts';
 import { toMessageKey } from '../../../utils/to-message-key.ts';
 import { EXPORT_FILE_NAME } from '../config.ts';
 import { ReferredView } from '../enums/referred-view.ts';
@@ -31,6 +32,7 @@ const ERROR_KEYS = { [AppErrorCode.Offline]: SafetyMessageKey.ReferredOffline };
  */
 export function useReferred(options: UseReferredOptions) {
   const save = options.save ?? downloadJson;
+  const unsubscribePush = options.unsubscribePush ?? (() => unsubscribeFromPush({ host: window }));
   const route = useSafetyRoute(SafetyStatus.Referred, options);
 
   const view = ref(ReferredView.Referral);
@@ -83,6 +85,7 @@ export function useReferred(options: UseReferredOptions) {
       await route.mediator.send(deleteAccount());
       // The data is gone; failing to end the session must not look like failing to delete.
       await route.mediator.send(signOut()).catch(() => undefined);
+      await unsubscribePush().catch(() => undefined);
       options.onNavigate(RoutePath.Start);
     });
 
@@ -98,6 +101,8 @@ export function useReferred(options: UseReferredOptions) {
   const leave = () =>
     run(async () => {
       await route.mediator.send(signOut());
+      // The server already forgot this phone's device; the browser's own subscription goes too.
+      await unsubscribePush().catch(() => undefined);
       options.onNavigate(RoutePath.Start);
     });
 

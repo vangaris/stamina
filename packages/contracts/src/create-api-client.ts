@@ -11,6 +11,9 @@ import { latestCheckinResponseSchema, submitCheckinResultSchema } from './checki
 import { CheckinSubpath } from './enums/checkin-subpath.ts';
 import { StopFlagSubpath } from './enums/stop-flag-subpath.ts';
 import { confirmDoctorSeenResultSchema, reportStopFlagResultSchema } from './stop-flag-schema.ts';
+import { reminderPath } from './utils/reminder-path.ts';
+import { ReminderSubpath } from './enums/reminder-subpath.ts';
+import { reminderStateSchema } from './reminder-schema.ts';
 import { checkinPath } from './utils/checkin-path.ts';
 import { stopFlagPath } from './utils/stop-flag-path.ts';
 import { ActivitySubpath } from './enums/activity-subpath.ts';
@@ -130,6 +133,24 @@ export function createApiClient({
     async getLatestCheckin() {
       const response = await send(checkinPath(CheckinSubpath.Latest), {});
       return latestCheckinResponseSchema.parse(await response.json()).checkin;
+    },
+    async getReminders() {
+      const response = await send(reminderPath(), {});
+      return reminderStateSchema.parse(await response.json());
+    },
+    async saveReminders(settings) {
+      const response = await putJson(reminderPath(), settings);
+      return reminderStateSchema.parse(await response.json());
+    },
+    async savePushSubscription(subscription) {
+      const response = await putJson(reminderPath(ReminderSubpath.PushSubscription), subscription);
+      return reminderStateSchema.parse(await response.json());
+    },
+    async removePushSubscription() {
+      const response = await send(reminderPath(ReminderSubpath.PushSubscription), {
+        method: HttpMethod.Delete,
+      });
+      return reminderStateSchema.parse(await response.json());
     },
     async reportStopFlag(flag) {
       const response = await postJson(stopFlagPath(), flag);

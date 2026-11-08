@@ -974,6 +974,73 @@
     },
     "guidance": "These targets are general sports-nutrition guidance for healthy adults. For a plan made for you, ask a dietitian."
   },
+  "reminders": {
+    "title": "Reminders",
+    "intro": "One gentle nudge a day to do your Check-in. It never mentions your answers.",
+    "loading": "Loading your reminder…",
+    "loadFailed": "We could not load your reminder.",
+    "retry": "Try again",
+    "enabled": "Daily Check-in reminder",
+    "time": {
+      "label": "Reminder time",
+      "placeholder": "Choose a time",
+      "hint": "In your phone's time zone ({timeZone})."
+    },
+    "notifications": {
+      "title": "Notifications on this phone",
+      "turnOn": "Turn on notifications",
+      "turnOff": "Turn off notifications",
+      "enabledHere": "Notifications are on for this phone.",
+      "otherDevice": "Notifications are on for another device. Turn them on here to move them.",
+      "on": "Notifications are on. We will remind you here.",
+      "off": "Notifications are off. We will email you instead.",
+      "denied": "Notifications were not allowed. We will email you instead.",
+      "failed": "We could not turn on notifications. Please try again.",
+      "status": {
+        "needsInstall": "On iPhone, add Stamina to your Home Screen first, then come back here to turn on notifications. Until then we will email you.",
+        "unsupported": "This browser cannot show notifications, so we will email you instead.",
+        "blocked": "Notifications are blocked for Stamina. You can allow them in your phone's settings. Until then we will email you.",
+        "unavailable": "Notifications are not available right now, so we will email you instead."
+      }
+    },
+    "email": {
+      "label": "Email for reminders",
+      "hint": "Used when notifications are off. Leave it empty if you do not want emails.",
+      "invalid": "Enter a valid email address."
+    },
+    "save": "Save",
+    "saved": "Saved.",
+    "error": {
+      "failed": "We could not save that. Please try again.",
+      "offline": "You need to be online to change your reminder."
+    },
+    "prompt": {
+      "title": "Want a daily reminder?",
+      "body": "A quick nudge at the same time each day, so your Check-in is easy to remember. It never shows your answers.",
+      "yes": "Yes, at {time}",
+      "no": "Not now",
+      "done": "Reminder set for {time}, by email. You can change it any time in Settings.",
+      "donePush": "Reminder set for {time}. Notifications are on, and you can change it any time in Settings.",
+      "noChannel": "Reminder set for {time}, but there is nowhere to send it yet. Add an email in Settings.",
+      "failed": "We could not set that up. You can try again in Settings.",
+      "refused": "We could not use the email address on your account. Set up your reminder in Settings > Reminders instead."
+    }
+  },
+  "installGuide": {
+    "title": "Add Stamina to your Home Screen",
+    "intro": "It takes a few seconds, and Stamina then opens like any other app.",
+    "why": {
+      "reminders": "Your daily reminder can reach you as a notification.",
+      "storage": "Your phone keeps Stamina's data on this device more reliably."
+    },
+    "steps": {
+      "share": "Tap the Share button in Safari (a square with an arrow pointing up).",
+      "add": "Scroll down and choose “Add to Home Screen”.",
+      "open": "Tap “Add”, then open Stamina from your Home Screen."
+    },
+    "done": "Done",
+    "skip": "Skip for now"
+  },
   "settings": {
     "link": "Settings",
     "title": "Settings",
@@ -982,6 +1049,9 @@
       "link": "Safety",
       "title": "Safety",
       "intro": "Things worth knowing, in plain words."
+    },
+    "reminders": {
+      "link": "Reminders"
     }
   },
   "reds": {

@@ -91,6 +91,10 @@ export {
   MEAL_ROTATION_EPOCH,
   MAX_WEIGH_IN_PAST_DAYS,
   MAX_CHECKIN_SCORE,
+  MAX_TIME_ZONE_LENGTH,
+  REMINDER_CATCH_UP_MINUTES,
+  REMINDER_SLOT_MINUTES,
+  REMINDER_TIME_PATTERN,
   MIN_CHECKIN_SCORE,
   STOP_FLAG_EFFECTS,
   PAUSING_STOP_ACTIONS,
@@ -254,11 +258,17 @@ export type {
   FinishedSessionFact,
   GeneratedExercise,
   GeneratedSession,
+  LocalMoment,
   PlannableExercise,
+  ReminderDueInput,
   RevisedSession,
   SessionRevisionRef,
 } from './types.ts';
 export { addDays } from './utils/add-days.ts';
+export { isValidTimeZone } from './utils/is-valid-time-zone.ts';
+export { isPushServiceEndpoint } from './utils/is-push-service-endpoint.ts';
+export { isReminderDue } from './utils/is-reminder-due.ts';
+export { localMomentOf } from './utils/local-moment-of.ts';
 export { isBasisCurrent } from './utils/is-basis-current.ts';
 export { bodyHalfOf } from './utils/body-half-of.ts';
 export { progressLoad } from './utils/progress-load.ts';

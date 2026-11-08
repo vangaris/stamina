@@ -59,6 +59,7 @@ import {
   MIN_PLAY_MINUTES,
   MAX_CHECKIN_SCORE,
   MIN_CHECKIN_SCORE,
+  REMINDER_TIME_PATTERN,
   MAX_BODY_WEIGHT_KG,
   MIN_BODY_WEIGHT_KG,
   StopFlag,
@@ -1158,6 +1159,70 @@ export const stopFlag = pgTable(
       to: APP_ROLE,
       using: sql`user_id = app_user_id()::uuid and confirmed_at is null`,
       withCheck: sql`user_id = app_user_id()::uuid and confirmed_at is not null`,
+    }),
+  ],
+).enableRLS();
+
+/**
+ * The daily Check-in reminder: one row per person (the user id is the key). The settings are
+ * `enabled`, `local_time` (`HH:MM` on a quarter hour) and `time_zone` (an IANA zone, so the
+ * reminder follows the person's own clock): all set once the person saves them, all null while only
+ * a device is registered. The Web Push subscription is the three `push_*` columns, all set or all
+ * null; its keys never leave the server (not even in the export). `email` is where the reminder
+ * goes without a subscription, as the signed-in client sent it (unverified). `last_sent_on` is the
+ * local day the sender last claimed, so a day gets one reminder. The app role reads and writes its
+ * own row; the sender runs as the table owner and so sees every row. Not health data: the message
+ * is fixed text.
+ */
+export const reminder = pgTable(
+  'reminder',
+  {
+    userId: uuid('user_id')
+      .primaryKey()
+      .references(() => appUser.id, { onDelete: 'cascade' }),
+    enabled: boolean('enabled'),
+    localTime: text('local_time'),
+    timeZone: text('time_zone'),
+    email: text('email'),
+    pushEndpoint: text('push_endpoint'),
+    pushP256dh: text('push_p256dh'),
+    pushAuth: text('push_auth'),
+    lastSentOn: date('last_sent_on', { mode: 'string' }),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    check(
+      'reminder_local_time_valid',
+      sql`${table.localTime} ~ ${sql.raw(`'${REMINDER_TIME_PATTERN.source}'`)}`,
+    ),
+    check(
+      'reminder_settings_all_or_none',
+      sql`(${table.enabled} is null) = (${table.localTime} is null) and (${table.enabled} is null) = (${table.timeZone} is null)`,
+    ),
+    check(
+      'reminder_push_all_or_none',
+      sql`(${table.pushEndpoint} is null) = (${table.pushP256dh} is null) and (${table.pushEndpoint} is null) = (${table.pushAuth} is null)`,
+    ),
+    pgPolicy('reminder_owner_select', {
+      for: 'select',
+      to: APP_ROLE,
+      using: sql`user_id = app_user_id()::uuid`,
+    }),
+    pgPolicy('reminder_owner_insert', {
+      for: 'insert',
+      to: APP_ROLE,
+      withCheck: sql`user_id = app_user_id()::uuid`,
+    }),
+    pgPolicy('reminder_owner_update', {
+      for: 'update',
+      to: APP_ROLE,
+      using: sql`user_id = app_user_id()::uuid`,
+      withCheck: sql`user_id = app_user_id()::uuid`,
+    }),
+    pgPolicy('reminder_owner_delete', {
+      for: 'delete',
+      to: APP_ROLE,
+      using: sql`user_id = app_user_id()::uuid`,
     }),
   ],
 ).enableRLS();

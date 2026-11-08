@@ -58,6 +58,14 @@ export { sessionPath } from './utils/session-path.ts';
 export { CheckinSubpath } from './enums/checkin-subpath.ts';
 export { StopFlagSubpath } from './enums/stop-flag-subpath.ts';
 export { checkinPath } from './utils/checkin-path.ts';
+export { ReminderSubpath } from './enums/reminder-subpath.ts';
+export { reminderPath } from './utils/reminder-path.ts';
+export {
+  exportedReminderSchema,
+  pushSubscriptionSchema,
+  reminderSettingsSchema,
+  reminderStateSchema,
+} from './reminder-schema.ts';
 export { stopFlagPath } from './utils/stop-flag-path.ts';
 export {
   checkinSchema,
@@ -177,6 +185,10 @@ export type {
   ConfirmDoctorSeen,
   ConfirmDoctorSeenResult,
   ExportedCheckin,
+  ExportedReminder,
+  PushSubscriptionJson,
+  ReminderSettings,
+  ReminderState,
   ExportedStopFlag,
   LatestCheckinResponse,
   ExportedWaterLog,

@@ -12,6 +12,7 @@ Infrastructure is declared in code. **OpenTofu** manages Cloudflare, Neon and Se
 | Sentry (EU): team, projects, client keys       | OpenTofu                                                    |
 | OpenTofu state bucket `stamina-tfstate`        | `infra/bootstrap.sh` (it cannot create its own home)        |
 | Cloudflare Worker `stamina-api` (+ `stamina-api-pr-N`) | `scripts/workers-deploy.mjs` in `release.yml` / `preview.yml`; config in `apps/api/wrangler.jsonc` |
+| Reminder cron trigger `*/15 * * * *` on `stamina-api` | `scripts/workers-deploy.mjs production` (`--triggers`; never on previews); runbook in [reminders.md](reminders.md) |
 | UptimeRobot monitor                            | `scripts/ops/uptimerobot-setup.sh`                          |
 | Brevo sender + SMTP settings                   | `scripts/ops/brevo-setup.sh`                                |
 | Neon Auth (sign-in) per branch                 | `scripts/ops/neon-auth-setup.mjs` (previews: `preview.yml`); runbook in [auth.md](auth.md) |
@@ -47,7 +48,7 @@ infra/
     tests/plan.tftest.hcl   offline tests, providers mocked
     .terraform.lock.hcl     committed; linux_amd64 + darwin_arm64
   test/ops-scripts.test.mjs offline tests of the scripts, against mock HTTP servers
-scripts/ops/{uptimerobot,brevo}-setup.sh   scripts/ops/neon-auth-setup.mjs   scripts/workers-deploy.mjs
+scripts/ops/{uptimerobot,brevo}-setup.sh   scripts/ops/neon-auth-setup.mjs   scripts/ops/vapid-keys.mjs   scripts/workers-deploy.mjs
 ```
 
 Providers: `cloudflare/cloudflare` 5.28.1 (official), `kislerdm/neon` 0.18.0 (community, Neon-sponsored), `jianyuan/sentry` 0.15.8 (community, Sentry-sponsored). Bump a version in `versions.tf`, then `tofu -chdir=infra/envs/production init -upgrade -backend=false` and `tofu -chdir=infra/envs/production providers lock -platform=linux_amd64 -platform=darwin_arm64`.
@@ -69,6 +70,7 @@ Secrets never go in files. Locally they are in the gitignored `.env` (`infra/tof
 | `BREVO_SMTP_LOGIN`, `BREVO_SMTP_KEY`                          | local only                 | Brevo > SMTP & API > SMTP: the login, and "Generate a new SMTP key" (not the API key). Read by `neon-auth-setup.mjs`; Neon Auth stores them for its sign-in emails                              |
 | `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`        | local only, optional       | Google Cloud Console > APIs & Services > Credentials > OAuth client ID (Web application). Read by `neon-auth-setup.mjs`; without them Neon's shared Google credentials stay (development only) |
 | `SCREENING_ENCRYPTION_KEY_PREVIEW`, `SCREENING_ENCRYPTION_KEY_PRODUCTION` | secrets (by hand) | `openssl rand -base64 32` each (base64 of exactly 32 bytes), two different keys; become the Worker secret `SCREENING_ENCRYPTION_KEY` of previews and of `stamina-api`. Losing the production key makes stored Screening answers unreadable: keep a copy; see [releasing.md](releasing.md) |
+| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`, `BREVO_API_KEY`, `SENDER_EMAIL`, `SENDER_NAME` | Worker secrets (by hand), optional | The daily reminder's push (`node scripts/ops/vapid-keys.mjs` makes the key pair) and email (Brevo API key and the verified sender, see `brevo-setup.sh`). Set each with `wrangler secret put <NAME> --name stamina-api`, never in `workers-deploy.mjs` and never as a dashboard variable (a deploy overwrites those); each channel stays off until all its settings exist. Runbook: [reminders.md](reminders.md) |
 | `CLOUDFLARE_API_TOKEN`                                        | secret (exists)            | Pages edit **plus Workers Scripts edit**; used by `wrangler` in the deploy workflows and `scripts/workers-deploy.mjs`. Created by hand: see "Runbook: Cloudflare token and Workers" below |
 
 Plan-only CI also needs the secrets above that are not "local only". Any missing one makes `infra-plan.yml` skip the plan with a note and still run the other checks.
@@ -179,6 +181,7 @@ Rule: every account that holds a card gets a **€5 budget alert**, plus a hard 
 | Sentry Developer                       | No                                                                                            | Team plan: set the on-demand budget to 0 and a quota alert at €5                                                                      |
 | UptimeRobot (free)                     | No                                                                                            | Paid plan: no usage billing, but note the renewal date                                                                                |
 | Brevo (free, 300/day)                  | No                                                                                            | Paid plan: set the sending-limit alert and a budget alert at €5                                                                       |
+| Web Push (VAPID) and Cloudflare Cron Triggers | No | Nothing to add: Web Push to Apple, Google and Mozilla is free, and Cron Triggers are free on the Workers Free plan (5 per account, 1 used). Stay off Workers Paid; see [reminders.md](reminders.md) |
 | GitHub (Free)                          | No                                                                                            | Pro ($4/mo): Settings > Billing > Budgets and alerts, €5, and a $0 Actions spending limit                                             |
 | Cloudflare                             | **Unverified: R2's checkout asks for payment details (R2 itself is free to 10 GB-month).** Treat the account as holding a card once R2 is enabled. | Notifications > Add > Usage Based Billing, threshold €5 (Pay-as-you-go accounts only; it needs the R2 subscription to exist)          |
 | AI provider (Workers AI is free; Anthropic, Claude Haiku 5.5, is paid; see [ai.md](ai.md)) | **Workers AI: no card** (Free plan, 10,000 Neurons a day). **Anthropic: Yes** (Phase B) | Workers AI: a dedicated Workers AI token as Worker secret `WORKERS_AI_API_TOKEN`, plus secrets `AI_PROVIDER` and `CLOUDFLARE_ACCOUNT_ID`; never move the account to Workers Paid. Anthropic: a prepaid credit or a hard monthly cap ($10), a €5 alert, then secrets `AI_PROVIDER=anthropic` and `ANTHROPIC_API_KEY`. |

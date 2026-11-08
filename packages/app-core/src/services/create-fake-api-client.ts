@@ -45,6 +45,7 @@ import { toHardActivityDates } from '../utils/to-hard-activity-dates.ts';
 import { createFakeAdaptations, type FakeAdaptationContext } from './create-fake-adaptations.ts';
 import { createFakeActivityLog, type FakeActivityContext } from './create-fake-activity-log.ts';
 import { createFakeCheckins } from './create-fake-checkins.ts';
+import { createFakeReminders } from './create-fake-reminders.ts';
 import { createFakeNutrition, type FakeNutritionContext } from './create-fake-nutrition.ts';
 import { createFakeWeighIns } from './create-fake-weigh-ins.ts';
 import { createFakeSessionLog, type FakeSessionTarget } from './create-fake-session-log.ts';
@@ -146,6 +147,7 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
   };
 
   const checkins = createFakeCheckins();
+  const reminders = createFakeReminders();
   const stopFlags = createFakeStopFlags();
 
   const activityLog = createFakeActivityLog();
@@ -346,6 +348,11 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
     },
     submitCheckin: async (checkin) => checkins.submit(await requireUserId(), checkin),
     getLatestCheckin: async () => checkins.latest(await requireUserId()),
+    getReminders: async () => reminders.state(await requireUserId()),
+    saveReminders: async (settings) => reminders.save(await requireUserId(), settings),
+    savePushSubscription: async (subscription) =>
+      reminders.subscribe(await requireUserId(), subscription),
+    removePushSubscription: async () => reminders.unsubscribe(await requireUserId()),
     reportStopFlag: async (report) => stopFlags.report(await requireUserId(), report),
     confirmDoctorSeen: async (confirm) => stopFlags.confirm(await requireUserId(), confirm),
     recordDoctorOk: async () => {
@@ -369,6 +376,7 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
         sessionLogs: [],
         activities: activityLog.all(userId),
         checkins: checkins.all(userId),
+        reminder: reminders.exported(userId),
         stopFlags: stopFlags.all(userId),
         weighIns: weighIns.all(userId),
         nutritionSetup: nutrition.setup(userId),
@@ -394,6 +402,7 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
       sessionLog.forget(`${userId}${FAKE_KEY_SEPARATOR}`);
       activityLog.forget(userId);
       checkins.forget(userId);
+      reminders.forget(userId);
       stopFlags.forget(userId);
       adaptations.forget(userId);
       weighIns.forget(userId);

@@ -13,3 +13,12 @@ export const FOOD_ID_MAX_LENGTH = 64;
 /** Longest title and longest preparation note an AI meal idea carries. */
 export const MEAL_IDEA_TITLE_MAX_LENGTH = 80;
 export const MEAL_IDEA_NOTE_MAX_LENGTH = 200;
+
+/** Longest an email address may be (RFC 5321). */
+export const MAX_EMAIL_LENGTH = 254;
+/** A Web Push endpoint is a long URL; the keys are base64url, 65 and 16 bytes. */
+export const MAX_PUSH_ENDPOINT_LENGTH = 2048;
+export const MAX_PUSH_KEY_LENGTH = 128;
+export const BASE64_URL = /^[A-Za-z0-9_-]+$/;
+/** The only protocol a push endpoint may have. */
+export const PUSH_ENDPOINT_PROTOCOL = /^https$/;

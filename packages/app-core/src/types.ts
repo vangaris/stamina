@@ -25,11 +25,14 @@ import type {
   LogWeighInResult,
   NutritionSetup,
   NutritionState,
+  PushSubscriptionJson,
   ProfileAnswers,
   Progress,
   ProgramWeek,
   RecheckScreening as RecheckScreeningBody,
   RecordDoctorOkResult,
+  ReminderSettings,
+  ReminderState,
   ReportStopFlag as ReportStopFlagBody,
   ReportStopFlagResult,
   SavedProfile,
@@ -432,6 +435,8 @@ export type LocalDatabaseOptions = Pick<DexieOptions, 'indexedDB' | 'IDBKeyRange
 
 export interface AuthSession {
   userId: string;
+  /** The address the person signed in with; null when the auth provider gave none. */
+  email: string | null;
 }
 
 /** Email one-time-code and Google sign-in. Adapters throw `AuthError`. */
@@ -708,6 +713,28 @@ export interface ExportData extends Request<UserExport> {
 
 export interface DeleteAccount extends Request<void> {
   readonly type: RequestType.DeleteAccount;
+}
+
+export interface GetRemindersRequest extends Request<ReminderState> {
+  readonly type: RequestType.GetReminders;
+}
+
+export interface SaveRemindersRequest extends Request<ReminderState> {
+  readonly type: RequestType.SaveReminders;
+  readonly settings: ReminderSettings;
+}
+
+export interface SavePushSubscriptionRequest extends Request<ReminderState> {
+  readonly type: RequestType.SavePushSubscription;
+  readonly subscription: PushSubscriptionJson;
+}
+
+export interface RemovePushSubscriptionRequest extends Request<ReminderState> {
+  readonly type: RequestType.RemovePushSubscription;
+}
+
+export interface GetAccountEmailRequest extends Request<string | null> {
+  readonly type: RequestType.GetAccountEmail;
 }
 
 /** The fake API's stored week: the Program without the hard Activity days, which it works out on read. */

@@ -6,6 +6,12 @@ import type {
   submitCheckinResultSchema,
   submitCheckinSchema,
 } from './checkin-schema.ts';
+import type {
+  exportedReminderSchema,
+  pushSubscriptionSchema,
+  reminderSettingsSchema,
+  reminderStateSchema,
+} from './reminder-schema.ts';
 import type { recheckScreeningSchema } from './recheck-screening-schema.ts';
 import type {
   confirmDoctorSeenResultSchema,
@@ -145,6 +151,10 @@ export type Checkin = z.infer<typeof checkinSchema>;
 export type SubmitCheckinResult = z.infer<typeof submitCheckinResultSchema>;
 export type LatestCheckinResponse = z.infer<typeof latestCheckinResponseSchema>;
 export type ExportedCheckin = z.infer<typeof exportedCheckinSchema>;
+export type ReminderSettings = z.infer<typeof reminderSettingsSchema>;
+export type PushSubscriptionJson = z.infer<typeof pushSubscriptionSchema>;
+export type ReminderState = z.infer<typeof reminderStateSchema>;
+export type ExportedReminder = z.infer<typeof exportedReminderSchema>;
 export type ReportStopFlag = z.infer<typeof reportStopFlagSchema>;
 export type StopStateResponse = z.infer<typeof stopStateSchema>;
 export type ReportStopFlagResult = z.infer<typeof reportStopFlagResultSchema>;
@@ -239,6 +249,14 @@ export interface ApiClient {
   submitCheckin(checkin: SubmitCheckin): Promise<SubmitCheckinResult>;
   /** The latest Check-in, or `null` before the first. */
   getLatestCheckin(): Promise<Checkin | null>;
+  /** The reminder settings, whether a device is registered, and the key a browser subscribes with. */
+  getReminders(): Promise<ReminderState>;
+  /** Saves the settings (one row per person; the last save wins). */
+  saveReminders(settings: ReminderSettings): Promise<ReminderState>;
+  /** Registers this device for push, replacing an earlier registration. */
+  savePushSubscription(subscription: PushSubscriptionJson): Promise<ReminderState>;
+  /** Removes the registered device; the reminder then goes by email. */
+  removePushSubscription(): Promise<ReminderState>;
   /** A repeat of a stop flag id the server has is ignored (`recorded` false). */
   reportStopFlag(flag: ReportStopFlag): Promise<ReportStopFlagResult>;
   /** "A doctor has seen me": ends the open pauses of the kinds the person saw; others stay. */
