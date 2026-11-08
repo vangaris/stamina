@@ -15,5 +15,15 @@ description = "The public development and test Screening key (base64 of bytes 0.
 regexes = ['''AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=''']
 
 [[allowlists]]
-description = "Reminder tests use fake Brevo and VAPID values shaped like keys (never real credentials)"
-paths = ['''apps/api/test/reminders-scheduled\.test\.ts''', '''apps/api/test/worker\.test\.ts''']
+description = "Reminder tests and fixtures use fake Brevo, VAPID and push values shaped like keys (never real credentials; the RFC 8291 example vector is public)"
+paths = [
+  '''apps/api/test/reminders-scheduled\.test\.ts''',
+  '''apps/api/test/reminders-config\.test\.ts''',
+  '''apps/api/test/brevo-email-sender\.test\.ts''',
+  '''apps/api/test/worker\.test\.ts''',
+  '''apps/api/test/support/reminder-fixtures\.ts''',
+  '''apps/api/test/support/web-push-fixtures\.ts''',
+  '''packages/app-core/src/handlers/reminders\.test\.ts''',
+  '''apps/web/src/features/reminders/testing/make-device-host\.ts''',
+  '''apps/web/src/features/reminders/utils/subscribe-to-push\.test\.ts''',
+]
