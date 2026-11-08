@@ -58,6 +58,6 @@ export interface CheckinDoneEmits {
 export interface CheckinContainerEmits {
   /** The Check-in reached the server, so what it raises (a suggestion) can be read now. */
   saved: [];
-  /** The Check-in that just reached the server is the person's first. */
-  firstSaved: [];
+  /** A Check-in is on the server: found when the card loaded, or just sent. */
+  exists: [];
 }

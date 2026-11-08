@@ -1,4 +1,4 @@
-import { MINUTES_PER_HOUR } from '../config.ts';
+import { MINUTES_IN_HOUR } from '../config.ts';
 import type { LocalMoment } from '../types.ts';
 
 /** One formatter per zone: building it is the slow part, and a run asks about the same few zones. */
@@ -35,6 +35,6 @@ export function localMomentOf(now: Date, timeZone: string): LocalMoment {
   const field = (type: Intl.DateTimeFormatPartTypes) => parts.get(type) ?? '';
   return {
     date: `${field('year')}-${field('month')}-${field('day')}`,
-    minutes: Number(field('hour')) * MINUTES_PER_HOUR + Number(field('minute')),
+    minutes: Number(field('hour')) * MINUTES_IN_HOUR + Number(field('minute')),
   };
 }

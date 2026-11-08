@@ -45,8 +45,8 @@ export function useCheckin(options: UseCheckinOptions) {
   /** What today's Check-in says: sent just now, or found when the card loaded. */
   const sent = ref<CheckinAnswers | undefined>();
   const messageKey = ref<CheckinMessageKey | undefined>();
-  /** No Check-in existed when the card loaded: the one sent now is the person's first. False when that could not be read. */
-  const isFirst = ref(false);
+  /** A Check-in is on the server: found when the card loaded, or sent since. False when that could not be read, and while one only waits on the phone. */
+  const hasCheckin = ref(false);
   const unusualOpen = ref(false);
   const unusualDone = ref(false);
   /** Kept across a failed try, so sending it again cannot make a second Check-in. */
@@ -68,7 +68,7 @@ export function useCheckin(options: UseCheckinOptions) {
   async function load() {
     try {
       const latest = await mediator.send(getLatestCheckin());
-      isFirst.value = latest === null;
+      hasCheckin.value = latest !== null;
       if (latest && latest.date === toLocalDate(now())) {
         sent.value = toAnswers(latest);
         messageKey.value = CheckinMessageKey.Saved;
@@ -110,6 +110,7 @@ export function useCheckin(options: UseCheckinOptions) {
         sent.value = toAnswers(result.checkin);
         status.value = CheckinStatus.Saved;
         messageKey.value = CheckinMessageKey.Saved;
+        hasCheckin.value = true;
       }
       attemptId = undefined;
     } catch (error) {
@@ -159,7 +160,7 @@ export function useCheckin(options: UseCheckinOptions) {
     selected,
     sent,
     messageKey,
-    isFirst,
+    hasCheckin,
     asking,
     done,
     sending,

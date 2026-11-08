@@ -11,6 +11,16 @@ describe('toReminderMessageKey', () => {
     expect(keyFor(AppErrorCode.ValidationFailed)).toBe(ReminderMessageKey.EmailInvalid);
   });
 
+  it('says what the caller asks for when the request was refused and there is no email field', () => {
+    expect(
+      toReminderMessageKey(
+        new AppError(AppErrorCode.ValidationFailed),
+        ReminderMessageKey.PromptFailed,
+        ReminderMessageKey.PromptRefused,
+      ),
+    ).toBe(ReminderMessageKey.PromptRefused);
+  });
+
   it('says to get online without signal', () => {
     expect(keyFor(AppErrorCode.Offline)).toBe(ReminderMessageKey.Offline);
   });

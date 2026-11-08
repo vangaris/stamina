@@ -26,7 +26,7 @@ export const reminderSettingsOf = (
 export const pushSubscriptionOf = (
   overrides: Partial<PushSubscriptionJson> = {},
 ): PushSubscriptionJson => ({
-  endpoint: `https://push.example.test/send/${crypto.randomUUID()}`,
+  endpoint: `https://fcm.googleapis.com/send/${crypto.randomUUID()}`,
   keys: {
     p256dh:
       'BNcRdreALRFXTkOOUHK1EtK2wtaz5Ry4YfYCA_0QTpQtUbVlUls0VJXg7A8u-Ts1XbjhazAkj7I99e8QcYP7DkM',

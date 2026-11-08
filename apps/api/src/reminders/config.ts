@@ -15,7 +15,11 @@ export const REMINDER_COPY: Readonly<Record<Locale, ReminderCopy>> = {
 export const REMINDER_URL_PATH = '/today';
 
 /** A push service answers with these when the subscription no longer exists. */
-export const PUSH_GONE_STATUSES: readonly number[] = [HttpStatus.NotFound, 410];
+export const PUSH_GONE_STATUSES: readonly number[] = [HttpStatus.NotFound, HttpStatus.Gone];
+
+/** A push service never redirects; a 3xx answer is a failure (the request uses `redirect: 'manual'`). */
+export const MIN_REDIRECT_STATUS = 300;
+export const MAX_REDIRECT_STATUS = 400;
 
 const SECONDS_PER_MINUTE = 60;
 /** The reminder is stale once its catch-up window is over, so a push service need not keep it longer. */
@@ -79,3 +83,8 @@ export const AES_GCM = 'AES-GCM';
 export const HTTP_PROTOCOL = /^https?:$/;
 /** The content type of the Brevo API, request and answer. */
 export const JSON_CONTENT_TYPE = 'application/json';
+
+/** The log line of a reminder that threw: the error's class name only, never its message. */
+export const REMINDER_ERROR_EVENT = 'reminder_error';
+/** The `error_type` of a throw that is not an `Error`. */
+export const UNKNOWN_ERROR_TYPE = 'unknown';

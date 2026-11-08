@@ -70,29 +70,40 @@ describe('loading', () => {
     expect(setup.onNavigate).toHaveBeenCalledWith(RoutePath.Start);
   });
 
-  it('knows the Check-in about to be sent is the first when none was ever made', async () => {
+  it('knows no Check-in exists when none was ever made', async () => {
     const { flow } = await loaded();
 
-    expect(flow.isFirst.value).toBe(true);
+    expect(flow.hasCheckin.value).toBe(false);
   });
 
-  it("knows it is not the first when an earlier or today's Check-in exists", async () => {
+  it("knows a Check-in exists when an earlier or today's one is on the server", async () => {
     const earlier = setupCheckin();
     earlier.state.latest = makeCheckin({ date: '2026-11-05' });
     const today = setupCheckin();
     today.state.latest = makeCheckin({ date: '2026-11-06' });
 
-    expect((await loaded(earlier)).flow.isFirst.value).toBe(false);
-    expect((await loaded(today)).flow.isFirst.value).toBe(false);
+    expect((await loaded(earlier)).flow.hasCheckin.value).toBe(true);
+    expect((await loaded(today)).flow.hasCheckin.value).toBe(true);
   });
 
-  it('does not claim a first Check-in when the latest cannot be read', async () => {
+  it('does not claim a Check-in exists when the latest cannot be read', async () => {
     const setup = setupCheckin();
     setup.state.latestError = new AppError(AppErrorCode.Offline);
 
     const { flow } = await loaded(setup);
 
-    expect(flow.isFirst.value).toBe(false);
+    expect(flow.hasCheckin.value).toBe(false);
+  });
+
+  it('knows a Check-in exists once one reached the server, but not while it only waits on the phone', async () => {
+    const queued = await loaded();
+    queued.state.submitOutcome = QUEUED;
+    await answerAll(queued.flow);
+    expect(queued.flow.hasCheckin.value).toBe(false);
+
+    const saved = await loaded();
+    await answerAll(saved.flow);
+    expect(saved.flow.hasCheckin.value).toBe(true);
   });
 });
 

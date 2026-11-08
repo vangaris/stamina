@@ -19,6 +19,7 @@ import type { UseReminderSettingsOptions } from '../types.ts';
 import { buildReminderTimes } from '../utils/build-reminder-times.ts';
 import { canUsePush } from '../utils/can-use-push.ts';
 import { deviceTimeZone } from '../utils/device-time-zone.ts';
+import { findPushSubscription } from '../utils/find-push-subscription.ts';
 import { isErrorMessageKey } from '../utils/is-error-message-key.ts';
 import { requestNotificationPermission } from '../utils/request-notification-permission.ts';
 import { subscribeToPush } from '../utils/subscribe-to-push.ts';
@@ -41,7 +42,10 @@ export function useReminderSettings(options: UseReminderSettingsOptions) {
   const enabled = ref(false);
   const time = ref(DEFAULT_REMINDER_TIME);
   const email = ref('');
+  /** The server holds a push device for the person: this phone or another one. */
   const pushSubscribed = ref(false);
+  /** This browser holds a push subscription of its own. */
+  const browserSubscribed = ref(false);
   const vapidPublicKey = ref<string | null>(null);
   const availability = ref(canUsePush(host));
   const saving = ref(false);
@@ -50,14 +54,23 @@ export function useReminderSettings(options: UseReminderSettingsOptions) {
 
   const timeZone = readTimeZone();
   const times = buildReminderTimes();
+  const timeOptions = times.map((value) => ({ value, label: value }));
 
   const isError = computed(() => isErrorMessageKey(messageKey.value));
-  /** "Turn on notifications" is offered: this phone can get push, the server can send it, and it is not on yet. */
+  /** Notifications are on for this phone: the server has a device and this browser has the subscription. */
+  const notificationsOnHere = computed(() => pushSubscribed.value && browserSubscribed.value);
+  /** The server's device is another one: turning on here replaces it. */
+  const notificationsOnElsewhere = computed(() => pushSubscribed.value && !browserSubscribed.value);
+  /** "Turn on notifications" is offered: this phone can get push, the server can send it, and it is not on here yet. */
   const canTurnOnNotifications = computed(
     () =>
       availability.value === PushAvailability.Available &&
       vapidPublicKey.value !== null &&
-      !pushSubscribed.value,
+      !notificationsOnHere.value,
+  );
+  /** The email field's message, when the save was refused for the address. */
+  const emailErrorKey = computed(() =>
+    messageKey.value === ReminderMessageKey.EmailInvalid ? messageKey.value : undefined,
   );
   /** Why this phone cannot get push, when it cannot. */
   const pushStatusKey = computed(() => {
@@ -85,6 +98,7 @@ export function useReminderSettings(options: UseReminderSettingsOptions) {
       const state = await mediator.send(getReminders());
       const accountEmail = await mediator.send(getAccountEmail()).catch(() => null);
       apply(state);
+      browserSubscribed.value = (await findPushSubscription({ host })) !== null;
       if (state.reminder) {
         enabled.value = state.reminder.enabled;
         time.value = state.reminder.time;
@@ -141,6 +155,7 @@ export function useReminderSettings(options: UseReminderSettingsOptions) {
         return;
       }
       apply(await mediator.send(savePushSubscription(subscription)));
+      browserSubscribed.value = true;
       messageKey.value = ReminderMessageKey.PushOn;
     } catch (error) {
       signedOut(error);
@@ -171,13 +186,15 @@ export function useReminderSettings(options: UseReminderSettingsOptions) {
     enabled,
     time,
     email,
-    times,
+    timeOptions,
     timeZone,
-    pushSubscribed,
+    notificationsOnHere,
+    notificationsOnElsewhere,
     saving,
     pushBusy,
     messageKey,
     isError,
+    emailErrorKey,
     canTurnOnNotifications,
     pushStatusKey,
     load,

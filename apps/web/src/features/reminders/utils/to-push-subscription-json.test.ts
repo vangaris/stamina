@@ -20,7 +20,7 @@ describe('toPushSubscriptionJson', () => {
   it.each([
     [
       'an endpoint that is not https',
-      { ...FAKE_SUBSCRIPTION_JSON, endpoint: 'http://push.example/x' },
+      { ...FAKE_SUBSCRIPTION_JSON, endpoint: 'http://fcm.googleapis.com/x' },
     ],
     ['no keys', { endpoint: FAKE_SUBSCRIPTION_JSON.endpoint }],
     [

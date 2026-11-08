@@ -13,7 +13,9 @@ export const signOut = (): SignOut => ({ type: RequestType.SignOut });
  * Sends what still waits in the offline queue first (best effort), because signing out wipes the
  * device and those Session logs would be lost. If entries are still waiting afterwards nothing
  * happens and it rejects with `UnsyncedData`; the person can retry once the signal is back.
- * Otherwise it signs out and wipes the local data.
+ * Otherwise it forgets this person's push device on the server (best effort: without it the
+ * reminder would keep reaching a phone the next person may hold, but a failure never blocks
+ * signing out), signs out and wipes the local data.
  */
 export const signOutDefinition = defineRequest<SignOut, Services, Stores>({
   schema: z.object({ type: z.literal(RequestType.SignOut) }),
@@ -23,6 +25,7 @@ export const signOutDefinition = defineRequest<SignOut, Services, Stores>({
     if ((await services.offlineQueue.pending()).length > 0) {
       throw new AppError(AppErrorCode.UnsyncedData);
     }
+    await services.api.removePushSubscription().catch(() => undefined);
     await services.auth.signOut();
     // The device may be handed to someone else: none of this person's data stays on it.
     await services.localData.clear();

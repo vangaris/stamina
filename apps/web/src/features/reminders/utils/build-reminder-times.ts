@@ -1,5 +1,5 @@
-import { REMINDER_SLOT_MINUTES } from '@stamina/domain';
-import { MINUTES_PER_DAY, MINUTES_PER_HOUR, TIME_DIGITS } from '../config.ts';
+import { MINUTES_IN_HOUR, REMINDER_SLOT_MINUTES } from '@stamina/domain';
+import { MINUTES_PER_DAY, TIME_DIGITS } from '../config.ts';
 
 const pad = (value: number) => String(value).padStart(TIME_DIGITS, '0');
 
@@ -10,6 +10,6 @@ const pad = (value: number) => String(value).padStart(TIME_DIGITS, '0');
 export function buildReminderTimes(slotMinutes: number = REMINDER_SLOT_MINUTES): string[] {
   return Array.from({ length: Math.floor(MINUTES_PER_DAY / slotMinutes) }, (_, slot) => {
     const minutes = slot * slotMinutes;
-    return `${pad(Math.floor(minutes / MINUTES_PER_HOUR))}:${pad(minutes % MINUTES_PER_HOUR)}`;
+    return `${pad(Math.floor(minutes / MINUTES_IN_HOUR))}:${pad(minutes % MINUTES_IN_HOUR)}`;
   });
 }

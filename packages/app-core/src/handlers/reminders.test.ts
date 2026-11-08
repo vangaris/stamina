@@ -28,7 +28,7 @@ const settingsOf = (overrides: Partial<ReminderSettings> = {}): ReminderSettings
 });
 
 const subscriptionOf = (overrides: Partial<PushSubscriptionJson> = {}): PushSubscriptionJson => ({
-  endpoint: 'https://push.example/send/abc',
+  endpoint: 'https://fcm.googleapis.com/fcm/send/abc',
   keys: { p256dh: 'BNcRdreALRFXTkOOUHK1EtK2wtaz5Ry4YfYCA_0QTpQ', auth: 'tBHItJI5svbpez7KI4CCXg' },
   ...overrides,
 });
@@ -74,7 +74,7 @@ describe('the daily reminder through the mediator', () => {
 
     const registered = await mediator.send(savePushSubscription(subscriptionOf()));
     await mediator.send(
-      savePushSubscription(subscriptionOf({ endpoint: 'https://push.example/send/def' })),
+      savePushSubscription(subscriptionOf({ endpoint: 'https://fcm.googleapis.com/fcm/send/def' })),
     );
     const removed = await mediator.send(removePushSubscription());
 
@@ -109,7 +109,7 @@ describe('the daily reminder through the mediator', () => {
   });
 
   it.each([
-    ['an http endpoint', subscriptionOf({ endpoint: 'http://push.example/send/abc' })],
+    ['an http endpoint', subscriptionOf({ endpoint: 'http://fcm.googleapis.com/fcm/send/abc' })],
     ['keys that are not base64url', subscriptionOf({ keys: { p256dh: 'not base64!', auth: 'x' } })],
   ])('refuses a subscription with %s before anything is sent', async (_name, bad) => {
     const { mediator, server } = await setup();

@@ -1,12 +1,12 @@
-import { isValidTimeZone, REMINDER_TIME_PATTERN } from '@stamina/domain';
+import { isPushServiceEndpoint, isValidTimeZone, REMINDER_TIME_PATTERN } from '@stamina/domain';
 import { z } from 'zod';
-
-/** Longest an email address may be (RFC 5321). */
-const MAX_EMAIL_LENGTH = 254;
-/** A Web Push endpoint is a long URL; the keys are base64url, 65 and 16 bytes. */
-const MAX_ENDPOINT_LENGTH = 2048;
-const MAX_KEY_LENGTH = 128;
-const BASE64_URL = /^[A-Za-z0-9_-]+$/;
+import {
+  BASE64_URL,
+  MAX_EMAIL_LENGTH,
+  MAX_PUSH_ENDPOINT_LENGTH,
+  MAX_PUSH_KEY_LENGTH,
+  PUSH_ENDPOINT_PROTOCOL,
+} from './config.ts';
 
 /** The daily Check-in reminder: when (the person's local time, on a quarter hour) and where the email goes. */
 export const reminderSettingsSchema = z.object({
@@ -19,12 +19,18 @@ export const reminderSettingsSchema = z.object({
   email: z.email().max(MAX_EMAIL_LENGTH).nullable(),
 });
 
-/** A browser's Web Push subscription (`PushSubscription.toJSON()`): an https endpoint and two keys. */
+/**
+ * A browser's Web Push subscription (`PushSubscription.toJSON()`): an endpoint on a known push
+ * service (the server posts to it, so no other host is accepted) and two keys.
+ */
 export const pushSubscriptionSchema = z.object({
-  endpoint: z.url({ protocol: /^https$/ }).max(MAX_ENDPOINT_LENGTH),
+  endpoint: z
+    .url({ protocol: PUSH_ENDPOINT_PROTOCOL })
+    .max(MAX_PUSH_ENDPOINT_LENGTH)
+    .refine(isPushServiceEndpoint),
   keys: z.object({
-    p256dh: z.string().regex(BASE64_URL).max(MAX_KEY_LENGTH),
-    auth: z.string().regex(BASE64_URL).max(MAX_KEY_LENGTH),
+    p256dh: z.string().regex(BASE64_URL).max(MAX_PUSH_KEY_LENGTH),
+    auth: z.string().regex(BASE64_URL).max(MAX_PUSH_KEY_LENGTH),
   }),
 });
 

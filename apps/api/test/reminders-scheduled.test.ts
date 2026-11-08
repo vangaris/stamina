@@ -17,7 +17,7 @@ import {
 const WEB_ORIGIN = 'https://stamina-web.pages.dev';
 const SUBJECT = 'mailto:ops@example.com';
 const BREVO_KEY = 'xkeysib-secret-key-123';
-const PUSH_HOST = 'push.example.test';
+const PUSH_HOST = 'fcm.googleapis.com';
 const DUE = new Date('2026-11-08T07:00:00Z');
 
 /** A database whose every query fails, like an unreachable one. */

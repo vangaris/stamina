@@ -6,6 +6,7 @@ export enum HttpStatus {
   Unauthorized = 401,
   NotFound = 404,
   Conflict = 409,
+  Gone = 410,
   UnprocessableEntity = 422,
   InternalServerError = 500,
   ServiceUnavailable = 503,

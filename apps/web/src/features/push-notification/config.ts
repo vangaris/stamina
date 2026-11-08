@@ -19,6 +19,6 @@ export const GREEK_LANGUAGE = /^el(?:-|$)/i;
 
 /** Fixed reminder text for a push without a readable payload: generic, no health data. */
 export const PUSH_FALLBACK_COPY: PushFallbackCopy = {
-  [PushLanguage.En]: { title: 'Stamina', body: 'Time for your daily check-in' },
-  [PushLanguage.El]: { title: 'Stamina', body: 'Ώρα για το καθημερινό σου check-in' },
+  [PushLanguage.En]: { title: 'Stamina', body: 'Time for your daily Check-in' },
+  [PushLanguage.El]: { title: 'Stamina', body: 'Ώρα για το καθημερινό σου Check-in' },
 };

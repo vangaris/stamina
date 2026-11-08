@@ -1025,10 +1025,26 @@ export const REMINDER_SLOT_MINUTES = 15;
 export const REMINDER_TIME_PATTERN = /^([01]\d|2[0-3]):(00|15|30|45)$/;
 /** Longest an IANA time zone name is (`America/Argentina/ComodRivadavia`, with room to spare). */
 export const MAX_TIME_ZONE_LENGTH = 64;
-/** Minutes in an hour, for reading `HH:MM` as minutes of the day. */
-export const MINUTES_PER_HOUR = 60;
 /**
  * Scheduled runs can be late (a cron trigger is not exact), so a reminder is still due this long
  * after its time. The window never crosses local midnight: a reminder belongs to its own day.
  */
 export const REMINDER_CATCH_UP_MINUTES = 120;
+
+/**
+ * The hosts (and their subdomains) of the push services browsers use: Google (Chrome, Edge),
+ * Mozilla (Firefox), Apple (Safari, `web.push.apple.com`) and Microsoft. The server only ever posts
+ * a reminder to an endpoint on one of them, so a stored endpoint cannot aim the server at any other host.
+ */
+export const PUSH_SERVICE_HOST_SUFFIXES: readonly string[] = [
+  'fcm.googleapis.com',
+  'updates.push.services.mozilla.com',
+  'push.apple.com',
+  'notify.windows.com',
+];
+/** The only port a push endpoint may name (https); an empty port is the same. */
+export const PUSH_SERVICE_PORT = '443';
+/** `URL.protocol` of an https URL. */
+export const HTTPS_PROTOCOL = 'https:';
+/** An IPv4 literal (four dotted numbers) or an IPv6 literal (`URL.hostname` keeps its brackets). */
+export const IP_LITERAL = /^(\d+\.){3}\d+$|^\[.*\]$/;

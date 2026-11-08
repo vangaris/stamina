@@ -106,7 +106,12 @@ export function useReminderPrompt(options: UseReminderPromptOptions) {
       if (error instanceof AppError && error.code === AppErrorCode.Unauthorized) {
         onNavigate(ROUTE_WHEN_SIGNED_OUT);
       }
-      messageKey.value = toReminderMessageKey(error, ReminderMessageKey.PromptFailed);
+      // The prompt has no email field: a refused address is the account's, to fix in Settings.
+      messageKey.value = toReminderMessageKey(
+        error,
+        ReminderMessageKey.PromptFailed,
+        ReminderMessageKey.PromptRefused,
+      );
       status.value = ReminderPromptStatus.Failed;
     }
   }

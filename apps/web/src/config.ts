@@ -3,6 +3,9 @@ import { RouteName } from './enums/route-name.ts';
 /** Same-origin path that proxies Neon Auth (Vite proxy locally, a Pages Function in production). */
 export const AUTH_PATH = '/auth';
 
+/** The app shell the service worker serves for every deep link (`/meals`) when offline. */
+export const APP_SHELL = '/index.html';
+
 /** API origin used by `vite dev` when `VITE_API_URL` is not set. */
 export const DEV_API_URL = 'http://127.0.0.1:8787';
 

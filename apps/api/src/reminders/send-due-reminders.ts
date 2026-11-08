@@ -1,5 +1,6 @@
 import type { Db } from '../db/types.ts';
 import { ReminderOutcome } from './enums/reminder-outcome.ts';
+import { logReminderError } from './log-reminder-error.ts';
 import { readScheduledReminders } from './read-scheduled-reminders.ts';
 import { sendReminder } from './send-reminder.ts';
 import type { ReminderRunResult, ReminderSenders, SendDueRemindersOptions } from './types.ts';
@@ -27,9 +28,10 @@ export async function sendDueReminders(
     failed: 0,
   };
   for (const entry of scheduled) {
-    const outcome = await sendReminder(db, senders, entry, now, options).catch(
-      () => ReminderOutcome.Failed,
-    );
+    const outcome = await sendReminder(db, senders, entry, now, options).catch((error) => {
+      logReminderError(error);
+      return ReminderOutcome.Failed;
+    });
     switch (outcome) {
       case ReminderOutcome.SentPush:
         result.sentPush += 1;

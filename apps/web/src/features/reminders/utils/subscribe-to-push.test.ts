@@ -24,6 +24,13 @@ describe('subscribeToPush', () => {
     expect(await subscribeToPush({ host, vapidPublicKey: KEY })).toBeNull();
   });
 
+  it('is null, and does not wait, when no service worker is registered', async () => {
+    const { host, calls } = makeDeviceHost({ registered: false });
+
+    expect(await subscribeToPush({ host, vapidPublicKey: KEY })).toBeNull();
+    expect(calls.subscribed).toEqual([]);
+  });
+
   it('is null when the push service refuses', async () => {
     const { host } = makeDeviceHost({ subscribeFails: true });
 

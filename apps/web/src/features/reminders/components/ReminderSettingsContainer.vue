@@ -4,13 +4,12 @@ import { Card, CardElement } from '@stamina/ui-card';
 import { Checkbox } from '@stamina/ui-checkbox';
 import { Select } from '@stamina/ui-select';
 import { TextField, TextFieldInputmode, TextFieldType } from '@stamina/ui-text-field';
-import { computed, onMounted, useId } from 'vue';
+import { onMounted, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { RouterLink, useRouter } from 'vue-router';
 import { RoutePath } from '../../../enums/route-path.ts';
 import { useReminderSettings } from '../composables/useReminderSettings.ts';
 import { EMAIL_AUTOCOMPLETE } from '../config.ts';
-import { ReminderMessageKey } from '../enums/reminder-message-key.ts';
 import { ReminderStatus } from '../enums/reminder-status.ts';
 import ReminderNotifications from './ReminderNotifications.vue';
 
@@ -18,12 +17,7 @@ const { t } = useI18n();
 const router = useRouter();
 const headingId = useId();
 const reminders = useReminderSettings({ onNavigate: (path) => void router.replace(path) });
-const { status, enabled, time, email, messageKey, isError } = reminders;
-
-const timeOptions = computed(() => reminders.times.map((value) => ({ value, label: value })));
-const emailError = computed(() =>
-  messageKey.value === ReminderMessageKey.EmailInvalid ? t(messageKey.value) : undefined,
-);
+const { status, enabled, time, email, messageKey, isError, emailErrorKey } = reminders;
 
 onMounted(reminders.load);
 </script>
@@ -58,10 +52,11 @@ onMounted(reminders.load);
           :label="t('reminders.time.label')"
           :placeholder="t('reminders.time.placeholder')"
           :hint="t('reminders.time.hint', { timeZone: reminders.timeZone })"
-          :options="timeOptions"
+          :options="reminders.timeOptions"
         />
         <ReminderNotifications
-          :subscribed="reminders.pushSubscribed.value"
+          :subscribed="reminders.notificationsOnHere.value"
+          :on-other-device="reminders.notificationsOnElsewhere.value"
           :can-turn-on="reminders.canTurnOnNotifications.value"
           :busy="reminders.pushBusy.value"
           :status-key="reminders.pushStatusKey.value"
@@ -72,13 +67,13 @@ onMounted(reminders.load);
           v-model="email"
           :label="t('reminders.email.label')"
           :hint="t('reminders.email.hint')"
-          :error="emailError"
+          :error="emailErrorKey ? t(emailErrorKey) : undefined"
           :type="TextFieldType.Email"
           :inputmode="TextFieldInputmode.Email"
           :autocomplete="EMAIL_AUTOCOMPLETE"
         />
         <p
-          v-if="messageKey && !emailError && isError"
+          v-if="messageKey && !emailErrorKey && isError"
           role="alert"
           class="text-base text-text"
           data-testid="reminders-message"
@@ -86,7 +81,7 @@ onMounted(reminders.load);
           {{ t(messageKey) }}
         </p>
         <p
-          v-else-if="messageKey && !emailError"
+          v-else-if="messageKey && !emailErrorKey"
           role="status"
           class="text-base text-text"
           data-testid="reminders-message"

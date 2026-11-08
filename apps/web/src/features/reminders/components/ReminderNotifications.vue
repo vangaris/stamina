@@ -33,15 +33,19 @@ const headingId = useId();
         {{ t('reminders.notifications.turnOff') }}
       </Button>
     </template>
-    <Button
-      v-else-if="canTurnOn"
-      :variant="ButtonVariant.Secondary"
-      :disabled="busy"
-      data-testid="notifications-turn-on"
-      @click="emit('turn-on')"
-    >
-      {{ t('reminders.notifications.turnOn') }}
-    </Button>
+    <template v-else-if="canTurnOn">
+      <p v-if="onOtherDevice" class="text-base text-text" data-testid="notifications-other-device">
+        {{ t('reminders.notifications.otherDevice') }}
+      </p>
+      <Button
+        :variant="ButtonVariant.Secondary"
+        :disabled="busy"
+        data-testid="notifications-turn-on"
+        @click="emit('turn-on')"
+      >
+        {{ t('reminders.notifications.turnOn') }}
+      </Button>
+    </template>
     <p v-else-if="statusKey" class="text-base text-text-muted" data-testid="notifications-status">
       {{ t(statusKey) }}
     </p>

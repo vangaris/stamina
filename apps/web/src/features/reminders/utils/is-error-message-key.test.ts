@@ -10,6 +10,7 @@ describe('isErrorMessageKey', () => {
     ReminderMessageKey.PushDenied,
     ReminderMessageKey.PushFailed,
     ReminderMessageKey.PromptFailed,
+    ReminderMessageKey.PromptRefused,
   ])('says %s went wrong', (key) => {
     expect(isErrorMessageKey(key)).toBe(true);
   });

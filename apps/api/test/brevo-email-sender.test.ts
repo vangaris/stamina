@@ -11,7 +11,7 @@ import {
 const API_KEY = 'xkeysib-secret-key-123';
 const MESSAGE: EmailMessage = {
   to: 'person@example.com',
-  subject: 'Time for your daily check-in',
+  subject: 'Time for your daily Check-in',
   text: 'It takes a minute.',
 };
 
@@ -56,7 +56,7 @@ describe('createBrevoEmailSender', () => {
     expect(JSON.parse(init.body as string)).toEqual({
       sender: { email: 'hello@example.eu', name: 'Stamina' },
       to: [{ email: 'person@example.com' }],
-      subject: 'Time for your daily check-in',
+      subject: 'Time for your daily Check-in',
       textContent: 'It takes a minute.',
     });
   });
@@ -88,7 +88,7 @@ describe('the unavailable senders', () => {
     expect(unavailableEmailSender.available).toBe(false);
     await expect(
       unavailablePushSender.send(
-        { endpoint: 'https://push.example.test/x', p256dh: 'a', auth: 'b' },
+        { endpoint: 'https://fcm.googleapis.com/x', p256dh: 'a', auth: 'b' },
         {
           title: 't',
           body: 'b',

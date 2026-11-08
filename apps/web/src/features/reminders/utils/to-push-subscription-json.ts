@@ -7,7 +7,7 @@ import type { PushSubscriptionLike } from '../types.ts';
  * https, a missing key), so the screen can say it failed instead of sending it.
  */
 export function toPushSubscriptionJson(
-  subscription: PushSubscriptionLike,
+  subscription: Pick<PushSubscriptionLike, 'toJSON'>,
 ): PushSubscriptionJson | null {
   const parsed = pushSubscriptionSchema.safeParse(subscription.toJSON());
   return parsed.success ? parsed.data : null;

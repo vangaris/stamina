@@ -13,6 +13,7 @@ export enum ReminderMessageKey {
   PushBlocked = 'reminders.notifications.status.blocked',
   PushUnavailable = 'reminders.notifications.status.unavailable',
   PromptFailed = 'reminders.prompt.failed',
+  PromptRefused = 'reminders.prompt.refused',
   PromptDone = 'reminders.prompt.done',
   PromptDonePush = 'reminders.prompt.donePush',
   PromptNoChannel = 'reminders.prompt.noChannel',

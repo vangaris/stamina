@@ -28,6 +28,8 @@ export interface UseScreeningOptions extends SafetyRouteOptions {
 export interface UseReferredOptions extends SafetyRouteOptions {
   /** Hands the exported data to the person. Defaults to a browser download. */
   save?: (fileName: string, data: unknown) => void;
+  /** Ends this browser's push subscription after signing out. Defaults to the browser's own. */
+  unsubscribePush?: () => Promise<unknown>;
 }
 
 /** One person's answers on the Screening page, as the page holds them: not yet validated. */

@@ -27,6 +27,7 @@ export interface DevicePlatformInfo {
 /** The part of `PushSubscription` the app reads. */
 export interface PushSubscriptionLike {
   toJSON(): unknown;
+  unsubscribe(): Promise<boolean>;
 }
 
 export interface PushSubscribeOptions {
@@ -38,11 +39,13 @@ export interface PushSubscribeOptions {
 export interface PushRegistrationLike {
   pushManager: {
     subscribe(options: PushSubscribeOptions): Promise<PushSubscriptionLike>;
+    getSubscription(): Promise<PushSubscriptionLike | null>;
   };
 }
 
 export interface ServiceWorkerContainerLike {
-  ready: Promise<PushRegistrationLike>;
+  /** Resolves with nothing when no worker is registered (unlike `ready`, which waits for one). */
+  getRegistration(): Promise<PushRegistrationLike | undefined>;
 }
 
 /** The part of `Notification` the app uses. */
@@ -58,8 +61,11 @@ export interface PushHost extends DeviceHost {
   Notification?: NotificationLike | undefined;
 }
 
-export interface SubscribeToPushOptions {
+export interface PushHostOptions {
   host: PushHost;
+}
+
+export interface SubscribeToPushOptions extends PushHostOptions {
   /** The server's public key (base64url) the subscription is made with. */
   vapidPublicKey: string;
 }
@@ -103,6 +109,8 @@ export type PushSubscriptionResult = PushSubscriptionJson | null;
 export interface ReminderNotificationsProps {
   /** This phone is registered for push. */
   subscribed: boolean;
+  /** Push is registered for another device: turning it on here moves it. */
+  onOtherDevice: boolean;
   /** "Turn on notifications" is offered. */
   canTurnOn: boolean;
   /** A change is being sent: the buttons wait. */

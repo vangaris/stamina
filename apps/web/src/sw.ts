@@ -11,23 +11,20 @@ import {
   precacheAndRoute,
 } from 'workbox-precaching';
 import { NavigationRoute, registerRoute } from 'workbox-routing';
-import { AUTH_PATH } from './config.ts';
+import { APP_SHELL, AUTH_PATH } from './config.ts';
 import {
   NOTIFICATION_BADGE,
   NOTIFICATION_ICON,
   NOTIFICATION_TAG,
+  focusOrOpenWindow,
   parsePushPayload,
   resolveNotificationUrl,
-  WINDOW_CLIENTS_QUERY,
 } from './features/push-notification/index.ts';
 
 declare const self: ServiceWorkerGlobalScope & {
   /** The precache list vite-plugin-pwa injects at build time. */
   __WB_MANIFEST: (string | { url: string; revision: string | null })[];
 };
-
-/** The app shell every deep link (`/meals`) falls back to. */
-const APP_SHELL = '/index.html';
 
 // A new worker takes over at once (`registerType: 'autoUpdate'`).
 void self.skipWaiting();
@@ -58,20 +55,17 @@ self.addEventListener('push', (event) => {
   );
 });
 
-async function focusOrOpen(target: string): Promise<void> {
-  const windows = await self.clients.matchAll(WINDOW_CLIENTS_QUERY);
-  const open = windows.find(({ url }) => new URL(url).origin === self.location.origin);
-  if (!open) {
-    await self.clients.openWindow(target);
-    return;
-  }
-  await open.focus();
-  // Move the window to the reminder's page; an uncontrolled window refuses, and stays where it is.
-  await open.navigate(target).catch(() => undefined);
-}
-
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   const target = resolveNotificationUrl(event.notification.data, self.location.origin);
-  event.waitUntil(focusOrOpen(target));
+  event.waitUntil(
+    focusOrOpenWindow({
+      clients: {
+        matchAll: async (options) => [...(await self.clients.matchAll(options))],
+        openWindow: (url) => self.clients.openWindow(url),
+      },
+      origin: self.location.origin,
+      target,
+    }),
+  );
 });

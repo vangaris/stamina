@@ -1,4 +1,5 @@
-import type { Mediator, Services, Stores } from '@stamina/app-core';
+import type { Mediator, Services, SessionStatus, Stores } from '@stamina/app-core';
+import type { WatchSource } from 'vue';
 import type { RouteName } from './enums/route-name.ts';
 
 export interface SafetyGuardOptions {
@@ -35,4 +36,10 @@ export interface PersistentStorageManager {
 /** The browser as the persistent-storage request reads it: `window` fits; old browsers have no `storage`. */
 export interface PersistentStorageHost {
   navigator: { storage?: PersistentStorageManager | undefined };
+}
+
+export interface StartPersistentStorageRequestOptions {
+  /** The session's status; the request is made the first time it is signed in. */
+  status: WatchSource<SessionStatus>;
+  host: PersistentStorageHost;
 }

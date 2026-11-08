@@ -991,6 +991,7 @@
       "turnOn": "Turn on notifications",
       "turnOff": "Turn off notifications",
       "enabledHere": "Notifications are on for this phone.",
+      "otherDevice": "Notifications are on for another device. Turn them on here to move them.",
       "on": "Notifications are on. We will remind you here.",
       "off": "Notifications are off. We will email you instead.",
       "denied": "Notifications were not allowed. We will email you instead.",
@@ -1021,7 +1022,8 @@
       "done": "Reminder set for {time}, by email. You can change it any time in Settings.",
       "donePush": "Reminder set for {time}. Notifications are on, and you can change it any time in Settings.",
       "noChannel": "Reminder set for {time}, but there is nowhere to send it yet. Add an email in Settings.",
-      "failed": "We could not set that up. You can try again in Settings."
+      "failed": "We could not set that up. You can try again in Settings.",
+      "refused": "We could not use the email address on your account. Set up your reminder in Settings > Reminders instead."
     }
   },
   "installGuide": {

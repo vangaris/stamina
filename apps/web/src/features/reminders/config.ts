@@ -9,13 +9,14 @@ export const DEFAULT_REMINDER_TIME = '18:00';
 /** The reminder times run from 00:00 to the last slot before midnight. */
 export const MINUTES_PER_DAY = 24 * 60;
 
-export const MINUTES_PER_HOUR = 60;
-
 /** Digits of an hour and a minute in `HH:MM`. */
 export const TIME_DIGITS = 2;
 
 /** The zone used when the browser does not report a usable one. */
 export const FALLBACK_TIME_ZONE = 'UTC';
+
+/** What the store keeps under the dismissed key once the person chose "Not now". */
+export const PROMPT_DISMISSED_VALUE = 'true';
 
 export const EMAIL_AUTOCOMPLETE = 'email';
 
@@ -50,6 +51,7 @@ export const ERROR_MESSAGE_KEYS: readonly ReminderMessageKey[] = [
   ReminderMessageKey.PushDenied,
   ReminderMessageKey.PushFailed,
   ReminderMessageKey.PromptFailed,
+  ReminderMessageKey.PromptRefused,
 ];
 
 export const ROUTE_WHEN_SIGNED_OUT = RoutePath.Start;

@@ -266,6 +266,7 @@ export type {
 } from './types.ts';
 export { addDays } from './utils/add-days.ts';
 export { isValidTimeZone } from './utils/is-valid-time-zone.ts';
+export { isPushServiceEndpoint } from './utils/is-push-service-endpoint.ts';
 export { isReminderDue } from './utils/is-reminder-due.ts';
 export { localMomentOf } from './utils/local-moment-of.ts';
 export { isBasisCurrent } from './utils/is-basis-current.ts';

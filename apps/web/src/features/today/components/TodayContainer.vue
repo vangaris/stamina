@@ -13,6 +13,7 @@ import { CheckinContainer } from '../../checkin/index.ts';
 import { UnlockMealsCard, useNutrition } from '../../nutrition/index.ts';
 import { ReminderPromptContainer } from '../../reminders/index.ts';
 import { RestNoticeContainer } from '../../stop-flag/index.ts';
+import { useAskAboutReminder } from '../composables/useAskAboutReminder.ts';
 import { useToday } from '../composables/useToday.ts';
 import { TodayStatus } from '../enums/today-status.ts';
 import { toTimelineExtras } from '../utils/to-timeline-extras.ts';
@@ -45,8 +46,8 @@ const playedSaved = () => {
   void nutritionFlow.load();
 };
 
-/** The first Check-in was just saved: ask about a daily reminder (once, see `ReminderPromptContainer`). */
-const askAboutReminder = ref(false);
+/** A Check-in exists: ask about a daily reminder (once, see `ReminderPromptContainer`). */
+const reminderQuestion = useAskAboutReminder();
 
 const apiStatus = computed(() => t(`status.${state.value.kind}`));
 
@@ -65,8 +66,8 @@ onMounted(() => {
     <div class="flex flex-col gap-4">
       <AdaptationContainer :refresh-key="suggestionsKey" />
       <RestNoticeContainer />
-      <CheckinContainer @saved="readSuggestions" @first-saved="askAboutReminder = true" />
-      <ReminderPromptContainer v-if="askAboutReminder" />
+      <CheckinContainer @saved="readSuggestions" @exists="reminderQuestion.checkinExists" />
+      <ReminderPromptContainer v-if="reminderQuestion.asking.value" />
     </div>
     <p v-if="status === TodayStatus.Loading" role="status" class="text-base text-text-muted">
       {{ t('today.loading') }}

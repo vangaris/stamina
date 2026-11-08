@@ -8,8 +8,9 @@ import {
 } from '@stamina/contracts';
 import { Locale } from '@stamina/i18n';
 import { eq, sql } from 'drizzle-orm';
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { appUser, reminder } from '../src/db/schema.ts';
+import { claimReminderDay } from '../src/reminders/claim-reminder-day.ts';
 import { withUser } from '../src/db/with-user.ts';
 import { ApiErrorCode } from '../src/enums/api-error-code.ts';
 import {
@@ -49,6 +50,22 @@ const LOS_ANGELES = 'America/Los_Angeles';
 const AUCKLAND = 'Pacific/Auckland';
 /** A Sunday in November 2026: Athens is on UTC+2, Los Angeles on UTC-8, Auckland on UTC+13. */
 const DAY = '2026-11-08';
+
+/** Endpoints the server must never post to: not a push service (private, local, look-alike, with credentials). */
+const NOT_PUSH_SERVICE_ENDPOINTS = [
+  'https://127.0.0.1/x',
+  'https://evil.example/x',
+  'https://u:p@fcm.googleapis.com/x',
+  'https://fcm.googleapis.com.evil.example/x',
+  'https://localhost/x',
+];
+/** One endpoint on each push service the server accepts. */
+const PUSH_SERVICE_ENDPOINTS = [
+  'https://fcm.googleapis.com/fcm/send/abc',
+  'https://updates.push.services.mozilla.com/wpush/v2/abc',
+  'https://web.push.apple.com/abc',
+  'https://wns2-par02p.notify.windows.com/w/?token=abc',
+];
 
 const at = (utc: string) => new Date(`${utc}Z`);
 /** What a run reports: zero for every count the test does not name. */
@@ -309,9 +326,10 @@ describe('Reminders', () => {
       const bad: unknown[] = [
         undefined,
         {},
-        { ...good, endpoint: 'http://push.example.test/x' },
+        { ...good, endpoint: 'http://fcm.googleapis.com/x' },
         { ...good, endpoint: 'not a url' },
-        { ...good, endpoint: `https://push.example.test/${'a'.repeat(2100)}` },
+        ...NOT_PUSH_SERVICE_ENDPOINTS.map((endpoint) => ({ ...good, endpoint })),
+        { ...good, endpoint: `https://fcm.googleapis.com/${'a'.repeat(2100)}` },
         { ...good, keys: { ...good.keys, p256dh: 'not base64url!' } },
         { ...good, keys: { p256dh: good.keys.p256dh } },
         { endpoint: good.endpoint },
@@ -328,6 +346,36 @@ describe('Reminders', () => {
         expect(await response.json()).toEqual({ error: ApiErrorCode.InvalidRequest });
       }
       expect(await reminderRowOf(api, user)).toBeUndefined();
+    });
+  });
+
+  describe('claiming the day', () => {
+    it('is refused when the time or the zone was saved after the run read the settings', async () => {
+      const user = await person({ time: '10:00' });
+      const read = { userId: user.userId, localTime: '09:00', timeZone: ATHENS };
+
+      expect(await claimReminderDay(api.db, read, DAY)).toBe(false);
+      expect(
+        await claimReminderDay(api.db, { ...read, localTime: '10:00', timeZone: LOS_ANGELES }, DAY),
+      ).toBe(false);
+      expect((await reminderRowOf(api, user))?.lastSentOn).toBeNull();
+      expect(await claimReminderDay(api.db, { ...read, localTime: '10:00' }, DAY)).toBe(true);
+      expect((await reminderRowOf(api, user))?.lastSentOn).toBe(DAY);
+    });
+  });
+
+  describe('push endpoints', () => {
+    it.each(PUSH_SERVICE_ENDPOINTS)('accepts %s', async (endpoint) => {
+      const user = await newUser(api);
+
+      const response = await callReminders(
+        user,
+        HttpMethod.Put,
+        ReminderSubpath.PushSubscription,
+        pushSubscriptionOf({ endpoint }),
+      );
+
+      expect(response.status).toBe(200);
     });
   });
 
@@ -796,7 +844,7 @@ describe('Reminders', () => {
     it('lets one person’s failure, throw or bad data leave the others alone', async () => {
       const broken = await person(
         {},
-        pushSubscriptionOf({ endpoint: 'https://push.example.test/boom' }),
+        pushSubscriptionOf({ endpoint: 'https://fcm.googleapis.com/boom' }),
       );
       const healthy = await person({}, true);
       const badZone = await newUser(api);
@@ -813,9 +861,22 @@ describe('Reminders', () => {
         return PushOutcome.Sent;
       });
 
+      const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+
       expect(await runAt(`${DAY}T07:00:00`)).toEqual(
         counts({ considered: 3, sentPush: 1, failed: 2 }),
       );
+
+      const lines = log.mock.calls.map(([line]) => String(line));
+      log.mockRestore();
+      const errors = lines
+        .map((line) => JSON.parse(line))
+        .filter((l) => l.event === 'reminder_error');
+      expect(errors).toHaveLength(2);
+      for (const entry of errors) {
+        expect(Object.keys(entry).sort()).toEqual(['error_type', 'event']);
+      }
+      expect(lines.join('\n')).not.toContain('connection reset');
 
       expect((await reminderRowOf(api, healthy))?.lastSentOn).toBe(DAY);
       expect((await reminderRowOf(api, broken))?.lastSentOn).toBeNull();

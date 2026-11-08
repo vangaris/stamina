@@ -95,3 +95,18 @@ test('"Not now" hides the question', async ({ page }, testInfo) => {
   await expect(page.getByTestId('checkin-done')).toBeVisible();
   await expect(page.getByTestId('reminder-prompt')).toBeHidden();
 });
+
+test('a reload before answering keeps the question', async ({ page }, testInfo) => {
+  test.setTimeout(JOURNEY_TIMEOUT_MS);
+  await withoutPush(page);
+  await signUpToReveal(page, testInfo.title);
+  await page.getByTestId('reveal-continue').click();
+  await expect(page).toHaveURL(/\/today$/);
+
+  await answerFirstCheckin(page);
+  await expect(page.getByTestId('reminder-prompt')).toBeVisible();
+  await page.reload();
+
+  await expect(page.getByTestId('checkin-done')).toBeVisible();
+  await expect(page.getByTestId('reminder-prompt')).toBeVisible();
+});

@@ -23,7 +23,8 @@ describe('loading', () => {
     expect(flow.enabled.value).toBe(false);
     expect(flow.time.value).toBe(DEFAULT_REMINDER_TIME);
     expect(flow.email.value).toBe('ada@example.com');
-    expect(flow.pushSubscribed.value).toBe(false);
+    expect(flow.notificationsOnHere.value).toBe(false);
+    expect(flow.notificationsOnElsewhere.value).toBe(false);
   });
 
   it('shows the saved reminder instead of the defaults, including no email', async () => {
@@ -36,7 +37,6 @@ describe('loading', () => {
     expect(flow.enabled.value).toBe(true);
     expect(flow.time.value).toBe('06:45');
     expect(flow.email.value).toBe('');
-    expect(flow.pushSubscribed.value).toBe(true);
   });
 
   it('leaves the email empty when the sign-in address cannot be read', async () => {
@@ -71,9 +71,9 @@ describe('loading', () => {
   it('lists every quarter hour as a time to choose', async () => {
     const { flow } = await loaded();
 
-    expect(flow.times).toHaveLength(96);
-    expect(flow.times[0]).toBe('00:00');
-    expect(flow.times.at(-1)).toBe('23:45');
+    expect(flow.timeOptions).toHaveLength(96);
+    expect(flow.timeOptions[0]).toEqual({ value: '00:00', label: '00:00' });
+    expect(flow.timeOptions.at(-1)).toEqual({ value: '23:45', label: '23:45' });
   });
 });
 
@@ -113,6 +113,7 @@ describe('saving', () => {
     await flow.save();
 
     expect(flow.messageKey.value).toBe(ReminderMessageKey.EmailInvalid);
+    expect(flow.emailErrorKey.value).toBe(ReminderMessageKey.EmailInvalid);
     expect(flow.isError.value).toBe(true);
     expect(flow.email.value).toBe('not-an-address');
   });
@@ -161,9 +162,51 @@ describe('notifications', () => {
     expect(calls.permissionAsked).toBe(1);
     expect(calls.subscribed).toHaveLength(1);
     expect(subscriptions).toEqual([FAKE_SUBSCRIPTION_JSON]);
-    expect(flow.pushSubscribed.value).toBe(true);
+    expect(flow.notificationsOnHere.value).toBe(true);
     expect(flow.messageKey.value).toBe(ReminderMessageKey.PushOn);
     expect(flow.canTurnOnNotifications.value).toBe(false);
+  });
+
+  it('is on for this phone only when the server has a device and this browser has a subscription', async () => {
+    const setup = setupReminderSettings({ subscribed: true });
+    setup.state.pushSubscribed = true;
+
+    const { flow } = await loaded(setup);
+
+    expect(flow.notificationsOnHere.value).toBe(true);
+    expect(flow.notificationsOnElsewhere.value).toBe(false);
+    expect(flow.canTurnOnNotifications.value).toBe(false);
+  });
+
+  it('is on for another device when the server has one and this browser has none, and offers to move it', async () => {
+    const setup = setupReminderSettings();
+    setup.state.pushSubscribed = true;
+
+    const { flow, subscriptions } = await loaded(setup);
+
+    expect(flow.notificationsOnHere.value).toBe(false);
+    expect(flow.notificationsOnElsewhere.value).toBe(true);
+    expect(flow.canTurnOnNotifications.value).toBe(true);
+
+    await flow.turnOnNotifications();
+
+    expect(subscriptions).toEqual([FAKE_SUBSCRIPTION_JSON]);
+    expect(flow.notificationsOnHere.value).toBe(true);
+    expect(flow.notificationsOnElsewhere.value).toBe(false);
+  });
+
+  it('is not on for this phone when the browser has a subscription the server does not know', async () => {
+    const { flow } = await loaded(setupReminderSettings({ subscribed: true }));
+
+    expect(flow.notificationsOnHere.value).toBe(false);
+    expect(flow.canTurnOnNotifications.value).toBe(true);
+  });
+
+  it('does not stay on loading when no service worker is registered', async () => {
+    const { flow } = await loaded(setupReminderSettings({ registered: false }));
+
+    expect(flow.status.value).toBe(ReminderStatus.Ready);
+    expect(flow.notificationsOnHere.value).toBe(false);
   });
 
   it('asks nothing until turned on: loading does not ask the permission', async () => {
@@ -181,7 +224,7 @@ describe('notifications', () => {
 
     expect(calls.subscribed).toEqual([]);
     expect(subscriptions).toEqual([]);
-    expect(flow.pushSubscribed.value).toBe(false);
+    expect(flow.notificationsOnHere.value).toBe(false);
     expect(flow.messageKey.value).toBe(ReminderMessageKey.PushDenied);
     expect(flow.isError.value).toBe(true);
   });
@@ -202,7 +245,7 @@ describe('notifications', () => {
 
     await flow.turnOnNotifications();
 
-    expect(flow.pushSubscribed.value).toBe(false);
+    expect(flow.notificationsOnHere.value).toBe(false);
     expect(flow.messageKey.value).toBe(ReminderMessageKey.PushFailed);
   });
 
@@ -249,13 +292,14 @@ describe('notifications', () => {
   });
 
   it('forgets this phone when turned off, so the reminder goes by email', async () => {
-    const setup = setupReminderSettings();
+    const setup = setupReminderSettings({ subscribed: true });
     setup.state.pushSubscribed = true;
     const { flow } = await loaded(setup);
+    expect(flow.notificationsOnHere.value).toBe(true);
 
     await flow.turnOffNotifications();
 
-    expect(flow.pushSubscribed.value).toBe(false);
+    expect(flow.notificationsOnHere.value).toBe(false);
     expect(flow.messageKey.value).toBe(ReminderMessageKey.PushOff);
   });
 

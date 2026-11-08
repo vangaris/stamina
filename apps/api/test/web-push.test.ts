@@ -20,12 +20,12 @@ import {
 } from './support/web-push-fixtures.ts';
 
 const MESSAGE: PushMessage = {
-  title: 'Time for your daily check-in',
+  title: 'Time for your daily Check-in',
   body: 'It takes a minute.',
   url: '/today',
 };
 const SUBJECT = 'mailto:ops@example.com';
-const ENDPOINT = 'https://push.example.test/send/abc123';
+const ENDPOINT = 'https://fcm.googleapis.com/send/abc123';
 const NOW = new Date('2026-11-08T07:00:00Z');
 
 const utf8 = (value: string) => new Uint8Array(new TextEncoder().encode(value));
@@ -218,6 +218,7 @@ describe('createWebPushSender', () => {
     const headers = init.headers as Record<string, string>;
     expect(url).toBe(ENDPOINT);
     expect(init.method).toBe('POST');
+    expect(init.redirect).toBe('manual');
     expect(headers['content-encoding']).toBe('aes128gcm');
     expect(headers['content-type']).toBe('application/octet-stream');
     expect(headers.ttl).toBe('7200');
@@ -225,7 +226,7 @@ describe('createWebPushSender', () => {
     expect(headers.authorization).toMatch(/^vapid t=[\w-]+\.[\w-]+\.[\w-]+, k=/);
     expect(headers.authorization?.endsWith(`k=${vapid.publicKey}`)).toBe(true);
     const claims = JSON.parse(decode(headers.authorization!.split('.')[1]!));
-    expect(claims).toMatchObject({ aud: 'https://push.example.test', sub: SUBJECT });
+    expect(claims).toMatchObject({ aud: 'https://fcm.googleapis.com', sub: SUBJECT });
 
     const sent = await decryptPushPayload({
       body: init.body as Uint8Array<ArrayBuffer>,
@@ -248,6 +249,10 @@ describe('createWebPushSender', () => {
     [429, PushOutcome.Failed],
     [500, PushOutcome.Failed],
     [503, PushOutcome.Failed],
+    [301, PushOutcome.Failed],
+    [302, PushOutcome.Failed],
+    [307, PushOutcome.Failed],
+    [308, PushOutcome.Failed],
   ])('maps the push service answer %i to %s', async (status, expected) => {
     const { sender, target } = await setup(status);
 
@@ -270,6 +275,24 @@ describe('createWebPushSender', () => {
     ]) {
       const outcome = await sender.send({ endpoint: target.endpoint, ...keys }, MESSAGE);
       expect(outcome).toBe(PushOutcome.Failed);
+    }
+    expect(stub.calls).toEqual([]);
+  });
+
+  it('never calls a host that is not a push service', async () => {
+    const { stub, sender, target } = await setup();
+
+    for (const endpoint of [
+      'https://127.0.0.1/x',
+      'https://localhost/x',
+      'https://evil.example/x',
+      'https://u:p@fcm.googleapis.com/x',
+      'https://fcm.googleapis.com.evil.example/x',
+      'http://fcm.googleapis.com/x',
+    ]) {
+      expect(await sender.send({ ...target, endpoint }, MESSAGE), endpoint).toBe(
+        PushOutcome.Failed,
+      );
     }
     expect(stub.calls).toEqual([]);
   });

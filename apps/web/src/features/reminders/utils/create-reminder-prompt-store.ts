@@ -1,7 +1,6 @@
+import { PROMPT_DISMISSED_VALUE } from '../config.ts';
 import { ReminderStorageKey } from '../enums/reminder-storage-key.ts';
 import type { ReminderPromptStorage, ReminderPromptStore } from '../types.ts';
-
-const DISMISSED = 'true';
 
 /**
  * Remembers in `storage` that the person answered "Not now" to the daily reminder question, so it
@@ -12,14 +11,14 @@ export function createReminderPromptStore(storage: ReminderPromptStorage): Remin
   return {
     dismissed() {
       try {
-        return storage.getItem(ReminderStorageKey.PromptDismissed) === DISMISSED;
+        return storage.getItem(ReminderStorageKey.PromptDismissed) === PROMPT_DISMISSED_VALUE;
       } catch {
         return false;
       }
     },
     dismiss() {
       try {
-        storage.setItem(ReminderStorageKey.PromptDismissed, DISMISSED);
+        storage.setItem(ReminderStorageKey.PromptDismissed, PROMPT_DISMISSED_VALUE);
       } catch {
         // Nowhere to keep it.
       }

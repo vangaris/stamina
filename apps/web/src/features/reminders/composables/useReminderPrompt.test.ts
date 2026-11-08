@@ -195,6 +195,18 @@ describe('"Yes"', () => {
     expect(flow.status.value).toBe(ReminderPromptStatus.Done);
   });
 
+  it('points to Settings, not to an email field, when the account address is refused', async () => {
+    const setup = setupReminderPrompt();
+    setup.state.errors.set(RequestType.SaveReminders, new AppError(AppErrorCode.ValidationFailed));
+    const { flow } = await loaded(setup);
+
+    await flow.accept();
+
+    expect(flow.status.value).toBe(ReminderPromptStatus.Failed);
+    expect(flow.messageKey.value).toBe(ReminderMessageKey.PromptRefused);
+    expect(flow.isError.value).toBe(true);
+  });
+
   it('says to get online without signal', async () => {
     const setup = setupReminderPrompt();
     setup.state.errors.set(RequestType.SaveReminders, new AppError(AppErrorCode.Offline));
