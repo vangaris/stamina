@@ -13,3 +13,7 @@ paths = ['''infra/test/ops-scripts\.test\.mjs''']
 [[allowlists]]
 description = "The public development and test Screening key (base64 of bytes 0..31). Never used in a deployed environment: previews and production have their own GitHub secrets."
 regexes = ['''AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=''']
+
+[[allowlists]]
+description = "Reminder tests use fake Brevo and VAPID values shaped like keys (never real credentials)"
+paths = ['''apps/api/test/reminders-scheduled\.test\.ts''', '''apps/api/test/worker\.test\.ts''']
