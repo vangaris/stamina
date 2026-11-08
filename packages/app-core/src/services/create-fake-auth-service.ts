@@ -31,7 +31,7 @@ export function createFakeAuthService(): AuthService {
       wrongCodes.delete(email);
       const userId = userIds.get(email) ?? crypto.randomUUID();
       userIds.set(email, userId);
-      session = { userId };
+      session = { userId, email };
     },
     async startGoogleSignIn(callbackUrl) {
       return { redirectUrl: callbackUrl };

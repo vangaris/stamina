@@ -6,6 +6,7 @@ export enum RouteName {
   Progress = 'progress',
   Settings = 'settings',
   SettingsSafety = 'settings-safety',
+  SettingsReminders = 'settings-reminders',
   SignIn = 'sign-in',
   Start = 'start',
   Onboarding = 'onboarding',
@@ -15,5 +16,6 @@ export enum RouteName {
   Paused = 'paused',
   Reveal = 'reveal',
   Week = 'week',
+  InstallGuide = 'install-guide',
   DevUi = 'dev-ui',
 }

@@ -25,3 +25,14 @@ export interface StartAppSyncOptions {
   /** The browser's `window`; anything that emits `focus` and `online`. */
   target: EventTarget;
 }
+
+/** The part of the browser's storage manager the persistent-storage request uses. */
+export interface PersistentStorageManager {
+  persist(): Promise<boolean>;
+  persisted(): Promise<boolean>;
+}
+
+/** The browser as the persistent-storage request reads it: `window` fits; old browsers have no `storage`. */
+export interface PersistentStorageHost {
+  navigator: { storage?: PersistentStorageManager | undefined };
+}

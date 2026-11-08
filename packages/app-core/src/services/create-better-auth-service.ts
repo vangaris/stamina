@@ -25,7 +25,9 @@ import { readTokenExpiry } from '../utils/read-token-expiry.ts';
 
 const errorBodySchema = z.object({ code: z.string() });
 const tokenBodySchema = z.object({ token: z.string() });
-const sessionBodySchema = z.object({ user: z.object({ id: z.string() }) }).nullable();
+const sessionBodySchema = z
+  .object({ user: z.object({ id: z.string(), email: z.string().nullish() }) })
+  .nullable();
 const socialBodySchema = z.object({ url: z.string() });
 
 function authErrorCodeOf(code: string): AuthErrorCode {
@@ -150,7 +152,7 @@ export function createBetterAuthService({
     async getSession() {
       const response = await ok(await send(BetterAuthEndpoint.Session, { method: 'GET' }));
       const body = await parse(response, sessionBodySchema);
-      return body ? { userId: body.user.id } : undefined;
+      return body ? { userId: body.user.id, email: body.user.email ?? null } : undefined;
     },
     async signOut() {
       dropToken();

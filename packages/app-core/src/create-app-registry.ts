@@ -36,6 +36,11 @@ import { saveScreeningDefinition } from './handlers/save-screening.ts';
 import { signOutDefinition } from './handlers/sign-out.ts';
 import { startGoogleSignInDefinition } from './handlers/start-google-sign-in.ts';
 import { verifyEmailCodeDefinition } from './handlers/verify-email-code.ts';
+import { getAccountEmailDefinition } from './handlers/get-account-email.ts';
+import { getRemindersDefinition } from './handlers/get-reminders.ts';
+import { removePushSubscriptionDefinition } from './handlers/remove-push-subscription.ts';
+import { savePushSubscriptionDefinition } from './handlers/save-push-subscription.ts';
+import { saveRemindersDefinition } from './handlers/save-reminders.ts';
 import type { RequestRegistry, Services, Stores } from './types.ts';
 
 /** Every request the app handles, by type: the mediator routes with it and the sync replays with it. */
@@ -78,5 +83,10 @@ export function createAppRegistry(): RequestRegistry<Services, Stores> {
     [RequestType.GetAdaptations]: getAdaptationsDefinition,
     [RequestType.AcceptAdaptation]: acceptAdaptationDefinition,
     [RequestType.DeclineAdaptation]: declineAdaptationDefinition,
+    [RequestType.GetReminders]: getRemindersDefinition,
+    [RequestType.SaveReminders]: saveRemindersDefinition,
+    [RequestType.SavePushSubscription]: savePushSubscriptionDefinition,
+    [RequestType.RemovePushSubscription]: removePushSubscriptionDefinition,
+    [RequestType.GetAccountEmail]: getAccountEmailDefinition,
   } satisfies Record<RequestType, unknown>;
 }

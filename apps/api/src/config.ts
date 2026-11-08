@@ -1,4 +1,5 @@
 import { loadAiConfig, type AiConfig } from './ai/index.ts';
+import { loadRemindersConfig, type RemindersConfig } from './reminders/index.ts';
 import { isEuSentryDsn } from '@stamina/safe-log';
 import { z } from 'zod';
 import { isValidFieldKey } from './crypto/index.ts';
@@ -38,6 +39,12 @@ const envSchema = z.object({
    * "unavailable" provider (rules and templates), and a selected provider without its
    * credentials fails fast.
    */
+  /**
+   * The reminder settings (`VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` for push;
+   * `BREVO_API_KEY`, `SENDER_EMAIL`, optional `SENDER_NAME` for email) are validated by
+   * `loadRemindersConfig`: a channel with none of its settings is unavailable, and one with only
+   * some of them fails fast, naming the settings and never their values.
+   */
   SENTRY_ENVIRONMENT: z.enum(SentryEnvironment).default(SentryEnvironment.Production),
 });
 
@@ -56,6 +63,8 @@ export interface Config {
   neonAuth: NeonAuthConfig;
   /** Present only when `AI_PROVIDER` is set (and its credentials are valid). Never logged. */
   ai?: AiConfig;
+  /** Present only when a reminder channel is configured (push and email separately). Never logged. */
+  reminders?: RemindersConfig;
   /** Present only when `SENTRY_DSN` is set. */
   sentry?: { dsn: string; environment: SentryEnvironment };
 }
@@ -71,6 +80,7 @@ function neonAuthConfig(baseUrl: string): NeonAuthConfig {
 export function loadConfig(env: Record<string, string | undefined>): Config {
   const parsed = envSchema.parse(env);
   const ai = loadAiConfig(env);
+  const reminders = loadRemindersConfig(env);
   return {
     databaseUrl: parsed.DATABASE_URL,
     screeningEncryptionKey: parsed.SCREENING_ENCRYPTION_KEY,
@@ -79,6 +89,7 @@ export function loadConfig(env: Record<string, string | undefined>): Config {
       .map((o) => o.trim())
       .filter(Boolean),
     ...(ai ? { ai } : {}),
+    ...(reminders ? { reminders } : {}),
     ...(parsed.SENTRY_DSN
       ? { sentry: { dsn: parsed.SENTRY_DSN, environment: parsed.SENTRY_ENVIRONMENT } }
       : {}),

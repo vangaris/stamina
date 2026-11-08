@@ -1025,3 +1025,10 @@ export const REMINDER_SLOT_MINUTES = 15;
 export const REMINDER_TIME_PATTERN = /^([01]\d|2[0-3]):(00|15|30|45)$/;
 /** Longest an IANA time zone name is (`America/Argentina/ComodRivadavia`, with room to spare). */
 export const MAX_TIME_ZONE_LENGTH = 64;
+/** Minutes in an hour, for reading `HH:MM` as minutes of the day. */
+export const MINUTES_PER_HOUR = 60;
+/**
+ * Scheduled runs can be late (a cron trigger is not exact), so a reminder is still due this long
+ * after its time. The window never crosses local midnight: a reminder belongs to its own day.
+ */
+export const REMINDER_CATCH_UP_MINUTES = 120;

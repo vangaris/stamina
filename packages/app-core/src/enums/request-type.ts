@@ -36,4 +36,9 @@ export enum RequestType {
   GetAdaptations = 'GetAdaptations',
   AcceptAdaptation = 'AcceptAdaptation',
   DeclineAdaptation = 'DeclineAdaptation',
+  GetReminders = 'GetReminders',
+  SaveReminders = 'SaveReminders',
+  SavePushSubscription = 'SavePushSubscription',
+  RemovePushSubscription = 'RemovePushSubscription',
+  GetAccountEmail = 'GetAccountEmail',
 }

@@ -87,10 +87,15 @@ describe('createBetterAuthService request shapes', () => {
     expect(await signedOut.auth.getToken()).toBeUndefined();
   });
 
-  it('reads the session user id, or undefined for a null session', async () => {
-    const live = setup(() => Response.json({ session: {}, user: { id: 'user-1' } }));
-    expect(await live.auth.getSession()).toEqual({ userId: 'user-1' });
+  it('reads the session user id and email, or undefined for a null session', async () => {
+    const live = setup(() =>
+      Response.json({ session: {}, user: { id: 'user-1', email: 'ada@example.com' } }),
+    );
+    expect(await live.auth.getSession()).toEqual({ userId: 'user-1', email: 'ada@example.com' });
     expect(live.calls[0]).toMatchObject({ url: '/auth/get-session', method: 'GET' });
+
+    const noEmail = setup(() => Response.json({ session: {}, user: { id: 'user-2' } }));
+    expect(await noEmail.auth.getSession()).toEqual({ userId: 'user-2', email: null });
 
     const none = setup(() => Response.json(null));
     expect(await none.auth.getSession()).toBeUndefined();

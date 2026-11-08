@@ -1,6 +1,5 @@
 import { AppErrorCode } from '@stamina/app-core';
 import { ProgramRejection } from '@stamina/contracts';
-import { RoutePath } from '../../enums/route-path.ts';
 import { ProgramMessageKey } from './enums/program-message-key.ts';
 
 /** At this Session length the sport-support and accessories slots are shown as one block. */
@@ -28,5 +27,3 @@ export const MESSAGE_FOR_REJECTION: Record<
 export const LOAD_ERROR_KEYS: Partial<Record<AppErrorCode, ProgramMessageKey>> = {
   [AppErrorCode.Offline]: ProgramMessageKey.Offline,
 };
-
-export const ROUTE_AFTER_REVEAL = RoutePath.Today;

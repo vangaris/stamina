@@ -11,6 +11,7 @@ import { PlayedContainer } from '../../activity/index.ts';
 import { AdaptationContainer } from '../../adaptation/index.ts';
 import { CheckinContainer } from '../../checkin/index.ts';
 import { UnlockMealsCard, useNutrition } from '../../nutrition/index.ts';
+import { ReminderPromptContainer } from '../../reminders/index.ts';
 import { RestNoticeContainer } from '../../stop-flag/index.ts';
 import { useToday } from '../composables/useToday.ts';
 import { TodayStatus } from '../enums/today-status.ts';
@@ -44,6 +45,9 @@ const playedSaved = () => {
   void nutritionFlow.load();
 };
 
+/** The first Check-in was just saved: ask about a daily reminder (once, see `ReminderPromptContainer`). */
+const askAboutReminder = ref(false);
+
 const apiStatus = computed(() => t(`status.${state.value.kind}`));
 
 onMounted(() => {
@@ -61,7 +65,8 @@ onMounted(() => {
     <div class="flex flex-col gap-4">
       <AdaptationContainer :refresh-key="suggestionsKey" />
       <RestNoticeContainer />
-      <CheckinContainer @saved="readSuggestions" />
+      <CheckinContainer @saved="readSuggestions" @first-saved="askAboutReminder = true" />
+      <ReminderPromptContainer v-if="askAboutReminder" />
     </div>
     <p v-if="status === TodayStatus.Loading" role="status" class="text-base text-text-muted">
       {{ t('today.loading') }}

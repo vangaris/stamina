@@ -1,10 +1,12 @@
-import { getSession } from '@stamina/app-core';
+import { getSession, SessionStatus } from '@stamina/app-core';
 import { createPinia } from 'pinia';
-import { createApp, watchEffect } from 'vue';
+import { createApp, watch, watchEffect } from 'vue';
 import App from './App.vue';
 import { i18n } from './i18n.ts';
 import { useMediator, useServices, useStores } from './mediator.ts';
 import { router } from './router.ts';
+import { useSessionStore } from './stores/session.ts';
+import { requestPersistentStorage } from './utils/request-persistent-storage.ts';
 import { startAppSync } from './utils/start-app-sync.ts';
 import './style.css';
 
@@ -14,6 +16,19 @@ const app = createApp(App).use(createPinia()).use(router).use(i18n);
 watchEffect(() => {
   document.documentElement.lang = i18n.global.locale.value;
 });
+
+// Once signed in, ask the browser to keep this phone's data (the offline queue, the plan cache)
+// from being evicted. Once is enough: a refusal is the browser's answer, not worth asking again.
+let storageRequested = false;
+watch(
+  () => useSessionStore().state.status,
+  (status) => {
+    if (status !== SessionStatus.SignedIn || storageRequested) return;
+    storageRequested = true;
+    void requestPersistentStorage({ navigator });
+  },
+  { immediate: true },
+);
 
 async function start() {
   // Sentry must be ready before the first component runs so mount errors are captured. A build

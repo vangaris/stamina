@@ -19,6 +19,7 @@ export const ROUTES_WITHOUT_TABS: readonly RouteName[] = [
   RouteName.Referred,
   RouteName.Paused,
   RouteName.Reveal,
+  RouteName.InstallGuide,
   RouteName.SessionDetail,
 ];
 

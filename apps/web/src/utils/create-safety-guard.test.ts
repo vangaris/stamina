@@ -54,8 +54,10 @@ describe('the safety guard', () => {
       RouteName.Progress,
       RouteName.Settings,
       RouteName.SettingsSafety,
+      RouteName.SettingsReminders,
       RouteName.Reveal,
       RouteName.Week,
+      RouteName.InstallGuide,
     ]);
   });
 

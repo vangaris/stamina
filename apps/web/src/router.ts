@@ -53,6 +53,12 @@ const routes: RouteRecordRaw[] = [
     component: () => import('./features/settings/index.ts').then((m) => m.SettingsSafetyContainer),
   },
   {
+    path: RoutePath.SettingsReminders,
+    name: RouteName.SettingsReminders,
+    component: () =>
+      import('./features/reminders/index.ts').then((m) => m.ReminderSettingsContainer),
+  },
+  {
     path: RoutePath.SignIn,
     name: RouteName.SignIn,
     component: () => import('./features/sign-in/index.ts').then((m) => m.SignInContainer),
@@ -91,6 +97,12 @@ const routes: RouteRecordRaw[] = [
     path: RoutePath.Reveal,
     name: RouteName.Reveal,
     component: () => import('./features/program/index.ts').then((m) => m.RevealContainer),
+  },
+  {
+    path: RoutePath.InstallGuide,
+    name: RouteName.InstallGuide,
+    component: () =>
+      import('./features/install-guide/index.ts').then((m) => m.InstallGuideContainer),
   },
   {
     path: RoutePath.Week,

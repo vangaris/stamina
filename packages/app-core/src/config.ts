@@ -53,6 +53,10 @@ export const FAKE_AUTH = {
   tokenPrefix: 'fake-jwt:',
 } as const;
 
+/** The key the fake API tells a browser to subscribe with: well formed (65 bytes, base64url) but no server holds its private half, so a push to it never arrives. */
+export const FAKE_VAPID_PUBLIC_KEY =
+  'BEl62iUYgUivxIkv69yViEuiBIa-Ib9-SkvMeAtA3LFgDzkrxZJjSgSnfckjBJuBkr3qBUYIHBQFLXYp5Nksh8U';
+
 /** A cached API token is dropped this long before its `exp`, so it never expires in flight. */
 export const TOKEN_EXPIRY_MARGIN_MS = 30_000;
 

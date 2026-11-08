@@ -8,6 +8,7 @@ import type {
 import type { Emphasis } from '@stamina/domain';
 import type { Locale } from '@stamina/i18n';
 import type { ActivitiesByDate } from '../activity/index.ts';
+import type { DeviceHost } from '../reminders/index.ts';
 import type { RoutePath } from '../../enums/route-path.ts';
 import type { LoadMessageKey } from './enums/load-message-key.ts';
 import type { PrescriptionMessageKey } from './enums/prescription-message-key.ts';
@@ -22,6 +23,11 @@ export interface UseProgramOptions {
   onNavigate: (path: RoutePath) => void;
   /** Defaults to the app mediator. */
   mediator?: Mediator;
+}
+
+export interface UseRevealOptions extends UseProgramOptions {
+  /** Tells an iPhone in a browser tab (which is guided to install the app next) from everyone else. Defaults to the browser's `window`. */
+  device?: DeviceHost;
 }
 
 /** One day of the shown week: its date, the Session on it if any, and whether a hard Activity is planned. */

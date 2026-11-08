@@ -224,7 +224,7 @@ Stamina is a mobile-first web app (PWA) and an AI coach that plans my training, 
 
 **Offline**: Logs, Check-ins, Activities, meal Logs, water and Adaptation decisions are written to IndexedDB (Dexie) through the factory's offline service and synced on app open, focus or `online` events. The week's plan, today's meals and the exercise library are cached.
 
-**Reminders**: a scheduled job sends daily Check-in reminders at each user's local time, by web push when installed, otherwise by Brevo email. Deno Deploy cron if supported; otherwise a GitHub Actions schedule calls an internal endpoint.
+**Reminders**: a scheduled job sends daily Check-in reminders at each user's local time, by web push when installed, otherwise by Brevo email. Deno Deploy cron if supported; otherwise a GitHub Actions schedule calls an internal endpoint. _Built (ticket 19) as a Cloudflare Cron Trigger on the API Worker, free on the Workers Free plan and with no internal endpoint: a 15-minute GitHub Actions schedule would use about 2,900 of a private repo's 2,000 free minutes a month. See `docs/reminders.md`._
 
 **Localisation**: EN is the source; CI fails on a missing EL key. Style guide: informal «εσύ», gym terms with the English name on first use, Greek number format. Exercise, ingredient and template content carries EN/EL fields. The LLM writes in the user's locale.
 

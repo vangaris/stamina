@@ -13,6 +13,13 @@
 // never on a command line, never printed. They then resolve the public URL, wait for `<url>/health` to
 // answer 200 and write `url=` and `version=` to $GITHUB_OUTPUT.
 //
+// `production` also passes `--triggers "*/15 * * * *"`: the Cloudflare Cron Trigger that runs the daily
+// Check-in reminder sender (the Worker's `scheduled` handler) every 15 minutes, UTC. `preview` never does:
+// the Free plan allows 5 cron triggers per account, and a preview Worker runs against a preview database
+// that holds no real reminders. Cron Triggers are free on the Workers Free plan (docs/reminders.md says
+// why this is not a GitHub Actions schedule). The reminder secrets (VAPID_*, BREVO_API_KEY, SENDER_EMAIL)
+// are set by hand with `wrangler secret put`, like the AI ones: they are not part of this script.
+//
 // The public URL is https://<name>.<account workers.dev subdomain>.workers.dev. The subdomain comes from
 // the Cloudflare API (GET /accounts/{CLOUDFLARE_ACCOUNT_ID}/workers/subdomain), with the *.workers.dev URL
 // in wrangler's output as a fallback.
@@ -38,12 +45,16 @@
 //     failure mentions "not found" / "does not exist" / code 10007.
 //   - `pnpm --filter @stamina/api exec wrangler` resolves the wrangler binary (root or apps/api devDependency).
 //   - The subdomain endpoint answers {"result":{"subdomain":"<name>"}} and an error when none is registered.
+//   - `wrangler deploy --triggers "*/15 * * * *"` (documented as `--triggers`, `--schedule`, `--schedules`)
+//     replaces the Worker's cron schedules with that one, and a deploy without it leaves them as they are.
 import { execFile } from 'node:child_process';
 import { appendFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const PRODUCTION_NAME = 'stamina-api';
+// The reminder sender's schedule (docs/reminders.md): every REMINDER_SLOT_MINUTES (15) of @stamina/domain.
+const PRODUCTION_CRON = '*/15 * * * *';
 const PREVIEW_PREFIX = 'stamina-api-pr-';
 const Mode = {
   Preview: 'preview',
@@ -224,17 +235,20 @@ function plan() {
   )
     .filter(Boolean)
     .join(' ');
-  return { vars, secrets, message };
+  // Only production runs the reminder sender; a preview has no schedule (see the header).
+  const triggers = production ? [PRODUCTION_CRON] : [];
+  return { vars, secrets, message, triggers };
 }
 
 async function deploy() {
   const name = workerName();
-  const { vars, secrets, message } = plan();
+  const { vars, secrets, message, triggers } = plan();
   const deployArgs = [
     'deploy',
     '--name',
     name,
     ...vars.flatMap(([key, value]) => ['--var', `${key}:${value}`]),
+    ...triggers.flatMap((cron) => ['--triggers', cron]),
     '--message',
     message,
   ];
@@ -245,6 +259,7 @@ async function deploy() {
       '--name',
       name,
       ...vars.flatMap(([key]) => ['--var', `${key}:${REDACTED}`]),
+      ...triggers.flatMap((cron) => ['--triggers', `"${cron}"`]),
       '--message',
       `"${message}"`,
     ];

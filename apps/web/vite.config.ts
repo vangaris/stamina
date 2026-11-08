@@ -25,6 +25,9 @@ export default defineConfig(({ mode }) => {
       vue(),
       tailwindcss(),
       VitePWA({
+        strategies: 'injectManifest',
+        srcDir: 'src',
+        filename: 'sw.ts',
         registerType: 'autoUpdate',
         includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png', 'icon.svg'],
         manifest: {
@@ -49,12 +52,10 @@ export default defineConfig(({ mode }) => {
             },
           ],
         },
-        workbox: {
-          // SPA: deep links like /meals open the cached shell offline.
-          navigateFallback: '/index.html',
+        // The worker is ours (src/sw.ts) so it can show the push reminder; the plugin only injects
+        // the precache list. The app-shell fallback and the auth-proxy denylist live there.
+        injectManifest: {
           globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
-          // A page load of the auth proxy must reach the network, not the cached shell.
-          navigateFallbackDenylist: [new RegExp(`^${AUTH_PATH}/`)],
         },
       }),
     ],

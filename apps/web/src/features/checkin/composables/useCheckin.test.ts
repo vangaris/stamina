@@ -69,6 +69,31 @@ describe('loading', () => {
 
     expect(setup.onNavigate).toHaveBeenCalledWith(RoutePath.Start);
   });
+
+  it('knows the Check-in about to be sent is the first when none was ever made', async () => {
+    const { flow } = await loaded();
+
+    expect(flow.isFirst.value).toBe(true);
+  });
+
+  it("knows it is not the first when an earlier or today's Check-in exists", async () => {
+    const earlier = setupCheckin();
+    earlier.state.latest = makeCheckin({ date: '2026-11-05' });
+    const today = setupCheckin();
+    today.state.latest = makeCheckin({ date: '2026-11-06' });
+
+    expect((await loaded(earlier)).flow.isFirst.value).toBe(false);
+    expect((await loaded(today)).flow.isFirst.value).toBe(false);
+  });
+
+  it('does not claim a first Check-in when the latest cannot be read', async () => {
+    const setup = setupCheckin();
+    setup.state.latestError = new AppError(AppErrorCode.Offline);
+
+    const { flow } = await loaded(setup);
+
+    expect(flow.isFirst.value).toBe(false);
+  });
 });
 
 describe('answering', () => {
