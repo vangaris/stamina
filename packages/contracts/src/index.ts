@@ -62,6 +62,22 @@ export { sessionPath } from './utils/session-path.ts';
 export { CheckinSubpath } from './enums/checkin-subpath.ts';
 export { StopFlagSubpath } from './enums/stop-flag-subpath.ts';
 export { checkinPath } from './utils/checkin-path.ts';
+export { InviteSubpath } from './enums/invite-subpath.ts';
+export { invitePath } from './utils/invite-path.ts';
+export { FeedbackSubpath } from './enums/feedback-subpath.ts';
+export { feedbackPath } from './utils/feedback-path.ts';
+export {
+  answerWeek4Schema,
+  exportedFeedbackSchema,
+  feedbackPromptSchema,
+  recordFeedbackResultSchema,
+  submitFeedbackSchema,
+} from './feedback-schema.ts';
+export {
+  exportedInviteSchema,
+  invitesResponseSchema,
+  issuedInviteSchema,
+} from './invites-schema.ts';
 export { ReminderSubpath } from './enums/reminder-subpath.ts';
 export { reminderPath } from './utils/reminder-path.ts';
 export {
@@ -196,6 +212,14 @@ export type {
   ConfirmDoctorSeen,
   ConfirmDoctorSeenResult,
   ExportedCheckin,
+  AnswerWeek4,
+  ExportedFeedback,
+  ExportedInvite,
+  FeedbackPrompt,
+  InvitesResponse,
+  IssuedInvite,
+  RecordFeedbackResult,
+  SubmitFeedback,
   ExportedReminder,
   PushSubscriptionJson,
   ReminderSettings,

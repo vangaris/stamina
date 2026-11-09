@@ -1,0 +1,59 @@
+# Daily beta digest: one plain-text email to Vang with the beta metrics (the beta_digest SQL view,
+# migration 0019), the AI cost to date and the state of the nightly backup and the monthly restore
+# test. It runs here and not in the Worker because it needs GitHub's run history. Aggregates only:
+# no person identifiers, no health data. Any failing step fails the run, and GitHub emails Vang.
+# Definitions, setup and a manual run: docs/beta-metrics.md.
+#
+# Needs (see docs/beta-metrics.md):
+#   secrets: PROD_DATABASE_URL (direct, not pooled; the owner connection), BREVO_API_KEY
+#   vars:    DIGEST_EMAIL (the recipient), SENDER_EMAIL (a verified Brevo sender)
+name: Digest
+
+on:
+  schedule:
+    - cron: '15 6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: digest
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  digest:
+    name: Collect, render, send
+    # Scheduled runs stay quiet until a recipient is set; a manual run without it still fails loudly.
+    if: github.event_name != 'schedule' || vars.DIGEST_EMAIL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts/ops
+      - name: Install the PostgreSQL 17 client
+        run: ./scripts/ops/backup-install-tools.sh
+      - name: Collect
+        run: ./scripts/ops/digest-collect.sh > "$RUNNER_TEMP/digest.json"
+        env:
+          PROD_DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+      - name: Render
+        run: |
+          ./scripts/ops/digest-render.mjs < "$RUNNER_TEMP/digest.json" > "$RUNNER_TEMP/email.json"
+          {
+            echo '### Digest'
+            echo
+            echo '```'
+            jq -r '.subject, "", .text' "$RUNNER_TEMP/email.json"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Send
+        run: ./scripts/ops/digest-send.sh < "$RUNNER_TEMP/email.json"
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          SENDER_EMAIL: ${{ vars.SENDER_EMAIL }}
+          DIGEST_EMAIL: ${{ vars.DIGEST_EMAIL }}

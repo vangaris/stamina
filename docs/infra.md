@@ -83,6 +83,7 @@ Outputs feed these repository variables (run `gh variable set NAME --body "$(...
 | `R2_BACKUP_BUCKET`              | `infra/tofu.sh production output -raw backup_bucket`                   |
 | `R2_ENDPOINT`                   | `infra/tofu.sh production output -raw r2_endpoint`                     |
 | `NEON_AUTH_BASE_URL`            | `node scripts/ops/neon-auth-setup.mjs --branch main --web-origin <PROD_WEB_URL>` prints it (the Neon Auth `base_url` of the production branch); see [auth.md](auth.md) |
+| `DIGEST_EMAIL`, `SENDER_EMAIL`  | the recipient of the daily beta digest and the verified Brevo sender; set by hand (`gh variable set`); the `BREVO_API_KEY` secret goes with them; see [beta-metrics.md](beta-metrics.md) |
 
 ## Bootstrap order (first time)
 

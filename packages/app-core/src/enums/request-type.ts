@@ -42,4 +42,8 @@ export enum RequestType {
   SavePushSubscription = 'SavePushSubscription',
   RemovePushSubscription = 'RemovePushSubscription',
   GetAccountEmail = 'GetAccountEmail',
+  GetInvites = 'GetInvites',
+  SubmitFeedback = 'SubmitFeedback',
+  GetFeedbackPrompt = 'GetFeedbackPrompt',
+  AnswerWeek4 = 'AnswerWeek4',
 }

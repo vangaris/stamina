@@ -45,6 +45,8 @@ import { toHardActivityDates } from '../utils/to-hard-activity-dates.ts';
 import { createFakeAdaptations, type FakeAdaptationContext } from './create-fake-adaptations.ts';
 import { createFakeActivityLog, type FakeActivityContext } from './create-fake-activity-log.ts';
 import { createFakeCheckins } from './create-fake-checkins.ts';
+import { createFakeFeedback } from './create-fake-feedback.ts';
+import { createFakeInvites } from './create-fake-invites.ts';
 import { createFakeReminders } from './create-fake-reminders.ts';
 import { createFakeNutrition, type FakeNutritionContext } from './create-fake-nutrition.ts';
 import { createFakeWeighIns } from './create-fake-weigh-ins.ts';
@@ -88,6 +90,8 @@ function mergeRecheck(
  */
 export function createFakeApiClient(getToken: () => Promise<string | undefined>): FakeApiClient {
   const profiles = new Map<string, SavedProfile>();
+  /** When each person's profile was first saved: day 1 of their weeks. */
+  const profileCreatedAt = new Map<string, Date>();
   const redeemed = new Set<string>();
   const consents = new Map<string, StoredConsent[]>();
   const screenings = new Map<string, StoredScreening[]>();
@@ -147,6 +151,8 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
   };
 
   const checkins = createFakeCheckins();
+  const feedback = createFakeFeedback();
+  const invites = createFakeInvites();
   const reminders = createFakeReminders();
   const stopFlags = createFakeStopFlags();
 
@@ -251,8 +257,19 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
 
   const isUsable = (input: string) => {
     const code = normalizeInviteCode(input);
-    return code === FAKE_INVITE.validCode && !redeemed.has(code);
+    return (
+      code !== undefined &&
+      (code === FAKE_INVITE.validCode || invites.isIssued(code)) &&
+      !redeemed.has(code)
+    );
   };
+
+  /** Active: onboarded and has a finished Session, an Activity or a Check-in (the server's definition). */
+  const isActive = (userId: string) =>
+    profiles.has(userId) &&
+    (finishedSessionEntries(userId).length > 0 ||
+      activityLog.all(userId).length > 0 ||
+      checkins.all(userId).length > 0);
 
   return {
     seedAdaptation: async (adaptation: Adaptation) =>
@@ -260,6 +277,13 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
     health: async () => ({ status: HealthStatus.Ok, database: DatabaseStatus.Up }),
     me: async () => ({ userId: await requireUserId() }),
     checkInvite: async (code) => ({ valid: isUsable(code) }),
+    seedProfileCreatedAt: async (createdAt) => {
+      profileCreatedAt.set(await requireUserId(), createdAt);
+    },
+    getInvites: async () => {
+      const userId = await requireUserId();
+      return invites.list(userId, isActive(userId), (code) => redeemed.has(code));
+    },
     getProfile: async () => profiles.get(await requireUserId()) ?? null,
     saveProfile: async ({ inviteCode, ...answers }) => {
       const userId = await requireUserId();
@@ -279,7 +303,8 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
         if (!isUsable(inviteCode)) {
           return { status: SaveProfileStatus.Rejected, reason: ProfileRejection.InviteInvalid };
         }
-        redeemed.add(FAKE_INVITE.validCode);
+        redeemed.add(normalizeInviteCode(inviteCode)!);
+        profileCreatedAt.set(userId, new Date());
       }
       const profile: SavedProfile = {
         ...answers,
@@ -362,6 +387,15 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
     },
     submitCheckin: async (checkin) => checkins.submit(await requireUserId(), checkin),
     getLatestCheckin: async () => checkins.latest(await requireUserId()),
+    submitFeedback: async (entry) => feedback.submit(await requireUserId(), entry),
+    getFeedbackPrompt: async () => {
+      const userId = await requireUserId();
+      return feedback.prompt(userId, profileCreatedAt.get(userId), new Date());
+    },
+    answerWeek4: async (answer) => {
+      const userId = await requireUserId();
+      return feedback.answerWeek4(userId, answer, profileCreatedAt.get(userId), new Date());
+    },
     getReminders: async () => reminders.state(await requireUserId()),
     saveReminders: async (settings) => reminders.save(await requireUserId(), settings),
     savePushSubscription: async (subscription) =>
@@ -391,6 +425,12 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
         sessionLogs: [],
         activities: activityLog.all(userId),
         checkins: checkins.all(userId),
+        feedback: feedback.all(userId),
+        invitesIssued: invites.all(userId).map(({ code, createdAt }) => ({
+          code,
+          redeemed: redeemed.has(code),
+          createdAt,
+        })),
         reminder: reminders.exported(userId),
         stopFlags: stopFlags.all(userId),
         weighIns: weighIns.all(userId),
@@ -410,6 +450,7 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
     deleteAccount: async () => {
       const userId = await requireUserId();
       profiles.delete(userId);
+      profileCreatedAt.delete(userId);
       consents.delete(userId);
       screenings.delete(userId);
       sportRequests.delete(userId);
@@ -417,6 +458,8 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
       sessionLog.forget(`${userId}${FAKE_KEY_SEPARATOR}`);
       activityLog.forget(userId);
       checkins.forget(userId);
+      feedback.forget(userId);
+      invites.forget(userId);
       reminders.forget(userId);
       stopFlags.forget(userId);
       adaptations.forget(userId);

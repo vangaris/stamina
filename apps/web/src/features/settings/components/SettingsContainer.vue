@@ -30,5 +30,12 @@ const { t } = useI18n();
     >
       {{ t('settings.reminders.link') }}
     </RouterLink>
+    <RouterLink
+      :to="RoutePath.SettingsInvites"
+      data-testid="settings-invites-link"
+      class="inline-block text-base font-medium text-accent underline"
+    >
+      {{ t('settings.invites.link') }}
+    </RouterLink>
   </section>
 </template>

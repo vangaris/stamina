@@ -42,6 +42,10 @@ import { getRemindersDefinition } from './handlers/get-reminders.ts';
 import { removePushSubscriptionDefinition } from './handlers/remove-push-subscription.ts';
 import { savePushSubscriptionDefinition } from './handlers/save-push-subscription.ts';
 import { saveRemindersDefinition } from './handlers/save-reminders.ts';
+import { answerWeek4Definition } from './handlers/answer-week4.ts';
+import { getFeedbackPromptDefinition } from './handlers/get-feedback-prompt.ts';
+import { getInvitesDefinition } from './handlers/get-invites.ts';
+import { submitFeedbackDefinition } from './handlers/submit-feedback.ts';
 import type { RequestRegistry, Services, Stores } from './types.ts';
 
 /** Every request the app handles, by type: the mediator routes with it and the sync replays with it. */
@@ -90,5 +94,9 @@ export function createAppRegistry(): RequestRegistry<Services, Stores> {
     [RequestType.SavePushSubscription]: savePushSubscriptionDefinition,
     [RequestType.RemovePushSubscription]: removePushSubscriptionDefinition,
     [RequestType.GetAccountEmail]: getAccountEmailDefinition,
+    [RequestType.GetInvites]: getInvitesDefinition,
+    [RequestType.SubmitFeedback]: submitFeedbackDefinition,
+    [RequestType.GetFeedbackPrompt]: getFeedbackPromptDefinition,
+    [RequestType.AnswerWeek4]: answerWeek4Definition,
   } satisfies Record<RequestType, unknown>;
 }

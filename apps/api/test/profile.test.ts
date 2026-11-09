@@ -581,7 +581,7 @@ describe('/profile', () => {
       expect(await read(a.token)).toMatchObject({ goal: Goal.Strength });
     });
 
-    it('lets the app role see only open or own invites, never issue or edit codes', async () => {
+    it('lets the app role see only open, own or issued invites, issue only its own and never edit codes', async () => {
       const open = await issueInvite(api.db);
       const aInvite = (
         await api.db.select().from(invite).where(eq(invite.redeemedBy, a.userId))
@@ -601,12 +601,14 @@ describe('/profile', () => {
       expect(asB.map((row) => row.code)).toContain(open);
       expect(asB.map((row) => row.code)).not.toContain(aInvite.code);
       expect(asB.every((row) => row.redeemedBy === null || row.redeemedBy === b.userId)).toBe(true);
-      await expect(
-        withUser(api.db, b.userId, (tx) => tx.insert(invite).values({ code: 'ABCDEFGH23' })),
-      ).rejects.toMatchObject({ cause: { code: PG_INSUFFICIENT_PRIVILEGE } });
-      await expect(
-        withUser(api.db, b.userId, (tx) => tx.select({ issuer: invite.issuer }).from(invite)),
-      ).rejects.toMatchObject({ cause: { code: PG_INSUFFICIENT_PRIVILEGE } });
+      // A code with no issuer, or issued in someone else's name, is refused (see `invites-issued.test.ts` for issuing one's own).
+      for (const issuer of [null, a.userId]) {
+        await expect(
+          withUser(api.db, b.userId, (tx) =>
+            tx.insert(invite).values({ code: 'ABCDEFGH23', issuer }),
+          ),
+        ).rejects.toMatchObject({ cause: { code: PG_INSUFFICIENT_PRIVILEGE } });
+      }
       expect(stealing).toEqual([]);
       expect((await inviteRow(aInvite.code)).redeemedBy).toBe(a.userId);
     });

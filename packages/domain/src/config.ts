@@ -1063,3 +1063,5 @@ export const MAX_NPS_SCORE = 10;
  */
 export const WEEK4_PROMPT_FIRST_DAY = 22;
 export const WEEK4_PROMPT_LAST_DAY = 28;
+/** What the week-4 prompt asks about: the monthly price, VAT included, in euro. */
+export const MONTHLY_PRICE_EUR = 7.99;

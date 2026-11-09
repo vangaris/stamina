@@ -64,6 +64,11 @@ const routes: RouteRecordRaw[] = [
       import('./features/reminders/index.ts').then((m) => m.ReminderSettingsContainer),
   },
   {
+    path: RoutePath.SettingsInvites,
+    name: RouteName.SettingsInvites,
+    component: () => import('./features/invites/index.ts').then((m) => m.InvitesContainer),
+  },
+  {
     path: RoutePath.SignIn,
     name: RouteName.SignIn,
     component: () => import('./features/sign-in/index.ts').then((m) => m.SignInContainer),

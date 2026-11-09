@@ -7,6 +7,8 @@ import { savedProfileSchema } from './saved-profile-schema.ts';
 import { exportedActivitySchema } from './activity-schema.ts';
 import { exportedAdaptationSchema } from './adaptation-schema.ts';
 import { exportedCheckinSchema } from './checkin-schema.ts';
+import { exportedFeedbackSchema } from './feedback-schema.ts';
+import { exportedInviteSchema } from './invites-schema.ts';
 import { exportedStopFlagSchema } from './stop-flag-schema.ts';
 import { savedScreeningSchema } from './saved-screening-schema.ts';
 import { exportedFinishSchema, exportedSetSchema } from './session-schema.ts';
@@ -69,6 +71,10 @@ export const userExportSchema = z.object({
   mealIdeaDays: z.array(exportedMealIdeaDaySchema),
   /** The daily reminder: its settings and whether a device is registered (never the push keys), or `null` before the person saved any. */
   reminder: exportedReminderSchema.nullable(),
+  /** Every note and week-4 answer the person sent, oldest first. */
+  feedback: z.array(exportedFeedbackSchema),
+  /** Every invite code the person issued, oldest first; whether it was used, never by whom. */
+  invitesIssued: z.array(exportedInviteSchema),
   screenings: z.array(
     savedScreeningSchema.extend({
       answers: z.record(z.enum(ScreeningQuestion), z.boolean()),

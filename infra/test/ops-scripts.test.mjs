@@ -1,15 +1,22 @@
 // Offline tests for the setup scripts OpenTofu cannot replace: infra/bootstrap.sh,
-// scripts/ops/{uptimerobot,brevo}-setup.sh, scripts/ops/neon-auth-setup.mjs, scripts/ops/vapid-keys.mjs
-// and scripts/workers-deploy.mjs
+// scripts/ops/{uptimerobot,brevo}-setup.sh, scripts/ops/neon-auth-setup.mjs, scripts/ops/vapid-keys.mjs,
+// scripts/ops/digest-{collect,render,send} and scripts/workers-deploy.mjs
 // (with a stub wrangler on PATH). Each script runs for real against a mock HTTP server started
 // here, so argument handling, find-or-create idempotency and secret hygiene are exercised without
 // any vendor account.
 //
 //   node --test infra/test/ops-scripts.test.mjs
 import assert from 'node:assert/strict';
-import { execFile } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import {
+  chmodSync,
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  writeFileSync,
+} from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -59,6 +66,21 @@ function exec(command, file, args, env) {
 
 const run = (script, args, env) => exec('bash', join(root, script), args, env);
 const runNode = (script, args, env) => exec('node', script, args, env);
+
+/** Like `exec`, with `input` written to the script's stdin. */
+function execWithInput(command, file, args, env, input) {
+  return new Promise((resolve) => {
+    const child = spawn(command, [file, ...args], {
+      env: { PATH: process.env.PATH, HOME: process.env.HOME, ENV_FILE: '/nonexistent', ...env },
+    });
+    let stdout = '';
+    let stderr = '';
+    child.stdout.on('data', (chunk) => (stdout += chunk));
+    child.stderr.on('data', (chunk) => (stderr += chunk));
+    child.on('close', (code) => resolve({ code, stdout, stderr, all: stdout + stderr }));
+    child.stdin.end(input);
+  });
+}
 
 describe('uptimerobot-setup.sh', () => {
   const key = 'ur-secret-key-123';
@@ -1011,5 +1033,342 @@ describe('infra/tofu.sh', () => {
   it('rejects an unknown environment and missing arguments', async () => {
     assert.equal((await run('infra/tofu.sh', ['nowhere', 'plan'], {})).code, 2);
     assert.equal((await run('infra/tofu.sh', ['production'], {})).code, 2);
+  });
+});
+
+describe('digest-render.mjs', async () => {
+  const script = join(root, 'scripts/ops/digest-render.mjs');
+  const { renderDigest, BACKUP_MAX_AGE_HOURS, RESTORE_TEST_MAX_AGE_DAYS } = await import(script);
+  const generatedAt = '2026-11-09T06:15:00Z';
+  const HOUR = 3_600_000;
+  const before = (ms) => new Date(Date.parse(generatedAt) - ms).toISOString();
+  const run = (ms, overrides = {}) => ({
+    conclusion: 'success',
+    status: 'completed',
+    createdAt: before(ms),
+    url: 'https://github.com/vang/stamina/actions/runs/1',
+    ...overrides,
+  });
+  const beta = {
+    signups_24h: 2,
+    signups_total: 31,
+    checkins_24h: 14,
+    active_people_7d: 12,
+    ai_cost_usd: 1.756,
+    activation_eligible_people: 8,
+    activation_pct: 62.5,
+    w1_eligible_people: 5,
+    w1_retention_pct: 40,
+    w4_eligible_people: 0,
+    w4_retention_pct: null,
+    adherence_user_weeks: 9,
+    adherence_pct: 55.55555555555556,
+    checkin_person_days: 310,
+    checkin_rate_pct: 16.129,
+    adaptation_shown: 4,
+    adaptation_acceptance_pct: 50,
+    meal_suggested_slots: 6,
+    meal_log_rate_pct: null,
+    would_pay_yes: 3,
+    would_pay_answers: 6,
+    nps: -33,
+    nps_answers: 6,
+  };
+  const render = (overrides = {}) =>
+    renderDigest({
+      generatedAt,
+      beta,
+      backup: run(4 * HOUR),
+      restoreTest: run(20 * 24 * HOUR),
+      ...overrides,
+    });
+
+  it('prints percentages with one decimal, cost in euros with two, NPS whole and n/a for null', () => {
+    const { text } = render();
+    assert.match(text, /Activation: 62\.5 % \(8 people\)/);
+    assert.match(text, /Week-1 retention: 40\.0 % \(5 people\)/);
+    assert.match(text, /Week-4 retention: n\/a \(0 people\)/);
+    assert.match(text, /Adherence: 55\.6 % \(9 user-weeks\)/);
+    assert.match(text, /Check-in rate: 16\.1 % \(310 person-days\)/);
+    assert.match(text, /Adaptation acceptance: 50\.0 % \(4 shown\)/);
+    assert.match(text, /Meal Log rate: n\/a \(6 slots\)/);
+    assert.match(text, /Would pay: 3 yes of 6 answers/);
+    assert.match(text, /NPS: -33 \(6 answers\)/);
+    assert.match(text, /AI cost to date: €1\.76/);
+    assert.match(text, /Sign-ups: 2 \(31 in total\)/);
+    assert.match(text, /Check-ins: 14/);
+    assert.match(text, /Active people, last 7 days: 12/);
+  });
+
+  it('prints n/a for every metric of an empty beta', () => {
+    const empty = Object.fromEntries(
+      Object.keys(beta).map((key) => [key, key.endsWith('pct') || key === 'nps' ? null : 0]),
+    );
+    const { text } = render({ beta: empty });
+    assert.equal((text.match(/n\/a/g) ?? []).length, 8);
+    assert.match(text, /AI cost to date: €0\.00/);
+    assert.match(text, /Would pay: 0 yes of 0 answers/);
+  });
+
+  it('has a plain subject and no ATTENTION when backup and restore test are fine', () => {
+    const { subject, text } = render();
+    assert.equal(subject, 'Stamina beta digest 2026-11-09');
+    assert.ok(!/ATTENTION/.test(text));
+    assert.match(text, /Backup: success, 2026-11-09 02:15 UTC/);
+    assert.match(text, /Restore test: success, 2026-10-20 06:15 UTC/);
+  });
+
+  it('reports a workflow that never ran as not run yet, without ATTENTION', () => {
+    const { subject, text } = render({ backup: null, restoreTest: null });
+    assert.equal(subject, 'Stamina beta digest 2026-11-09');
+    assert.match(text, /- Backup: not run yet/);
+    assert.match(text, /- Restore test: not run yet/);
+    assert.ok(!/ATTENTION/.test(text));
+  });
+
+  it('flags a failed backup in the subject and the body', () => {
+    const { subject, text } = render({ backup: run(4 * HOUR, { conclusion: 'failure' }) });
+    assert.equal(subject, 'ATTENTION Stamina beta digest 2026-11-09: Backup failed');
+    assert.match(
+      text,
+      /^ATTENTION\n- Backup failed \(failure\): https:\/\/github\.com\/vang\/stamina\/actions\/runs\/1$/m,
+    );
+    assert.match(text, /- ATTENTION Backup: failure, /);
+    assert.match(text, /- Restore test: success/);
+  });
+
+  it(`flags a backup older than ${BACKUP_MAX_AGE_HOURS} hours, not one of exactly that age`, () => {
+    const exact = render({ backup: run(BACKUP_MAX_AGE_HOURS * HOUR) });
+    assert.ok(!/ATTENTION/.test(exact.subject));
+    const stale = render({ backup: run(BACKUP_MAX_AGE_HOURS * HOUR + 60_000) });
+    assert.equal(stale.subject, 'ATTENTION Stamina beta digest 2026-11-09: Backup too old');
+    assert.match(stale.text, /Backup too old: last run 2026-11-07 18:14 UTC/);
+  });
+
+  it(`flags a restore test older than ${RESTORE_TEST_MAX_AGE_DAYS} days, not one of exactly that age`, () => {
+    const day = 24 * HOUR;
+    assert.ok(
+      !/ATTENTION/.test(render({ restoreTest: run(RESTORE_TEST_MAX_AGE_DAYS * day) }).subject),
+    );
+    const stale = render({ restoreTest: run(RESTORE_TEST_MAX_AGE_DAYS * day + 60_000) });
+    assert.equal(stale.subject, 'ATTENTION Stamina beta digest 2026-11-09: Restore test too old');
+  });
+
+  it('flags a failed restore test and lists every problem in the subject', () => {
+    const { subject, text } = render({
+      backup: run(50 * HOUR, { conclusion: 'cancelled' }),
+      restoreTest: run(5 * 24 * HOUR, { conclusion: 'failure' }),
+    });
+    assert.equal(
+      subject,
+      'ATTENTION Stamina beta digest 2026-11-09: Backup failed, Backup too old, Restore test failed',
+    );
+    assert.match(text, /- ATTENTION Restore test: failure, /);
+  });
+
+  it('does not flag a run that is still going', () => {
+    const { subject, text } = render({
+      backup: { status: 'in_progress', conclusion: '', createdAt: before(HOUR), url: 'u' },
+    });
+    assert.equal(subject, 'Stamina beta digest 2026-11-09');
+    assert.match(text, /- Backup: in_progress since 2026-11-09 05:15 UTC/);
+  });
+
+  it('reads the document on stdin and writes subject and text as JSON', async () => {
+    const result = await execWithInput(
+      'node',
+      script,
+      [],
+      {},
+      JSON.stringify({ generatedAt, beta, backup: null, restoreTest: null }),
+    );
+    assert.equal(result.code, 0, result.all);
+    const out = JSON.parse(result.stdout);
+    assert.equal(out.subject, 'Stamina beta digest 2026-11-09');
+    assert.match(out.text, /Activation: 62\.5 %/);
+  });
+
+  it('rejects a document without a timestamp', () => {
+    assert.throws(
+      () => renderDigest({ generatedAt: 'x', beta, backup: null, restoreTest: null }),
+      /generatedAt/,
+    );
+  });
+});
+
+describe('digest-collect.sh', () => {
+  const betaRow = { signups_24h: 1, signups_total: 4, nps: null };
+  const stubs = mkdtempSync(join(tmpdir(), 'digest-stubs-'));
+  const stub = (name, body) => {
+    writeFileSync(join(stubs, name), `#!/usr/bin/env bash\n${body}\n`);
+    chmodSync(join(stubs, name), 0o755);
+  };
+  // psql prints $FAKE_PSQL_OUT and records the read-only setting; gh answers per workflow file.
+  stub(
+    'psql',
+    'printf "%s" "$PGOPTIONS" > "$FAKE_LOG_DIR/pgoptions"\nprintf "%s\\n" "$FAKE_PSQL_OUT"',
+  );
+  stub(
+    'gh',
+    `case "$3 $4" in
+  "--workflow backup.yml") printf "%s" "$FAKE_GH_BACKUP" ;;
+  "--workflow restore-test.yml") printf "%s" "$FAKE_GH_RESTORE" ;;
+  *) echo "unexpected gh args: $*" >&2; exit 9 ;;
+esac`,
+  );
+  const collect = async (env = {}) => {
+    const logs = mkdtempSync(join(tmpdir(), 'digest-logs-'));
+    const result = await run('scripts/ops/digest-collect.sh', [], {
+      PATH: `${stubs}:${process.env.PATH}`,
+      PROD_DATABASE_URL: 'postgres://owner:secret@db.example/stamina',
+      FAKE_LOG_DIR: logs,
+      FAKE_PSQL_OUT: JSON.stringify(betaRow),
+      FAKE_GH_BACKUP: '[]',
+      FAKE_GH_RESTORE: '[]',
+      ...env,
+    });
+    return { ...result, logs };
+  };
+  const ok = {
+    conclusion: 'success',
+    status: 'completed',
+    createdAt: '2026-11-09T02:31:00Z',
+    url: 'https://github.com/vang/stamina/actions/runs/7',
+  };
+
+  it('prints one document with the digest row and null for workflows that never ran', async () => {
+    const result = await collect();
+    assert.equal(result.code, 0, result.all);
+    const doc = JSON.parse(result.stdout);
+    assert.deepEqual(doc.beta, betaRow);
+    assert.equal(doc.backup, null);
+    assert.equal(doc.restoreTest, null);
+    assert.match(doc.generatedAt, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
+    assert.match(
+      readFileSync(join(result.logs, 'pgoptions'), 'utf8'),
+      /default_transaction_read_only=on/,
+    );
+  });
+
+  it('reports the newest run that was not skipped, and only skipped runs as not run yet', async () => {
+    const skipped = { ...ok, conclusion: 'skipped', createdAt: '2026-11-09T02:30:00Z' };
+    const result = await collect({
+      FAKE_GH_BACKUP: JSON.stringify([skipped, ok, { ...ok, conclusion: 'failure' }]),
+      FAKE_GH_RESTORE: JSON.stringify([skipped, skipped]),
+    });
+    assert.equal(result.code, 0, result.all);
+    const doc = JSON.parse(result.stdout);
+    assert.deepEqual(doc.backup, ok);
+    assert.equal(doc.restoreTest, null);
+  });
+
+  it('keeps a failed run as it is', async () => {
+    const failed = { ...ok, conclusion: 'failure' };
+    const result = await collect({ FAKE_GH_RESTORE: JSON.stringify([failed]) });
+    assert.deepEqual(JSON.parse(result.stdout).restoreTest, failed);
+  });
+
+  it('fails without a database URL, without a digest row and when gh fails', async () => {
+    assert.equal((await collect({ PROD_DATABASE_URL: '' })).code, 1);
+    const empty = await collect({ FAKE_PSQL_OUT: '' });
+    assert.equal(empty.code, 1);
+    assert.match(empty.stderr, /beta_digest returned no row/);
+    const noGh = await collect({ FAKE_GH_BACKUP: 'not json' });
+    assert.notEqual(noGh.code, 0);
+  });
+});
+
+describe('digest-send.sh', () => {
+  const key = 'xkeysib-digest-secret-789';
+  const email = { subject: 'Stamina beta digest 2026-11-09', text: 'Sign-ups: 2\n' };
+  const envFor = (api) => ({
+    BREVO_API_KEY: key,
+    SENDER_EMAIL: 'hello@example.eu',
+    DIGEST_EMAIL: 'vang@example.com',
+    BREVO_API_BASE: `${api.url}/v3`,
+  });
+  const send = (api, input = JSON.stringify(email), env = {}) =>
+    execWithInput(
+      'bash',
+      join(root, 'scripts/ops/digest-send.sh'),
+      [],
+      { ...envFor(api), ...env },
+      input,
+    );
+
+  it('posts one plain-text email through the transactional API without printing the key', async () => {
+    const api = await mock(() => [201, { messageId: '<1@brevo>' }]);
+    const result = await send(api);
+    api.close();
+    assert.equal(result.code, 0, result.all);
+    assert.equal(api.requests.length, 1);
+    const [request] = api.requests;
+    assert.equal(request.method, 'POST');
+    assert.equal(request.path, '/v3/smtp/email');
+    assert.equal(request.headers['api-key'], key);
+    assert.deepEqual(request.body, {
+      sender: { email: 'hello@example.eu', name: 'Stamina' },
+      to: [{ email: 'vang@example.com' }],
+      subject: email.subject,
+      textContent: email.text,
+    });
+    assert.ok(!result.all.includes(key), 'the key must never be printed');
+  });
+
+  it('fails on an error answer and still never prints the key', async () => {
+    const api = await mock(() => [401, { message: 'Key not found' }]);
+    const result = await send(api);
+    api.close();
+    assert.equal(result.code, 1);
+    assert.match(result.stderr, /HTTP 401/);
+    assert.ok(!result.all.includes(key));
+  });
+
+  it('names a missing variable and sends nothing', async () => {
+    for (const name of ['BREVO_API_KEY', 'SENDER_EMAIL', 'DIGEST_EMAIL']) {
+      const api = await mock(() => [201, {}]);
+      const result = await send(api, undefined, { [name]: '' });
+      api.close();
+      assert.equal(result.code, 1);
+      assert.match(result.stderr, new RegExp(`${name} is required`));
+      assert.equal(api.requests.length, 0);
+    }
+  });
+
+  it('refuses input that is not a rendered digest', async () => {
+    const api = await mock(() => [201, {}]);
+    const result = await send(api, JSON.stringify({ subject: 'only a subject' }));
+    api.close();
+    assert.equal(result.code, 2);
+    assert.equal(api.requests.length, 0);
+  });
+});
+
+describe('digest.yml', () => {
+  const workflow = readFileSync(join(root, '.github/workflows/digest.yml'), 'utf8');
+
+  it('runs daily at 06:15 UTC or by hand, and skips scheduled runs without a recipient', () => {
+    assert.match(workflow, /cron: '15 6 \* \* \*'/);
+    assert.match(workflow, /workflow_dispatch:/);
+    assert.match(workflow, /if: github\.event_name != 'schedule' \|\| vars\.DIGEST_EMAIL != ''/);
+  });
+
+  it('wires the secrets and variables the scripts read', () => {
+    for (const wiring of [
+      'PROD_DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}',
+      'BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}',
+      'SENDER_EMAIL: ${{ vars.SENDER_EMAIL }}',
+      'DIGEST_EMAIL: ${{ vars.DIGEST_EMAIL }}',
+      'GH_TOKEN: ${{ github.token }}',
+      'actions: read',
+    ]) {
+      assert.ok(workflow.includes(wiring), wiring);
+    }
+  });
+
+  it('runs only scripts that exist', () => {
+    for (const [, script] of workflow.matchAll(/\.\/(scripts\/ops\/[\w.-]+)/g)) {
+      assert.ok(existsSync(join(root, script)), script);
+    }
   });
 });

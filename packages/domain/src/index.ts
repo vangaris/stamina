@@ -72,6 +72,7 @@ export {
   MIN_NPS_SCORE,
   WEEK4_PROMPT_FIRST_DAY,
   WEEK4_PROMPT_LAST_DAY,
+  MONTHLY_PRICE_EUR,
   MAX_KEY_MOVEMENTS,
   MAX_METS,
   MAX_PLAY_MINUTES,
@@ -298,6 +299,7 @@ export { hardActivityDates } from './utils/hard-activity-dates.ts';
 export { activityLoad } from './utils/activity-load.ts';
 export { activityRpe } from './utils/activity-rpe.ts';
 export { daysBetween } from './utils/days-between.ts';
+export { isInWeek4Window } from './utils/is-in-week4-window.ts';
 export { isWeighInDateInRange } from './utils/is-weigh-in-date-in-range.ts';
 export { plannedActivities } from './utils/planned-activities.ts';
 export { plannedSessionLoad } from './utils/planned-session-load.ts';

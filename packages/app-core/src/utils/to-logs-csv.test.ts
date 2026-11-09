@@ -25,6 +25,8 @@ function emptyExport(overrides: Partial<UserExport> = {}): UserExport {
     sessionLogs: [],
     activities: [],
     checkins: [],
+    feedback: [],
+    invitesIssued: [],
     adaptations: [],
     stopFlags: [],
     weighIns: [],

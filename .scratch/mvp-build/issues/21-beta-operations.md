@@ -10,9 +10,15 @@
 
 **Roadmap week:** 7
 
-- [ ] 3 invite codes per active user; redemption tracked
-- [ ] Feedback button available on every main screen
-- [ ] Each user's 4th week shows the 'would you pay €7.99/month?' and NPS prompt once
-- [ ] SQL views for activation, W1/W4 retention, adherence, Check-in rate, Adaptation acceptance, meal Log rate, would-pay count and NPS, matching the plan's definitions
+- [x] 3 invite codes per active user; redemption tracked
+- [x] Feedback button available on every main screen
+- [x] Each user's 4th week shows the 'would you pay €7.99/month?' and NPS prompt once
+- [x] SQL views for activation, W1/W4 retention, adherence, Check-in rate, Adaptation acceptance, meal Log rate, would-pay count and NPS, matching the plan's definitions
 - [ ] Daily digest email to Vang: sign-ups, Check-ins, AI cost to date, nightly backup and latest restore-test result, key metrics
-- [ ] No third-party analytics; API tests cover metric definitions on fixture data
+- [x] No third-party analytics; API tests cover metric definitions on fixture data
+
+## Notes
+
+- Built 2026-11-09 while ticket 24 (R2) waits on Vang's account setup. Unticked: the daily digest. `digest.yml` and its scripts are written and unit-tested (render, collect with a stubbed `gh`, send with a stubbed `curl`), but no real run has happened: it needs the `DIGEST_EMAIL`, `SENDER_EMAIL` variables and `BREVO_API_KEY` secret (see `docs/beta-metrics.md`), and its backup and restore lines read "not run yet" until ticket 24 is done. Tick it after one real `gh workflow run digest.yml` email arrives.
+- Definitions: day 1 = the UTC day the profile was saved; active = onboarded with a Session log, Activity or Check-in; the week-4 prompt is due on days 22 to 28 until answered.
+- Migrations 0018 and 0019 are safety-critical paths: they need Vang's sign-off note in the PR.

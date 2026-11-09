@@ -2,6 +2,7 @@ import type {
   AcceptAdaptationResult,
   Adaptation,
   DeclineAdaptationResult,
+  AnswerWeek4 as AnswerWeek4Body,
   ApiClient,
   Checkin,
   ConfirmDoctorSeenResult,
@@ -10,8 +11,10 @@ import type {
   ConsentState,
   ConsentWithdrawal,
   FinishSession as FinishSessionBody,
+  FeedbackPrompt,
   FinishSessionResult,
   InviteCheckResponse,
+  InvitesResponse,
   AnotherIdea,
   AnotherIdeaResult,
   LogActivity as LogActivityBody,
@@ -32,6 +35,7 @@ import type {
   ProgramWeek,
   RecheckScreening as RecheckScreeningBody,
   RecordDoctorOkResult,
+  RecordFeedbackResult,
   ReminderSettings,
   ReminderState,
   ReportStopFlag as ReportStopFlagBody,
@@ -45,6 +49,7 @@ import type {
   SessionDetail,
   SubmitCheckin as SubmitCheckinBody,
   SubmitCheckinResult,
+  SubmitFeedback as SubmitFeedbackBody,
   UserExport,
   WeekLoad,
 } from '@stamina/contracts';
@@ -743,6 +748,26 @@ export interface GetAccountEmailRequest extends Request<string | null> {
   readonly type: RequestType.GetAccountEmail;
 }
 
+export interface GetInvitesRequest extends Request<InvitesResponse> {
+  readonly type: RequestType.GetInvites;
+}
+
+/** (`Request` suffix: `SubmitFeedback` is the contract's body type.) */
+export interface SubmitFeedbackRequest extends Request<RecordFeedbackResult | Queued> {
+  readonly type: RequestType.SubmitFeedback;
+  readonly feedback: SubmitFeedbackBody;
+}
+
+export interface GetFeedbackPromptRequest extends Request<FeedbackPrompt> {
+  readonly type: RequestType.GetFeedbackPrompt;
+}
+
+/** (`Request` suffix: `AnswerWeek4` is the contract's body type.) */
+export interface AnswerWeek4Request extends Request<RecordFeedbackResult> {
+  readonly type: RequestType.AnswerWeek4;
+  readonly answer: AnswerWeek4Body;
+}
+
 /** The fake API's stored week: the Program without the hard Activity days, which it works out on read. */
 export type FakeWeek = Omit<ProgramWeek, 'hardActivityDates'>;
 
@@ -750,6 +775,8 @@ export type FakeWeek = Omit<ProgramWeek, 'hardActivityDates'>;
 export interface FakeApiClient extends ApiClient {
   /** Stores a pending Adaptation for the signed-in user (the fake raises none itself); `basis` and `change` name Sessions of that user's fake week. */
   seedAdaptation(adaptation: Adaptation): Promise<void>;
+  /** Moves the signed-in user's profile creation (day 1 of their weeks, which the fake otherwise sets to now), so the week-4 prompt can be due. */
+  seedProfileCreatedAt(createdAt: Date): Promise<void>;
 }
 
 export interface FakeProgramInput {
