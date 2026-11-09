@@ -13,6 +13,8 @@ import type { TokenVerifier } from './types.ts';
  */
 export function authenticate(verifier: TokenVerifier): MiddlewareHandler<AppEnv> {
   return async (c, next) => {
+    // Already verified for this request (a middleware mounted ahead of the route needed the user): do not verify twice.
+    if (c.get('userId') !== undefined) return next();
     const token = parseBearerToken(c.req.header(HttpHeader.Authorization));
     const result = token === undefined ? undefined : await verifier.verify(token);
     if (result?.ok !== true) {

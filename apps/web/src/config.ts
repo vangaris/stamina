@@ -27,7 +27,8 @@ export const ROUTES_WITHOUT_TABS: readonly RouteName[] = [
 ];
 
 /**
- * Screens anyone may open: signing in, onboarding and the safety steps themselves. Every other
+ * Screens anyone may open: signing in, onboarding, the safety steps themselves and the data screen
+ * (a person who withdrew consent must still be able to take their data and go). Every other
  * screen needs onboarding, both consents and a Screening that allows training, so a new route is
  * gated until it is listed here on purpose.
  */
@@ -39,6 +40,7 @@ export const UNGATED_ROUTES: readonly RouteName[] = [
   RouteName.Screening,
   RouteName.Referred,
   RouteName.Paused,
+  RouteName.SettingsData,
   RouteName.DevUi,
 ];
 

@@ -10,6 +10,7 @@ export enum RequestType {
   SaveProfile = 'SaveProfile',
   GetSafety = 'GetSafety',
   GrantConsent = 'GrantConsent',
+  WithdrawConsent = 'WithdrawConsent',
   SaveScreening = 'SaveScreening',
   RecordDoctorOk = 'RecordDoctorOk',
   ExportData = 'ExportData',

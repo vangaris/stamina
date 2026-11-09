@@ -9,4 +9,6 @@ export enum ApiErrorCode {
   IdTaken = 'id_taken',
   /** The latest Screening turned Nutrition off, so the request (a water log) is refused. Not retryable. */
   NutritionOff = 'nutrition_off',
+  /** The health-data consent was withdrawn, so the health-data route is refused. Not retryable until the person consents again. */
+  ConsentRequired = 'consent_required',
 }

@@ -40,6 +40,10 @@ All four need the Bearer JWT; an invalid body is a `400 invalid_request` and is 
 5. **Send by the channel rule.** The registered device by push. If the push service answers 404 or 410 the subscription is gone: it is deleted and the reminder falls back to email in the same run. Any other push failure also falls back to email (the device is kept). With no device it is email when an address is stored.
 6. **If every channel that was tried failed, give the day back** (`last_sent_on` restored) so the next run inside the catch-up window tries again. One person's failure, or a throw, never stops the rest: a throw is counted `failed` and logged as `{"event":"reminder_error","error_type":"<error class name>"}` (never the message, which may carry an endpoint or an address); a failed release of the claim is logged the same way.
 
+People who withdrew the health-data consent are left out of the read (`readScheduledReminders`): the Check-in is health data, so they get no reminder until they consent again ([data-rights.md](data-rights.md)).
+
+The same cron invocation then runs the inactivity sweep (`sweepInactiveAccounts`: warns accounts unused for nearly 24 months and deletes the warned ones that did not come back) with the same email sender; it needs the Brevo settings, and without them nobody is warned or deleted. The two jobs are independent: a failure in one is reported and does not stop the other; the sweep logs `{"event":"inactivity_sweep","warned":..,"noAddress":..,"failed":..,"deleted":..}` ([data-rights.md](data-rights.md)).
+
 The result is counts only, `{ considered, sentPush, sentEmail, skipped, failed }` (`considered` is the sum of the others), and the Worker logs one line: `{"event":"reminders_run","considered":..,"sentPush":..,"sentEmail":..,"skipped":..,"failed":..}`. No address, endpoint, key or name is ever logged or returned.
 
 ## Channels

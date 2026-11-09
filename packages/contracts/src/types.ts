@@ -42,7 +42,11 @@ import type {
   exerciseQuerySchema,
   exerciseSchema,
 } from './exercise-schema.ts';
-import type { consentGrantSchema, consentStateSchema } from './consent-schema.ts';
+import type {
+  consentGrantSchema,
+  consentStateSchema,
+  consentWithdrawalSchema,
+} from './consent-schema.ts';
 import type { getProfileResponseSchema } from './get-profile-response-schema.ts';
 import type { healthResponseSchema } from './health-response-schema.ts';
 import type { inviteCheckResponseSchema } from './invite-check-schema.ts';
@@ -141,6 +145,7 @@ export type CatalogSport = z.infer<typeof catalogSportSchema>;
 export type SportListResponse = z.infer<typeof sportListResponseSchema>;
 export type ConsentGrant = z.infer<typeof consentGrantSchema>;
 export type ConsentState = z.infer<typeof consentStateSchema>;
+export type ConsentWithdrawal = z.infer<typeof consentWithdrawalSchema>;
 export type ScreeningSubmission = z.infer<typeof screeningSubmissionSchema>;
 export type SavedScreening = z.infer<typeof savedScreeningSchema>;
 export type SafetyState = z.infer<typeof safetyStateSchema>;
@@ -241,6 +246,8 @@ export interface ApiClient {
   getSafety(): Promise<SafetyState>;
   /** Records one consent (a new row; an already-granted purpose at this version is left as is). */
   grantConsent(grant: ConsentGrant): Promise<ConsentState>;
+  /** Takes the health-data consent back: processing stops, nothing is deleted. Answers with the purposes still granted; withdrawing twice is harmless. */
+  withdrawConsent(withdrawal: ConsentWithdrawal): Promise<ConsentState>;
   /** Missing consent (`422`) is a `Rejected` result, not an error. */
   saveScreening(submission: ScreeningSubmission): Promise<SaveScreeningResult>;
   /** Answers the asked-again questions; the rest carries over. No earlier Screening (`422`) is a `Rejected` result, not an error. */

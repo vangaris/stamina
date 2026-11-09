@@ -26,7 +26,7 @@ const error = computed(() => (props.errorKey ? t(props.errorKey) : undefined));
       <p class="text-sm text-text-muted">{{ t('referred.doctorOkHint') }}</p>
     </div>
     <p v-if="exported" role="status" class="text-sm font-medium text-text">
-      {{ t('referred.exported') }}
+      {{ t('dataRights.exported') }}
     </p>
     <FieldError :message="error" />
     <div class="flex flex-col gap-2">

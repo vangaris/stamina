@@ -8,6 +8,7 @@ import type {
   CreateProgramResult,
   ConsentGrant,
   ConsentState,
+  ConsentWithdrawal,
   FinishSession as FinishSessionBody,
   FinishSessionResult,
   InviteCheckResponse,
@@ -696,6 +697,11 @@ export interface GetSafety extends Request<SafetyState> {
 export interface GrantConsent extends Request<ConsentState> {
   readonly type: RequestType.GrantConsent;
   readonly grant: ConsentGrant;
+}
+
+export interface WithdrawConsent extends Request<ConsentState> {
+  readonly type: RequestType.WithdrawConsent;
+  readonly withdrawal: ConsentWithdrawal;
 }
 
 export interface SaveScreening extends Request<SaveScreeningResult> {

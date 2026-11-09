@@ -17,6 +17,13 @@ const { t } = useI18n();
       {{ t('settings.safety.link') }}
     </RouterLink>
     <RouterLink
+      :to="RoutePath.SettingsData"
+      data-testid="settings-data-link"
+      class="inline-block text-base font-medium text-accent underline"
+    >
+      {{ t('settings.data.link') }}
+    </RouterLink>
+    <RouterLink
       :to="RoutePath.SettingsReminders"
       data-testid="settings-reminders-link"
       class="inline-block text-base font-medium text-accent underline"

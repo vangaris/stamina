@@ -1,0 +1,23 @@
+import { ApiPath } from '@stamina/contracts';
+
+/**
+ * The route prefixes that process health data (Screening, stop flags, training, Check-ins,
+ * Nutrition and everything computed from them). Each answers `403 consent_required` once the
+ * health-data consent is withdrawn. Not in the list on purpose: `/me`, `/me/export`, `/consent*`,
+ * `/safety` (the state the client reads to learn what to ask), `/profile`, `/invites`,
+ * `/exercises`, `/sports`, `/reminders` (settings and device, no health data).
+ */
+export const HEALTH_DATA_PATHS: readonly ApiPath[] = [
+  ApiPath.Screening,
+  ApiPath.StopFlags,
+  ApiPath.Program,
+  ApiPath.Sessions,
+  ApiPath.Activities,
+  ApiPath.Checkins,
+  ApiPath.Adaptations,
+  ApiPath.Progress,
+  ApiPath.WeighIns,
+  ApiPath.Nutrition,
+  ApiPath.Water,
+  ApiPath.MealLogs,
+];

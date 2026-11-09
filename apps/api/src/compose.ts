@@ -7,6 +7,11 @@ import { createFieldCipher } from './crypto/index.ts';
 import type { DbHandle, OpenDb } from './db/types.ts';
 import { createErrorReporter } from './error-reporter.ts';
 import {
+  createNeonAuthEmailSource,
+  logInactivityError,
+  sweepInactiveAccounts,
+} from './inactivity/index.ts';
+import {
   selectEmailSender,
   selectPushSender,
   sendDueReminders,
@@ -31,7 +36,9 @@ export interface Api {
    * Runs the reminder sender once for the instant `scheduledAt` (the cron trigger's scheduled time):
    * everyone whose daily Check-in reminder is due then gets it, by push or email. Opens its own
    * database handle (the owner connection, which reads every person's reminder) and closes it like
-   * `fetch` does. Logs the counts and returns them; nothing about who.
+   * `fetch` does. Logs the counts and returns them; nothing about who. It then runs the inactivity
+   * sweep (warns accounts unused for nearly 24 months, deletes the warned ones that did not come
+   * back) on the same handle and logs its counts; a failure of either job does not stop the other.
    */
   runScheduled(scheduledAt: Date, background?: BackgroundTasks): Promise<ReminderRunResult>;
 }
@@ -98,15 +105,36 @@ export function composeApi(config: Config, openDb: OpenDb): Api {
     async runScheduled(scheduledAt, background) {
       const handle = openDb();
       try {
-        const result = await sendDueReminders(handle.db, senders, scheduledAt, {
-          ...(webOrigin ? { webOrigin } : {}),
-        });
-        // Counts only: never an address, an endpoint or a name.
-        console.log(JSON.stringify({ event: 'reminders_run', ...result }));
-        return result;
-      } catch (error) {
-        await errorReporter?.report(error, { requestId: crypto.randomUUID() });
-        throw error;
+        // Neither job may stop the other: each failure is reported on its own. The reminder
+        // run's failure is the cron invocation's; the sweep's is only reported.
+        let reminders: ReminderRunResult | undefined;
+        let remindersError: unknown;
+        try {
+          reminders = await sendDueReminders(handle.db, senders, scheduledAt, {
+            ...(webOrigin ? { webOrigin } : {}),
+          });
+          // Counts only: never an address, an endpoint or a name.
+          console.log(JSON.stringify({ event: 'reminders_run', ...reminders }));
+        } catch (error) {
+          remindersError = error;
+          await errorReporter?.report(error, { requestId: crypto.randomUUID() });
+        }
+
+        try {
+          const sweep = await sweepInactiveAccounts(handle.db, {
+            emailSource: createNeonAuthEmailSource(handle.db),
+            emailSender: senders.email,
+            now: scheduledAt,
+            ...(webOrigin ? { webOrigin } : {}),
+          });
+          console.log(JSON.stringify({ event: 'inactivity_sweep', ...sweep }));
+        } catch (error) {
+          logInactivityError(error);
+          await errorReporter?.report(error, { requestId: crypto.randomUUID() });
+        }
+
+        if (reminders === undefined) throw remindersError;
+        return reminders;
       } finally {
         await release(handle, background);
       }

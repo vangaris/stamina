@@ -8,6 +8,4 @@ export enum SafetyMessageKey {
   AreasRequired = 'screening.errors.areas',
   ScreeningOffline = 'screening.errors.offline',
   ScreeningUnknown = 'screening.errors.unknown',
-  ReferredOffline = 'referred.errors.offline',
-  ReferredUnknown = 'referred.errors.unknown',
 }
