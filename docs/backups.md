@@ -43,6 +43,8 @@ The job summary shows the object key, size and number of pruned objects, nothing
 
 ## Setup (once)
 
+**Guided:** `scripts/ops/r2-setup-wizard.sh` (run from the repository root) walks the manual steps below in order (enable R2, tokens, OpenTofu apply, repository secrets and variables, age key custody check, the first real backup with a prune check, the restore test and a failure drill), and ends with the checks the ticket asks for. The list that follows is the same procedure by hand.
+
 1. Create the bucket in the EU jurisdiction (OpenTofu in `infra/`, or `wrangler r2 bucket create <name> --jurisdiction eu`). Do not enable public access.
 2. Create an R2 API token scoped to **Object Read & Write on that one bucket** (not account-wide, not admin). It yields an Access Key ID and Secret Access Key. The S3 endpoint is `https://<cloudflare-account-id>.eu.r2.cloudflarestorage.com`; the `eu` part is required for an EU-jurisdiction bucket.
 3. Generate the key pair on your machine: `age-keygen -o stamina-backup.key`. It prints the public key (`age1...`). Store the **whole file** in the password manager now.
