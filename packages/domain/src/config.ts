@@ -1048,3 +1048,18 @@ export const PUSH_SERVICE_PORT = '443';
 export const HTTPS_PROTOCOL = 'https:';
 /** An IPv4 literal (four dotted numbers) or an IPv6 literal (`URL.hostname` keeps its brackets). */
 export const IP_LITERAL = /^(\d+\.){3}\d+$|^\[.*\]$/;
+
+/** Invite codes one active person may issue, in total (not per period). */
+export const INVITES_PER_ACTIVE_USER = 3;
+
+/** Longest feedback note, in characters. */
+export const FEEDBACK_MESSAGE_MAX_LENGTH = 2000;
+/** NPS scale: "how likely are you to recommend Stamina", 0 (not at all) to 10 (extremely). */
+export const MIN_NPS_SCORE = 0;
+export const MAX_NPS_SCORE = 10;
+/**
+ * The week-4 prompt (would-pay and NPS) belongs to a person's 4th week: days 22 to 28 after they
+ * saved their profile, counting that day as day 1. The same window defines week-4 retention.
+ */
+export const WEEK4_PROMPT_FIRST_DAY = 22;
+export const WEEK4_PROMPT_LAST_DAY = 28;

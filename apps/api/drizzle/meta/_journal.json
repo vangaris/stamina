@@ -127,6 +127,13 @@
       "when": 1794211282943,
       "tag": "0017_inactivity",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1794257256483,
+      "tag": "0018_beta_operations",
+      "breakpoints": true
     }
   ]
 }

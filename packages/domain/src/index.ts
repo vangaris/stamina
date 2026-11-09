@@ -66,6 +66,12 @@ export {
   INVITE_CODE_ALPHABET,
   INVITE_CODE_INPUT_MAX_LENGTH,
   INVITE_CODE_LENGTH,
+  INVITES_PER_ACTIVE_USER,
+  FEEDBACK_MESSAGE_MAX_LENGTH,
+  MAX_NPS_SCORE,
+  MIN_NPS_SCORE,
+  WEEK4_PROMPT_FIRST_DAY,
+  WEEK4_PROMPT_LAST_DAY,
   MAX_KEY_MOVEMENTS,
   MAX_METS,
   MAX_PLAY_MINUTES,
@@ -144,6 +150,7 @@ export { EatingPattern } from './enums/eating-pattern.ts';
 export { EnergySex } from './enums/energy-sex.ts';
 export { EverydayActivity } from './enums/everyday-activity.ts';
 export { MealSlot } from './enums/meal-slot.ts';
+export { FeedbackKind } from './enums/feedback-kind.ts';
 export { MealLogStatus } from './enums/meal-log-status.ts';
 export { Origin } from './enums/origin.ts';
 export { TrainingKind } from './enums/training-kind.ts';
