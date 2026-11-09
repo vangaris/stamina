@@ -18,9 +18,13 @@ export const QUESTION = {
 } as const;
 
 /** A new person with a saved profile, signed in, on the consent screen (a food-only profile is the shortest). */
-export async function signUpToConsent(page: Page, testTitle: string) {
+export async function signUpToConsent(
+  page: Page,
+  testTitle: string,
+  email = uniqueEmail(testTitle),
+) {
   const [code] = await createInvites();
-  await startAndSignIn(page, code!, uniqueEmail(testTitle));
+  await startAndSignIn(page, code!, email);
   await answerAbout(page, {
     needs: 'What to eat and drink',
     birthYear: ADULT_BIRTH_YEAR,
@@ -63,8 +67,8 @@ export async function continueFromOutcome(page: Page) {
 }
 
 /** A new person, signed in and cleared: profile, both consents, an all-no Screening, then Today. */
-export async function signUpToToday(page: Page, testTitle: string) {
-  await signUpToConsent(page, testTitle);
+export async function signUpToToday(page: Page, testTitle: string, email?: string) {
+  await signUpToConsent(page, testTitle, email);
   await acceptConsents(page);
   await answerScreening(page);
   await page.getByRole('button', { name: 'Continue' }).click();

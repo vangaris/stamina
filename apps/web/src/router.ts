@@ -53,6 +53,11 @@ const routes: RouteRecordRaw[] = [
     component: () => import('./features/settings/index.ts').then((m) => m.SettingsSafetyContainer),
   },
   {
+    path: RoutePath.SettingsData,
+    name: RouteName.SettingsData,
+    component: () => import('./features/settings/index.ts').then((m) => m.SettingsDataContainer),
+  },
+  {
     path: RoutePath.SettingsReminders,
     name: RouteName.SettingsReminders,
     component: () =>

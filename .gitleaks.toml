@@ -18,6 +18,7 @@ regexes = ['''AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=''']
 description = "Reminder tests and fixtures use fake Brevo, VAPID and push values shaped like keys (never real credentials; the RFC 8291 example vector is public)"
 paths = [
   '''apps/api/test/reminders-scheduled\.test\.ts''',
+  '''apps/api/test/inactivity-scheduled\.test\.ts''',
   '''apps/api/test/reminders-config\.test\.ts''',
   '''apps/api/test/brevo-email-sender\.test\.ts''',
   '''apps/api/test/worker\.test\.ts''',

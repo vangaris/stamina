@@ -2,9 +2,9 @@ import { ApiError, RecordStatus, DoctorOkRejection } from '@stamina/contracts';
 import { ScreeningQuestion, TrainingMode } from '@stamina/domain';
 import { describe, expect, it, vi } from 'vitest';
 import { RoutePath } from '../../../enums/route-path.ts';
-import { EXPORT_FILE_NAME } from '../config.ts';
+import { EXPORT_CSV_FILE, EXPORT_JSON_FILE } from '../config.ts';
+import { DataRightsMessageKey } from '../enums/data-rights-message-key.ts';
 import { ReferredView } from '../enums/referred-view.ts';
-import { SafetyMessageKey } from '../enums/safety-message-key.ts';
 import { SafetyPhase } from '../enums/safety-phase.ts';
 import {
   grantBothConsents,
@@ -70,22 +70,23 @@ describe('useReferred: arriving', () => {
 });
 
 describe('useReferred: export and delete', () => {
-  it('hands the person their data, answers included, as a file', async () => {
+  it('hands the person their data, answers included, as a JSON file and a Logs CSV', async () => {
     const { flow, save } = await setup();
     await flow.load();
 
     await flow.exportMyData();
 
-    expect(save).toHaveBeenCalledExactlyOnceWith(
-      EXPORT_FILE_NAME,
-      expect.objectContaining({
-        screenings: [
-          expect.objectContaining({
-            answers: expect.objectContaining({ [ScreeningQuestion.HeartCondition]: true }),
-          }),
-        ],
-      }),
-    );
+    expect(save).toHaveBeenCalledTimes(2);
+    const [json] = save.mock.calls[0]!;
+    expect(json).toMatchObject(EXPORT_JSON_FILE);
+    expect(JSON.parse(json.content)).toMatchObject({
+      screenings: [
+        expect.objectContaining({
+          answers: expect.objectContaining({ [ScreeningQuestion.HeartCondition]: true }),
+        }),
+      ],
+    });
+    expect(save.mock.calls[1]![0]).toMatchObject(EXPORT_CSV_FILE);
     expect(flow.exported.value).toBe(true);
   });
 
@@ -122,7 +123,7 @@ describe('useReferred: export and delete', () => {
     await flow.confirmDelete();
 
     expect(flow.view.value).toBe(ReferredView.ConfirmDelete);
-    expect(flow.errorKey.value).toBe(SafetyMessageKey.ReferredUnknown);
+    expect(flow.errorKey.value).toBe(DataRightsMessageKey.Unknown);
     expect(onNavigate).not.toHaveBeenCalled();
     expect(flow.busy.value).toBe(false);
   });

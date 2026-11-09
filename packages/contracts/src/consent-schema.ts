@@ -8,6 +8,11 @@ export const consentGrantSchema = z.object({
   locale: z.enum(Locale),
 });
 
+/** One consent taken back. Only the health-data consent can be withdrawn (the disclaimer is a notice, not a processing basis). */
+export const consentWithdrawalSchema = z.object({
+  purpose: z.literal(ConsentPurpose.HealthData),
+});
+
 /** The purposes currently granted at the current text version. */
 export const consentStateSchema = z.object({
   granted: z.array(z.enum(ConsentPurpose)),

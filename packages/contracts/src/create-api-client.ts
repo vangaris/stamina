@@ -114,6 +114,10 @@ export function createApiClient({
       const response = await postJson(ApiPath.Consent, grant);
       return consentStateSchema.parse(await response.json());
     },
+    async withdrawConsent(withdrawal) {
+      const response = await postJson(ApiPath.ConsentWithdraw, withdrawal);
+      return consentStateSchema.parse(await response.json());
+    },
     async saveScreening(submission) {
       const response = await postJson(ApiPath.Screening, submission, [
         HttpStatus.UnprocessableEntity,

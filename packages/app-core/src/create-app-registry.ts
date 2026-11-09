@@ -29,6 +29,7 @@ import { anotherIdeaDefinition } from './handlers/another-idea.ts';
 import { saveNutritionSetupDefinition } from './handlers/save-nutrition-setup.ts';
 import { logSetDefinition } from './handlers/log-set.ts';
 import { grantConsentDefinition } from './handlers/grant-consent.ts';
+import { withdrawConsentDefinition } from './handlers/withdraw-consent.ts';
 import { recordDoctorOkDefinition } from './handlers/record-doctor-ok.ts';
 import { requestEmailCodeDefinition } from './handlers/request-email-code.ts';
 import { saveProfileDefinition } from './handlers/save-profile.ts';
@@ -57,6 +58,7 @@ export function createAppRegistry(): RequestRegistry<Services, Stores> {
     [RequestType.SaveProfile]: saveProfileDefinition,
     [RequestType.GetSafety]: getSafetyDefinition,
     [RequestType.GrantConsent]: grantConsentDefinition,
+    [RequestType.WithdrawConsent]: withdrawConsentDefinition,
     [RequestType.SaveScreening]: saveScreeningDefinition,
     [RequestType.RecordDoctorOk]: recordDoctorOkDefinition,
     [RequestType.ExportData]: exportDataDefinition,

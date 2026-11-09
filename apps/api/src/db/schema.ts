@@ -101,14 +101,22 @@ import { PICK_REASON_MAX_LENGTH } from '../picks/config.ts';
 // Every table ships with its RLS policies and is only ever touched through `withUser`
 // (see `with-user.ts`). Policies compare the owner column with `app_user_id()` (baseline migration).
 
-/** One row per person, keyed by the Neon Auth user ID (the JWT `sub`). Created on first sign-in. */
+/**
+ * One row per person, keyed by the Neon Auth user ID (the JWT `sub`). Created on first sign-in.
+ * `last_active_at` is the last time the person opened the app (touched at most once a day by
+ * `GET /me`); the inactivity sweep reads it. `inactivity_warned_at` is when the warning email
+ * before deletion was sent; opening the app again clears it.
+ */
 export const appUser = pgTable(
   'app_user',
   {
     id: uuid('id').primaryKey(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    lastActiveAt: timestamp('last_active_at', { withTimezone: true }).notNull().defaultNow(),
+    inactivityWarnedAt: timestamp('inactivity_warned_at', { withTimezone: true }),
   },
-  () => [
+  (table) => [
+    index('app_user_last_active_at').on(table.lastActiveAt),
     pgPolicy('app_user_owner', {
       for: 'all',
       to: APP_ROLE,

@@ -1,7 +1,11 @@
 export { ApiError } from './api-error.ts';
 export { createApiClient } from './create-api-client.ts';
 export { profileRejectionFor } from './utils/profile-rejection-for.ts';
-export { consentGrantSchema, consentStateSchema } from './consent-schema.ts';
+export {
+  consentGrantSchema,
+  consentStateSchema,
+  consentWithdrawalSchema,
+} from './consent-schema.ts';
 export { ApiPath } from './enums/api-path.ts';
 export { AnotherIdeaRejection } from './enums/another-idea-rejection.ts';
 export { AnotherIdeaStatus } from './enums/another-idea-status.ts';
@@ -144,6 +148,12 @@ export { profileAnswersSchema, sportSchema, trainingWeekSchema } from './profile
 export { profileSubmissionSchema } from './profile-submission-schema.ts';
 export { createProgramResultSchema } from './create-program-result-schema.ts';
 export {
+  exportedProgramBlockSchema,
+  exportedProgramExerciseSchema,
+  exportedProgramSchema,
+  exportedProgramSessionSchema,
+} from './program-history-schema.ts';
+export {
   programBlockSchema,
   programExerciseSchema,
   programResponseSchema,
@@ -175,6 +185,7 @@ export type {
   ConsentGrant,
   CreateProgramResult,
   ConsentState,
+  ConsentWithdrawal,
   Exercise,
   ExerciseVariant,
   FinishedSession,

@@ -3,6 +3,7 @@ import type { BodyArea, ScreeningQuestion } from '@stamina/domain';
 import type { Locale } from '@stamina/i18n';
 import type { SavedScreening } from '@stamina/contracts';
 import type { RoutePath } from '../../enums/route-path.ts';
+import type { DataRightsMessageKey } from './enums/data-rights-message-key.ts';
 import type { SafetyMessageKey } from './enums/safety-message-key.ts';
 import type { SafetyPhase } from './enums/safety-phase.ts';
 import type { ScreeningField } from './enums/screening-field.ts';
@@ -25,12 +26,25 @@ export interface UseScreeningOptions extends SafetyRouteOptions {
   reveal?: (field: ScreeningQuestion | ScreeningField) => void;
 }
 
-export interface UseReferredOptions extends SafetyRouteOptions {
-  /** Hands the exported data to the person. Defaults to a browser download. */
-  save?: (fileName: string, data: unknown) => void;
+/** One file of an export, ready to hand to the person. */
+export interface ExportFile {
+  fileName: string;
+  content: string;
+  mimeType: string;
+}
+
+export interface UseDataRightsOptions {
+  mediator: Mediator;
+  /** Called when the person must start again (signed out, or everything deleted). */
+  onNavigate: (path: RoutePath) => void;
+  /** Hands one exported file to the person. Defaults to a browser download. */
+  save?: (file: ExportFile) => void;
   /** Ends this browser's push subscription after signing out. Defaults to the browser's own. */
   unsubscribePush?: () => Promise<unknown>;
 }
+
+export interface UseReferredOptions
+  extends SafetyRouteOptions, Pick<UseDataRightsOptions, 'save' | 'unsubscribePush'> {}
 
 /** One person's answers on the Screening page, as the page holds them: not yet validated. */
 export interface ScreeningDraft {
@@ -96,7 +110,7 @@ export interface ReferredViewProps {
   isPregnancy: boolean;
   exported: boolean;
   busy: boolean;
-  errorKey?: SafetyMessageKey | undefined;
+  errorKey?: DataRightsMessageKey | undefined;
 }
 
 export interface ReferredViewEmits {
@@ -108,7 +122,7 @@ export interface ReferredViewEmits {
 
 export interface DeleteConfirmProps {
   busy: boolean;
-  errorKey?: SafetyMessageKey | undefined;
+  errorKey?: DataRightsMessageKey | undefined;
 }
 
 export interface DeleteConfirmEmits {

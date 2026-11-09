@@ -2,6 +2,7 @@ import { AppErrorCode } from './enums/app-error-code.ts';
 import { AuthErrorCode } from './enums/auth-error-code.ts';
 import { BetterAuthErrorCode } from './enums/better-auth-error-code.ts';
 import { LocalTable } from './enums/local-table.ts';
+import { LogsCsvColumn } from './enums/logs-csv-column.ts';
 import type { Queued } from './types.ts';
 
 export const QUEUED_RESULT: Queued = Object.freeze({ queued: true });
@@ -27,6 +28,9 @@ export const AUTH_ERROR_FOR_BETTER_AUTH_CODE: Record<BetterAuthErrorCode, AuthEr
 export const TEST_CLOCK = { nowMs: 0, wallTime: '2026-11-06T09:00:00.000Z' } as const;
 
 export const HTTP_UNAUTHORIZED = 401;
+
+/** The API's `403`: the health-data consent was withdrawn (`consent_required`). */
+export const HTTP_FORBIDDEN = 403;
 
 export const HTTP_REQUEST_TIMEOUT = 408;
 
@@ -166,3 +170,10 @@ export const FAKE_SESSION = {
   easier: { idSuffix: '-easier', nameSuffix: ' (supported)' },
   harder: { idSuffix: '-harder', nameSuffix: ' (loaded)' },
 } as const;
+
+/** The Logs CSV: its columns in order, its line end (RFC 4180) and the characters a spreadsheet reads as the start of a formula. */
+export const LOGS_CSV_COLUMNS: readonly LogsCsvColumn[] = Object.values(LogsCsvColumn);
+export const CSV_LINE_END = '\r\n';
+export const CSV_FORMULA_STARTS: readonly string[] = ['=', '+', '-', '@', '\t', '\r'];
+/** Put before a text cell that starts like a formula, so a spreadsheet shows it as text. */
+export const CSV_FORMULA_ESCAPE = "'";

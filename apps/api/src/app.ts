@@ -11,7 +11,7 @@ import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { HTTPException } from 'hono/http-exception';
 import type { AiGateway } from './ai/index.ts';
-import type { TokenVerifier } from './auth/index.ts';
+import { authenticate, type TokenVerifier } from './auth/index.ts';
 import { isOriginAllowed } from './cors.ts';
 import type { FieldCipher } from './crypto/index.ts';
 import type { Db } from './db/types.ts';
@@ -40,6 +40,8 @@ import { stopFlagRoutes } from './routes/stop-flag-routes.ts';
 import { mealLogRoutes } from './routes/meal-log-routes.ts';
 import { waterRoutes } from './routes/water-routes.ts';
 import { weighInRoutes } from './routes/weigh-in-routes.ts';
+import { HEALTH_DATA_PATHS } from './safety/config.ts';
+import { requireHealthConsent } from './safety/require-health-consent.ts';
 
 export interface AppDeps {
   db: Db;
@@ -100,7 +102,13 @@ export function createApp({
     );
   });
 
-  app.route(ApiPath.Me, meRoutes({ db, auth }));
+  // Health data is processed only while the health-data consent is active (see `requireHealthConsent`).
+  // `/path/*` matches `/path` too. The route's own `authenticate` then finds the user already verified.
+  for (const path of HEALTH_DATA_PATHS) {
+    app.use(`${path}/*`, authenticate(auth), requireHealthConsent(db));
+  }
+
+  app.route(ApiPath.Me, meRoutes({ db, auth, now }));
   app.route(ApiPath.MeExport, exportRoutes({ db, auth, cipher }));
   app.route(ApiPath.Profile, profileRoutes({ db, auth }));
   app.route(ApiPath.Program, programRoutes({ db, ai, auth, now }));

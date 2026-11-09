@@ -49,6 +49,8 @@ export { saveNutritionSetup } from './handlers/save-nutrition-setup.ts';
 export { logActivity } from './handlers/log-activity.ts';
 export { logSet } from './handlers/log-set.ts';
 export { grantConsent } from './handlers/grant-consent.ts';
+export { withdrawConsent } from './handlers/withdraw-consent.ts';
+export { toLogsCsv } from './utils/to-logs-csv.ts';
 export { recordDoctorOk } from './handlers/record-doctor-ok.ts';
 export { requestEmailCode } from './handlers/request-email-code.ts';
 export { saveProfile } from './handlers/save-profile.ts';
@@ -94,6 +96,7 @@ export type {
   GetSessionDetail,
   GetWeekLoad,
   GrantConsent,
+  WithdrawConsent,
   Handler,
   HealthState,
   IntervalTimer,

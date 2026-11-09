@@ -14,15 +14,15 @@ const error = computed(() => (props.errorKey ? t(props.errorKey) : undefined));
 </script>
 
 <template>
-  <ScreenFrame :title="t('referred.deleteConfirm.title')">
-    <p class="text-base text-text">{{ t('referred.deleteConfirm.body') }}</p>
+  <ScreenFrame :title="t('dataRights.deleteConfirm.title')">
+    <p class="text-base text-text">{{ t('dataRights.deleteConfirm.body') }}</p>
     <FieldError :message="error" />
     <div class="flex flex-col gap-2">
       <Button :variant="ButtonVariant.Danger" :disabled="busy" block @click="emit('confirm')">
-        {{ t('referred.deleteConfirm.confirm') }}
+        {{ t('dataRights.deleteConfirm.confirm') }}
       </Button>
       <Button :variant="ButtonVariant.Secondary" :disabled="busy" block @click="emit('cancel')">
-        {{ t('referred.deleteConfirm.cancel') }}
+        {{ t('dataRights.deleteConfirm.cancel') }}
       </Button>
     </div>
   </ScreenFrame>

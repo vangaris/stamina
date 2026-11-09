@@ -302,21 +302,23 @@
       "signOut": "Sign out"
     },
     "doctorOkHint": "Tap this only if a doctor has told you that you can train. Stamina records what you tell us and doesn't check it.",
-    "deleteConfirm": {
-      "title": "Delete all your data?",
-      "body": "This deletes your profile, your consent records and your Screening answers from Stamina. It doesn't remove your sign-in account yet; that arrives with account deletion. It can't be undone. After deleting, signing in again needs a new invite code.",
-      "confirm": "Yes, delete everything",
-      "cancel": "Keep my data"
-    },
-    "exported": "Your data was downloaded.",
     "limited": {
       "title": "Limited mode is on",
       "body": "Stamina has recorded what you told us. Your training will stay gentle: moderate effort and no explosive exercises.",
       "continue": "Continue"
-    },
+    }
+  },
+  "dataRights": {
     "errors": {
       "offline": "You are offline. Connect to the internet and try again.",
       "unknown": "Something went wrong. Please try again."
+    },
+    "exported": "Your data was downloaded.",
+    "deleteConfirm": {
+      "title": "Delete all your data?",
+      "body": "This deletes everything Stamina holds about you: your profile, consent records, Screening answers, training, Check-ins, meals and water. It can't be undone, so export a copy first if you want one. Your sign-in account isn't removed, but it holds no Stamina data. After deleting, signing in again needs a new invite code.",
+      "confirm": "Yes, delete everything",
+      "cancel": "Keep my data"
     }
   },
   "safety": {
@@ -1048,10 +1050,52 @@
     "safety": {
       "link": "Safety",
       "title": "Safety",
-      "intro": "Things worth knowing, in plain words."
+      "intro": "Things worth knowing, in plain words.",
+      "disclaimer": {
+        "title": "Wellness disclaimer"
+      },
+      "emergency": {
+        "title": "In an emergency",
+        "body": "If you feel seriously unwell, stop training and get help straight away.",
+        "eu": "Anywhere in the EU, call {number}.",
+        "greece": "In Greece you can also call {number} for an ambulance."
+      }
     },
     "reminders": {
       "link": "Reminders"
+    },
+    "data": {
+      "link": "Your data",
+      "title": "Your data",
+      "intro": "Your data is yours. Take a copy, take back your consent or delete everything.",
+      "export": {
+        "title": "Export",
+        "body": "Downloads two files: everything Stamina holds about you as JSON, and your Logs (sets, Sessions, Activities, meals and water) as a CSV spreadsheet.",
+        "action": "Export my data"
+      },
+      "withdraw": {
+        "title": "Health data consent",
+        "body": "You can take back your consent to process your health data at any time. Stamina then stops using it: no Program, Check-ins, Sessions, meals or progress until you consent again. Nothing is deleted. After that you can export or delete your data.",
+        "action": "Withdraw consent"
+      },
+      "withdrawConfirm": {
+        "title": "Withdraw your health data consent?",
+        "body": "Stamina stops using your health data straight away: your Program, Sessions, Check-ins, Meals and progress stay closed until you consent again. We keep your data until you delete it, and the consent record shows when you withdrew.",
+        "confirm": "Yes, withdraw consent",
+        "cancel": "Keep my consent"
+      },
+      "off": {
+        "title": "Health data is switched off",
+        "body": "Stamina is not using your health data. Your Program, Sessions, Check-ins, Meals and progress stay closed until you consent again.",
+        "withdrawn": "Your consent was withdrawn. Stamina has stopped processing your health data.",
+        "next": "Want a copy first? Export your data, then delete it if you want it gone.",
+        "consentAgain": "Give consent again"
+      },
+      "delete": {
+        "title": "Delete",
+        "body": "Deletes everything Stamina holds about you and signs you out. It can't be undone.",
+        "action": "Delete my data"
+      }
     }
   },
   "reds": {

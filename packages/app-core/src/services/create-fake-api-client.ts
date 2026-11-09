@@ -330,6 +330,20 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
       }
       return { granted: grantedPurposes(userId) };
     },
+    withdrawConsent: async ({ purpose }) => {
+      const userId = await requireUserId();
+      const now = new Date().toISOString();
+      // Like the server's policy: only `withdrawn_at` changes, once, from null to a time.
+      consents.set(
+        userId,
+        (consents.get(userId) ?? []).map((consent) =>
+          consent.purpose === purpose && consent.withdrawnAt === null
+            ? { ...consent, withdrawnAt: now }
+            : consent,
+        ),
+      );
+      return { granted: grantedPurposes(userId) };
+    },
     saveScreening: async (submission) => {
       const userId = await requireUserId();
       const rejection = screeningRejectionFor(userId);
@@ -372,6 +386,7 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
         exportedAt: new Date().toISOString(),
         profile: profiles.get(userId) ?? null,
         program: readProgram(userId),
+        programHistory: [],
         setLogs: [],
         sessionLogs: [],
         activities: activityLog.all(userId),

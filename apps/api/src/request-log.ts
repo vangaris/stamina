@@ -36,9 +36,9 @@ function resolveRequestId(inbound: string | undefined): string {
   return inbound !== undefined && UUID.test(inbound) ? inbound.toLowerCase() : crypto.randomUUID();
 }
 
-/** The matched route pattern (`/meals/:id`), never the URL. Wildcard middleware does not count as a match. */
+/** The matched route pattern (`/meals/:id`), never the URL. Wildcard middleware (`*`, `/path/*`) does not count as a match. */
 function routePattern(c: Context): string {
-  const handlers = matchedRoutes(c).filter((r) => r.path !== '*' && r.path !== '/*');
+  const handlers = matchedRoutes(c).filter((r) => r.path !== '*' && !r.path.endsWith('/*'));
   return handlers.at(-1)?.path ?? RouteLabel.Unmatched;
 }
 

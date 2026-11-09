@@ -9,6 +9,8 @@ export enum RoutePath {
   Settings = '/settings',
   SettingsSafety = '/settings/safety',
   SettingsReminders = '/settings/reminders',
+  /** Export, withdraw health-data consent, delete everything. Open to anyone signed in, consent or not. */
+  SettingsData = '/settings/data',
   SignIn = '/sign-in',
   Start = '/start',
   Onboarding = '/onboarding',

@@ -1,6 +1,8 @@
 import { ScreeningRejection } from '@stamina/contracts';
 import { BodyArea, ConsentPurpose, SCREENING_QUESTIONS, ScreeningQuestion } from '@stamina/domain';
+import { AppErrorCode } from '@stamina/app-core';
 import { RoutePath } from '../../enums/route-path.ts';
+import { DataRightsMessageKey } from './enums/data-rights-message-key.ts';
 import { RedsSign } from './enums/reds-sign.ts';
 import { SafetyMessageKey } from './enums/safety-message-key.ts';
 import { ScreeningField } from './enums/screening-field.ts';
@@ -43,9 +45,15 @@ export const AREA_QUESTION = ScreeningQuestion.BoneJointMuscle;
 /** DOM id of each answer's wrapper, so the page can scroll to the first one missing. */
 export const FIELD_ID_PREFIX = 'screening-field-';
 
-/** What the Referred screen offers as a download. */
-export const EXPORT_FILE_NAME = 'stamina-export.json';
-export const EXPORT_MIME_TYPE = 'application/json';
+/** The two files an export downloads: everything as JSON, and the Logs as a spreadsheet. */
+export const EXPORT_JSON_FILE = { fileName: 'stamina-export.json', mimeType: 'application/json' };
+export const EXPORT_CSV_FILE = { fileName: 'stamina-logs.csv', mimeType: 'text/csv' };
+
+/** How the JSON export is indented. */
+export const EXPORT_JSON_INDENT = 2;
+
+/** The message for a failed data-rights action, by what the mediator rejected with. */
+export const DATA_RIGHTS_ERROR_KEYS = { [AppErrorCode.Offline]: DataRightsMessageKey.Offline };
 
 /** Answers that count as missing, in the order the page shows them (used to find the first). */
 export const FIELD_ORDER: readonly (ScreeningQuestion | ScreeningField)[] = [

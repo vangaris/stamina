@@ -13,6 +13,8 @@ export enum ApiPath {
   /** What the signed-in user has consented to and their latest Screening. */
   Safety = '/safety',
   Consent = '/consent',
+  /** `POST` takes the health-data consent back; the health-data routes then answer `403 consent_required`. */
+  ConsentWithdraw = '/consent/withdraw',
   Screening = '/screening',
   /** "A doctor has said I can train", after a referral. */
   DoctorOk = '/screening/doctor-ok',
