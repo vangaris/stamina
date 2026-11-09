@@ -68,9 +68,13 @@ check "no .partial file left behind" '! compgen -G "$work/out/*.partial" > /dev/
 
 echo "== prove the file is encrypted"
 pg_dump --format=custom --no-owner --no-acl --dbname="$src_url" --file="$work/plain.dump"
-check "control: the plaintext dump shows table names to strings" 'strings "$work/plain.dump" | grep -q smoke_marker'
-check "control: the plaintext dump shows function names to strings" 'strings "$work/plain.dump" | grep -q app_user_id'
-if strings "$backup" | grep -Eq 'smoke_marker|app_user_id|__drizzle_migrations|CREATE|PGDMP'; then
+# `strings` is written to a file first: under pipefail, `grep -q` closing the pipe early makes
+# `strings` die of SIGPIPE, which fails a control check and, worse, passes the leak check below.
+strings "$work/plain.dump" > "$work/plain.strings"
+strings "$backup" > "$work/backup.strings"
+check "control: the plaintext dump shows table names to strings" 'grep -q smoke_marker "$work/plain.strings"'
+check "control: the plaintext dump shows function names to strings" 'grep -q app_user_id "$work/plain.strings"'
+if grep -Eq 'smoke_marker|app_user_id|__drizzle_migrations|CREATE|PGDMP' "$work/backup.strings"; then
   fail "encrypted file leaks plaintext"
 else
   pass "encrypted file shows no SQL, table names or dump magic to strings"
