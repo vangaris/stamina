@@ -4,7 +4,7 @@
 
 **Blocked by:** 02: Release, infrastructure and ops pipeline
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 **Phase:** B (launch: other users, production data, payment methods)
 
