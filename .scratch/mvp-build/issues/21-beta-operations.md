@@ -4,7 +4,7 @@
 
 **Blocked by:** 14: Adaptation suggestions, 16: Nutrition targets and water, 24: R2 backups, restore test and OpenTofu state
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 **Phase:** B (launch: other users, production data, payment methods)
 
