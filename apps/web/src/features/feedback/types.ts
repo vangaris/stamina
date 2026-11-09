@@ -9,14 +9,3 @@ export interface UseFeedbackOptions {
   /** Makes the id of a note. Defaults to `newId`. */
   newId?: () => string;
 }
-
-export interface FeedbackMessageFieldProps {
-  /** The visible label; it is the accessible name. */
-  label: string;
-  /** Helper text under the box. */
-  hint?: string | undefined;
-  /** The longest message, in characters. */
-  maxlength: number;
-  rows: number;
-  disabled?: boolean;
-}

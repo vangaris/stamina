@@ -3,49 +3,36 @@ import { FEEDBACK_MESSAGE_MAX_LENGTH, MONTHLY_PRICE_EUR } from '@stamina/domain'
 import { Button, ButtonVariant } from '@stamina/ui-button';
 import { Card, CardElement } from '@stamina/ui-card';
 import { ChipGroup } from '@stamina/ui-chip-group';
-import { computed, onMounted, useId } from 'vue';
+import { TextArea } from '@stamina/ui-textarea';
+import { onMounted, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
-import { FeedbackMessageField } from '../../feedback/index.ts';
-import { pickedOne } from '../../onboarding/index.ts';
+import { useWeek4Options } from '../composables/useWeek4Options.ts';
 import { useWeek4Prompt } from '../composables/useWeek4Prompt.ts';
-import { NOTE_ROWS, NPS_SCORES, PAY_ANSWERS } from '../config.ts';
-import { PayAnswer } from '../enums/pay-answer.ts';
-import { Week4Status } from '../enums/week4-status.ts';
+import { NOTE_ROWS } from '../config.ts';
+import { Week4MessageKey } from '../enums/week4-message-key.ts';
 
 const { t } = useI18n();
 const router = useRouter();
 const headingId = useId();
 const prompt = useWeek4Prompt({ onNavigate: (path) => void router.replace(path) });
-const { status, pay, nps, note, errorKey, asking, sending, canSend } = prompt;
-
-const payOptions = computed(() =>
-  PAY_ANSWERS.map((value) => ({
-    value,
-    label: t(value === PayAnswer.Yes ? 'week4.pay.yes' : 'week4.pay.no'),
-  })),
-);
-const npsOptions = NPS_SCORES.map((score) => ({ value: score, label: String(score) }));
+const { pay, nps, note, errorKey, visible, answered, sending, canSend } = prompt;
+const { payOptions, npsOptions } = useWeek4Options();
 
 onMounted(prompt.load);
 </script>
 
 <template>
   <Card
-    v-if="asking || status === Week4Status.Answered"
+    v-if="visible"
     :as="CardElement.Section"
     :labelled-by="headingId"
     data-testid="week4-prompt"
   >
     <div class="flex flex-col gap-4">
       <h2 :id="headingId" class="text-xl font-semibold">{{ t('week4.title') }}</h2>
-      <p
-        v-if="status === Week4Status.Answered"
-        role="status"
-        class="text-base text-text"
-        data-testid="week4-thanks"
-      >
-        {{ t('week4.thanks') }}
+      <p v-if="answered" role="status" class="text-base text-text" data-testid="week4-thanks">
+        {{ t(Week4MessageKey.Thanks) }}
       </p>
       <template v-else>
         <p class="text-base text-text-muted">{{ t('week4.intro') }}</p>
@@ -54,7 +41,7 @@ onMounted(prompt.load);
           :options="payOptions"
           :label="t('week4.pay.question', { price: MONTHLY_PRICE_EUR })"
           data-testid="week4-pay"
-          @update:model-value="pay = pickedOne($event, PAY_ANSWERS)"
+          @update:model-value="prompt.pickPay"
         />
         <div class="flex flex-col gap-1">
           <ChipGroup
@@ -62,14 +49,14 @@ onMounted(prompt.load);
             :options="npsOptions"
             :label="t('week4.nps.question')"
             data-testid="week4-nps"
-            @update:model-value="nps = pickedOne($event, NPS_SCORES)"
+            @update:model-value="prompt.pickNps"
           />
           <p class="flex justify-between text-sm text-text-muted">
             <span>{{ t('week4.nps.low') }}</span>
             <span>{{ t('week4.nps.high') }}</span>
           </p>
         </div>
-        <FeedbackMessageField
+        <TextArea
           v-model="note"
           :label="t('week4.note.label')"
           :maxlength="FEEDBACK_MESSAGE_MAX_LENGTH"

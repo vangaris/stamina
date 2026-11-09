@@ -13,6 +13,8 @@ export function setupInvites(host?: InviteHost) {
     onNavigate,
     mediator: mock.mediator,
     host: host ?? { copy, share },
+    translate: (key, named) => (named ? `${key} ${String(named.code)}` : key),
+    origin: 'https://stamina.test',
   });
   return { flow, ...mock, onNavigate, copy, share };
 }

@@ -12,11 +12,6 @@ import { pathToFileURL } from 'node:url';
 export const BACKUP_MAX_AGE_HOURS = 36;
 /** A restore test older than this, or a failed one, needs attention (it runs monthly). */
 export const RESTORE_TEST_MAX_AGE_DAYS = 40;
-/**
- * `llm_call` stores US dollars. The digest shows euros at 1:1, which overstates the cost: the safe
- * side for a spend watch, and no exchange-rate source to depend on.
- */
-const EUR_PER_USD = 1;
 const NOT_APPLICABLE = 'n/a';
 const NOT_RUN_YET = 'not run yet';
 const MS_PER_HOUR = 3_600_000;
@@ -26,7 +21,7 @@ const percent = (value) =>
   toNumber(value) === null ? NOT_APPLICABLE : `${toNumber(value).toFixed(1)} %`;
 const whole = (value) =>
   toNumber(value) === null ? NOT_APPLICABLE : String(Math.round(toNumber(value)));
-const euros = (usd) => `€${(toNumber(usd) * EUR_PER_USD).toFixed(2)}`;
+const dollars = (usd) => `$${toNumber(usd).toFixed(2)}`;
 const utcStamp = (iso) => `${new Date(iso).toISOString().slice(0, 16).replace('T', ' ')} UTC`;
 const utcDay = (iso) => new Date(iso).toISOString().slice(0, 10);
 
@@ -111,7 +106,7 @@ export function renderDigest({ generatedAt, beta, backup, restoreTest }) {
     `- Would pay: ${b.would_pay_yes} yes of ${b.would_pay_answers} answers`,
     `- NPS: ${whole(b.nps)} (${b.nps_answers} answers)`,
     '',
-    `AI cost to date: ${euros(b.ai_cost_usd)}`,
+    `AI cost to date: ${dollars(b.ai_cost_usd)}`,
     '',
     'Operations',
     `- ${backupResult.line}`,

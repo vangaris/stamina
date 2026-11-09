@@ -1060,6 +1060,8 @@ export const MAX_NPS_SCORE = 10;
 /**
  * The week-4 prompt (would-pay and NPS) belongs to a person's 4th week: days 22 to 28 after they
  * saved their profile, counting that day as day 1. The same window defines week-4 retention.
+ * The migration `0019_beta_metrics.sql` repeats days 22..28 in SQL (the week-4 retention view),
+ * so a change here needs a new migration that changes the view in step.
  */
 export const WEEK4_PROMPT_FIRST_DAY = 22;
 export const WEEK4_PROMPT_LAST_DAY = 28;

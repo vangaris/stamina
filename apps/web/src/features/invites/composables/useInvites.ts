@@ -1,23 +1,28 @@
 import { AppError, AppErrorCode, getInvites } from '@stamina/app-core';
 import type { IssuedInvite } from '@stamina/contracts';
 import { computed, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { useMediator } from '../../../mediator.ts';
 import { ROUTE_WHEN_SIGNED_OUT } from '../config.ts';
 import { InvitesMessageKey } from '../enums/invites-message-key.ts';
 import { InvitesStatus } from '../enums/invites-status.ts';
-import type { InviteShareData, UseInvitesOptions } from '../types.ts';
+import type { UseInvitesOptions } from '../types.ts';
+import { buildInviteShare } from '../utils/build-invite-share.ts';
 import { readInviteHost } from '../utils/read-invite-host.ts';
 
 /**
  * The invite screen: the person's own codes and which are used (never by whom), read from the
  * server, which issues them on the first read once the person is active. Reading needs signal, so
  * a failed read says so and offers a retry. Copying and sharing a code only touch the phone's
- * clipboard and share sheet; nothing is sent anywhere. Codes are never logged.
+ * clipboard and share sheet; nothing is sent anywhere. Codes are never logged. A person who
+ * withdrew the health-data consent gets no codes (the server refuses), shown as "not yet".
  */
 export function useInvites(options: UseInvitesOptions) {
   const { onNavigate } = options;
   const mediator = options.mediator ?? useMediator();
   const host = options.host ?? readInviteHost();
+  const translate = options.translate ?? useI18n().t;
+  const origin = options.origin ?? window.location.origin;
 
   const status = ref(InvitesStatus.Loading);
   const invites = ref<readonly IssuedInvite[]>([]);
@@ -25,7 +30,6 @@ export function useInvites(options: UseInvitesOptions) {
   const copiedCode = ref<string | undefined>();
   const messageKey = ref<InvitesMessageKey | undefined>();
   const canShare = computed(() => host.share !== undefined);
-  const canCopy = computed(() => host.copy !== undefined);
 
   async function load() {
     status.value = InvitesStatus.Loading;
@@ -34,10 +38,11 @@ export function useInvites(options: UseInvitesOptions) {
       invites.value = answer.eligible ? answer.invites : [];
       status.value = answer.eligible ? InvitesStatus.Ready : InvitesStatus.NotYet;
     } catch (error) {
-      status.value = InvitesStatus.Failed;
-      if (error instanceof AppError && error.code === AppErrorCode.Unauthorized) {
-        onNavigate(ROUTE_WHEN_SIGNED_OUT);
-      }
+      const code = error instanceof AppError ? error.code : undefined;
+      // A person who withdrew the health-data consent gets no codes: the same page as "not yet".
+      status.value =
+        code === AppErrorCode.ConsentRequired ? InvitesStatus.NotYet : InvitesStatus.Failed;
+      if (code === AppErrorCode.Unauthorized) onNavigate(ROUTE_WHEN_SIGNED_OUT);
     }
   }
 
@@ -54,13 +59,13 @@ export function useInvites(options: UseInvitesOptions) {
   }
 
   /** Opens the phone's share sheet. Closing it without sharing is not an error. */
-  async function share(data: InviteShareData) {
+  async function share(code: string) {
     try {
-      await host.share?.(data);
+      await host.share?.(buildInviteShare(translate, code, origin));
     } catch {
       // The person closed the sheet, or this browser refused: nothing was shared and nothing is lost.
     }
   }
 
-  return { status, invites, copiedCode, messageKey, canShare, canCopy, load, copy, share };
+  return { status, invites, copiedCode, messageKey, canShare, load, copy, share };
 }

@@ -2,13 +2,13 @@
 import { FEEDBACK_MESSAGE_MAX_LENGTH } from '@stamina/domain';
 import { Button, ButtonVariant } from '@stamina/ui-button';
 import { Sheet } from '@stamina/ui-sheet';
+import { TextArea } from '@stamina/ui-textarea';
 import { ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { useFeedback } from '../composables/useFeedback.ts';
 import { FEEDBACK_ROWS } from '../config.ts';
 import { FeedbackStatus } from '../enums/feedback-status.ts';
-import FeedbackMessageField from './FeedbackMessageField.vue';
 
 const { t } = useI18n();
 const router = useRouter();
@@ -38,7 +38,7 @@ watch(open, (isOpen) => {
         </p>
         <div v-else class="flex flex-col gap-4">
           <p class="text-base text-text-muted">{{ t('feedback.intro') }}</p>
-          <FeedbackMessageField
+          <TextArea
             v-model="message"
             :label="t('feedback.message.label')"
             :hint="t('feedback.message.hint', { max: FEEDBACK_MESSAGE_MAX_LENGTH })"

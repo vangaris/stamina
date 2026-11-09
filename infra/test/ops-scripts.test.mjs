@@ -1083,7 +1083,7 @@ describe('digest-render.mjs', async () => {
       ...overrides,
     });
 
-  it('prints percentages with one decimal, cost in euros with two, NPS whole and n/a for null', () => {
+  it('prints percentages with one decimal, cost in US dollars with two, NPS whole and n/a for null', () => {
     const { text } = render();
     assert.match(text, /Activation: 62\.5 % \(8 people\)/);
     assert.match(text, /Week-1 retention: 40\.0 % \(5 people\)/);
@@ -1094,7 +1094,7 @@ describe('digest-render.mjs', async () => {
     assert.match(text, /Meal Log rate: n\/a \(6 slots\)/);
     assert.match(text, /Would pay: 3 yes of 6 answers/);
     assert.match(text, /NPS: -33 \(6 answers\)/);
-    assert.match(text, /AI cost to date: €1\.76/);
+    assert.match(text, /AI cost to date: \$1\.76/);
     assert.match(text, /Sign-ups: 2 \(31 in total\)/);
     assert.match(text, /Check-ins: 14/);
     assert.match(text, /Active people, last 7 days: 12/);
@@ -1106,7 +1106,7 @@ describe('digest-render.mjs', async () => {
     );
     const { text } = render({ beta: empty });
     assert.equal((text.match(/n\/a/g) ?? []).length, 8);
-    assert.match(text, /AI cost to date: €0\.00/);
+    assert.match(text, /AI cost to date: \$0\.00/);
     assert.match(text, /Would pay: 0 yes of 0 answers/);
   });
 

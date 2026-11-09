@@ -1,10 +1,12 @@
 import {
   ApiPath,
   HttpMethod,
+  HttpStatus,
   inviteCheckResponseSchema,
   userExportSchema,
 } from '@stamina/contracts';
 import {
+  ConsentPurpose,
   INVITES_PER_ACTIVE_USER,
   INVITE_CODE_ALPHABET,
   INVITE_CODE_LENGTH,
@@ -13,6 +15,7 @@ import {
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { invite } from '../src/db/schema.ts';
+import { ApiErrorCode } from '../src/enums/api-error-code.ts';
 import { withUser } from '../src/db/with-user.ts';
 import { generateInviteCode } from '../src/invites/generate-invite-code.ts';
 import {
@@ -98,6 +101,34 @@ describe('GET /invites', () => {
       await postFinish(user, upper.id, { id: crypto.randomUUID(), rpe: 6 });
 
       expect((await getInvites(user)).eligible).toBe(true);
+    });
+  });
+
+  describe('after the health-data consent is withdrawn', () => {
+    it('answers 403 consent_required, like the other health routes, and reads and issues nothing', async () => {
+      const user = await activeByCheckin(api(), TODAY);
+      const codes = codesOf(await getInvites(user));
+      const withdrawn = await user.call(HttpMethod.Post, ApiPath.ConsentWithdraw, {
+        purpose: ConsentPurpose.HealthData,
+      });
+      expect(withdrawn.status).toBe(HttpStatus.Ok);
+      await api().db.delete(invite).where(eq(invite.code, codes[0]!));
+
+      const response = await user.call(HttpMethod.Get, ApiPath.Invites);
+
+      expect(response.status).toBe(HttpStatus.Forbidden);
+      expect(await response.json()).toEqual({ error: ApiErrorCode.ConsentRequired });
+      expect(await issuedBy(user)).toHaveLength(INVITES_PER_ACTIVE_USER - 1);
+    });
+
+    it('leaves the public code check open', async () => {
+      const user = await activeByCheckin(api(), TODAY);
+      await user.call(HttpMethod.Post, ApiPath.ConsentWithdraw, {
+        purpose: ConsentPurpose.HealthData,
+      });
+      const open = await issueInvite(api().db);
+
+      expect(await isOpen(open)).toBe(true);
     });
   });
 

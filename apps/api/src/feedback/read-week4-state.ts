@@ -2,12 +2,7 @@ import { isInWeek4Window, FeedbackKind } from '@stamina/domain';
 import { and, eq } from 'drizzle-orm';
 import { feedback, profile } from '../db/schema.ts';
 import type { UserTx } from '../db/types.ts';
-
-/** Where the person stands on the week-4 prompt: whether `now` is in their days 22 to 28 and whether they answered. */
-export interface Week4State {
-  inWindow: boolean;
-  answered: boolean;
-}
+import type { Week4State } from './types.ts';
 
 /**
  * Day 1 is the UTC day the person's profile was created (`isInWeek4Window`); someone without a

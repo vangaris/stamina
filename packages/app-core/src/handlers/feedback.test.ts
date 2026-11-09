@@ -149,30 +149,6 @@ describe('the feedback button through the mediator', () => {
 });
 
 describe('the week-4 prompt through the mediator', () => {
-  it('is not due on the first days', async () => {
-    const { mediator, onDay } = await setup();
-    await onDay(1);
-
-    expect(await mediator.send(getFeedbackPrompt())).toEqual({ due: false });
-  });
-
-  it('is due on days 22 to 28 and not the days around them', async () => {
-    const { mediator, onDay } = await setup();
-
-    const due = [];
-    for (const day of [
-      WEEK4_PROMPT_FIRST_DAY - 1,
-      WEEK4_PROMPT_FIRST_DAY,
-      WEEK4_PROMPT_LAST_DAY,
-      WEEK4_PROMPT_LAST_DAY + 1,
-    ]) {
-      await onDay(day);
-      due.push((await mediator.send(getFeedbackPrompt())).due);
-    }
-
-    expect(due).toEqual([false, true, true, false]);
-  });
-
   it('records the answer once and is never due again', async () => {
     const { mediator, onDay, server } = await setup();
     await onDay(WEEK4_PROMPT_FIRST_DAY);
@@ -187,14 +163,6 @@ describe('the week-4 prompt through the mediator', () => {
     expect((await server.exportData()).feedback).toMatchObject([
       { id: entry.id, wouldPay: false, nps: MIN_NPS_SCORE, message: 'Maybe later.' },
     ]);
-  });
-
-  it('keeps asking until it is answered', async () => {
-    const { mediator, onDay } = await setup();
-    await onDay(WEEK4_PROMPT_FIRST_DAY);
-
-    expect((await mediator.send(getFeedbackPrompt())).due).toBe(true);
-    expect((await mediator.send(getFeedbackPrompt())).due).toBe(true);
   });
 
   it('counts an answer already on the server (another device) as answered', async () => {

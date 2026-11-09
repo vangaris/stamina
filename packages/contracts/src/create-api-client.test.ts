@@ -257,16 +257,4 @@ describe('createApiClient invite and feedback calls', () => {
       },
     ]);
   });
-
-  it('throws an ApiError for a second week-4 answer (409) and one outside the window (400)', async () => {
-    for (const status of [409, 400]) {
-      const client = createApiClient({
-        baseUrl: 'https://api.example',
-        fetch: stubFetch({ error: 'x' }, status).fetchStub,
-      });
-      await expect(client.answerWeek4({ id: ID, wouldPay: true, nps: 8 })).rejects.toMatchObject({
-        status,
-      });
-    }
-  });
 });

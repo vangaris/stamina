@@ -16,6 +16,9 @@ export interface InviteHost {
   share?: ((data: InviteShareData) => Promise<void>) | undefined;
 }
 
+/** Turns an i18n key into text in the person's language; `named` fills the `{placeholders}`. */
+export type InviteTranslate = (key: string, named?: Record<string, unknown>) => string;
+
 export interface UseInvitesOptions {
   /** Called when the person must sign in again. */
   onNavigate: (path: RoutePath) => void;
@@ -23,6 +26,10 @@ export interface UseInvitesOptions {
   mediator?: Mediator;
   /** Defaults to the browser's clipboard and share sheet. */
   host?: InviteHost;
+  /** Defaults to the active language of the app. */
+  translate?: InviteTranslate;
+  /** Where an invite sends people to open Stamina. Defaults to this page's origin. */
+  origin?: string;
 }
 
 export interface InviteRowProps {

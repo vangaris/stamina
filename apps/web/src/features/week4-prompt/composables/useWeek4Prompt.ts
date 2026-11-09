@@ -1,8 +1,10 @@
 import { AppError, AppErrorCode, answerWeek4, getFeedbackPrompt } from '@stamina/app-core';
 import { newId } from '@stamina/ids';
+import type { ChipGroupValue } from '@stamina/ui-chip-group';
 import { computed, ref } from 'vue';
 import { useMediator } from '../../../mediator.ts';
-import { ROUTE_WHEN_SIGNED_OUT } from '../config.ts';
+import { pickedOne } from '../../onboarding/index.ts';
+import { ASKING_STATUSES, NPS_SCORES, PAY_ANSWERS, ROUTE_WHEN_SIGNED_OUT } from '../config.ts';
 import type { PayAnswer } from '../enums/pay-answer.ts';
 import { Week4MessageKey } from '../enums/week4-message-key.ts';
 import { Week4Status } from '../enums/week4-status.ts';
@@ -30,12 +32,23 @@ export function useWeek4Prompt(options: UseWeek4PromptOptions) {
   let attemptId: string | undefined;
 
   const sending = computed(() => status.value === Week4Status.Sending);
-  const asking = computed(() =>
-    [Week4Status.Asking, Week4Status.Sending, Week4Status.Failed].includes(status.value),
-  );
+  const asking = computed(() => ASKING_STATUSES.includes(status.value));
+  const answered = computed(() => status.value === Week4Status.Answered);
+  /** The card shows the questions, or the thank-you after them. */
+  const visible = computed(() => asking.value || answered.value);
   const canSend = computed(
     () => !sending.value && pay.value !== undefined && nps.value !== undefined,
   );
+
+  /** What the pay chips handed back; anything but a pay chip clears the answer. */
+  function pickPay(model: ChipGroupValue | null | ChipGroupValue[]) {
+    pay.value = pickedOne(model, PAY_ANSWERS);
+  }
+
+  /** What the score chips handed back; anything but a score clears the answer. */
+  function pickNps(model: ChipGroupValue | null | ChipGroupValue[]) {
+    nps.value = pickedOne(model, NPS_SCORES);
+  }
 
   async function load() {
     try {
@@ -73,5 +86,21 @@ export function useWeek4Prompt(options: UseWeek4PromptOptions) {
     if (!sending.value) status.value = Week4Status.Hidden;
   }
 
-  return { status, pay, nps, note, errorKey, asking, sending, canSend, load, send, dismiss };
+  return {
+    status,
+    pay,
+    nps,
+    note,
+    errorKey,
+    asking,
+    answered,
+    visible,
+    sending,
+    canSend,
+    pickPay,
+    pickNps,
+    load,
+    send,
+    dismiss,
+  };
 }

@@ -45,6 +45,17 @@ describe('loading', () => {
     expect(flow.status.value).toBe(InvitesStatus.Ready);
   });
 
+  it('shows the not-yet page, without a failure, when the health-data consent was withdrawn', async () => {
+    const { flow, state, onNavigate } = setupInvites();
+    state.error = new AppError(AppErrorCode.ConsentRequired);
+
+    await flow.load();
+
+    expect(flow.status.value).toBe(InvitesStatus.NotYet);
+    expect(flow.invites.value).toEqual([]);
+    expect(onNavigate).not.toHaveBeenCalled();
+  });
+
   it('sends the person to sign in when the session ended', async () => {
     const { flow, state, onNavigate } = setupInvites();
     state.error = new AppError(AppErrorCode.Unauthorized);
@@ -78,7 +89,6 @@ describe('copying and sharing', () => {
 
     const missing = setupInvites({});
     await missing.flow.copy('ABCDEFGH23');
-    expect(missing.flow.canCopy.value).toBe(false);
     expect(missing.flow.messageKey.value).toBe(InvitesMessageKey.CopyFailed);
   });
 
@@ -86,14 +96,10 @@ describe('copying and sharing', () => {
     const { flow, share } = setupInvites();
     expect(flow.canShare.value).toBe(true);
 
-    await flow.share({
-      title: 'Stamina invite',
-      text: 'Join me. ABCDEFGH23',
-      url: 'https://stamina.test',
-    });
+    await flow.share('ABCDEFGH23');
     expect(share).toHaveBeenCalledWith({
-      title: 'Stamina invite',
-      text: 'Join me. ABCDEFGH23',
+      title: InvitesMessageKey.ShareTitle,
+      text: `${InvitesMessageKey.ShareText} ABCDEFGH23`,
       url: 'https://stamina.test',
     });
 
@@ -102,9 +108,7 @@ describe('copying and sharing', () => {
         throw new DOMException('closed', 'AbortError');
       },
     });
-    await expect(
-      closed.flow.share({ title: 'T', text: 'X', url: 'https://stamina.test' }),
-    ).resolves.toBeUndefined();
+    await expect(closed.flow.share('ABCDEFGH23')).resolves.toBeUndefined();
   });
 
   it('does not offer sharing without a share sheet', () => {

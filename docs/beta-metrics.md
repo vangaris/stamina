@@ -29,7 +29,7 @@ Each view answers **one row** of counts and percentages (the counts are the deno
 - `signups_24h` and `signups_total`: profiles created in the last 24 hours and ever;
 - `checkins_24h`: Check-ins submitted in the last 24 hours;
 - `active_people_7d`: onboarded people with an activity signal on today or the 6 days before;
-- `ai_cost_usd`: all `llm_call` cost to date (the column is whole millionths of a US dollar). The email shows it as euros at 1:1, which overstates it a little on purpose (no exchange-rate source to depend on).
+- `ai_cost_usd`: all `llm_call` cost to date (the column is whole millionths of a US dollar). The email shows it in US dollars (`$12.34`), unconverted.
 
 The views are in migration `0019_beta_metrics.sql`, plain views (not `security_invoker`): they run as the owner and read every row, so they are **operator-only**. `stamina_app` and `PUBLIC` have no privilege on them, and no column of any view is person-level. They are SQL only (not in `schema.ts`). Tests: `apps/api/test/beta-metrics.test.ts` (every definition and window boundary, through real Postgres; the views read the database clock, so the test dates its fixtures from the real today).
 
@@ -40,7 +40,7 @@ Read one by hand with the production owner connection: `psql "$PROD_DATABASE_URL
 `.github/workflows/digest.yml` runs at 06:15 UTC every day and on demand. It runs in GitHub Actions, not in the Worker, because it needs the run history of the backup and restore-test workflows. Three scripts in `scripts/ops/`, piped:
 
 1. `digest-collect.sh`: `select row_to_json(d) from beta_digest d` (a read-only session on `PROD_DATABASE_URL`), plus `gh run list` for `backup.yml` and `restore-test.yml`. One JSON document out. A workflow that never ran, or whose runs were all skipped (R2 not set up yet), is `null`, rendered as `not run yet`, never an error.
-2. `digest-render.mjs`: pure, JSON in, `{ subject, text }` out. Percentages with one decimal, AI cost in euros with two, `n/a` for a missing value. A backup that failed or is older than 36 hours, or a restore test that failed or is older than 40 days, is marked `ATTENTION` in the body and in the subject.
+2. `digest-render.mjs`: pure, JSON in, `{ subject, text }` out. Percentages with one decimal, AI cost in US dollars with two, `n/a` for a missing value. A backup that failed or is older than 36 hours, or a restore test that failed or is older than 40 days, is marked `ATTENTION` in the body and in the subject.
 3. `digest-send.sh`: one plain-text email through Brevo's transactional API (`POST https://api.brevo.com/v3/smtp/email`, header `api-key`), the account the reminder emails use. The key never appears in output.
 
 Any failing step fails the run and GitHub emails Vang. Scheduled runs are skipped while the `DIGEST_EMAIL` variable is empty; a manual run without it fails loudly.
@@ -70,6 +70,14 @@ gh run watch
 ```
 
 The job summary shows the same text as the email. Until ticket 24 (R2 and the backup) is done, the backup and restore-test lines read `not run yet`; that is expected and does not raise `ATTENTION`.
+
+## Meal Log rate is an upper bound
+
+The rate counts only days on which the person tapped at least one meal slot. Suggested slots are not stored, and the profile has no Meals setup date (only `created_at` / `updated_at`) that could widen the denominator to days with no tap. Days where someone ignored Meals entirely are therefore missing, so the figure is an upper bound of the true rate.
+
+## Window constants
+
+Days 22..28 and the 28-day cap are repeated in migration `0019_beta_metrics.sql` and in `@stamina/domain` config (`WEEK4_PROMPT_FIRST_DAY`, `WEEK4_PROMPT_LAST_DAY`). They must change together, and changing them needs a new migration.
 
 ## Reading it
 

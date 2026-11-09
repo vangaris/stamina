@@ -16,8 +16,6 @@ const headingId = useId();
 const invites = useInvites({ onNavigate: (path) => void router.replace(path) });
 const { status, copiedCode, messageKey, canShare } = invites;
 
-const origin = window.location.origin;
-
 onMounted(invites.load);
 </script>
 
@@ -59,13 +57,7 @@ onMounted(invites.load);
           :can-share="canShare"
           :copied="copiedCode === invite.code"
           @copy="invites.copy(invite.code)"
-          @share="
-            invites.share({
-              title: t('invites.shareTitle'),
-              text: t('invites.shareText', { code: invite.code }),
-              url: origin,
-            })
-          "
+          @share="invites.share(invite.code)"
         />
       </ul>
       <p

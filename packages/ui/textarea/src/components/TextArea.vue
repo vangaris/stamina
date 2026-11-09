@@ -1,8 +1,14 @@
 <script setup lang="ts">
 import { useId } from 'vue';
-import type { FeedbackMessageFieldProps } from '../types.ts';
+import { DEFAULT_ROWS } from '../config.ts';
+import type { TextAreaProps } from '../types.ts';
 
-withDefaults(defineProps<FeedbackMessageFieldProps>(), { hint: undefined, disabled: false });
+withDefaults(defineProps<TextAreaProps>(), {
+  hint: undefined,
+  maxlength: undefined,
+  rows: DEFAULT_ROWS,
+  disabled: false,
+});
 const model = defineModel<string>({ default: '' });
 
 const inputId = useId();

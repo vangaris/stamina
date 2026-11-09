@@ -4,7 +4,7 @@ export enum InvitesStatus {
   Loading = 'loading',
   /** The codes are on screen. */
   Ready = 'ready',
-  /** The person is not active yet: no codes until a first Session, Activity or Check-in. */
+  /** No codes: the person is not active yet (no Session, Activity or Check-in) or withdrew the health-data consent. */
   NotYet = 'not-yet',
   /** The invites could not be read (they need a connection). */
   Failed = 'failed',

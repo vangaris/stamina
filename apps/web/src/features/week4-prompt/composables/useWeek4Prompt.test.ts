@@ -78,6 +78,8 @@ describe('answering', () => {
       },
     ]);
     expect(flow.status.value).toBe(Week4Status.Answered);
+    expect(flow.answered.value).toBe(true);
+    expect(flow.visible.value).toBe(true);
   });
 
   it('does nothing while a question is unanswered', async () => {
@@ -130,6 +132,32 @@ describe('answering', () => {
     await flow.send();
 
     expect(onNavigate).toHaveBeenCalledWith(RoutePath.Start);
+  });
+});
+
+describe('picking', () => {
+  it('takes the pay and score chips and clears them when the group is cleared', async () => {
+    const { flow } = await asking();
+
+    flow.pickPay(PayAnswer.Yes);
+    flow.pickNps(0);
+    expect(flow.pay.value).toBe(PayAnswer.Yes);
+    expect(flow.nps.value).toBe(0);
+
+    flow.pickPay(null);
+    flow.pickNps(null);
+    expect(flow.pay.value).toBeUndefined();
+    expect(flow.nps.value).toBeUndefined();
+  });
+
+  it('ignores a value that is not one of the chips', async () => {
+    const { flow } = await asking();
+
+    flow.pickPay('maybe');
+    flow.pickNps(11);
+
+    expect(flow.pay.value).toBeUndefined();
+    expect(flow.nps.value).toBeUndefined();
   });
 });
 
