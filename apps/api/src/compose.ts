@@ -8,6 +8,7 @@ import type { DbHandle, OpenDb } from './db/types.ts';
 import { createErrorReporter } from './error-reporter.ts';
 import {
   createNeonAuthEmailSource,
+  INACTIVITY_SWEEP_EVENT,
   logInactivityError,
   sweepInactiveAccounts,
 } from './inactivity/index.ts';
@@ -127,7 +128,7 @@ export function composeApi(config: Config, openDb: OpenDb): Api {
             now: scheduledAt,
             ...(webOrigin ? { webOrigin } : {}),
           });
-          console.log(JSON.stringify({ event: 'inactivity_sweep', ...sweep }));
+          console.log(JSON.stringify({ event: INACTIVITY_SWEEP_EVENT, ...sweep }));
         } catch (error) {
           logInactivityError(error);
           await errorReporter?.report(error, { requestId: crypto.randomUUID() });

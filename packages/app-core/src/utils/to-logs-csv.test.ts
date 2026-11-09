@@ -20,6 +20,7 @@ function emptyExport(overrides: Partial<UserExport> = {}): UserExport {
     consents: [],
     sportRequests: [],
     program: null,
+    programHistory: [],
     setLogs: [],
     sessionLogs: [],
     activities: [],

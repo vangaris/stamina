@@ -23,7 +23,7 @@ import { withUser } from '../db/with-user.ts';
 import { toLoggedActivity } from '../activities/index.ts';
 import { readAdaptationRows, toExportedAdaptation } from '../adaptations/index.ts';
 import { toCheckin } from '../checkins/index.ts';
-import { readProgram } from '../program/index.ts';
+import { readProgram, readProgramHistory } from '../program/index.ts';
 import { toExportedReminder } from '../reminders/index.ts';
 import { toFinishedSession } from '../sessions/index.ts';
 import { toNutritionSetup } from '../nutrition/index.ts';
@@ -32,7 +32,7 @@ import { storedAnswersSchema } from './stored-answers-schema.ts';
 import { toSavedScreening } from './to-saved-screening.ts';
 
 /**
- * Everything held about the user: profile, every consent row, the Program week, every logged set, finished Session, Activity, Check-in, Adaptation (with its decision), stop flag, weigh-in, water log, meal log and the stored meal ideas of each day, the Unlock Meals setup, the reminder settings (never the push keys), every sport they asked for and every Screening with its
+ * Everything held about the user: profile, every consent row, the Program week (and every Program, Block, Session revision and exercise ever stored), every logged set, finished Session, Activity, Check-in, Adaptation (with its decision), stop flag, weigh-in, water log, meal log and the stored meal ideas of each day, the Unlock Meals setup, the reminder settings (never the push keys), every sport they asked for and every Screening with its
  * answers decrypted, oldest first. The one place answers leave the server.
  */
 export async function exportUserData(
@@ -45,6 +45,7 @@ export async function exportUserData(
     consentRows,
     screeningRows,
     programWeek,
+    programHistory,
     setRows,
     finishRows,
     activityRows,
@@ -69,6 +70,7 @@ export async function exportUserData(
       .where(eq(screening.userId, userId))
       .orderBy(asc(screening.takenAt)),
     programWeek: await readProgram(tx, userId),
+    programHistory: await readProgramHistory(tx, userId),
     setRows: await tx
       .select()
       .from(setLog)
@@ -151,6 +153,7 @@ export async function exportUserData(
       withdrawnAt: row.withdrawnAt?.toISOString() ?? null,
     })),
     program: programWeek,
+    programHistory,
     setLogs: setRows.map((row) => ({
       id: row.id,
       sessionId: row.sessionId,

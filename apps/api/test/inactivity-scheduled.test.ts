@@ -1,3 +1,4 @@
+import { MS_PER_DAY } from '@stamina/domain';
 import { sql } from 'drizzle-orm';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { composeApi } from '../src/compose.ts';
@@ -5,13 +6,13 @@ import { loadConfig } from '../src/config.ts';
 import { createPgDb } from '../src/db/pg-client.ts';
 import { appUser, reminder } from '../src/db/schema.ts';
 import type { DbHandle, OpenDb } from '../src/db/types.ts';
+import { INACTIVITY_SWEEP_EVENT } from '../src/inactivity/index.ts';
 import { FIXTURE_LIBRARY_DIR } from './support/exercise-library-dir.ts';
 import { createScratchDatabase, type ScratchDatabase } from './support/scratch-database.ts';
 import { TEST_ISSUER } from './support/test-auth.ts';
 import { TEST_ENCRYPTION_KEY } from './support/test-encryption-key.ts';
 
 const WEB_ORIGIN = 'https://stamina-web.pages.dev';
-const MS_PER_DAY = 24 * 60 * 60 * 1000;
 /** A Sunday, 09:00 in Athens. */
 const DUE = new Date('2026-11-08T07:00:00Z');
 const INACTIVE_SINCE = new Date('2024-12-01T00:00:00Z');
@@ -84,7 +85,7 @@ describe('the scheduled entry point runs the inactivity sweep next to the remind
   const sweepLine = () =>
     logLines
       .map((line) => JSON.parse(line) as Record<string, unknown>)
-      .find((l) => l.event === 'inactivity_sweep');
+      .find((l) => l.event === INACTIVITY_SWEEP_EVENT);
 
   it('warns, then deletes after the window, logging counts only', async () => {
     const { userId, email } = await inactiveAccount();
@@ -93,7 +94,10 @@ describe('the scheduled entry point runs the inactivity sweep next to the remind
 
     expect(brevoMails.filter((mail) => mail.to === email)).toHaveLength(1);
     expect((await accountRows(userId))[0]?.inactivityWarnedAt).toEqual(DUE);
-    expect(sweepLine()).toMatchObject({ event: 'inactivity_sweep', warned: expect.any(Number) });
+    expect(sweepLine()).toMatchObject({
+      event: INACTIVITY_SWEEP_EVENT,
+      warned: expect.any(Number),
+    });
     expect(logLines.join('\n')).not.toContain(email);
 
     await run(new Date(DUE.getTime() + 30 * MS_PER_DAY));

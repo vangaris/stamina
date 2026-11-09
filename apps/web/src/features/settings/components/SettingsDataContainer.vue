@@ -14,6 +14,7 @@ const {
   phase,
   view,
   consentActive,
+  overviewCopy,
   justWithdrew,
   errorKey,
   exported,
@@ -53,6 +54,8 @@ onMounted(load);
     <YourDataOverview
       v-else
       :consent-active="consentActive"
+      :title-key="overviewCopy.titleKey"
+      :intro-key="overviewCopy.introKey"
       :just-withdrew="justWithdrew"
       :exported="exported"
       :busy="busy"

@@ -1,15 +1,6 @@
-import { INACTIVITY_LIMIT_MONTHS, INACTIVITY_WARNING_DAYS, MS_PER_DAY } from './config.ts';
-
-export interface InactivityCutoffs {
-  /** Last active before this: due a warning (`INACTIVITY_LIMIT_MONTHS` minus the warning window of inactivity). */
-  warnBefore: Date;
-  /** Last active before this: past the limit, so deletable once warned. */
-  deleteBefore: Date;
-  /** Warned at or before this: the warning window has run out. */
-  warnedBy: Date;
-  /** The day a warning sent at `now` promises: `now` plus the warning window. */
-  deletionDate: Date;
-}
+import { MS_PER_DAY } from '@stamina/domain';
+import { INACTIVITY_LIMIT_MONTHS, INACTIVITY_WARNING_DAYS } from './config.ts';
+import type { InactivityCutoffs } from './types.ts';
 
 /** The instants the sweep compares `last_active_at` and `inactivity_warned_at` with, for a run at `now` (UTC calendar months). */
 export function inactivityCutoffs(now: Date): InactivityCutoffs {

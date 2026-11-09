@@ -148,6 +148,12 @@ export { profileAnswersSchema, sportSchema, trainingWeekSchema } from './profile
 export { profileSubmissionSchema } from './profile-submission-schema.ts';
 export { createProgramResultSchema } from './create-program-result-schema.ts';
 export {
+  exportedProgramBlockSchema,
+  exportedProgramExerciseSchema,
+  exportedProgramSchema,
+  exportedProgramSessionSchema,
+} from './program-history-schema.ts';
+export {
   programBlockSchema,
   programExerciseSchema,
   programResponseSchema,

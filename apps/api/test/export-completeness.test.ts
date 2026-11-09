@@ -1,5 +1,6 @@
 import { ApiPath, HttpMethod, HttpStatus, userExportSchema } from '@stamina/contracts';
 import { getTableName } from 'drizzle-orm';
+import * as schema from '../src/db/schema.ts';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
   exportHolds,
@@ -52,6 +53,34 @@ describe('the export and deletion cover every user-owned table', () => {
         : [];
     });
     expect(missing).toEqual([]);
+  });
+
+  it('programHistory holds every stored Program, Block, Session revision and exercise, including the Session an accepted Adaptation replaced', async () => {
+    const exported = userExportSchema.parse(
+      await (await user.call(HttpMethod.Get, ApiPath.MeExport)).json(),
+    );
+    const counts = await countUserRows(rig.api.db, user.userId);
+
+    const blocks = exported.programHistory.flatMap((program) => program.blocks);
+    const sessions = blocks.flatMap((block) => block.sessions);
+    const exercises = sessions.flatMap((session) => session.exercises);
+    expect(exported.programHistory).toHaveLength(counts[getTableName(schema.program)]!);
+    expect(blocks).toHaveLength(counts[getTableName(schema.block)]!);
+    expect(sessions).toHaveLength(counts[getTableName(schema.session)]!);
+    expect(exercises).toHaveLength(counts[getTableName(schema.sessionExercise)]!);
+    // The accepted Adaptation stored a revision beside the Session it replaced; both are exported.
+    const superseded = sessions.filter((row) => row.supersedesId !== null);
+    expect(superseded.length).toBeGreaterThan(0);
+    for (const revision of superseded) {
+      expect(sessions.some((row) => row.id === revision.supersedesId)).toBe(true);
+    }
+    // Every Session a logged set or a finish record points at is in the history.
+    const ids = new Set(sessions.map((row) => row.id));
+    for (const row of [...exported.setLogs, ...exported.sessionLogs]) {
+      expect(ids.has(row.sessionId)).toBe(true);
+    }
+    // The current week stays as it was.
+    expect(exported.program?.sessions.length).toBeGreaterThan(0);
   });
 
   it('DELETE /me leaves no row of the person in any user-owned table', async () => {

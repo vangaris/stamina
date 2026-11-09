@@ -1,6 +1,7 @@
 import { ConsentPurpose, ScreeningQuestion } from '@stamina/domain';
 import { Locale } from '@stamina/i18n';
 import { z } from 'zod';
+import { exportedProgramSchema } from './program-history-schema.ts';
 import { programWeekSchema } from './program-schema.ts';
 import { savedProfileSchema } from './saved-profile-schema.ts';
 import { exportedActivitySchema } from './activity-schema.ts';
@@ -42,6 +43,8 @@ export const userExportSchema = z.object({
   ),
   /** The generated Program week, or `null` before the person has one. */
   program: programWeekSchema.nullable(),
+  /** Every stored Program row: all Blocks, weeks and revisions of each Session (the ones logged sets point at), oldest first. */
+  programHistory: z.array(exportedProgramSchema),
   /** Every set the person logged, oldest first. */
   setLogs: z.array(exportedSetSchema),
   /** Every Session the person finished, oldest first. */

@@ -1,4 +1,6 @@
 import type { Mediator } from '@stamina/app-core';
+import type { ApiClient } from '@stamina/contracts';
+import type { YourDataMessageKey } from './enums/your-data-message-key.ts';
 import type { RoutePath } from '../../enums/route-path.ts';
 import type { UseDataRightsOptions } from '../safety/index.ts';
 
@@ -9,7 +11,7 @@ export interface UseYourDataOptions extends Pick<UseDataRightsOptions, 'save' | 
   mediator?: Mediator;
 }
 
-export interface YourDataOverviewProps {
+export interface YourDataOverviewProps extends OverviewCopy {
   /** Whether Stamina may process the person's health data; when not, only export and delete are offered. */
   consentActive: boolean;
   /** The person just withdrew their consent on this screen. */
@@ -44,4 +46,16 @@ export interface DataActionCardProps {
   title: string;
   /** The translated explanation of what the button does. */
   body: string;
+}
+
+export interface SetupYourDataOptions {
+  signedIn?: boolean;
+  /** Replaces some API calls. */
+  api?: (base: ApiClient) => Partial<ApiClient>;
+}
+
+/** The message keys the overview shows, by whether the health-data consent is in force. */
+export interface OverviewCopy {
+  titleKey: YourDataMessageKey;
+  introKey: YourDataMessageKey;
 }

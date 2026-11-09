@@ -386,6 +386,7 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
         exportedAt: new Date().toISOString(),
         profile: profiles.get(userId) ?? null,
         program: readProgram(userId),
+        programHistory: [],
         setLogs: [],
         sessionLogs: [],
         activities: activityLog.all(userId),

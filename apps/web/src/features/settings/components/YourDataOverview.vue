@@ -16,10 +16,10 @@ const { t } = useI18n();
 <template>
   <section class="flex flex-col gap-4">
     <h1 class="text-xl font-semibold">
-      {{ t(consentActive ? 'settings.data.title' : 'settings.data.off.title') }}
+      {{ t(titleKey) }}
     </h1>
     <p class="text-base text-text-muted">
-      {{ t(consentActive ? 'settings.data.intro' : 'settings.data.off.body') }}
+      {{ t(introKey) }}
     </p>
     <p
       v-if="justWithdrew"

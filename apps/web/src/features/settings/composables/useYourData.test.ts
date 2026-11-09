@@ -4,8 +4,10 @@ import { ConsentPurpose } from '@stamina/domain';
 import { describe, expect, it, vi } from 'vitest';
 import { RoutePath } from '../../../enums/route-path.ts';
 import { DataRightsMessageKey, SafetyPhase } from '../../safety/index.ts';
+import { YourDataMessageKey } from '../enums/your-data-message-key.ts';
 import { YourDataView } from '../enums/your-data-view.ts';
-import { setupYourData, type SetupYourDataOptions } from '../testing/setup-your-data.ts';
+import { setupYourData } from '../testing/setup-your-data.ts';
+import type { SetupYourDataOptions } from '../types.ts';
 import { useYourData } from './useYourData.ts';
 
 async function setup(options: SetupYourDataOptions = {}) {
@@ -27,6 +29,7 @@ describe('useYourData: arriving', () => {
     expect(flow.view.value).toBe(YourDataView.Overview);
     expect(flow.consentActive.value).toBe(true);
     expect(flow.justWithdrew.value).toBe(false);
+    expect(flow.overviewCopy.value.titleKey).toBe(YourDataMessageKey.Title);
   });
 
   it('shows consent switched off for a person who withdrew earlier, without the withdrawn note', async () => {
@@ -38,6 +41,7 @@ describe('useYourData: arriving', () => {
     expect(flow.phase.value).toBe(SafetyPhase.Ready);
     expect(flow.consentActive.value).toBe(false);
     expect(flow.justWithdrew.value).toBe(false);
+    expect(flow.overviewCopy.value.titleKey).toBe(YourDataMessageKey.OffTitle);
   });
 
   it('sends a signed-out person to the start', async () => {

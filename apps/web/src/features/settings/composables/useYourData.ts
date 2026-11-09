@@ -6,12 +6,13 @@ import {
   withdrawConsent,
 } from '@stamina/app-core';
 import { ConsentPurpose } from '@stamina/domain';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { RoutePath } from '../../../enums/route-path.ts';
 import { useMediator } from '../../../mediator.ts';
 import { SafetyPhase, useDataRights } from '../../safety/index.ts';
 import { YourDataView } from '../enums/your-data-view.ts';
 import type { UseYourDataOptions } from '../types.ts';
+import { toOverviewCopy } from '../utils/to-overview-copy.ts';
 
 /**
  * The Your data screen: export everything (JSON and a Logs CSV), take the health-data consent
@@ -28,6 +29,7 @@ export function useYourData(options: UseYourDataOptions) {
   const view = ref(YourDataView.Overview);
   const consentActive = ref(true);
   const justWithdrew = ref(false);
+  const overviewCopy = computed(() => toOverviewCopy(consentActive.value));
 
   /** Learns whether the health-data consent is in force; a failed read shows a retry. */
   async function load() {
@@ -66,6 +68,7 @@ export function useYourData(options: UseYourDataOptions) {
     phase,
     view,
     consentActive,
+    overviewCopy,
     justWithdrew,
     errorKey: rights.errorKey,
     exported: rights.exported,

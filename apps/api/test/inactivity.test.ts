@@ -1,4 +1,5 @@
 import { ApiPath, HttpMethod, HttpStatus } from '@stamina/contracts';
+import { MS_PER_DAY } from '@stamina/domain';
 import { Locale } from '@stamina/i18n';
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -17,7 +18,6 @@ import { newUser, type FixtureUser } from './support/safety-fixtures.ts';
 import { TEST_WEB_ORIGIN } from './support/test-api.ts';
 import { countUserRows } from './support/user-data-tables.ts';
 
-const MS_PER_DAY = 24 * 60 * 60 * 1000;
 /** The instant of the first sweep. */
 const NOW = new Date('2028-12-15T10:00:00.000Z');
 const daysAfter = (from: Date, days: number) => new Date(from.getTime() + days * MS_PER_DAY);

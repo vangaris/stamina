@@ -29,6 +29,9 @@ export const TEST_CLOCK = { nowMs: 0, wallTime: '2026-11-06T09:00:00.000Z' } as 
 
 export const HTTP_UNAUTHORIZED = 401;
 
+/** The API's `403`: the health-data consent was withdrawn (`consent_required`). */
+export const HTTP_FORBIDDEN = 403;
+
 export const HTTP_REQUEST_TIMEOUT = 408;
 
 export const HTTP_TOO_MANY_REQUESTS = 429;

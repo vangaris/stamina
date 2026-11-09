@@ -71,11 +71,11 @@ export const EXPORT_COVERAGE: ReadonlyMap<PgTable, ExportCoverage> = new Map<
   [schema.consent, { exportedAs: 'consents' }],
   [schema.screening, { exportedAs: 'screenings' }],
   [schema.sportRequest, { exportedAs: 'sportRequests' }],
-  // The Program, its Blocks, Sessions and their exercises are one thing to the person: the plan.
-  [schema.program, { exportedAs: 'program' }],
-  [schema.block, { exportedAs: 'program' }],
-  [schema.session, { exportedAs: 'program' }],
-  [schema.sessionExercise, { exportedAs: 'program' }],
+  // `program` is only the current week; every stored row (all Blocks, weeks and Session revisions) is in `programHistory`.
+  [schema.program, { exportedAs: 'programHistory' }],
+  [schema.block, { exportedAs: 'programHistory' }],
+  [schema.session, { exportedAs: 'programHistory' }],
+  [schema.sessionExercise, { exportedAs: 'programHistory' }],
   [schema.setLog, { exportedAs: 'setLogs' }],
   [schema.sessionLog, { exportedAs: 'sessionLogs' }],
   [schema.activity, { exportedAs: 'activities' }],

@@ -1,3 +1,4 @@
+import { MS_PER_DAY } from '@stamina/domain';
 import { Locale } from '@stamina/i18n';
 import { EL_INACTIVITY_COPY } from './copy/el.ts';
 import { EN_INACTIVITY_COPY } from './copy/en.ts';
@@ -8,8 +9,6 @@ export const INACTIVITY_LIMIT_MONTHS = 24;
 
 /** The warning email goes out this long before the deletion, and the deletion waits at least this long after it. */
 export const INACTIVITY_WARNING_DAYS = 30;
-
-export const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
 /** `GET /me` records that the person is active at most this often. */
 export const LAST_ACTIVE_TOUCH_INTERVAL_MS = MS_PER_DAY;
@@ -28,6 +27,9 @@ export const DATE_LOCALE: Readonly<Record<Locale, string>> = {
 
 /** The Neon Auth table that holds the sign-in addresses (`id` is the JWT `sub`), as a regclass name. */
 export const NEON_AUTH_USER_TABLE = 'neon_auth."user"';
+
+/** The log line of one sweep: its counts, nothing about who. */
+export const INACTIVITY_SWEEP_EVENT = 'inactivity_sweep';
 
 /** The log line of one warning that threw: the error's class name only, never its message. */
 export const INACTIVITY_ERROR_EVENT = 'inactivity_error';
