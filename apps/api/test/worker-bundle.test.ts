@@ -34,12 +34,16 @@ const SPORT_NODE_PATHS = [
 describe('Worker bundle', () => {
   let sources: string[];
   let outdir: string;
+  let bundleOutput: string;
 
   beforeAll(async () => {
     outdir = await mkdtemp(join(tmpdir(), 'stamina-worker-'));
-    await run('pnpm', ['exec', 'wrangler', 'deploy', '--dry-run', '--outdir', outdir], {
-      env: { ...process.env, WRANGLER_SEND_METRICS: 'false' },
-    });
+    const { stdout, stderr } = await run(
+      'pnpm',
+      ['exec', 'wrangler', 'deploy', '--dry-run', '--outdir', outdir],
+      { env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } },
+    );
+    bundleOutput = stdout + stderr;
     const map = JSON.parse(await readFile(join(outdir, 'worker.js.map'), 'utf8'));
     sources = map.sources;
   }, BUNDLE_TIMEOUT_MS);
@@ -50,6 +54,10 @@ describe('Worker bundle', () => {
     for (const forbidden of PG_DRIVER_PATHS) {
       expect(sources.filter((path) => path.includes(forbidden))).toEqual([]);
     }
+  });
+
+  it('imports no Node built-in: the Worker runs without the Node compatibility flag', () => {
+    expect(bundleOutput).not.toContain('is built into node');
   });
 
   it('serves exercises from the database without the library data, loader or sync', () => {

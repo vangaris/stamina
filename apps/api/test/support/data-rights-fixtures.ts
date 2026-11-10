@@ -1,5 +1,12 @@
 import { ApiPath, HttpMethod, SportKind, type UserExport } from '@stamina/contracts';
-import { AdaptationRule, LaunchSport, SessionFocus, StopFlag } from '@stamina/domain';
+import {
+  AdaptationRule,
+  LaunchSport,
+  SessionFocus,
+  StopFlag,
+  WEEK4_PROMPT_FIRST_DAY,
+  addDays,
+} from '@stamina/domain';
 import { and, eq } from 'drizzle-orm';
 import { sportRequest } from '../../src/db/schema.ts';
 import { EXERCISE_DATA_DIR } from '../../src/exercises/node.ts';
@@ -26,6 +33,14 @@ import { createScratchDatabase } from './scratch-database.ts';
 import { logSets, mainExerciseOf, postFinish, sessionsOf } from './session-fixtures.ts';
 import { postStopFlag, stopFlagOf } from './stop-flag-fixtures.ts';
 import { startTestApi } from './test-api.ts';
+import {
+  feedbackOf,
+  getInvites,
+  postFeedback,
+  postWeek4,
+  week4Of,
+  createProfileAt,
+} from './feedback-fixtures.ts';
 import { issueInvite, validSubmission } from './profile-fixtures.ts';
 
 const SAT = '2026-11-07';
@@ -60,7 +75,7 @@ export async function startDataRightsApi() {
  * Program with its Blocks, Sessions and exercises, logged sets and a finished Session, an
  * Activity, a Check-in, an accepted Adaptation (so a suggestion and a decision), a stop flag, a
  * weigh-in, the Unlock Meals setup with a day of meal ideas, a water log, a meal log, the
- * reminder settings and a requested sport.
+ * reminder settings, a requested sport, the invites they issued, a note and a week-4 answer.
  */
 export async function seedEveryUserTable(
   api: TestApi,
@@ -117,6 +132,17 @@ export async function seedEveryUserTable(
     .from(sportRequest)
     .where(and(eq(sportRequest.userId, user.userId)));
   if (requests.length === 0) throw new Error('no sport request made');
+
+  // The person is active by now, so they have invites to share; they sent a note and, on day 22
+  // of their weeks (their profile is moved back to make it so: Saturday is the 22nd day since it), answered the week-4 prompt.
+  if (!(await getInvites(user)).eligible) throw new Error('no invites issued');
+  if ((await postFeedback(user, feedbackOf())).status !== 200) throw new Error('feedback failed');
+  await createProfileAt(
+    api,
+    user,
+    new Date(addDays(SAT, -(WEEK4_PROMPT_FIRST_DAY - 1)) + 'T12:00:00.000Z'),
+  );
+  if ((await postWeek4(user, week4Of())).status !== 200) throw new Error('week-4 answer failed');
   return user;
 }
 

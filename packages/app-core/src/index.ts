@@ -63,9 +63,17 @@ export { getReminders } from './handlers/get-reminders.ts';
 export { removePushSubscription } from './handlers/remove-push-subscription.ts';
 export { savePushSubscription } from './handlers/save-push-subscription.ts';
 export { saveReminders } from './handlers/save-reminders.ts';
+export { getInvites } from './handlers/get-invites.ts';
+export { submitFeedback } from './handlers/submit-feedback.ts';
+export { getFeedbackPrompt } from './handlers/get-feedback-prompt.ts';
+export { answerWeek4 } from './handlers/answer-week4.ts';
 export { createBetterAuthService } from './services/create-better-auth-service.ts';
 export type {
   AcceptAdaptationRequest,
+  AnswerWeek4Request,
+  GetFeedbackPromptRequest,
+  GetInvitesRequest,
+  SubmitFeedbackRequest,
   ActivityLogStore,
   WaterLogStore,
   MealLogStore,

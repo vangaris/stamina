@@ -50,6 +50,7 @@ test('renders every component in both themes', async ({ page }) => {
       'Sheet',
       'Stepper',
       'Tabs',
+      'TextArea',
       'TextField',
       'Toast',
     ]),

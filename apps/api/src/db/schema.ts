@@ -59,6 +59,10 @@ import {
   MIN_PLAY_MINUTES,
   MAX_CHECKIN_SCORE,
   MIN_CHECKIN_SCORE,
+  FEEDBACK_MESSAGE_MAX_LENGTH,
+  FeedbackKind,
+  MAX_NPS_SCORE,
+  MIN_NPS_SCORE,
   REMINDER_TIME_PATTERN,
   MAX_BODY_WEIGHT_KG,
   MIN_BODY_WEIGHT_KG,
@@ -140,8 +144,11 @@ const hasOnly = (column: AnyPgColumn, values: readonly string[]) =>
 /**
  * A code that lets one person in. It is redeemed when their profile is first saved (never when
  * typed), so someone turned away at onboarding does not burn it. Codes are issued by the
- * `invites:create` script on the connection role, and the public check reads them there too. The
- * app role may only see open codes (plus its own) and set the redemption columns.
+ * `invites:create` script on the connection role (no issuer), or by an active person for their
+ * teammates (`issuer` set; at most `INVITES_PER_ACTIVE_USER`, counted by the API under the user
+ * lock), and the public check reads them on the connection role. The app role may see open codes
+ * plus the ones it issued or redeemed, insert only codes issued by itself, and set the
+ * redemption columns.
  * A code is open while `redeemed_at` is null: `redeemed_by` is nulled when its user is deleted,
  * and that must never reopen a used code.
  */
@@ -159,7 +166,12 @@ export const invite = pgTable(
     pgPolicy('invite_app_select', {
       for: 'select',
       to: APP_ROLE,
-      using: sql`redeemed_at is null or redeemed_by = app_user_id()::uuid`,
+      using: sql`redeemed_at is null or redeemed_by = app_user_id()::uuid or issuer = app_user_id()::uuid`,
+    }),
+    pgPolicy('invite_app_issue', {
+      for: 'insert',
+      to: APP_ROLE,
+      withCheck: sql`issuer = app_user_id()::uuid and redeemed_at is null and redeemed_by is null`,
     }),
     pgPolicy('invite_app_redeem', {
       for: 'update',
@@ -889,6 +901,58 @@ export const activity = pgTable(
       using: sql`user_id = app_user_id()::uuid`,
     }),
     pgPolicy('activity_owner_insert', {
+      for: 'insert',
+      to: APP_ROLE,
+      withCheck: sql`user_id = app_user_id()::uuid`,
+    }),
+  ],
+).enableRLS();
+
+/**
+ * What a person told Stamina: a free-text note from the feedback button (`comment`) or the
+ * answers to the week-4 prompt (`week4`: would they pay, and an NPS score 0..10, plus an optional
+ * note), at most one `week4` row per person. The id is made on the device, so a replay is a
+ * conflict the insert ignores. Append-only like `checkin`: the app role reads and inserts its own
+ * rows and never rewrites or deletes them. Rows go when their user does. The metric views read it
+ * on the connection role; never logged.
+ */
+export const feedback = pgTable(
+  'feedback',
+  {
+    id: uuid('id').primaryKey(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => appUser.id, { onDelete: 'cascade' }),
+    kind: text('kind').$type<FeedbackKind>().notNull(),
+    message: text('message'),
+    wouldPay: boolean('would_pay'),
+    nps: smallint('nps'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    check('feedback_kind_valid', isOneOf(table.kind, Object.values(FeedbackKind))),
+    check(
+      'feedback_message_valid',
+      sql`${table.message} is null or char_length(${table.message}) between 1 and ${sql.raw(String(FEEDBACK_MESSAGE_MAX_LENGTH))}`,
+    ),
+    check(
+      'feedback_nps_valid',
+      sql`${table.nps} is null or ${table.nps} between ${sql.raw(String(MIN_NPS_SCORE))} and ${sql.raw(String(MAX_NPS_SCORE))}`,
+    ),
+    check(
+      'feedback_shape_valid',
+      sql`(${table.kind} = ${literal(FeedbackKind.Comment)} and ${table.message} is not null and ${table.wouldPay} is null and ${table.nps} is null) or (${table.kind} = ${literal(FeedbackKind.Week4)} and ${table.wouldPay} is not null and ${table.nps} is not null)`,
+    ),
+    uniqueIndex('feedback_one_week4_per_user')
+      .on(table.userId)
+      .where(sql`${table.kind} = ${literal(FeedbackKind.Week4)}`),
+    index('feedback_user').on(table.userId),
+    pgPolicy('feedback_owner_select', {
+      for: 'select',
+      to: APP_ROLE,
+      using: sql`user_id = app_user_id()::uuid`,
+    }),
+    pgPolicy('feedback_owner_insert', {
       for: 'insert',
       to: APP_ROLE,
       withCheck: sql`user_id = app_user_id()::uuid`,

@@ -66,6 +66,13 @@ export {
   INVITE_CODE_ALPHABET,
   INVITE_CODE_INPUT_MAX_LENGTH,
   INVITE_CODE_LENGTH,
+  INVITES_PER_ACTIVE_USER,
+  FEEDBACK_MESSAGE_MAX_LENGTH,
+  MAX_NPS_SCORE,
+  MIN_NPS_SCORE,
+  WEEK4_PROMPT_FIRST_DAY,
+  WEEK4_PROMPT_LAST_DAY,
+  MONTHLY_PRICE_EUR,
   MAX_KEY_MOVEMENTS,
   MAX_METS,
   MAX_PLAY_MINUTES,
@@ -144,6 +151,7 @@ export { EatingPattern } from './enums/eating-pattern.ts';
 export { EnergySex } from './enums/energy-sex.ts';
 export { EverydayActivity } from './enums/everyday-activity.ts';
 export { MealSlot } from './enums/meal-slot.ts';
+export { FeedbackKind } from './enums/feedback-kind.ts';
 export { MealLogStatus } from './enums/meal-log-status.ts';
 export { Origin } from './enums/origin.ts';
 export { TrainingKind } from './enums/training-kind.ts';
@@ -291,6 +299,7 @@ export { hardActivityDates } from './utils/hard-activity-dates.ts';
 export { activityLoad } from './utils/activity-load.ts';
 export { activityRpe } from './utils/activity-rpe.ts';
 export { daysBetween } from './utils/days-between.ts';
+export { isInWeek4Window } from './utils/is-in-week4-window.ts';
 export { isWeighInDateInRange } from './utils/is-weigh-in-date-in-range.ts';
 export { plannedActivities } from './utils/planned-activities.ts';
 export { plannedSessionLoad } from './utils/planned-session-load.ts';

@@ -193,3 +193,68 @@ describe('createApiClient Meals calls', () => {
     ]);
   });
 });
+
+describe('createApiClient invite and feedback calls', () => {
+  const ID = '0192f3a4-5b6c-7d8e-9f01-23456789abcd';
+
+  it('reads the person’s own invites as an eligible or a not eligible answer', async () => {
+    const eligible = stubFetch({
+      eligible: true,
+      invites: [{ code: 'ABCDEFGH23', redeemed: false }],
+    });
+    const client = createApiClient({ baseUrl: 'https://api.example', fetch: eligible.fetchStub });
+    expect(await client.getInvites()).toEqual({
+      eligible: true,
+      invites: [{ code: 'ABCDEFGH23', redeemed: false }],
+    });
+    expect(eligible.requested).toEqual(['https://api.example/invites']);
+
+    const notYet = createApiClient({
+      baseUrl: 'https://api.example',
+      fetch: stubFetch({ eligible: false }).fetchStub,
+    });
+    expect(await notYet.getInvites()).toEqual({ eligible: false });
+
+    const malformed = createApiClient({
+      baseUrl: 'https://api.example',
+      fetch: stubFetch({ eligible: true }).fetchStub,
+    });
+    await expect(malformed.getInvites()).rejects.toThrow();
+  });
+
+  it('posts a note and the week-4 answer, and reads the prompt', async () => {
+    const calls: { url: string; method?: string | undefined; body?: unknown }[] = [];
+    const client = createApiClient({
+      baseUrl: 'https://api.example',
+      fetch: (async (input: URL | RequestInfo, init?: RequestInit) => {
+        calls.push({
+          url: String(input),
+          method: init?.method,
+          body: init?.body === undefined ? undefined : JSON.parse(String(init.body)),
+        });
+        return Response.json(
+          String(input).endsWith('/prompt') ? { due: true } : { status: 'saved', recorded: true },
+        );
+      }) as typeof fetch,
+    });
+
+    expect(await client.submitFeedback({ id: ID, message: 'Hi' })).toEqual({
+      status: 'saved',
+      recorded: true,
+    });
+    expect(await client.getFeedbackPrompt()).toEqual({ due: true });
+    expect(await client.answerWeek4({ id: ID, wouldPay: true, nps: 8 })).toEqual({
+      status: 'saved',
+      recorded: true,
+    });
+    expect(calls).toEqual([
+      { url: 'https://api.example/feedback', method: 'POST', body: { id: ID, message: 'Hi' } },
+      { url: 'https://api.example/feedback/prompt', method: 'GET' },
+      {
+        url: 'https://api.example/feedback/week4',
+        method: 'POST',
+        body: { id: ID, wouldPay: true, nps: 8 },
+      },
+    ]);
+  });
+});

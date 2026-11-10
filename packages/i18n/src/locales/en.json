@@ -1028,6 +1028,68 @@
       "refused": "We could not use the email address on your account. Set up your reminder in Settings > Reminders instead."
     }
   },
+  "feedback": {
+    "open": "Send feedback",
+    "title": "Send feedback",
+    "close": "Close",
+    "intro": "Tell us what works, what does not, or what you wish Stamina did. A person reads every message.",
+    "message": {
+      "label": "Your feedback",
+      "hint": "Up to {max} characters."
+    },
+    "send": "Send",
+    "cancel": "Cancel",
+    "sending": "Sending…",
+    "sent": "Thank you. We got your message.",
+    "queued": "Saved on this phone. It will be sent when you are back online.",
+    "done": "Done",
+    "error": {
+      "failed": "We could not send that. Please try again."
+    }
+  },
+  "week4": {
+    "title": "Two quick questions",
+    "intro": "You have been with Stamina for about a month. Your answers help us decide what to build next.",
+    "pay": {
+      "question": "Would you pay {price, number, ::currency/EUR} a month for Stamina?",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "nps": {
+      "question": "How likely are you to recommend Stamina to a friend or teammate?",
+      "low": "0 = not at all likely",
+      "high": "10 = extremely likely"
+    },
+    "note": {
+      "label": "Anything to add? (optional)"
+    },
+    "send": "Send",
+    "sending": "Sending…",
+    "later": "Not now",
+    "thanks": "Thank you. That really helps.",
+    "error": {
+      "failed": "We could not send that. Please try again.",
+      "offline": "You need a connection to send your answers. Try again when you are online."
+    }
+  },
+  "invites": {
+    "title": "Invite teammates",
+    "intro": "Stamina is invite-only for now. Share a code with someone who would like to train with it. Each code works once.",
+    "loading": "Loading your invites…",
+    "loadFailed": "We could not load your invites. They need a connection.",
+    "retry": "Try again",
+    "notYet": "Your invites unlock after your first Session, Activity or Check-in.",
+    "codes": {
+      "label": "Your invite codes"
+    },
+    "used": "Used",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "We could not copy it. Select the code and copy it by hand.",
+    "share": "Share",
+    "shareTitle": "Stamina invite",
+    "shareText": "Join me on Stamina. My invite code: {code}"
+  },
   "installGuide": {
     "title": "Add Stamina to your Home Screen",
     "intro": "It takes a few seconds, and Stamina then opens like any other app.",
@@ -1096,6 +1158,9 @@
         "body": "Deletes everything Stamina holds about you and signs you out. It can't be undone.",
         "action": "Delete my data"
       }
+    },
+    "invites": {
+      "link": "Invite teammates"
     }
   },
   "reds": {

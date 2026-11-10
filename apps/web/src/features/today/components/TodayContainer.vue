@@ -13,6 +13,7 @@ import { CheckinContainer } from '../../checkin/index.ts';
 import { UnlockMealsCard, useNutrition } from '../../nutrition/index.ts';
 import { ReminderPromptContainer } from '../../reminders/index.ts';
 import { RestNoticeContainer } from '../../stop-flag/index.ts';
+import { Week4PromptContainer } from '../../week4-prompt/index.ts';
 import { useAskAboutReminder } from '../composables/useAskAboutReminder.ts';
 import { useToday } from '../composables/useToday.ts';
 import { TodayStatus } from '../enums/today-status.ts';
@@ -68,6 +69,7 @@ onMounted(() => {
       <RestNoticeContainer />
       <CheckinContainer @saved="readSuggestions" @exists="reminderQuestion.checkinExists" />
       <ReminderPromptContainer v-if="reminderQuestion.asking.value" />
+      <Week4PromptContainer />
     </div>
     <p v-if="status === TodayStatus.Loading" role="status" class="text-base text-text-muted">
       {{ t('today.loading') }}

@@ -4,6 +4,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { RouterView, useRoute, useRouter } from 'vue-router';
 import { ROUTES_WITHOUT_TABS } from './config.ts';
+import { FeedbackContainer } from './features/feedback/index.ts';
 import { tabs } from './router.ts';
 
 const { t } = useI18n();
@@ -28,6 +29,10 @@ function select(id: string) {
     <main class="flex-1 p-4">
       <RouterView />
     </main>
+    <!-- One feedback entry for every screen that has the tab bar. -->
+    <div v-if="showTabs" class="px-4 pb-2">
+      <FeedbackContainer />
+    </div>
     <BottomNav
       v-if="showTabs"
       :items="items"

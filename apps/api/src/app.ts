@@ -25,6 +25,7 @@ import { consentRoutes } from './routes/consent-routes.ts';
 import { doctorOkRoutes } from './routes/doctor-ok-routes.ts';
 import { exerciseRoutes } from './routes/exercise-routes.ts';
 import { exportRoutes } from './routes/export-routes.ts';
+import { feedbackRoutes } from './routes/feedback-routes.ts';
 import { inviteRoutes } from './routes/invite-routes.ts';
 import { meRoutes } from './routes/me-routes.ts';
 import { programRoutes } from './routes/program-routes.ts';
@@ -130,7 +131,8 @@ export function createApp({
   app.route(ApiPath.Consent, consentRoutes({ db, auth }));
   app.route(ApiPath.Screening, screeningRoutes({ db, auth, cipher }));
   app.route(ApiPath.DoctorOk, doctorOkRoutes({ db, auth }));
-  app.route(ApiPath.InviteCheck, inviteRoutes({ db }));
+  app.route(ApiPath.Invites, inviteRoutes({ db, auth }));
+  app.route(ApiPath.Feedback, feedbackRoutes({ db, auth, now }));
   app.route(ApiPath.Exercises, exerciseRoutes({ db, auth }));
   app.route(ApiPath.Sports, sportRoutes({ db, auth }));
 

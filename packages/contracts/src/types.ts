@@ -7,6 +7,18 @@ import type {
   submitCheckinSchema,
 } from './checkin-schema.ts';
 import type {
+  answerWeek4Schema,
+  exportedFeedbackSchema,
+  feedbackPromptSchema,
+  recordFeedbackResultSchema,
+  submitFeedbackSchema,
+} from './feedback-schema.ts';
+import type {
+  exportedInviteSchema,
+  invitesResponseSchema,
+  issuedInviteSchema,
+} from './invites-schema.ts';
+import type {
   exportedReminderSchema,
   pushSubscriptionSchema,
   reminderSettingsSchema,
@@ -156,6 +168,14 @@ export type Checkin = z.infer<typeof checkinSchema>;
 export type SubmitCheckinResult = z.infer<typeof submitCheckinResultSchema>;
 export type LatestCheckinResponse = z.infer<typeof latestCheckinResponseSchema>;
 export type ExportedCheckin = z.infer<typeof exportedCheckinSchema>;
+export type SubmitFeedback = z.infer<typeof submitFeedbackSchema>;
+export type AnswerWeek4 = z.infer<typeof answerWeek4Schema>;
+export type RecordFeedbackResult = z.infer<typeof recordFeedbackResultSchema>;
+export type FeedbackPrompt = z.infer<typeof feedbackPromptSchema>;
+export type ExportedFeedback = z.infer<typeof exportedFeedbackSchema>;
+export type IssuedInvite = z.infer<typeof issuedInviteSchema>;
+export type InvitesResponse = z.infer<typeof invitesResponseSchema>;
+export type ExportedInvite = z.infer<typeof exportedInviteSchema>;
 export type ReminderSettings = z.infer<typeof reminderSettingsSchema>;
 export type PushSubscriptionJson = z.infer<typeof pushSubscriptionSchema>;
 export type ReminderState = z.infer<typeof reminderStateSchema>;
@@ -238,6 +258,8 @@ export interface ApiClient {
   me(): Promise<MeResponse>;
   /** No sign-in needed. */
   checkInvite(code: string): Promise<InviteCheckResponse>;
+  /** The signed-in person's own invite codes, topped up to the cap on read; `eligible` is false (and there are none) until they are active. */
+  getInvites(): Promise<InvitesResponse>;
   /** The signed-in user's profile, or `null` before onboarding. */
   getProfile(): Promise<SavedProfile | null>;
   /** A turned-away applicant (`422`) is a `Rejected` result, not an error. */
@@ -256,6 +278,12 @@ export interface ApiClient {
   submitCheckin(checkin: SubmitCheckin): Promise<SubmitCheckinResult>;
   /** The latest Check-in, or `null` before the first. */
   getLatestCheckin(): Promise<Checkin | null>;
+  /** Sends a note; a repeat of a feedback id the server has is ignored (`recorded` false). */
+  submitFeedback(feedback: SubmitFeedback): Promise<RecordFeedbackResult>;
+  /** Whether the week-4 prompt is due: the person is in their days 22 to 28 and has not answered. */
+  getFeedbackPrompt(): Promise<FeedbackPrompt>;
+  /** Answers the week-4 prompt once; a repeat of the answer's id is ignored (`recorded` false). Another answer (`409`) or one outside days 22 to 28 (`400`) is an `ApiError`. */
+  answerWeek4(answer: AnswerWeek4): Promise<RecordFeedbackResult>;
   /** The reminder settings, whether a device is registered, and the key a browser subscribes with. */
   getReminders(): Promise<ReminderState>;
   /** Saves the settings (one row per person; the last save wins). */

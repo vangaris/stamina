@@ -60,13 +60,9 @@ export const EXPORT_COVERAGE: ReadonlyMap<PgTable, ExportCoverage> = new Map<
         'The account row is the person’s own ID (the sign-in account’s) and two activity timestamps; the Neon Auth account stays and is not ours to export.',
     },
   ],
-  [
-    schema.invite,
-    {
-      notExportedBecause:
-        'The code belongs to the founder’s invite list; its link to the person (`redeemed_by`) is nulled when they are deleted.',
-    },
-  ],
+  // Only the codes the person issued (`issuer`); the one they redeemed is the founder's, and its link to them (`redeemed_by`) is nulled when they are deleted.
+  [schema.invite, { exportedAs: 'invitesIssued' }],
+  [schema.feedback, { exportedAs: 'feedback' }],
   [schema.profile, { exportedAs: 'profile' }],
   [schema.consent, { exportedAs: 'consents' }],
   [schema.screening, { exportedAs: 'screenings' }],

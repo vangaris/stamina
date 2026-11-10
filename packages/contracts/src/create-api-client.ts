@@ -27,7 +27,13 @@ import { createProgramResultSchema } from './create-program-result-schema.ts';
 import { consentStateSchema } from './consent-schema.ts';
 import { getProfileResponseSchema } from './get-profile-response-schema.ts';
 import { healthResponseSchema } from './health-response-schema.ts';
+import { feedbackPromptSchema, recordFeedbackResultSchema } from './feedback-schema.ts';
+import { FeedbackSubpath } from './enums/feedback-subpath.ts';
+import { feedbackPath } from './utils/feedback-path.ts';
+import { InviteSubpath } from './enums/invite-subpath.ts';
+import { invitePath } from './utils/invite-path.ts';
 import { inviteCheckResponseSchema } from './invite-check-schema.ts';
+import { invitesResponseSchema } from './invites-schema.ts';
 import { meResponseSchema } from './me-response-schema.ts';
 import { programResponseSchema } from './program-schema.ts';
 import {
@@ -93,8 +99,12 @@ export function createApiClient({
       return meResponseSchema.parse(await response.json());
     },
     async checkInvite(code) {
-      const response = await postJson(ApiPath.InviteCheck, { code });
+      const response = await postJson(invitePath(InviteSubpath.Check), { code });
       return inviteCheckResponseSchema.parse(await response.json());
+    },
+    async getInvites() {
+      const response = await send(invitePath(), {});
+      return invitesResponseSchema.parse(await response.json());
     },
     async getProfile() {
       const response = await send(ApiPath.Profile, {});
@@ -137,6 +147,18 @@ export function createApiClient({
     async getLatestCheckin() {
       const response = await send(checkinPath(CheckinSubpath.Latest), {});
       return latestCheckinResponseSchema.parse(await response.json()).checkin;
+    },
+    async submitFeedback(feedback) {
+      const response = await postJson(feedbackPath(), feedback);
+      return recordFeedbackResultSchema.parse(await response.json());
+    },
+    async getFeedbackPrompt() {
+      const response = await send(feedbackPath(FeedbackSubpath.Prompt), {});
+      return feedbackPromptSchema.parse(await response.json());
+    },
+    async answerWeek4(answer) {
+      const response = await postJson(feedbackPath(FeedbackSubpath.Week4), answer);
+      return recordFeedbackResultSchema.parse(await response.json());
     },
     async getReminders() {
       const response = await send(reminderPath(), {});

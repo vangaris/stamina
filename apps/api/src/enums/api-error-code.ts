@@ -11,4 +11,8 @@ export enum ApiErrorCode {
   NutritionOff = 'nutrition_off',
   /** The health-data consent was withdrawn, so the health-data route is refused. Not retryable until the person consents again. */
   ConsentRequired = 'consent_required',
+  /** The week-4 prompt was answered already (it is asked once). Not retryable. */
+  AlreadyAnswered = 'already_answered',
+  /** The week-4 prompt is answered only in the person's days 22 to 28. Not retryable now. */
+  OutsideWindow = 'outside_window',
 }

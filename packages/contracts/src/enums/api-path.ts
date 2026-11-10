@@ -5,7 +5,8 @@ export enum ApiPath {
   /** The signed-in user's data as JSON. */
   MeExport = '/me/export',
   Profile = '/profile',
-  InviteCheck = '/invites/check',
+  /** `GET` the signed-in person's own invite codes (issued on read, up to the cap); `POST /invites/check` checks a code (no sign-in). */
+  Invites = '/invites',
   /** The curated exercise library, filtered by the query string. */
   Exercises = '/exercises',
   /** The sports the signed-in user may see: approved ones, plus their own requests. */
@@ -24,6 +25,8 @@ export enum ApiPath {
   StopFlags = '/safety/stop-flags',
   /** `POST /checkins` sends the daily Check-in; `GET /checkins/latest` reads the latest. */
   Checkins = '/checkins',
+  /** `POST` sends a note; `GET /feedback/prompt` says whether the week-4 prompt is due; `POST /feedback/week4` answers it. */
+  Feedback = '/feedback',
   /** The daily Check-in reminder: `GET` reads it, `PUT` saves it; `PUT`/`DELETE /reminders/push-subscription` register or remove this device. */
   Reminders = '/reminders',
   /** The signed-in user's Program: `GET` reads the week, `POST` creates it if there is none. */
