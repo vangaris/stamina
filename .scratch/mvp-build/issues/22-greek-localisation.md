@@ -4,7 +4,7 @@
 
 **Blocked by:** 18: AI meal ideas, 20: GDPR rights, 21: Running the beta
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 **Phase:** B (launch: other users, production data, payment methods)
 
