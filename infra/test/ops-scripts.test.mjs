@@ -78,6 +78,10 @@ function execWithInput(command, file, args, env, input) {
     child.stdout.on('data', (chunk) => (stdout += chunk));
     child.stderr.on('data', (chunk) => (stderr += chunk));
     child.on('close', (code) => resolve({ code, stdout, stderr, all: stdout + stderr }));
+    // A script that refuses its environment exits before reading its input: not a test failure.
+    child.stdin.on('error', (error) => {
+      if (error.code !== 'EPIPE') throw error;
+    });
     child.stdin.end(input);
   });
 }
