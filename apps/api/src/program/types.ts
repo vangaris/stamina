@@ -1,5 +1,6 @@
 import type { ProgramRejection } from '@stamina/contracts';
 import type { GenerateWeekInput, LaunchSport, PlayPattern } from '@stamina/domain';
+import type { Locale } from '@stamina/i18n';
 import type { block, session, sessionExercise } from '../db/schema.ts';
 import type { StoredPickInfo } from '../picks/index.ts';
 import type { ProgramInputsStatus } from './enums/program-inputs-status.ts';
@@ -43,5 +44,7 @@ export type ProgramInputs =
       beta: boolean;
       /** The launch sport they play, if any; the AI prompt names it. */
       sport: LaunchSport | null;
+      /** The profile's language; the AI prompt asks for its picks' reasons in it. */
+      locale: Locale;
     }
   | { status: ProgramInputsStatus.Refused; reason: ProgramRejection };

@@ -27,7 +27,12 @@ import { pseudonymizeUser } from '../src/ai/pseudonymize-user.ts';
 import { llmCall, session, sessionExercise } from '../src/db/schema.ts';
 import { withUser } from '../src/db/with-user.ts';
 import { EXERCISE_DATA_DIR } from '../src/exercises/node.ts';
-import { PROMPT_DATA_MARKER, SESSION_PICKS_PROMPT_VERSION } from '../src/picks/index.ts';
+import {
+  PROMPT_DATA_MARKER,
+  ReasonProblem,
+  SESSION_PICKS_PROMPT_VERSION,
+} from '../src/picks/index.ts';
+import { Locale } from '@stamina/i18n';
 import { FAKE_AI_MODEL, FAKE_AI_USAGE } from './support/fake-ai.ts';
 import {
   PROGRAM_NOW,
@@ -46,6 +51,7 @@ import { TEST_ENCRYPTION_KEY } from './support/test-encryption-key.ts';
 
 /** What a prompt carries as data, after its fixed instructions. */
 interface PromptData {
+  locale: string;
   goal: string;
   equipment: string[];
   sport: string | null;
@@ -232,6 +238,7 @@ describe('AI exercise picks', () => {
         expect(Object.keys(data).sort()).toEqual([
           'equipment',
           'goal',
+          'locale',
           'recentExerciseIds',
           'slots',
           'sport',
@@ -268,6 +275,81 @@ describe('AI exercise picks', () => {
           expect(prompt).not.toContain(secret.toLowerCase());
         }
       }
+    });
+  });
+
+  describe('in the person’s language', () => {
+    const greekReason = (slot: string) => `Ταιριάζει στη θέση ${slot}`;
+    const answerIn = (request: AiRequest<unknown>, reason: (slot: string) => string) => {
+      const { picks } = lastCandidates(request);
+      return { picks: picks.map((pick) => ({ ...pick, reason: reason(pick.slot) })) };
+    };
+    const greekPlayer = () => padelPlayer({ submission: { ...padelPersona(), locale: Locale.El } });
+
+    it('asks an EL profile for Greek reasons and stores the Greek reason it gets', async () => {
+      const user = await greekPlayer();
+      const { week, requests } = await generateWith(user, (request) =>
+        answerIn(request, greekReason),
+      );
+
+      expect(requests).toHaveLength(week.sessions.length);
+      for (const request of requests) {
+        expect(request.prompt).toContain('written in Greek (ελληνικά)');
+        expect(request.prompt).not.toContain('in English.');
+        expect(dataOf(request).locale).toBe(Locale.El);
+      }
+      expect(allSuggested(week)).toBe(true);
+      const rows = await sessionsOf(user);
+      expect(rows.every((row) => row.promptVersion === SESSION_PICKS_PROMPT_VERSION)).toBe(true);
+      const reasons = await api.db
+        .select({ reason: sessionExercise.pickReason })
+        .from(sessionExercise)
+        .where(eq(sessionExercise.userId, user.userId));
+      expect(reasons.length).toBeGreaterThan(0);
+      expect(reasons.every(({ reason }) => reason?.startsWith('Ταιριάζει στη θέση'))).toBe(true);
+    });
+
+    it('refuses an English reason for an EL profile, retries once, then the rules pick', async () => {
+      const rules = await rulesWeek();
+      const user = await greekPlayer();
+      const { week, requests } = await generateWith(user, (request) =>
+        answerIn(request, (slot) => `Fits the ${slot} slot`),
+      );
+
+      expect(requests).toHaveLength(rules.sessions.length * 2);
+      expect(idsOf(week)).toEqual(idsOf(rules));
+      expect(noneSuggested(week)).toBe(true);
+      expect((await sessionsOf(user)).every((row) => row.model === null)).toBe(true);
+      const calls = await callsOf(user);
+      expect(
+        calls.every(
+          ({ outcome, detail }) =>
+            outcome === LlmOutcome.Rejected && detail === ReasonProblem.NotInLocale,
+        ),
+      ).toBe(true);
+    });
+
+    it('refuses a Greek reason that carries a never-advise term', async () => {
+      const user = await greekPlayer();
+      const { week } = await generateWith(user, (request) =>
+        answerIn(request, () => 'Πάρε συμπλήρωμα πρωτεΐνης'),
+      );
+      expect(noneSuggested(week)).toBe(true);
+      expect(
+        (await callsOf(user)).every(({ detail }) => detail === ReasonProblem.NeverAdvise),
+      ).toBe(true);
+    });
+
+    it('keeps an EN profile on English: the English instruction, English reasons accepted', async () => {
+      const user = await padelPlayer();
+      const { week, requests } = await generateWith(user, lastCandidates);
+
+      for (const request of requests) {
+        expect(request.prompt).toContain('a reason of at most one short sentence, in English.');
+        expect(request.prompt).not.toContain('Greek');
+        expect(dataOf(request).locale).toBe(Locale.En);
+      }
+      expect(allSuggested(week)).toBe(true);
     });
   });
 

@@ -54,7 +54,10 @@ export async function createProgram(
   const rulesWeek = generateWeek(inputs.input);
   if (rulesWeek === null) return rejected(ProgramRejection.NoExercises);
   const firstHash = await hashInputs(inputs.input);
-  const picked = await pickWeek(gateway, userId, inputs.input, rulesWeek, { sport: inputs.sport });
+  const picked = await pickWeek(gateway, userId, inputs.input, rulesWeek, {
+    sport: inputs.sport,
+    locale: inputs.locale,
+  });
 
   return withUser(db, userId, async (tx): Promise<CreateProgramResult> => {
     await lockUser(tx, userId);
@@ -68,7 +71,7 @@ export async function createProgram(
 
     let week: GeneratedWeek;
     let pickInfo: (StoredPickInfo | null)[];
-    if (inputsHash === firstHash) {
+    if (inputsHash === firstHash && current.locale === inputs.locale) {
       ({ week, pickInfo } = picked);
     } else {
       const fresh = generateWeek(current.input);

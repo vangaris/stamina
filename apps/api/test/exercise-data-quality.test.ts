@@ -24,6 +24,8 @@ const MIN_PER_LOCATION = 15;
 const FORBIDDEN_IMAGE_SOURCES = ['free-exercise-db', 'yuhonas'];
 /** Equipment nobody has at home or on a beach (ticket 07 location tags). */
 const GYM_ONLY_EQUIPMENT: readonly Equipment[] = [Equipment.Barbell, Equipment.Machine];
+/** Greek text must hold at least one Greek letter, so an English copy pasted in never passes. */
+const GREEK_LETTER = /\p{Script=Greek}/u;
 
 /**
  * The real data files, validated and served through the API. Fails until the curated library is
@@ -129,6 +131,23 @@ describe('real exercise library', () => {
         }
       }
       expect(cyclic).toEqual([]);
+    });
+  });
+
+  describe('Greek text', () => {
+    it('gives every exercise a Greek name with Greek letters', () => {
+      const wrong = library.filter((e) => e.name.el === null || !GREEK_LETTER.test(e.name.el));
+      expect(named(wrong)).toEqual([]);
+    });
+
+    it('gives every exercise Greek instructions, one Greek step per English step', () => {
+      const wrong = library.filter((e) => {
+        const { en, el } = e.instructions;
+        return (
+          el === null || el.length !== en.length || !el.every((step) => GREEK_LETTER.test(step))
+        );
+      });
+      expect(named(wrong)).toEqual([]);
     });
   });
 

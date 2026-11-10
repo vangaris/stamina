@@ -1,6 +1,7 @@
 import type { MealIdeaProblem, MealSlot, PickProblem, SessionSlot } from '@stamina/domain';
 import type { AiCallFailure } from '../src/ai/index.ts';
 import type { Locale } from '@stamina/i18n';
+import type { ReasonProblem } from '../src/picks/index.ts';
 import type { z } from 'zod';
 import type { EvalProvider } from './enums/eval-provider.ts';
 import type { evalCaseSchema } from './eval-case-schema.ts';
@@ -19,7 +20,7 @@ export interface CaseResult {
   /** What the case varies on: the Session focus, or the eating pattern. */
   group: string;
   /** `null` when the first answer passed the validators; else the problem or failure code. */
-  failure: PickProblem | MealIdeaProblem | AiCallFailure | null;
+  failure: PickProblem | ReasonProblem | MealIdeaProblem | AiCallFailure | null;
   costMicroUsd: number;
 }
 
@@ -41,6 +42,7 @@ export interface EvalReport {
 
 /** The data block of a Session picks prompt, after its fixed instructions. */
 export interface SessionPicksPromptData {
+  locale: Locale;
   slots: { slot: SessionSlot; count: number; candidates: string[] }[];
 }
 
