@@ -5,6 +5,7 @@ import {
   type GeneratedWeek,
   type PickedExercise,
 } from '@stamina/domain';
+import { Locale } from '@stamina/i18n';
 import type { AiGateway } from '../ai/index.ts';
 import { SESSION_PICKS_PROMPT_VERSION, SESSION_PICKS_TIME_BUDGET_MS } from './config.ts';
 import { pickSessionExercises } from './pick-session-exercises.ts';
@@ -23,7 +24,12 @@ export async function pickWeek(
   userId: string,
   input: GenerateWeekInput,
   rulesWeek: GeneratedWeek,
-  { sport = null, now = Date.now, budgetMs = SESSION_PICKS_TIME_BUDGET_MS }: PickWeekOptions = {},
+  {
+    sport = null,
+    locale = Locale.En,
+    now = Date.now,
+    budgetMs = SESSION_PICKS_TIME_BUDGET_MS,
+  }: PickWeekOptions = {},
 ): Promise<PickedWeek> {
   const deadline = now() + budgetMs;
   const withinBudget = () => now() < deadline;
@@ -52,6 +58,7 @@ export async function pickWeek(
             {
               goal: input.goal,
               equipment: input.equipment,
+              locale,
               sport,
               sportMovements: input.sport?.keyMovements ?? null,
             },

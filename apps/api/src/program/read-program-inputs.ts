@@ -61,6 +61,7 @@ export async function readProgramInputs(
     status: ProgramInputsStatus.Ready,
     beta: saved.sport.kind === SportKind.Other,
     sport: saved.sport.kind === SportKind.Launch ? saved.sport.sport : null,
+    locale: saved.locale,
     input: {
       goal: saved.goal,
       playDays: saved.playDays,

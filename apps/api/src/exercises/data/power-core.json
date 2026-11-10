@@ -6,14 +6,17 @@
     "licence": "Unlicense",
     "name": {
       "en": "Plank",
-      "el": null
+      "el": "Σανίδα (plank)"
     },
     "instructions": {
       "en": [
         "Get into a prone position on the floor, supporting your weight on your toes and your forearms. Your arms are bent and directly below the shoulder.",
         "Keep your body straight at all times, and hold this position as long as possible. To increase difficulty, an arm or leg can be raised."
       ],
-      "el": null
+      "el": [
+        "Ξάπλωσε μπρούμυτα στο πάτωμα και στήριξε το βάρος σου στις μύτες των ποδιών και στους πήχεις. Οι αγκώνες σου είναι λυγισμένοι και ακριβώς κάτω από τους ώμους.",
+        "Κράτα το σώμα σου ίσιο όλη την ώρα και μείνε σε αυτή τη θέση όσο μπορείς. Για να δυσκολέψεις την άσκηση, μπορείς να σηκώσεις ένα χέρι ή ένα πόδι."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -40,7 +43,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Spider Crawl",
-      "el": null
+      "el": "Σύρσιμο αράχνης (spider crawl)"
     },
     "instructions": {
       "en": [
@@ -48,7 +51,11 @@
         "Initiate the movement by raising one foot off of the ground. Externally rotate the leg and bring the knee toward your elbow, as far forward as possible.",
         "Return this leg to the starting position and repeat on the opposite side."
       ],
-      "el": null
+      "el": [
+        "Ξεκίνα μπρούμυτα στο πάτωμα. Στήριξε το βάρος σου στα χέρια και στις μύτες των ποδιών, με τα πόδια ενωμένα και το σώμα ίσιο. Οι αγκώνες σου πρέπει να είναι λυγισμένοι στις 90 μοίρες. Αυτή είναι η αρχική σου θέση.",
+        "Ξεκίνα την κίνηση σηκώνοντας το ένα πέλμα από το έδαφος. Γύρισε το πόδι προς τα έξω και φέρε το γόνατο προς τον αγκώνα, όσο πιο μπροστά μπορείς.",
+        "Γύρισε αυτό το πόδι στην αρχική θέση και επανάλαβε με την αντίθετη πλευρά."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -67,7 +74,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Push Up to Side Plank",
-      "el": null
+      "el": "Κάμψη με πλάγια σανίδα (side plank)"
     },
     "instructions": {
       "en": [
@@ -77,7 +84,13 @@
         "Lower the arm back to the floor for another pushup and then twist to the other side.",
         "Repeat the series, alternating each side, for 10 or more reps."
       ],
-      "el": null
+      "el": [
+        "Πάρε θέση για κάμψεις (push-up) στις μύτες των ποδιών, με τα χέρια λίγο πιο έξω από το πλάτος των ώμων.",
+        "Κάνε μια κάμψη λυγίζοντας τους αγκώνες. Καθώς κατεβαίνεις, κράτα το σώμα σου ίσιο.",
+        "Κάνε μία κάμψη και, καθώς ανεβαίνεις, μετάφερε το βάρος στην αριστερή πλευρά του σώματος και στρίψε προς το πλάι, σηκώνοντας το δεξί χέρι προς το ταβάνι σε πλάγια σανίδα.",
+        "Κατέβασε το χέρι πίσω στο πάτωμα για μια ακόμα κάμψη και μετά στρίψε προς την άλλη πλευρά.",
+        "Επανάλαβε τη σειρά, εναλλάσσοντας τις πλευρές, για 10 ή περισσότερες επαναλήψεις."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -96,7 +109,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Dead Bug",
-      "el": null
+      "el": "Νεκρό έντομο (dead bug)"
     },
     "instructions": {
       "en": [
@@ -108,7 +121,15 @@
         "Stay tight and return the working leg to the starting position.",
         "Repeat on the opposite side, alternating until the set is complete."
       ],
-      "el": null
+      "el": [
+        "Ξεκίνα ξαπλώνοντας ανάσκελα, με τα χέρια απλωμένα πάνω από το σώμα σου προς το ταβάνι.",
+        "Σήκωσε τα πόδια, τα γόνατα και τα ισχία στις 90 μοίρες.",
+        "Βγάλε δυνατά τον αέρα για να κατέβει το θωρακικό σου κλουβί και να ακουμπήσει η μέση σου στο πάτωμα, γέρνοντας τη λεκάνη προς τα πάνω και σφίγγοντας τους γλουτούς. Κράτα αυτή τη θέση σε όλη την κίνηση. Αυτή είναι η αρχική σου θέση.",
+        "Ξεκίνα την άσκηση τεντώνοντας το ένα πόδι, ισιώνοντας το γόνατο και το ισχίο, ώστε το πόδι να φτάσει λίγο πάνω από το έδαφος.",
+        "Κράτα σταθερή τη θέση της μέσης και της λεκάνης καθώς κάνεις την κίνηση, γιατί η πλάτη σου θα τείνει να καμπυλώσει.",
+        "Κράτα τον κορμό σφιχτό και γύρισε το πόδι που δουλεύει στην αρχική θέση.",
+        "Επανάλαβε στην αντίθετη πλευρά, εναλλάσσοντας μέχρι να τελειώσει η σειρά."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -127,7 +148,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Bent-Knee Hip Raise",
-      "el": null
+      "el": "Ανύψωση ισχίων με λυγισμένα γόνατα"
     },
     "instructions": {
       "en": [
@@ -137,7 +158,13 @@
         "Squeeze your abs at the top of the movement for a second and then return to the starting position slowly as you breathe in. Tip: Maintain a controlled motion at all times.",
         "Repeat for the recommended amount of repetitions."
       ],
-      "el": null
+      "el": [
+        "Ξάπλωσε ανάσκελα στο πάτωμα, με τα χέρια δίπλα στο σώμα σου.",
+        "Λύγισε τα γόνατα σε γωνία περίπου 75 μοιρών και σήκωσε τα πόδια περίπου 5 εκατοστά από το πάτωμα.",
+        "Χρησιμοποιώντας τους κάτω κοιλιακούς, φέρε τα γόνατα προς το μέρος σου κρατώντας τη γωνία των 75 μοιρών στα πόδια. Συνέχισε την κίνηση μέχρι να σηκωθούν τα ισχία σου από το πάτωμα, γέρνοντας τη λεκάνη προς τα πίσω. Βγάλε τον αέρα καθώς κάνεις αυτό το μέρος της κίνησης. Συμβουλή: στο τέλος της κίνησης τα γόνατά σου θα είναι πάνω από το στήθος.",
+        "Σφίξε τους κοιλιακούς στο ψηλότερο σημείο για ένα δευτερόλεπτο και μετά γύρισε αργά στην αρχική θέση, παίρνοντας αέρα. Συμβουλή: κράτα ελεγχόμενη κίνηση συνεχώς.",
+        "Επανάλαβε όσες φορές θέλεις."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -156,7 +183,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Reverse Crunch",
-      "el": null
+      "el": "Ανάποδοι κοιλιακοί (reverse crunch)"
     },
     "instructions": {
       "en": [
@@ -166,7 +193,13 @@
         "Hold the contraction for a second and move your legs back to the starting position while exhaling.",
         "Repeat for the recommended amount of repetitions."
       ],
-      "el": null
+      "el": [
+        "Ξάπλωσε στο πάτωμα με τα πόδια τεντωμένα και τα χέρια στα πλάγια του κορμού, με τις παλάμες στο πάτωμα. Τα χέρια σου πρέπει να μένουν ακίνητα σε όλη την άσκηση.",
+        "Σήκωσε τα πόδια έτσι ώστε οι μηροί να είναι κάθετοι στο πάτωμα και τα πέλματα ενωμένα και παράλληλα με το πάτωμα. Αυτή είναι η αρχική θέση.",
+        "Παίρνοντας αέρα, φέρε τα πόδια προς τον κορμό, γέρνοντας τη λεκάνη προς τα πίσω και σηκώνοντας τα ισχία από το πάτωμα. Στο τέλος της κίνησης τα γόνατά σου θα αγγίζουν το στήθος.",
+        "Κράτα τη σύσπαση για ένα δευτερόλεπτο και γύρισε τα πόδια στην αρχική θέση, βγάζοντας τον αέρα.",
+        "Επανάλαβε όσες φορές θέλεις."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -185,7 +218,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Hanging Leg Raise",
-      "el": null
+      "el": "Ανύψωση ποδιών σε κρέμασμα (hanging leg raise)"
     },
     "instructions": {
       "en": [
@@ -194,7 +227,12 @@
         "Go back slowly to the starting position as you breathe in.",
         "Repeat for the recommended amount of repetitions."
       ],
-      "el": null
+      "el": [
+        "Κρεμάσου από ένα μονόζυγο με τα δύο χέρια τεντωμένα πάνω από το κεφάλι σου, με φαρδιά ή μέτρια λαβή. Τα πόδια πρέπει να κρέμονται ίσια προς τα κάτω και η λεκάνη να είναι λίγο γερμένη προς τα πίσω. Αυτή είναι η αρχική σου θέση.",
+        "Σήκωσε τα πόδια μέχρι ο κορμός να σχηματίσει γωνία 90 μοιρών με αυτά. Βγάλε τον αέρα καθώς κάνεις την κίνηση και κράτα τη σύσπαση για περίπου ένα δευτερόλεπτο.",
+        "Γύρισε αργά στην αρχική θέση, παίρνοντας αέρα.",
+        "Επανάλαβε όσες φορές θέλεις."
+      ]
     },
     "equipment": ["pull-up-bar"],
     "locations": ["gym", "home"],
@@ -213,7 +251,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Cross-Body Crunch",
-      "el": null
+      "el": "Διαγώνιοι κοιλιακοί (cross-body crunch)"
     },
     "instructions": {
       "en": [
@@ -223,7 +261,13 @@
         "Now go back down to the starting position as you inhale and repeat with the left elbow and the right knee.",
         "Continue alternating in this manner until all prescribed repetitions are done."
       ],
-      "el": null
+      "el": [
+        "Ξάπλωσε ανάσκελα και λύγισε τα γόνατα περίπου στις 60 μοίρες.",
+        "Κράτα τα πέλματα πατημένα στο πάτωμα και βάλε τα χέρια χαλαρά πίσω από το κεφάλι σου. Αυτή είναι η αρχική σου θέση.",
+        "Τώρα ανέβα και φέρε τον δεξιό αγκώνα και ώμο πάνω από το σώμα σου, ενώ ταυτόχρονα φέρνεις το αριστερό γόνατο προς τον αριστερό ώμο. Φτάσε με τον αγκώνα και προσπάθησε να αγγίξεις το γόνατο. Βγάλε τον αέρα καθώς κάνεις την κίνηση. Συμβουλή: προσπάθησε να φέρεις τον ώμο προς το γόνατο και όχι μόνο τον αγκώνα, και θυμήσου ότι το βασικό είναι να σφίγγεις τους κοιλιακούς καθώς κινείσαι, όχι απλώς να κουνάς τον αγκώνα.",
+        "Τώρα γύρισε στην αρχική θέση παίρνοντας αέρα και επανάλαβε με τον αριστερό αγκώνα και το δεξί γόνατο.",
+        "Συνέχισε να εναλλάσσεις με αυτόν τον τρόπο μέχρι να ολοκληρώσεις όλες τις προγραμματισμένες επαναλήψεις."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -242,7 +286,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Overhead Slam",
-      "el": null
+      "el": "Χτύπημα μπάλας πάνω από το κεφάλι (overhead slam)"
     },
     "instructions": {
       "en": [
@@ -251,7 +295,12 @@
         "Reverse the motion, slamming the ball into the ground directly in front of you as hard as you can.",
         "Receive the ball with both hands on the bounce and repeat the movement."
       ],
-      "el": null
+      "el": [
+        "Κράτα μια μπάλα βάρους (medicine ball) με τα δύο χέρια και στάσου με τα πόδια σε απόσταση ώμων. Αυτή είναι η αρχική σου θέση.",
+        "Ξεκίνα με μια αντίθετη κίνηση σηκώνοντας την μπάλα πάνω από το κεφάλι σου και τεντώνοντας πλήρως το σώμα σου.",
+        "Αντέστρεψε την κίνηση, χτυπώντας την μπάλα στο έδαφος ακριβώς μπροστά σου όσο πιο δυνατά μπορείς.",
+        "Πιάσε την μπάλα με τα δύο χέρια όταν αναπηδήσει και επανάλαβε την κίνηση."
+      ]
     },
     "equipment": ["medicine-ball"],
     "locations": ["gym", "court"],
@@ -270,7 +319,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "One-Arm Medicine Ball Slam",
-      "el": null
+      "el": "Χτύπημα μπάλας βάρους (medicine ball) με το ένα χέρι"
     },
     "instructions": {
       "en": [
@@ -279,7 +328,12 @@
         "At peak extension, flex the shoulders, spine, and hips to throw the ball hard into the ground directly in front of you.",
         "Catch the ball on the bounce and continue for the desired number of repetitions."
       ],
-      "el": null
+      "el": [
+        "Ξεκίνα σε όρθια θέση, σε αθλητική στάση, με το ένα πόδι πιο πίσω από το άλλο. Κράτα μια μπάλα βάρους (medicine ball) με το ένα χέρι, στην ίδια πλευρά με το πίσω πόδι. Αυτή είναι η αρχική σου θέση.",
+        "Ξεκίνα φέρνοντας το χέρι πίσω και σηκώνοντας την μπάλα πάνω από το κεφάλι σου. Καθώς το κάνεις, τέντωσε τα ισχία, τα γόνατα και τους αστραγάλους για να φορτώσεις την κίνηση.",
+        "Στο ψηλότερο σημείο, λύγισε τους ώμους, τη σπονδυλική στήλη και τα ισχία για να πετάξεις την μπάλα δυνατά στο έδαφος ακριβώς μπροστά σου.",
+        "Πιάσε την μπάλα όταν αναπηδήσει και συνέχισε για όσες επαναλήψεις θέλεις."
+      ]
     },
     "equipment": ["medicine-ball"],
     "locations": ["gym", "court"],
@@ -298,7 +352,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Supine Two-Arm Overhead Throw",
-      "el": null
+      "el": "Ρίψη μπάλας πάνω από το κεφάλι με δύο χέρια, ανάσκελα"
     },
     "instructions": {
       "en": [
@@ -307,7 +361,12 @@
         "Initiate the movement at the shoulder, throwing the ball directly forward of you as you sit up, attempting to go for maximum distance.",
         "The ball can be thrown to a partner or bounced off of a wall."
       ],
-      "el": null
+      "el": [
+        "Ξάπλωσε ανάσκελα στο έδαφος με τα γόνατα λυγισμένα.",
+        "Κράτα την μπάλα με τα δύο χέρια, με τα χέρια πλήρως τεντωμένα πίσω από το κεφάλι σου. Αυτή είναι η αρχική σου θέση.",
+        "Ξεκίνα την κίνηση από τον ώμο, πετώντας την μπάλα ακριβώς μπροστά σου καθώς ανασηκώνεσαι, προσπαθώντας να φτάσεις τη μέγιστη απόσταση.",
+        "Μπορείς να πετάξεις την μπάλα σε έναν συνεργάτη ή να την αναπηδήσεις σε έναν τοίχο."
+      ]
     },
     "equipment": ["medicine-ball"],
     "locations": ["gym", "court"],
@@ -326,7 +385,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Russian Twist",
-      "el": null
+      "el": "Ρωσική στροφή (Russian twist)"
     },
     "instructions": {
       "en": [
@@ -336,7 +395,13 @@
         "Hold the contraction for a second and move back to the starting position while breathing out. Now move to the opposite side performing the same techniques you applied to the right side.",
         "Repeat for the recommended amount of repetitions."
       ],
-      "el": null
+      "el": [
+        "Ξάπλωσε στο πάτωμα βάζοντας τα πέλματα κάτω από κάτι που δεν κουνιέται ή ζητώντας από έναν συνεργάτη να τα κρατήσει. Τα πόδια σου πρέπει να είναι λυγισμένα στα γόνατα.",
+        "Σήκωσε το πάνω μέρος του σώματος, ώστε να σχηματίσει νοητό σχήμα V με τους μηρούς σου. Τα χέρια σου πρέπει να είναι τεντωμένα μπροστά σου, κάθετα στον κορμό, με τα χέρια ενωμένα. Αυτή είναι η αρχική θέση.",
+        "Στρίψε τον κορμό προς τα δεξιά μέχρι τα χέρια σου να γίνουν παράλληλα με το πάτωμα, βγάζοντας τον αέρα.",
+        "Κράτα τη σύσπαση για ένα δευτερόλεπτο και γύρισε στην αρχική θέση, βγάζοντας τον αέρα. Τώρα πήγαινε προς την αντίθετη πλευρά με την ίδια τεχνική που εφάρμοσες στη δεξιά.",
+        "Επανάλαβε όσες φορές θέλεις."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -355,7 +420,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Pallof Press",
-      "el": null
+      "el": "Πρες Pallof (Pallof press)"
     },
     "instructions": {
       "en": [
@@ -366,7 +431,14 @@
         "Hold the repetition for several seconds before returning to the starting position.",
         "At the conclusion of the set, repeat facing the other direction."
       ],
-      "el": null
+      "el": [
+        "Σύνδεσε μια κανονική λαβή σε έναν πύργο τροχαλιών και, αν είναι δυνατόν, βάλε το καλώδιο στο ύψος των ώμων. Αν όχι, αρκεί μια χαμηλή τροχαλία.",
+        "Με το πλάι σου προς το καλώδιο, πιάσε τη λαβή με τα δύο χέρια και απομακρύνσου από τον πύργο. Πρέπει να βρίσκεσαι περίπου σε απόσταση μήκους χεριού από την τροχαλία, με το καλώδιο τεντωμένο από το βάρος.",
+        "Με τα πόδια σε απόσταση ισχίων και τα γόνατα ελαφρά λυγισμένα, κράτα το καλώδιο στο κέντρο του στήθους σου. Αυτή είναι η αρχική σου θέση.",
+        "Πίεσε το καλώδιο μακριά από το στήθος, τεντώνοντας πλήρως και τα δύο χέρια. Ο κορμός σου πρέπει να είναι σφιχτός και ενεργός.",
+        "Κράτα την επανάληψη για μερικά δευτερόλεπτα πριν γυρίσεις στην αρχική θέση.",
+        "Στο τέλος της σειράς, επανάλαβε κοιτάζοντας προς την άλλη κατεύθυνση."
+      ]
     },
     "equipment": ["machine"],
     "locations": ["gym"],
@@ -393,7 +465,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Pallof Press With Rotation",
-      "el": null
+      "el": "Πρες Pallof με περιστροφή (Pallof press with rotation)"
     },
     "instructions": {
       "en": [
@@ -407,7 +479,17 @@
         "Repeat to failure.",
         "Then, reposition and repeat the same series of movements on the opposite side."
       ],
-      "el": null
+      "el": [
+        "Σύνδεσε μια κανονική λαβή σε έναν πύργο τροχαλιών και βάλε το καλώδιο στο ύψος των ώμων.",
+        "Με το πλάι σου προς το καλώδιο, πιάσε τη λαβή με το ένα χέρι και απομακρύνσου από τον πύργο. Πρέπει να βρίσκεσαι περίπου σε απόσταση μήκους χεριού από την τροχαλία, με το καλώδιο τεντωμένο από το βάρος. Ευθυγράμμισε το απλωμένο χέρι με το καλώδιο.",
+        "Με τα πόδια σε απόσταση ισχίων, τράβηξε το καλώδιο προς το στήθος σου και πιάσε τη λαβή και με το άλλο χέρι. Τώρα και τα δύο χέρια πρέπει να είναι στη λαβή.",
+        "Κοιτάζοντας μπροστά, πίεσε το καλώδιο μακριά από το στήθος. Ο κορμός σου πρέπει να είναι σφιχτός και ενεργός.",
+        "Κρατώντας τα ισχία ίσια, στρίψε τον κορμό μακριά από την τροχαλία μέχρι να κάνεις μια πλήρη τέταρτη στροφή.",
+        "Κράτα σταθερή τη στάση και τα χέρια ίσια. Γύρισε στην ουδέτερη θέση με αργό και ελεγχόμενο τρόπο. Τα χέρια σου πρέπει να είναι τεντωμένα μπροστά σου.",
+        "Με την πλάγια τάση να δουλεύει ακόμα τον κορμό σου, φέρε τα χέρια στο στήθος και αμέσως πίεσέ τα προς τα έξω μέχρι να τεντωθούν πλήρως. Αυτό είναι μία επανάληψη.",
+        "Επανάλαβε μέχρι να μην μπορείς να κάνεις άλλη σωστά.",
+        "Μετά άλλαξε θέση και επανάλαβε την ίδια σειρά κινήσεων στην αντίθετη πλευρά."
+      ]
     },
     "equipment": ["machine"],
     "locations": ["gym"],
@@ -426,7 +508,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Standing Cable Wood Chop",
-      "el": null
+      "el": "Κόψιμο ξύλου με τροχαλία (cable wood chop) όρθια"
     },
     "instructions": {
       "en": [
@@ -439,7 +521,16 @@
         "Repeat to failure.",
         "Then, reposition and repeat the same series of movements on the opposite side."
       ],
-      "el": null
+      "el": [
+        "Σύνδεσε μια κανονική λαβή σε έναν πύργο τροχαλιών και βάλε το καλώδιο στην ψηλότερη θέση.",
+        "Με το πλάι σου προς το καλώδιο, πιάσε τη λαβή με το ένα χέρι και απομακρύνσου από τον πύργο. Πρέπει να βρίσκεσαι περίπου σε απόσταση μήκους χεριού από την τροχαλία, με το καλώδιο τεντωμένο από το βάρος. Το απλωμένο χέρι σου πρέπει να είναι ευθυγραμμισμένο με το καλώδιο.",
+        "Με τα πόδια σε απόσταση ώμων, φτάσε προς τα πάνω με το άλλο χέρι και πιάσε τη λαβή και με τα δύο χέρια. Τα χέρια σου πρέπει να είναι ακόμα πλήρως τεντωμένα.",
+        "Με μία κίνηση, τράβηξε τη λαβή προς τα κάτω και διαγώνια πάνω από το σώμα σου προς το μπροστινό γόνατο, στρίβοντας τον κορμό.",
+        "Κράτα την πλάτη και τα χέρια ίσια και τον κορμό σφιχτό, ενώ γυρίζεις το πίσω πέλμα και λυγίζεις τα γόνατα για να έχεις πλήρες εύρος κίνησης.",
+        "Κράτα τη στάση σου και τα χέρια ίσια. Γύρισε στην ουδέτερη θέση με αργό και ελεγχόμενο τρόπο.",
+        "Επανάλαβε μέχρι να μην μπορείς να κάνεις άλλη σωστά.",
+        "Μετά άλλαξε θέση και επανάλαβε την ίδια σειρά κινήσεων στην αντίθετη πλευρά."
+      ]
     },
     "equipment": ["machine"],
     "locations": ["gym"],
@@ -458,7 +549,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Landmine 180's",
-      "el": null
+      "el": "Περιστροφές 180° με landmine"
     },
     "instructions": {
       "en": [
@@ -468,7 +559,13 @@
         "Reverse the motion to swing the weight all the way to the opposite side.",
         "Continue alternating the movement until the set is complete."
       ],
-      "el": null
+      "el": [
+        "Τοποθέτησε μια μπάρα σε landmine ή στερέωσέ την καλά σε μια γωνία. Φόρτωσε την μπάρα με κατάλληλο βάρος.",
+        "Σήκωσε την μπάρα από το πάτωμα και φέρε την στο ύψος των ώμων με τα δύο χέρια, με τα χέρια τεντωμένα μπροστά σου. Πάρε φαρδιά στάση. Αυτή είναι η αρχική σου θέση.",
+        "Κάνε την κίνηση περιστρέφοντας τον κορμό και τα ισχία, καθώς κατεβάζεις το βάρος ολόκληρο προς τη μία πλευρά. Κράτα τα χέρια τεντωμένα σε όλη την άσκηση.",
+        "Αντέστρεψε την κίνηση για να πας το βάρος ολόκληρο προς την αντίθετη πλευρά.",
+        "Συνέχισε να εναλλάσσεις την κίνηση μέχρι να τελειώσει η σειρά."
+      ]
     },
     "equipment": ["barbell"],
     "locations": ["gym"],
@@ -487,7 +584,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Kettlebell Windmill",
-      "el": null
+      "el": "Ανεμόμυλος (windmill) με kettlebell"
     },
     "instructions": {
       "en": [
@@ -495,7 +592,11 @@
         "Keeping the kettlebell locked out at all times, push your butt out in the direction of the locked out kettlebell. Turn your feet out at a forty-five degree angle from the arm with the locked out kettlebell. Bending at the hip to one side, sticking your butt out, slowly lean until you can touch the floor with your free hand. Keep your eyes on the kettlebell that you hold over your head at all times.",
         "Pause for a second after reaching the ground and reverse the motion back to the starting position."
       ],
-      "el": null
+      "el": [
+        "Βάλε ένα kettlebell μπροστά από το μπροστινό πόδι σου και φέρε το στον ώμο και πίεσέ το πάνω από το κεφάλι με το αντίθετο χέρι (clean and press). Φέρε το kettlebell στον ώμο τεντώνοντας τα πόδια και τα ισχία καθώς το τραβάς προς τους ώμους σου. Γύρισε τον καρπό καθώς το κάνεις, ώστε η παλάμη να κοιτάει μπροστά. Πίεσέ το πάνω από το κεφάλι τεντώνοντας τον αγκώνα.",
+        "Κρατώντας το kettlebell τεντωμένο ψηλά συνεχώς, σπρώξε τους γλουτούς προς την κατεύθυνση του kettlebell. Γύρισε τα πέλματα προς τα έξω, σε γωνία σαράντα πέντε μοιρών από το χέρι με το kettlebell. Λυγίζοντας στο ισχίο προς τη μία πλευρά, με τους γλουτούς προς τα έξω, γείρε αργά μέχρι να μπορείς να αγγίξεις το πάτωμα με το ελεύθερο χέρι. Κράτα τα μάτια σου πάνω στο kettlebell που κρατάς πάνω από το κεφάλι σου συνεχώς.",
+        "Κάνε μια παύση για ένα δευτερόλεπτο όταν φτάσεις στο πάτωμα και αντέστρεψε την κίνηση πίσω στην αρχική θέση."
+      ]
     },
     "equipment": ["kettlebell"],
     "locations": ["gym", "home"],
@@ -514,7 +615,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Medicine Ball Full Twist",
-      "el": null
+      "el": "Πλήρης στροφή με μπάλα βάρους (medicine ball)"
     },
     "instructions": {
       "en": [
@@ -523,7 +624,12 @@
         "For full rotation, you and your partner should twist in the same direction, i.e. counter-clockwise.",
         "Pass the ball to your partner, and both of you can now twist in the opposite direction to repeat the procedure."
       ],
-      "el": null
+      "el": [
+        "Για αυτή την άσκηση χρειάζεσαι μια μπάλα βάρους (medicine ball) και έναν συνεργάτη. Στάσου πλάτη με πλάτη με τον συνεργάτη σου, σε απόσταση 60-90 εκατοστών. Αυτή είναι η αρχική σου θέση.",
+        "Κράτα την μπάλα μπροστά από τον κορμό. Άνοιξε τα ισχία και γύρισε τους ώμους ταυτόχρονα με τον συνεργάτη σου.",
+        "Για πλήρη περιστροφή, εσύ και ο συνεργάτης σου πρέπει να στρίβετε προς την ίδια κατεύθυνση, δηλαδή αριστερόστροφα.",
+        "Δώσε την μπάλα στον συνεργάτη σου και τώρα και οι δύο μπορείτε να στρίψετε προς την αντίθετη κατεύθυνση για να επαναλάβετε τη διαδικασία."
+      ]
     },
     "equipment": ["medicine-ball"],
     "locations": ["gym", "home", "court", "beach"],
@@ -542,7 +648,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Farmer's Walk",
-      "el": null
+      "el": "Περπάτημα του αγρότη (farmer's walk)"
     },
     "instructions": {
       "en": [
@@ -550,7 +656,11 @@
         "After gripping the handles, lift them up by driving through your heels, keeping your back straight and your head up.",
         "Walk taking short, quick steps, and don't forget to breathe. Move for a given distance, typically 50-100 feet, as fast as possible."
       ],
-      "el": null
+      "el": [
+        "Υπάρχουν διάφορα όργανα που μπορείς να χρησιμοποιήσεις για το περπάτημα του αγρότη. Μπορείς επίσης να το κάνεις με βαριούς αλτήρες ή κοντές μπάρες, αν δεν υπάρχουν αυτά τα όργανα. Ξεκίνα στέκοντας ανάμεσα στα όργανα.",
+        "Αφού πιάσεις τις λαβές, σήκωσέ τες πατώντας δυνατά στις φτέρνες, κρατώντας την πλάτη ίσια και το κεφάλι ψηλά.",
+        "Περπάτα με μικρά, γρήγορα βήματα και μην ξεχνάς να αναπνέεις. Κινήσου για μια συγκεκριμένη απόσταση, συνήθως 15-30 μέτρα, όσο πιο γρήγορα μπορείς."
+      ]
     },
     "equipment": ["dumbbell"],
     "locations": ["gym", "home"],
@@ -569,7 +679,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Freehand Jump Squat",
-      "el": null
+      "el": "Άλμα από κάθισμα (jump squat) χωρίς βάρη"
     },
     "instructions": {
       "en": [
@@ -580,7 +690,14 @@
         "When you touch the floor again, immediately squat down and jump again.",
         "Repeat for the recommended amount of repetitions."
       ],
-      "el": null
+      "el": [
+        "Σταύρωσε τα χέρια πάνω από το στήθος σου.",
+        "Με το κεφάλι ψηλά και την πλάτη ίσια, βάλε τα πόδια σε απόσταση ώμων.",
+        "Κρατώντας την πλάτη ίσια και το στήθος ψηλά, κάνε κάθισμα (squat) παίρνοντας αέρα, μέχρι οι άνω μηροί σου να γίνουν παράλληλοι με το πάτωμα ή πιο χαμηλά.",
+        "Τώρα πατώντας κυρίως στις μπάλες των ποδιών, πήδηξε ίσια προς τα πάνω όσο πιο ψηλά μπορείς, χρησιμοποιώντας τους μηρούς σαν ελατήρια. Βγάλε τον αέρα σε αυτό το μέρος της κίνησης.",
+        "Όταν ακουμπήσεις ξανά στο πάτωμα, κάνε αμέσως κάθισμα και πήδηξε ξανά.",
+        "Επανάλαβε όσες φορές θέλεις."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -599,7 +716,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Front Box Jump",
-      "el": null
+      "el": "Άλμα σε κουτί μπροστά (box jump)"
     },
     "instructions": {
       "en": [
@@ -608,7 +725,12 @@
         "Rebound out of this position, extending through the hips, knees, and ankles to jump as high as possible. Swing your arms forward and up.",
         "Land on the box with the knees bent, absorbing the impact through the legs. You can jump from the box back to the ground, or preferably step down one leg at a time."
       ],
-      "el": null
+      "el": [
+        "Ξεκίνα με ένα κουτί κατάλληλου ύψους 30-60 εκατοστά μπροστά σου. Στάσου με τα πόδια σε απόσταση ώμων. Αυτή είναι η αρχική σου θέση.",
+        "Κάνε ένα σύντομο κάθισμα (squat) για προετοιμασία του άλματος, κουνώντας τα χέρια πίσω.",
+        "Αναπήδησε από αυτή τη θέση, τεντώνοντας τα ισχία, τα γόνατα και τους αστραγάλους για να πηδήξεις όσο πιο ψηλά μπορείς. Κούνησε τα χέρια μπροστά και προς τα πάνω.",
+        "Προσγειώσου στο κουτί με λυγισμένα γόνατα, απορροφώντας την κρούση με τα πόδια. Μπορείς να πηδήξεις από το κουτί πίσω στο έδαφος, αλλά προτιμότερο είναι να κατεβαίνεις ένα πόδι τη φορά."
+      ]
     },
     "equipment": ["box"],
     "locations": ["gym", "home"],
@@ -627,7 +749,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Star Jump",
-      "el": null
+      "el": "Άλμα αστεριού (star jump)"
     },
     "instructions": {
       "en": [
@@ -635,7 +757,11 @@
         "To initiate the move, squat down halfway and explode back up as high as possible. Fully extend your entire body, spreading your legs and arms away from the body.",
         "As you land, bring your limbs back in and absorb your impact through the legs."
       ],
-      "el": null
+      "el": [
+        "Ξεκίνα σε χαλαρή στάση με τα πόδια σε απόσταση ώμων και κράτα τα χέρια κοντά στο σώμα.",
+        "Για να ξεκινήσεις, κάνε κάθισμα (squat) μέχρι τη μέση και εκτινάξου ξανά προς τα πάνω όσο πιο ψηλά μπορείς. Τέντωσε πλήρως όλο το σώμα σου, ανοίγοντας τα πόδια και τα χέρια μακριά από το σώμα.",
+        "Καθώς προσγειώνεσαι, φέρε τα άκρα πίσω προς τα μέσα και απορρόφησε την κρούση με τα πόδια."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -654,7 +780,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Knee Tuck Jump",
-      "el": null
+      "el": "Άλμα με μάζεμα γονάτων (knee tuck jump)"
     },
     "instructions": {
       "en": [
@@ -662,7 +788,11 @@
         "Rapidly dip down into a quarter squat and immediately explode upward. Drive the knees towards the chest, attempting to touch them to the palms of the hands.",
         "Jump as high as you can, raising your knees up, and then ensure a good land be re-extending your legs, absorbing impact through be allowing the knees to rebend."
       ],
-      "el": null
+      "el": [
+        "Ξεκίνα σε μια άνετη όρθια θέση με τα γόνατα ελαφρά λυγισμένα. Κράτα τα χέρια μπροστά σου, με τις παλάμες προς τα κάτω και τα δάχτυλα ενωμένα στο ύψος του στήθους. Αυτή είναι η αρχική σου θέση.",
+        "Κατέβα γρήγορα σε ένα τέταρτο κάθισμα (squat) και αμέσως εκτινάξου προς τα πάνω. Φέρε τα γόνατα προς το στήθος, προσπαθώντας να αγγίξεις με αυτά τις παλάμες σου.",
+        "Πήδηξε όσο πιο ψηλά μπορείς, σηκώνοντας τα γόνατα, και μετά φρόντισε για μια καλή προσγείωση τεντώνοντας ξανά τα πόδια και απορροφώντας την κρούση αφήνοντας τα γόνατα να λυγίσουν ξανά."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -681,7 +811,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Split Jump",
-      "el": null
+      "el": "Άλμα με προβολή (split jump)"
     },
     "instructions": {
       "en": [
@@ -691,7 +821,13 @@
         "As you jump, bring your feet together, and move them back to their initial positions as you land.",
         "Absorb the impact by reverting back to the starting position."
       ],
-      "el": null
+      "el": [
+        "Πάρε θέση προβολής (lunge) με το ένα πόδι μπροστά και το γόνατο λυγισμένο, και το πίσω γόνατο σχεδόν να αγγίζει το έδαφος.",
+        "Βεβαιώσου ότι το μπροστινό γόνατο είναι πάνω από τη μέση του πέλματος.",
+        "Τεντώνοντας και τα δύο πόδια, πήδηξε όσο πιο ψηλά μπορείς, κουνώντας τα χέρια για να πάρεις ύψος.",
+        "Καθώς πηδάς, φέρε τα πόδια μαζί και ξαναφέρε τα στις αρχικές τους θέσεις καθώς προσγειώνεσαι.",
+        "Απορρόφησε την κρούση γυρίζοντας στην αρχική θέση."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -710,7 +846,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Scissors Jump",
-      "el": null
+      "el": "Άλμα ψαλιδιού (scissors jump)"
     },
     "instructions": {
       "en": [
@@ -719,7 +855,12 @@
         "As you jump as high as you can, switch the position of your legs, moving your front leg to the back and the rear leg to the front.",
         "As you land, absorb the impact through the legs by adopting the lunge position, and repeat."
       ],
-      "el": null
+      "el": [
+        "Πάρε θέση προβολής (lunge) με το ένα πόδι μπροστά και το γόνατο λυγισμένο, και το πίσω γόνατο σχεδόν να αγγίζει το έδαφος.",
+        "Βεβαιώσου ότι το μπροστινό γόνατο είναι πάνω από τη μέση του πέλματος. Τεντώνοντας και τα δύο πόδια, πήδηξε όσο πιο ψηλά μπορείς, κουνώντας τα χέρια για να πάρεις ύψος.",
+        "Καθώς πηδάς όσο πιο ψηλά μπορείς, άλλαξε τη θέση των ποδιών, φέρνοντας το μπροστινό πόδι πίσω και το πίσω πόδι μπροστά.",
+        "Καθώς προσγειώνεσαι, απορρόφησε την κρούση με τα πόδια παίρνοντας ξανά θέση προβολής, και επανάλαβε."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -738,7 +879,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Standing Long Jump",
-      "el": null
+      "el": "Άλμα εις μήκος από στάση (standing long jump)"
     },
     "instructions": {
       "en": [
@@ -747,7 +888,12 @@
         "Attempt to land with your feet out in front you, reaching as far as possible with your legs.",
         "Measure the distance from your landing point to the starting point and track results."
       ],
-      "el": null
+      "el": [
+        "Αυτή η άσκηση γίνεται καλύτερα σε άμμο ή άλλη μαλακή επιφάνεια προσγείωσης. Φρόντισε να μπορείς να μετρήσεις την απόσταση. Στάσου σε μισό κάθισμα (squat) με τα πόδια σε απόσταση ώμων.",
+        "Χρησιμοποιώντας μεγάλη κίνηση των χεριών και μια αντίθετη κίνηση των ποδιών, πήδηξε προς τα μπροστά όσο πιο μακριά μπορείς.",
+        "Προσπάθησε να προσγειωθείς με τα πόδια μπροστά σου, φτάνοντας όσο πιο μακριά γίνεται με αυτά.",
+        "Μέτρησε την απόσταση από το σημείο προσγείωσης μέχρι το σημείο εκκίνησης και κράτα σημειώσεις για τα αποτελέσματά σου."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -766,7 +912,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Side Standing Long Jump",
-      "el": null
+      "el": "Πλάγιο άλμα εις μήκος από στάση"
     },
     "instructions": {
       "en": [
@@ -774,7 +920,11 @@
         "Leaning to your right, extend through your hips, knees, and ankles to jump into the air. Block with the arms to lead the movement, jumping as far to your right as you can.",
         "Land facing the same direction with your feet hip width apart, absorbing the impact through your lower body."
       ],
-      "el": null
+      "el": [
+        "Στάσου με τα πόδια σε απόσταση ισχίων, σε αθλητική στάση. Το κεφάλι και το στήθος πρέπει να είναι ψηλά, τα γόνατα και τα ισχία ελαφρά λυγισμένα. Αυτή είναι η αρχική σου θέση.",
+        "Γέρνοντας προς τα δεξιά, τέντωσε τα ισχία, τα γόνατα και τους αστραγάλους για να πηδήξεις στον αέρα. Κούνησε τα χέρια για να οδηγήσεις την κίνηση, πηδώντας όσο πιο μακριά μπορείς προς τα δεξιά.",
+        "Προσγειώσου κοιτάζοντας προς την ίδια κατεύθυνση, με τα πόδια σε απόσταση ισχίων, απορροφώντας την κρούση με το κάτω μέρος του σώματος."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -793,14 +943,17 @@
     "licence": "Unlicense",
     "name": {
       "en": "Frog Hops",
-      "el": null
+      "el": "Άλματα βατράχου (frog hops)"
     },
     "instructions": {
       "en": [
         "Stand with your hands behind your head, and squat down keeping your torso upright and your head up. This will be your starting position.",
         "Jump forward several feet, avoiding jumping unnecessarily high. As your feet contact the ground, absorb the impact through your legs, and jump again. Repeat this action 5-10 times."
       ],
-      "el": null
+      "el": [
+        "Στάσου με τα χέρια πίσω από το κεφάλι και κάνε κάθισμα (squat), κρατώντας τον κορμό όρθιο και το κεφάλι ψηλά. Αυτή είναι η αρχική σου θέση.",
+        "Πήδηξε προς τα μπροστά μερικά μέτρα, αποφεύγοντας να πηδάς άσκοπα πολύ ψηλά. Μόλις τα πέλματα αγγίξουν το έδαφος, απορρόφησε την κρούση με τα πόδια και πήδηξε ξανά. Επανάλαβε 5-10 φορές."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -819,7 +972,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Double Leg Butt Kick",
-      "el": null
+      "el": "Άλμα με κλωτσιά στους γλουτούς με δύο πόδια"
     },
     "instructions": {
       "en": [
@@ -828,7 +981,12 @@
         "As you go up, tuck your heels by flexing the knees, attempting to touch the buttocks.",
         "Finish the motion by landing with the knees only partially bent, using your legs to absorb the impact."
       ],
-      "el": null
+      "el": [
+        "Στάσου με τα γόνατα ελαφρά λυγισμένα.",
+        "Κάνε γρήγορα ένα μικρό κάθισμα (squat), λυγίζοντας τα ισχία και τα γόνατα, και αμέσως τέντωσε για να πηδήξεις στο μέγιστο ύψος.",
+        "Καθώς ανεβαίνεις, μάζεψε τις φτέρνες λυγίζοντας τα γόνατα, προσπαθώντας να αγγίξεις τους γλουτούς.",
+        "Ολοκλήρωσε την κίνηση προσγειώνοντας με τα γόνατα μόνο μερικώς λυγισμένα, χρησιμοποιώντας τα πόδια για να απορροφήσεις την κρούση."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -847,7 +1005,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Single Leg Butt Kick",
-      "el": null
+      "el": "Άλμα με κλωτσιά στους γλουτούς με ένα πόδι"
     },
     "instructions": {
       "en": [
@@ -856,7 +1014,12 @@
         "Immediately flex the knee and attempt to touch your butt with the heel of your jumping leg.",
         "Return the leg to a partially bent position underneath the hips and land. Your opposite leg should stay in relatively the same position throughout the drill."
       ],
-      "el": null
+      "el": [
+        "Ξεκίνα με στήριξη στο ένα πόδι, με το άλλο γόνατο λυγισμένο και σηκωμένο. Αυτή είναι η αρχική σου θέση.",
+        "Χρησιμοποιώντας ένα άλμα με αντίθετη κίνηση, απογειώσου προς τα πάνω τεντώνοντας το ισχίο, το γόνατο και τον αστράγαλο του ποδιού που πατάει στο έδαφος.",
+        "Αμέσως λύγισε το γόνατο και προσπάθησε να αγγίξεις τους γλουτούς με τη φτέρνα του ποδιού που πηδάει.",
+        "Γύρισε το πόδι σε μερικώς λυγισμένη θέση κάτω από τα ισχία και προσγειώσου. Το αντίθετο πόδι πρέπει να μένει περίπου στην ίδια θέση σε όλη την άσκηση."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -875,7 +1038,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Carioca Quick Step",
-      "el": null
+      "el": "Γρήγορο βήμα καριόκα (carioca)"
     },
     "instructions": {
       "en": [
@@ -883,7 +1046,11 @@
         "With your right foot, quick step behind and pull the knee up.",
         "Fire your arms back up when you pull the right knee, being sure that your knee goes straight up and down. Avoid turning your feet as you move and continue to look forward as you move to the side."
       ],
-      "el": null
+      "el": [
+        "Ξεκίνα με τα πόδια σε απόσταση λίγων εκατοστών και το αριστερό χέρι ψηλά, σε χαλαρή αθλητική στάση.",
+        "Με το δεξί πόδι, κάνε γρήγορο βήμα πίσω και σήκωσε το γόνατο.",
+        "Φέρε τα χέρια ξανά ψηλά με δύναμη όταν σηκώνεις το δεξί γόνατο, φροντίζοντας το γόνατο να πηγαίνει ίσια πάνω και κάτω. Απόφυγε να γυρίζεις τα πέλματα καθώς κινείσαι και συνέχισε να κοιτάς μπροστά καθώς κινείσαι προς το πλάι."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -902,7 +1069,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Lateral Bound",
-      "el": null
+      "el": "Πλάγιο πήδημα (lateral bound)"
     },
     "instructions": {
       "en": [
@@ -912,7 +1079,13 @@
         "Upon landing, immediately push off in the opposite direction, returning to your original start position.",
         "Continue back and forth for several repetitions."
       ],
-      "el": null
+      "el": [
+        "Πάρε θέση μισού καθίσματος (squat), κοιτάζοντας 90 μοίρες από την κατεύθυνση της κίνησής σου. Αυτή είναι η αρχική σου θέση.",
+        "Άφησε το μπροστινό πόδι να κάνει μια αντίθετη κίνηση προς τα μέσα καθώς μεταφέρεις το βάρος στο εξωτερικό πόδι.",
+        "Αμέσως σπρώξε και τέντωσε, προσπαθώντας να πηδήξεις προς το πλάι όσο πιο μακριά μπορείς.",
+        "Μόλις προσγειωθείς, αμέσως σπρώξε προς την αντίθετη κατεύθυνση, επιστρέφοντας στην αρχική θέση.",
+        "Συνέχισε πέρα-δώθε για μερικές επαναλήψεις."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -931,7 +1104,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Alternate Leg Diagonal Bound",
-      "el": null
+      "el": "Διαγώνιο πήδημα με εναλλαγή ποδιών"
     },
     "instructions": {
       "en": [
@@ -940,7 +1113,12 @@
         "It may help to use a line on the ground to guage distance from side to side.",
         "Repeat the sequence with the other leg."
       ],
-      "el": null
+      "el": [
+        "Πάρε μια άνετη στάση με το ένα πόδι λίγο πιο μπροστά από το άλλο.",
+        "Ξεκίνα σπρώχνοντας με το μπροστινό πόδι, φέρνοντας το αντίθετο γόνατο μπροστά και όσο πιο ψηλά μπορείς πριν την προσγείωση. Προσπάθησε να καλύψεις όσο περισσότερη απόσταση γίνεται προς κάθε πλευρά με κάθε πήδημα.",
+        "Μπορεί να βοηθήσει μια γραμμή στο έδαφος για να εκτιμάς την απόσταση από πλευρά σε πλευρά.",
+        "Επανάλαβε τη σειρά με το άλλο πόδι."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -959,7 +1137,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Side to Side Box Shuffle",
-      "el": null
+      "el": "Πλάγια αλλαγή πάνω από κουτί"
     },
     "instructions": {
       "en": [
@@ -967,7 +1145,11 @@
         "To begin, jump up and over to the other side of the box, landing with your right foot on top of the box and your left foot on the floor. Swing your arms to aid your movement.",
         "Continue shuffling back and forth across the box."
       ],
-      "el": null
+      "el": [
+        "Στάσου στη μία πλευρά του κουτιού με το αριστερό πόδι ακουμπισμένο στη μέση του.",
+        "Για να ξεκινήσεις, πήδηξε προς τα πάνω και πάνω από το κουτί στην άλλη πλευρά, προσγειώνοντας με το δεξί πόδι πάνω στο κουτί και το αριστερό στο πάτωμα. Κούνησε τα χέρια για να βοηθήσεις την κίνησή σου.",
+        "Συνέχισε να πηγαίνεις πέρα-δώθε πάνω από το κουτί."
+      ]
     },
     "equipment": ["box"],
     "locations": ["gym", "home"],
@@ -986,7 +1168,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Lateral Box Jump",
-      "el": null
+      "el": "Πλάγιο άλμα σε κουτί (lateral box jump)"
     },
     "instructions": {
       "en": [
@@ -996,7 +1178,13 @@
         "Land on the center of the box, using your legs to absorb the impact.",
         "Carefully jump down to the other side of the box, and continue going back and forth for several repetitions."
       ],
-      "el": null
+      "el": [
+        "Πάρε μια άνετη όρθια θέση, με ένα χαμηλό κουτί δίπλα σου. Αυτή είναι η αρχική σου θέση.",
+        "Κατέβα γρήγορα σε ένα τέταρτο κάθισμα (squat) για να ξεκινήσεις το αντανακλαστικό διάτασης και αμέσως αντέστρεψε κατεύθυνση για να πηδήξεις προς τα πάνω και προς το πλάι.",
+        "Φέρε τα γόνατα αρκετά ψηλά ώστε τα πόδια σου να περνούν άνετα πάνω από το κουτί.",
+        "Προσγειώσου στο κέντρο του κουτιού, χρησιμοποιώντας τα πόδια για να απορροφήσεις την κρούση.",
+        "Πήδηξε προσεκτικά κάτω στην άλλη πλευρά του κουτιού και συνέχισε να πηγαίνεις πέρα-δώθε για μερικές επαναλήψεις."
+      ]
     },
     "equipment": ["box"],
     "locations": ["gym", "home"],
@@ -1015,7 +1203,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Stride Jump Crossover",
-      "el": null
+      "el": "Άλμα με πέρασμα πάνω από κουτί (stride jump crossover)"
     },
     "instructions": {
       "en": [
@@ -1024,7 +1212,12 @@
         "Land in the opposite position that you started, on the opposite side of the box. The foot that was initially on the box will now be on the ground, with the opposite foot now on the box.",
         "Repeat the movement, crossing back over to the other side."
       ],
-      "el": null
+      "el": [
+        "Στάσου στο πλάι ενός κουτιού με το εσωτερικό πόδι πάνω σε αυτό, κοντά στην άκρη.",
+        "Ξεκίνα κουνώντας τα χέρια προς τα πάνω καθώς σπρώχνεις με το πόδι που είναι πάνω στο κουτί, πηδώντας προς τα πάνω όσο πιο ψηλά μπορείς. Προσπάθησε να οδηγήσεις το αντίθετο γόνατο προς τα πάνω.",
+        "Προσγειώσου στην αντίθετη θέση από αυτή που ξεκίνησες, στην απέναντι πλευρά του κουτιού. Το πόδι που ήταν αρχικά πάνω στο κουτί θα είναι τώρα στο έδαφος και το αντίθετο πόδι θα είναι πάνω στο κουτί.",
+        "Επανάλαβε την κίνηση, περνώντας ξανά στην άλλη πλευρά."
+      ]
     },
     "equipment": ["box"],
     "locations": ["gym", "home"],
@@ -1043,7 +1236,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Fast Skipping",
-      "el": null
+      "el": "Γρήγορο πηδηχτό βήμα (skipping)"
     },
     "instructions": {
       "en": [
@@ -1051,7 +1244,11 @@
         "Skip by executing a step-hop pattern of right-right-step to left-left-step, and so on, alternating back and forth.",
         "Perform fast skips by maintaining close contact with the ground and reduce air time, moving as quickly as possible."
       ],
-      "el": null
+      "el": [
+        "Ξεκίνα σε χαλαρή θέση με το ένα πόδι λίγο μπροστά. Αυτή είναι η αρχική σου θέση.",
+        "Κάνε skipping με ένα μοτίβο βήμα-πήδημα: δεξί-δεξί-βήμα και μετά αριστερό-αριστερό-βήμα, και ούτω καθεξής, εναλλάσσοντας.",
+        "Κάνε γρήγορα skips κρατώντας στενή επαφή με το έδαφος και μειώνοντας τον χρόνο στον αέρα, κινήσου όσο πιο γρήγορα μπορείς."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -1070,7 +1267,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Linear Acceleration Wall Drill",
-      "el": null
+      "el": "Άσκηση επιτάχυνσης στον τοίχο"
     },
     "instructions": {
       "en": [
@@ -1079,7 +1276,12 @@
         "Switch legs, raising the opposite knee, and then attacking the ground straight down.",
         "Repeat once more with your right leg, and as soon as the right foot strikes the ground hammer them out rapidly, alternating left and right as fast as you can."
       ],
-      "el": null
+      "el": [
+        "Γείρε περίπου 45 μοίρες πάνω σε έναν τοίχο. Τα πόδια σου πρέπει να είναι ενωμένα και οι γλουτοί σφιγμένοι.",
+        "Ξεκίνα σηκώνοντας γρήγορα το δεξί γόνατο, κάνε μια παύση και μετά οδήγησέ το ίσια προς το έδαφος.",
+        "Άλλαξε πόδι, σηκώνοντας το αντίθετο γόνατο, και μετά χτύπησε το έδαφος ίσια προς τα κάτω.",
+        "Επανάλαβε άλλη μια φορά με το δεξί πόδι και, μόλις το δεξί πέλμα χτυπήσει το έδαφος, συνέχισε γρήγορα, εναλλάσσοντας αριστερά και δεξιά όσο πιο γρήγορα μπορείς."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court"],
@@ -1098,7 +1300,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Moving Claw Series",
-      "el": null
+      "el": "Σειρά κινήσεων νύχι σε κίνηση (moving claw)"
     },
     "instructions": {
       "en": [
@@ -1106,7 +1308,11 @@
         "Reload the quad as the leg moves back forward, attacking the ground on the next step.",
         "Ensure that as you run, you block with the arms, punching through in a rapid 1-2 motion."
       ],
-      "el": null
+      "el": [
+        "Αυτή η κίνηση σε βοηθάει να προετοιμάσεις τη φόρμα τρεξίματός σου για σπριντ. Καθώς τρέχεις, φρόντισε να λυγίζεις το γόνατο, με στόχο να κλωτσάς τους γλουτούς σου καθώς το ισχίο τεντώνεται.",
+        "Ξαναφόρτωσε τον τετρακέφαλο καθώς το πόδι γυρίζει μπροστά, χτυπώντας το έδαφος στο επόμενο βήμα.",
+        "Φρόντισε, καθώς τρέχεις, να κινείς τα χέρια με δύναμη, χτυπώντας προς τα μπρος με γρήγορη κίνηση 1-2."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],

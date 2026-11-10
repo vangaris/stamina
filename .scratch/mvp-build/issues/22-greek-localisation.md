@@ -4,7 +4,7 @@
 
 **Blocked by:** 18: AI meal ideas, 20: GDPR rights, 21: Running the beta
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 **Phase:** B (launch: other users, production data, payment methods)
 
@@ -13,4 +13,13 @@
 - [ ] Style guide applied: informal «εσύ», sentence case, gym terms with the English name in brackets on first use, Greek number format
 - [ ] All EL UI strings, Adaptation-reason templates, exercise names and instructions, Sport Profile user text, ingredients and templates present and reviewed by Vang
 - [ ] Safety copy EL checked by the reviewers; legal documents EL marked authoritative
-- [ ] CI missing-key check green; EL Playwright smoke run passes
+- [x] CI missing-key check green; EL Playwright smoke run passes
+
+## Notes
+
+- Drafted 2026-11-10 (branched from main while PR #41 for ticket 21 was open). All AI-drafted Greek is DRAFT until Vang reads it.
+- Box 1 (style guide applied): `docs/greek-style-guide.md` written with the term glossary and an "Open decisions for Vang" table (sport loanwords, Vegan, Beach volley). Not ticked: 60 EL values capitalise domain nouns mid-sentence and a few terms are inconsistent (Check-in, Block, recovery, day); no `el.json` value was changed.
+- Box 2 (all strings present and reviewed by Vang): exercise names and instructions (153) now have Greek drafts, guarded by `exercise-data-quality.test.ts`; AI exercise-pick reasons are now written in the user's locale. Review by Vang pending.
+- Box 3: reviewers' check and the legal documents (none exist yet) are Vang's.
+- Greek journey `apps/web/e2e/greek-journey.spec.ts` covers invite to Progress, Settings and Meals unlock; the feedback button and Invites page (PR #41) are not on this branch, so add them to the journey once #41 is merged.
+- The AI pick prompt and validator change (`session-picks-v2`, `findReasonProblem`) is a safety-critical path: Vang's sign-off note in the PR.

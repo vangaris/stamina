@@ -5,6 +5,7 @@ import { UNKNOWN_MODEL } from '../src/ai/config.ts';
 import {
   SESSION_PICKS_PROMPT_VERSION,
   buildPicksPrompt,
+  findReasonProblem,
   sessionPicksSchema,
 } from '../src/picks/index.ts';
 import type { CaseResult, EvalCase, EvalRun } from './types.ts';
@@ -30,8 +31,9 @@ function specFor(testCase: EvalCase, library: readonly Exercise[]) {
 }
 
 /**
- * Asks the provider once per case, with the prompt production builds, and checks the first answer
- * with the production validators. No retry: the pass rate is how often the first answer is valid.
+ * Asks the provider once per case, with the prompt production builds (in the case's language),
+ * and checks the first answer with the production validators, the reasons' included. No retry:
+ * the pass rate is how often the first answer is valid.
  * A case the library cannot build a spec for is a broken case and throws.
  */
 export async function runSessionPicksEval(
@@ -48,6 +50,7 @@ export async function runSessionPicksEval(
     const prompt = buildPicksPrompt(spec, {
       goal: testCase.goal,
       equipment: testCase.equipment,
+      locale: testCase.locale,
       sport: testCase.sport,
       sportMovements: testCase.sportMovements,
     });
@@ -60,9 +63,12 @@ export async function runSessionPicksEval(
       });
       model = answer.model;
       const validation = validatePicks(spec, answer.object.picks);
+      const failure = validation.valid
+        ? findReasonProblem(answer.object.picks, testCase.locale)
+        : validation.problem;
       results.push({
         ...base,
-        failure: validation.valid ? null : validation.problem,
+        failure,
         costMicroUsd: answer.usage.costMicroUsd,
       });
     } catch (error) {

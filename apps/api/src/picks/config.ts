@@ -6,7 +6,7 @@ export const PICK_REASON_MAX_LENGTH = 200;
  * Change it with every change to `build-picks-prompt.ts` or `picks-schema.ts`: the evaluation set
  * runs in CI when they change, and stored Sessions say which version made them.
  */
-export const SESSION_PICKS_PROMPT_VERSION = 'session-picks-v1';
+export const SESSION_PICKS_PROMPT_VERSION = 'session-picks-v2';
 
 /** One call, plus one retry when the answer fails the validators (spec "AI layer", Fallbacks). */
 export const SESSION_PICKS_MAX_ATTEMPTS = 2;

@@ -18,6 +18,7 @@ import { passRate } from '../eval/pass-rate.ts';
 import { mealIdeasCasesSchema } from '../eval/meal-ideas-case-schema.ts';
 import { runMealIdeasEval } from '../eval/run-meal-ideas-eval.ts';
 import { runSessionPicksEval } from '../eval/run-session-picks-eval.ts';
+import { ReasonProblem } from '../src/picks/index.ts';
 import type { EvalReport } from '../eval/types.ts';
 
 const cases = evalCasesSchema.parse(JSON.parse(readFileSync(SESSION_PICKS_CASES_FILE, 'utf8')));
@@ -42,6 +43,48 @@ describe('the evaluation set', () => {
     expect(formatReport(report, SESSION_PICKS_REPORT_TITLE)).toContain(
       'says nothing about a model',
     );
+  });
+
+  it('asks for Greek reasons in an EL case and English ones in an EN case', async () => {
+    const sent: string[] = [];
+    const recording: AiProvider = {
+      available: true,
+      async generateObject(request) {
+        sent.push(request.prompt);
+        return harnessProvider.generateObject(request);
+      },
+    };
+    await reportOf(recording, false);
+    expect(sent).toHaveLength(cases.length);
+    cases.forEach(({ locale }, index) => {
+      const prompt = sent[index]!;
+      expect(prompt).toContain(`"locale":"${locale}"`);
+      if (locale === 'el') {
+        expect(prompt).toContain('written in Greek (ελληνικά)');
+        expect(prompt).not.toContain('in English.');
+      } else {
+        expect(prompt).toContain('a reason of at most one short sentence, in English.');
+        expect(prompt).not.toContain('Greek');
+      }
+    });
+  });
+
+  it('fails an EL case whose reason is not Greek, and an EN case is not held to Greek', async () => {
+    const english: AiProvider = {
+      available: true,
+      async generateObject(request) {
+        const { object, ...rest } = await harnessProvider.generateObject(request);
+        const picks = (object as { picks: object[] }).picks.map((pick) => ({
+          ...pick,
+          reason: 'First candidate.',
+        }));
+        return { ...rest, object: { picks } as typeof object };
+      },
+    };
+    const { results } = await reportOf(english, true);
+    for (const result of results) {
+      expect(result.failure).toBe(result.locale === 'el' ? ReasonProblem.NotInLocale : null);
+    }
   });
 
   it('counts an invalid first answer as a failure with its problem, per locale', async () => {

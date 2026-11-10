@@ -181,7 +181,7 @@ The meal-log ingredient vocabulary (~300 items, English and Greek names, EU alle
 
 ## Translations
 
-`packages/i18n` holds the messages: `src/locales/en.json` (the source) and `el.json`, nested, ICU syntax (`{count, plural, one {# set} other {# sets}}`). `pnpm test` fails when an English key has no Greek value, when a Greek message is not valid ICU or uses different arguments, or when Greek has a key English lacks. The web app compiles messages with `intl-messageformat` (`apps/web/src/i18n.ts`) and picks the locale from the phone (`navigator.languages`). Style guide for Greek: informal «εσύ», gym terms with the English name on first use, Greek number format.
+`packages/i18n` holds the messages: `src/locales/en.json` (the source) and `el.json`, nested, ICU syntax (`{count, plural, one {# set} other {# sets}}`). `pnpm test` fails when an English key has no Greek value, when a Greek message is not valid ICU or uses different arguments, or when Greek has a key English lacks. The web app compiles messages with `intl-messageformat` (`apps/web/src/i18n.ts`) and picks the locale from the phone (`navigator.languages`). Style guide for Greek: informal «εσύ», gym terms with the English name on first use, Greek number format; full guide in [`docs/greek-style-guide.md`](greek-style-guide.md).
 
 ## Reminders and install guide (web)
 

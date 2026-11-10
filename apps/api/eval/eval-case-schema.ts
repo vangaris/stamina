@@ -17,7 +17,7 @@ import { z } from 'zod';
  */
 export const evalCaseSchema = z.object({
   id: z.string().min(1),
-  /** The person's language. Session picks are language-neutral today; meal ideas (ticket 18) are not. */
+  /** The person's language: the picks prompt asks for the reasons in it. */
   locale: z.enum(Locale),
   goal: z.enum(Goal),
   focus: z.enum(SessionFocus),

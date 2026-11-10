@@ -6,7 +6,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Arm Circles",
-      "el": null
+      "el": "Κύκλοι με τα χέρια"
     },
     "instructions": {
       "en": [
@@ -14,7 +14,11 @@
         "Slowly start to make circles of about 1 foot in diameter with each outstretched arm. Breathe normally as you perform the movement.",
         "Continue the circular motion of the outstretched arms for about ten seconds. Then reverse the movement, going the opposite direction."
       ],
-      "el": null
+      "el": [
+        "Στάσου σε όρθια θέση και άπλωσε τα χέρια στα πλάγια. Τα χέρια πρέπει να είναι παράλληλα με το πάτωμα και κάθετα (γωνία 90 μοιρών) στον κορμό σου. Αυτή είναι η αρχική σου θέση.",
+        "Ξεκίνα αργά να κάνεις κύκλους διαμέτρου περίπου 30 εκατοστών με κάθε απλωμένο χέρι. Αναπνέε κανονικά καθώς κάνεις την κίνηση.",
+        "Συνέχισε την κυκλική κίνηση των απλωμένων χεριών για περίπου δέκα δευτερόλεπτα. Μετά άλλαξε φορά και κάνε κύκλους προς την αντίθετη κατεύθυνση."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -33,14 +37,17 @@
     "licence": "Unlicense",
     "name": {
       "en": "Shoulder Circles",
-      "el": null
+      "el": "Κύκλοι με τους ώμους"
     },
     "instructions": {
       "en": [
         "With shoulders relaxed and arms resting loosely at your sides (or in your lap if you're seated), gently roll your shoulders forward, up, back, and down.",
         "Reverse direction. You can do this exercise alternating shoulders or both at the same time."
       ],
-      "el": null
+      "el": [
+        "Με τους ώμους χαλαρούς και τα χέρια να πέφτουν άνετα στα πλάγια (ή στην αγκαλιά σου, αν κάθεσαι), κύλησε απαλά τους ώμους σου μπροστά, πάνω, πίσω και κάτω.",
+        "Άλλαξε φορά. Μπορείς να κάνεις την άσκηση εναλλάξ με κάθε ώμο ή και με τους δύο μαζί."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -59,7 +66,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Wrist Circles",
-      "el": null
+      "el": "Κύκλοι με τους καρπούς"
     },
     "instructions": {
       "en": [
@@ -67,7 +74,11 @@
         "Keeping your entire body stationary except for the wrists, begin to rotate both wrists forward in a circular motion. Tip: Pretend that you are trying to draw circles by using your hands as the brush. Breathe normally as you perform this exercise.",
         "Repeat for the recommended amount of repetitions."
       ],
-      "el": null
+      "el": [
+        "Στάσου ίσια με τα πόδια σε απόσταση ώμων. Σήκωσε τα χέρια στα πλάγια μέχρι να τεντωθούν πλήρως και να είναι παράλληλα με το πάτωμα, στο ύψος των ώμων σου. Συμβουλή: ο κορμός και τα χέρια σου πρέπει να σχηματίζουν το γράμμα «Τ». Οι παλάμες κοιτούν προς τα κάτω. Αυτή είναι η αρχική θέση.",
+        "Κράτα όλο το σώμα ακίνητο εκτός από τους καρπούς και άρχισε να γυρίζεις και τους δύο καρπούς προς τα μπροστά με κυκλική κίνηση. Συμβουλή: φαντάσου ότι ζωγραφίζεις κύκλους με τα χέρια σου σαν πινέλα. Αναπνέε κανονικά καθώς κάνεις την άσκηση.",
+        "Επανάλαβε όσες φορές θέλεις."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -86,7 +97,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Ankle Circles",
-      "el": null
+      "el": "Κύκλοι με τους αστραγάλους"
     },
     "instructions": {
       "en": [
@@ -94,7 +105,11 @@
         "Lift the right leg in the air (just around 2 inches from the floor) and perform a circular motion with the big toe. Pretend that you are drawing a big circle with it. Tip: One circle equals 1 repetition. Breathe normally as you perform the movement.",
         "When you are done with the right foot, then repeat with the left leg."
       ],
-      "el": null
+      "el": [
+        "Κράτησε ένα σταθερό αντικείμενο, όπως ένα ράφι για squat, για να στηριχτείς.",
+        "Σήκωσε το δεξί πόδι από το πάτωμα (περίπου 5 εκατοστά) και κάνε κυκλική κίνηση με το μεγάλο δάχτυλο του ποδιού. Φαντάσου ότι ζωγραφίζεις έναν μεγάλο κύκλο. Συμβουλή: ένας κύκλος μετράει για 1 επανάληψη. Αναπνέε κανονικά καθώς κάνεις την κίνηση.",
+        "Όταν τελειώσεις με το δεξί πόδι, επανάλαβε με το αριστερό."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -113,7 +128,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Standing Hip Circles",
-      "el": null
+      "el": "Κύκλοι με το ισχίο σε όρθια στάση"
     },
     "instructions": {
       "en": [
@@ -122,7 +137,12 @@
         "Open the hip as far as possible, attempting to make a big circle with your knee.",
         "Perform this movement slowly for a number of repetitions, and repeat on the other side."
       ],
-      "el": null
+      "el": [
+        "Στάσου στο ένα πόδι, κρατώντας ένα κάθετο στήριγμα.",
+        "Σήκωσε το γόνατο του ελεύθερου ποδιού στις 90 μοίρες. Αυτή είναι η αρχική σου θέση.",
+        "Άνοιξε το ισχίο όσο μπορείς, προσπαθώντας να κάνεις με το γόνατο έναν μεγάλο κύκλο.",
+        "Κάνε την κίνηση αργά για κάποιες επαναλήψεις και μετά επανάλαβε στην άλλη πλευρά."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -141,14 +161,17 @@
     "licence": "Unlicense",
     "name": {
       "en": "Front Leg Swings",
-      "el": null
+      "el": "Αιωρήσεις ποδιού μπροστά και πίσω"
     },
     "instructions": {
       "en": [
         "Stand next to a chair or other support, holding on with one hand.",
         "Swing your leg forward, keeping the leg straight. Continue with a downward swing, bringing the leg as far back as your flexibility allows. Repeat 5-10 times, and then switch legs."
       ],
-      "el": null
+      "el": [
+        "Στάσου δίπλα σε μια καρέκλα ή άλλο στήριγμα, κρατώντας το με το ένα χέρι.",
+        "Κούνησε το πόδι σου μπροστά, κρατώντας το ίσιο. Συνέχισε με κίνηση προς τα κάτω και πίσω, όσο μακριά επιτρέπει η ευκαμψία σου. Επανάλαβε 5-10 φορές και μετά άλλαξε πόδι."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -167,7 +190,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Side Leg Swings",
-      "el": null
+      "el": "Πλάγιες αιωρήσεις ποδιού"
     },
     "instructions": {
       "en": [
@@ -175,7 +198,11 @@
         "Keeping your leg straight, raise it as far out to the side as possible, and swing it back down, allowing it to cross the opposite leg.",
         "Repeat this swinging motion 5-10 times, increasing the range of motion as you do so."
       ],
-      "el": null
+      "el": [
+        "Στάσου δίπλα σε μια καρέκλα, στην οποία μπορείς να κρατιέσαι για στήριξη. Στάσου στο ένα πόδι. Αυτή είναι η αρχική σου θέση.",
+        "Κρατώντας το πόδι ίσιο, σήκωσέ το στο πλάι όσο πιο ψηλά μπορείς και ξανακατέβασέ το, αφήνοντάς το να περάσει μπροστά από το άλλο πόδι.",
+        "Επανάλαβε αυτή την αιώρηση 5-10 φορές, αυξάνοντας σταδιακά το εύρος της κίνησης."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -194,7 +221,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Cat Stretch",
-      "el": null
+      "el": "Διάταση της γάτας (cat stretch)"
     },
     "instructions": {
       "en": [
@@ -202,7 +229,11 @@
         "Pull your belly in and round your spine, lower back, shoulders, and neck, letting your head drop.",
         "Hold for 15 seconds."
       ],
-      "el": null
+      "el": [
+        "Πήγαινε στο πάτωμα στα τέσσερα, με τα χέρια και τα γόνατα στο έδαφος.",
+        "Τράβα την κοιλιά προς τα μέσα και στρογγύλεψε τη σπονδυλική στήλη, τη μέση, τους ώμους και τον αυχένα, αφήνοντας το κεφάλι να πέσει.",
+        "Κράτα τη θέση για 15 δευτερόλεπτα."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -221,7 +252,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "World's Greatest Stretch",
-      "el": null
+      "el": "Η καλύτερη διάταση του κόσμου (World's greatest stretch)"
     },
     "instructions": {
       "en": [
@@ -229,7 +260,11 @@
         "Now, place the arm on the same side as your front leg on the ground, with the elbow next to the foot. Your other hand should be placed on the ground, parallel to your lead leg, to help support you during this portion of the stretch.",
         "After 10-20 seconds, place your hands on either side of your front foot. Raise the toes of the front foot off of the ground, and straighten your leg. You may need to reposition your rear leg to do so. Hold for 10-20 seconds, and then repeat the entire sequence for the other side."
       ],
-      "el": null
+      "el": [
+        "Αυτή η διάταση έχει τρία μέρη. Ξεκίνα κάνοντας μια προβολή (lunge) μπροστά, με το μπροστινό πέλμα στο έδαφος και το πίσω πόδι στις μύτες. Με λυγισμένα γόνατα, κατέβα μέχρι το γόνατο να είναι σχεδόν στο έδαφος. Κράτα τον κορμό όρθιο και μείνε σε αυτή τη θέση για 10-20 δευτερόλεπτα.",
+        "Τώρα βάλε το χέρι της ίδιας πλευράς με το μπροστινό πόδι στο έδαφος, με τον αγκώνα δίπλα στο πέλμα. Το άλλο χέρι ακούμπησέ το στο έδαφος, παράλληλα με το μπροστινό πόδι, για να σε στηρίζει σε αυτό το μέρος της διάτασης.",
+        "Μετά από 10-20 δευτερόλεπτα, βάλε τα χέρια και στις δύο πλευρές του μπροστινού πέλματος. Σήκωσε τις μύτες του μπροστινού ποδιού από το έδαφος και τέντωσε το πόδι. Μπορεί να χρειαστεί να μετακινήσεις το πίσω πόδι για να το κάνεις. Κράτα 10-20 δευτερόλεπτα και μετά επανάλαβε όλη την ακολουθία στην άλλη πλευρά."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -257,7 +292,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Inchworm",
-      "el": null
+      "el": "Σκουλήκι (inchworm)"
     },
     "instructions": {
       "en": [
@@ -267,7 +302,13 @@
         "Now, keep your hands in place and slowly take short steps with your feet, moving only a few inches at a time.",
         "Continue walking until your feet are by hour hands, keeping your legs straight as you do so."
       ],
-      "el": null
+      "el": [
+        "Στάσου με τα πόδια κοντά το ένα στο άλλο. Κρατώντας τα πόδια ίσια, σκύψε και ακούμπησε τα χέρια στο πάτωμα ακριβώς μπροστά σου. Αυτή είναι η αρχική σου θέση.",
+        "Ξεκίνα περπατώντας αργά με τα χέρια προς τα μπροστά, εναλλάξ το αριστερό και το δεξί. Καθώς το κάνεις, λύγισε μόνο στο ισχίο, κρατώντας τα πόδια ίσια.",
+        "Συνέχισε μέχρι το σώμα σου να είναι παράλληλο με το έδαφος, σε θέση για κάμψεις (push-up).",
+        "Τώρα κράτα τα χέρια στη θέση τους και κάνε αργά μικρά βήματα με τα πόδια, μετακινώντας τα μόνο λίγα εκατοστά κάθε φορά.",
+        "Συνέχισε να περπατάς μέχρι τα πόδια σου να φτάσουν δίπλα στα χέρια σου, κρατώντας τα πόδια ίσια."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -286,14 +327,17 @@
     "licence": "Unlicense",
     "name": {
       "en": "Quadruped Leg Extension",
-      "el": null
+      "el": "Έκταση ποδιού στα τέσσερα"
     },
     "instructions": {
       "en": [
         "Place yourself on your hands knees on an exercise mat. Your head should be looking forward and the bend of the knees should create a 90-degree angle between the hamstrings and the calves. This will be your starting position.",
         "Extend one leg up and behind you. The knee and hip should both extend. Repeat for 5-10 repetitions, and then switch sides."
       ],
-      "el": null
+      "el": [
+        "Βάλε τα χέρια και τα γόνατα σε ένα στρωματάκι γυμναστικής. Το κεφάλι σου κοιτάει μπροστά και η κάμψη των γονάτων σχηματίζει γωνία 90 μοιρών ανάμεσα στον οπίσθιο μηρό και τη γάμπα. Αυτή είναι η αρχική σου θέση.",
+        "Άπλωσε το ένα πόδι προς τα πάνω και πίσω. Το γόνατο και το ισχίο πρέπει να τεντώνονται μαζί. Επανάλαβε 5-10 φορές και μετά άλλαξε πλευρά."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -312,14 +356,17 @@
     "licence": "Unlicense",
     "name": {
       "en": "Dynamic Chest Stretch",
-      "el": null
+      "el": "Δυναμική διάταση στήθους"
     },
     "instructions": {
       "en": [
         "Stand with your hands together, arms extended directly in front of you. This will be your starting position.",
         "Keeping your arms straight, quickly move your arms back as far as possible and back in again, similar to an exaggerated clapping motion. Repeat 5-10 times, increasing speed as you do so."
       ],
-      "el": null
+      "el": [
+        "Στάσου με τα χέρια ενωμένα και απλωμένα ίσια μπροστά σου. Αυτή είναι η αρχική σου θέση.",
+        "Κρατώντας τα χέρια ίσια, φέρε τα γρήγορα πίσω όσο μπορείς και ξανά μπροστά, σαν να χτυπάς παλαμάκια με μεγάλη κίνηση. Επανάλαβε 5-10 φορές, αυξάνοντας σταδιακά την ταχύτητα."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -338,7 +385,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Lying Hamstring Stretch with Band",
-      "el": null
+      "el": "Διάταση οπίσθιων μηρών ξαπλωμένη με λάστιχο (band)"
     },
     "instructions": {
       "en": [
@@ -346,7 +393,11 @@
         "Loop a belt, band, or rope over the ball of your foot. This will be your starting position.",
         "Pull on the belt to create tension in the calves and hamstrings. Hold this stretch for 10-30 seconds, and repeat with the other leg."
       ],
-      "el": null
+      "el": [
+        "Ξάπλωσε ανάσκελα με το ένα πόδι τεντωμένο προς τα πάνω, με το ισχίο στις ενενήντα μοίρες. Κράτα το άλλο πόδι ακουμπισμένο στο πάτωμα.",
+        "Πέρασε μια ζώνη, ένα λάστιχο ή ένα σχοινί γύρω από το μπροστινό μέρος του πέλματος. Αυτή είναι η αρχική σου θέση.",
+        "Τράβηξε τη ζώνη για να νιώσεις τάση στη γάμπα και στον οπίσθιο μηρό. Κράτα τη διάταση για 10-30 δευτερόλεπτα και επανάλαβε με το άλλο πόδι."
+      ]
     },
     "equipment": ["resistance-band"],
     "locations": ["gym", "home", "court", "beach"],
@@ -373,14 +424,17 @@
     "licence": "Unlicense",
     "name": {
       "en": "Kneeling Hip Flexor",
-      "el": null
+      "el": "Διάταση καμπτήρων του ισχίου γονατιστή"
     },
     "instructions": {
       "en": [
         "Kneel on a mat and bring your right knee up so the bottom of your foot is on the floor and extend your left leg out behind you so the top of your foot is on the floor.",
         "Shift your weight forward until you feel a stretch in your hip. Hold for 15 seconds, then repeat for your other side."
       ],
-      "el": null
+      "el": [
+        "Γονάτισε σε ένα στρωματάκι και φέρε το δεξί γόνατο μπροστά, ώστε το πέλμα του να πατάει στο πάτωμα, και άπλωσε το αριστερό πόδι πίσω σου, ώστε η πάνω πλευρά του πέλματος να ακουμπάει στο πάτωμα.",
+        "Μετακίνησε το βάρος σου προς τα μπροστά μέχρι να νιώσεις διάταση στο ισχίο. Κράτα για 15 δευτερόλεπτα και μετά επανάλαβε στην άλλη πλευρά."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -407,7 +461,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "All Fours Quad Stretch",
-      "el": null
+      "el": "Διάταση τετρακέφαλου στα τέσσερα"
     },
     "instructions": {
       "en": [
@@ -415,7 +469,11 @@
         "Use your hand to hold the foot or ankle, keeping the knee fully flexed, stretching the quadriceps and hip flexors.",
         "Focus on extending your hips, thrusting them towards the floor. Hold for 10-20 seconds and then switch sides."
       ],
-      "el": null
+      "el": [
+        "Ξεκίνα στα τέσσερα, με τα χέρια και τα γόνατα στο έδαφος. Μετά σήκωσε το πόδι από το πάτωμα και κράτα το πέλμα με το χέρι.",
+        "Χρησιμοποίησε το χέρι σου για να κρατάς το πέλμα ή τον αστράγαλο, με το γόνατο πλήρως λυγισμένο, διατείνοντας τον τετρακέφαλο και τους καμπτήρες του ισχίου.",
+        "Εστίασε στο να τεντώσεις το ισχίο, σπρώχνοντάς το προς το πάτωμα. Κράτα για 10-20 δευτερόλεπτα και μετά άλλαξε πλευρά."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -434,7 +492,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Standing Gastrocnemius Calf Stretch",
-      "el": null
+      "el": "Διάταση γάμπας (γαστροκνήμιος) όρθια"
     },
     "instructions": {
       "en": [
@@ -442,7 +500,11 @@
         "Support your weight on your left leg and place your left hand on your left thigh.",
         "Pull your right toes toward your knee until you feel a stretch in your calf."
       ],
-      "el": null
+      "el": [
+        "Βάλε τη δεξιά φτέρνα σε ένα σκαλοπάτι με το γόνατο τεντωμένο και σκύψε μπροστά για να πιάσεις τα δάχτυλα του δεξιού ποδιού με το δεξί χέρι. Το αριστερό γόνατο πρέπει να είναι ελαφρά λυγισμένο και η πλάτη σου ίσια.",
+        "Στήριξε το βάρος σου στο αριστερό πόδι και βάλε το αριστερό χέρι στον αριστερό μηρό.",
+        "Τράβηξε τα δάχτυλα του δεξιού ποδιού προς το γόνατο μέχρι να νιώσεις διάταση στη γάμπα."
+      ]
     },
     "equipment": ["box"],
     "locations": ["gym", "home", "court"],
@@ -461,7 +523,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Elbows Back",
-      "el": null
+      "el": "Αγκώνες πίσω"
     },
     "instructions": {
       "en": [
@@ -469,7 +531,11 @@
         "Place both hands on your lower back, fingers pointing downward and elbows out.",
         "Then gently pull your elbows back aiming to touch them together."
       ],
-      "el": null
+      "el": [
+        "Στάσου ίσια.",
+        "Βάλε και τα δύο χέρια στη μέση σου, με τα δάχτυλα να δείχνουν προς τα κάτω και τους αγκώνες προς τα έξω.",
+        "Μετά τράβηξε απαλά τους αγκώνες προς τα πίσω, με στόχο να ακουμπήσουν μεταξύ τους."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -488,14 +554,17 @@
     "licence": "Unlicense",
     "name": {
       "en": "One Arm Against Wall",
-      "el": null
+      "el": "Διάταση με ένα χέρι στον τοίχο"
     },
     "instructions": {
       "en": [
         "From a standing position, place a bent arm against a wall or doorway.",
         "Slowly lean toward your arm until you feel a stretch in your lats."
       ],
-      "el": null
+      "el": [
+        "Από όρθια θέση, ακούμπησε έναν λυγισμένο βραχίονα σε έναν τοίχο ή σε μια κάσα πόρτας.",
+        "Γείρε αργά προς το χέρι σου μέχρι να νιώσεις διάταση στους πλατιούς ραχιαίους."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court"],
@@ -514,7 +583,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Child's Pose",
-      "el": null
+      "el": "Στάση του παιδιού (child's pose)"
     },
     "instructions": {
       "en": [
@@ -522,7 +591,11 @@
         "Lower your buttocks down to sit on your heels. Let your arms drag along the floor as you sit back to stretch your entire spine.",
         "Once you settle onto your heels, bring your hands next to your feet and relax. \"breathe\" into your back. Rest your forehead on the floor. Avoid this position if you have knee problems."
       ],
-      "el": null
+      "el": [
+        "Πήγαινε στα τέσσερα και περπάτησε με τα χέρια μπροστά.",
+        "Κατέβασε τους γλουτούς σου να καθίσουν πάνω στις φτέρνες. Άφησε τα χέρια να γλιστρήσουν στο πάτωμα καθώς πας προς τα πίσω, για να διατείνεις ολόκληρη τη σπονδυλική στήλη.",
+        "Όταν καθίσεις στις φτέρνες, φέρε τα χέρια δίπλα στα πόδια σου και χαλάρωσε. «Ανάπνευσε» προς την πλάτη σου. Ακούμπησε το μέτωπο στο πάτωμα. Απόφυγε αυτή τη θέση αν σε ενοχλούν τα γόνατά σου."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -541,14 +614,17 @@
     "licence": "Unlicense",
     "name": {
       "en": "Knee Across The Body",
-      "el": null
+      "el": "Γόνατο πάνω από το σώμα"
     },
     "instructions": {
       "en": [
         "Lie down on the floor with your right leg straight. Bend your left leg and lower it across your body, holding the knee down toward the floor with your right hand. (The knee doesn't need to touch the floor if you're tight.)",
         "Place your left arm comfortably beside you and turn your head to the left. Imagine you have a weight tied to your tailbone. let your tailbone fall back toward the floor as your chest reaches in the opposite direction to stretch your lower back. Switch sides."
       ],
-      "el": null
+      "el": [
+        "Ξάπλωσε στο πάτωμα με το δεξί πόδι τεντωμένο. Λύγισε το αριστερό πόδι και κατέβασέ το πάνω από το σώμα σου, κρατώντας το γόνατο προς το πάτωμα με το δεξί χέρι. (Το γόνατο δεν χρειάζεται να ακουμπήσει στο πάτωμα αν το σώμα σου είναι δύσκαμπτο.)",
+        "Βάλε το αριστερό χέρι άνετα δίπλα σου και γύρισε το κεφάλι προς τα αριστερά. Φαντάσου ότι έχεις ένα βάρος δεμένο στον κόκκυγα. Άφησε τον κόκκυγα να πέσει προς το πάτωμα, ενώ το στήθος σου φτάνει προς την αντίθετη κατεύθυνση, για να διατείνεις τη μέση σου. Άλλαξε πλευρά."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -567,7 +643,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "One Knee To Chest",
-      "el": null
+      "el": "Ένα γόνατο στο στήθος"
     },
     "instructions": {
       "en": [
@@ -576,7 +652,12 @@
         "Gently tug that knee toward your nose.",
         "Switch sides. This stretches the buttocks and lower back of the bent leg and the hip flexor of the straight leg."
       ],
-      "el": null
+      "el": [
+        "Ξάπλωσε στο πάτωμα.",
+        "Τέντωσε το ένα πόδι ίσια και τράβηξε το άλλο γόνατο προς το στήθος σου. Κράτα κάτω από την άρθρωση του γονάτου, όχι πάνω στην επιγονατίδα.",
+        "Τράβηξε απαλά το γόνατο προς τη μύτη σου.",
+        "Άλλαξε πλευρά. Έτσι διατείνεις τους γλουτούς και τη μέση στην πλευρά του λυγισμένου ποδιού και τον καμπτήρα του ισχίου στο τεντωμένο πόδι."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -603,7 +684,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Seated Thoracic Rotation",
-      "el": null
+      "el": "Περιστροφή θώρακα καθιστή"
     },
     "instructions": {
       "en": [
@@ -612,7 +693,12 @@
         "Twist your upper body to one side about 3 times as far as you can. Then lean forward and twist your torso to reach your elbow to the floor on the inside of your knee.",
         "Return to upright position and then repeat for your other side."
       ],
-      "el": null
+      "el": [
+        "Κάτσε σε μια καρέκλα με ίσια την πλάτη και τα πέλματα πατημένα στο πάτωμα.",
+        "Πλέξε τα δάχτυλα πίσω από το κεφάλι σου, με τους αγκώνες προς τα έξω και το πηγούνι χαμηλά.",
+        "Στρίψε το πάνω μέρος του σώματος προς τη μία πλευρά, όσο μπορείς, περίπου 3 φορές. Μετά σκύψε μπροστά και στρίψε τον κορμό για να φτάσει ο αγκώνας στο πάτωμα, στο εσωτερικό του γονάτου σου.",
+        "Γύρισε στην όρθια θέση και μετά επανάλαβε στην άλλη πλευρά."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court"],
@@ -631,14 +717,17 @@
     "licence": "Unlicense",
     "name": {
       "en": "Chin To Chest Stretch",
-      "el": null
+      "el": "Διάταση πηγούνι στο στήθος"
     },
     "instructions": {
       "en": [
         "Get into a seated position on the floor.",
         "Place both hands at the rear of your head, fingers interlocked, thumbs pointing down and elbows pointing straight ahead. Slowly pull your head down to your chest. Hold for 20-30 seconds."
       ],
-      "el": null
+      "el": [
+        "Κάτσε στο πάτωμα.",
+        "Βάλε και τα δύο χέρια πίσω από το κεφάλι σου, με τα δάχτυλα πλεγμένα, τους αντίχειρες προς τα κάτω και τους αγκώνες να δείχνουν ίσια μπροστά. Τράβηξε αργά το κεφάλι προς το στήθος. Κράτα για 20-30 δευτερόλεπτα."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -657,14 +746,17 @@
     "licence": "Unlicense",
     "name": {
       "en": "Side Neck Stretch",
-      "el": null
+      "el": "Πλάγια διάταση αυχένα"
     },
     "instructions": {
       "en": [
         "Start with your shoulders relaxed, gently tilt your head towards your shoulder.",
         "Assist stretch with a gentle pull on the side of the head."
       ],
-      "el": null
+      "el": [
+        "Ξεκίνα με τους ώμους χαλαρούς και γείρε απαλά το κεφάλι προς τον ώμο.",
+        "Βοήθησε τη διάταση τραβώντας απαλά το πλάι του κεφαλιού."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -683,13 +775,15 @@
     "licence": "Unlicense",
     "name": {
       "en": "Triceps Stretch",
-      "el": null
+      "el": "Διάταση τρικεφάλου"
     },
     "instructions": {
       "en": [
         "Reach your hand behind your head, grasp your elbow and gently pull. Hold for 10 to 20 seconds, then switch sides."
       ],
-      "el": null
+      "el": [
+        "Πέρασε το χέρι πίσω από το κεφάλι σου, πιάσε τον αγκώνα και τράβηξέ τον απαλά. Κράτα για 10 έως 20 δευτερόλεπτα και μετά άλλαξε πλευρά."
+      ]
     },
     "equipment": [],
     "locations": ["gym", "home", "court", "beach"],
@@ -708,7 +802,7 @@
     "licence": "Unlicense",
     "name": {
       "en": "Hamstring Foam Roll",
-      "el": null
+      "el": "Κύλιση οπίσθιων μηρών με κύλινδρο (foam roller)"
     },
     "instructions": {
       "en": [
@@ -716,7 +810,11 @@
         "Using your hands, lift your hips off of the floor and shift your weight on the foam roll to one leg. Relax the hamstrings of the leg you are stretching.",
         "Roll over the foam from below the hip to above the back of the knee, pausing at points of tension for 10-30 seconds. Repeat for the other leg."
       ],
-      "el": null
+      "el": [
+        "Από καθιστή θέση, τέντωσε τα πόδια πάνω από έναν κύλινδρο (foam roller), ώστε να βρίσκεται στο πίσω μέρος των μηρών. Βάλε τα χέρια στα πλάγια ή πίσω σου για να στηρίξεις το βάρος σου. Αυτή είναι η αρχική σου θέση.",
+        "Χρησιμοποιώντας τα χέρια, σήκωσε τη λεκάνη από το πάτωμα και μετάφερε το βάρος σου στον κύλινδρο, σε ένα πόδι. Χαλάρωσε τον οπίσθιο μηρό του ποδιού που διατείνεις.",
+        "Κύλησε πάνω στον κύλινδρο από κάτω από το ισχίο μέχρι πάνω από το πίσω μέρος του γονάτου, κάνοντας παύση σε σημεία έντασης για 10-30 δευτερόλεπτα. Επανάλαβε με το άλλο πόδι."
+      ]
     },
     "equipment": ["foam-roller"],
     "locations": ["gym", "home"],
@@ -743,14 +841,17 @@
     "licence": "Unlicense",
     "name": {
       "en": "Quadriceps Foam Roll",
-      "el": null
+      "el": "Κύλιση τετρακέφαλων με κύλινδρο (foam roller)"
     },
     "instructions": {
       "en": [
         "Lay facedown on the floor with your weight supported by your hands or forearms. Place a foam roll underneath one leg on the quadriceps, and keep the foot off of the ground. Make sure to relax the leg as much as possible. This will be your starting position.",
         "Shifting as much weight onto the leg to be stretched as is tolerable, roll over the foam from above the knee to below the hip, holding points of tension for 10-30 seconds. Switch sides."
       ],
-      "el": null
+      "el": [
+        "Ξάπλωσε μπρούμυτα στο πάτωμα, με το βάρος σου να στηρίζεται στα χέρια ή στους πήχεις. Βάλε έναν κύλινδρο (foam roller) κάτω από το ένα πόδι, στον τετρακέφαλο, και κράτα το πέλμα μακριά από το έδαφος. Φρόντισε να χαλαρώσεις το πόδι όσο γίνεται. Αυτή είναι η αρχική σου θέση.",
+        "Μετάφερε όσο περισσότερο βάρος αντέχεις στο πόδι που διατείνεις και κύλησε πάνω στον κύλινδρο από πάνω από το γόνατο μέχρι κάτω από το ισχίο, κρατώντας για 10-30 δευτερόλεπτα στα σημεία έντασης. Άλλαξε πλευρά."
+      ]
     },
     "equipment": ["foam-roller"],
     "locations": ["gym", "home"],
@@ -777,14 +878,17 @@
     "licence": "Unlicense",
     "name": {
       "en": "Calves Foam Roll",
-      "el": null
+      "el": "Κύλιση γάμπας με κύλινδρο (foam roller)"
     },
     "instructions": {
       "en": [
         "Begin seated on the floor. Place a foam roller underneath your lower leg. Your other leg can either be crossed over the opposite or be placed on the floor, supporting some of your weight. This will be your starting position.",
         "Place your hands to your side or just behind you, and press down to raise your hips off of the floor, placing much of your weight against your calf muscle. Roll from below the knee to above the ankle, pausing at points of tension for 10-30 seconds. Repeat for the other leg."
       ],
-      "el": null
+      "el": [
+        "Κάτσε στο πάτωμα. Βάλε έναν κύλινδρο (foam roller) κάτω από την κνήμη σου. Το άλλο πόδι μπορείς είτε να το σταυρώσεις πάνω από το πρώτο είτε να το ακουμπήσεις στο πάτωμα, στηρίζοντας λίγο από το βάρος σου.",
+        "Βάλε τα χέρια στα πλάγια ή λίγο πίσω σου και πίεσε προς τα κάτω για να σηκώσεις τη λεκάνη από το πάτωμα, φορτώνοντας μεγάλο μέρος του βάρους στη γάμπα. Κύλησε από κάτω από το γόνατο μέχρι πάνω από τον αστράγαλο, κάνοντας παύση σε σημεία έντασης για 10-30 δευτερόλεπτα. Επανάλαβε με το άλλο πόδι."
+      ]
     },
     "equipment": ["foam-roller"],
     "locations": ["gym", "home"],
