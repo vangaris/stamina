@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.3.0](https://github.com/vangaris/stamina/compare/v1.2.0...v1.3.0) (2026-11-10)
+
+
+### Features
+
+* 20 GDPR rights ([#38](https://github.com/vangaris/stamina/issues/38)) ([a4e4367](https://github.com/vangaris/stamina/commit/a4e436717fc8cb08554a718c77abd468fb9aed8b))
+* 21 Running the beta ([#41](https://github.com/vangaris/stamina/issues/41)) ([bede83f](https://github.com/vangaris/stamina/commit/bede83f2a5af54355c3a86989b774cfe91d91b1b))
+* 22 Greek localisation (style guide, exercises, pick reasons, journey) ([#42](https://github.com/vangaris/stamina/issues/42)) ([9e47772](https://github.com/vangaris/stamina/commit/9e47772863189c25003d63ef8a3cfd9c124c3309))
+
 ## [1.2.0](https://github.com/vangaris/stamina/compare/v1.1.0...v1.2.0) (2026-11-08)
 
 
