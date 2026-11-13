@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { ENGLISH_KEYS, checkGreekScreen, signUpToRevealInGreek } from './support/greek-flow.ts';
-import { el, exact } from './support/greek-text.ts';
+import { el, exact, expectNoEnglishIn } from './support/greek-text.ts';
+import { expectNoAccessibilityViolations } from './support/onboarding-flow.ts';
 
 // Needs the local stack: the seed script for invites, the fake auth server and the database.
 test.skip(!!process.env.PLAYWRIGHT_BASE_URL, 'needs the local stack with the seed script');
@@ -9,8 +10,9 @@ test.skip(!!process.env.PLAYWRIGHT_BASE_URL, 'needs the local stack with the see
 test.use({ locale: 'el-GR' });
 
 const JOURNEY_TIMEOUT_MS = 180_000;
+const INVITES_PER_ACTIVE_USER = 3;
 
-test('a whole journey in Greek: sign-up, onboarding, reveal, Today, Check-in, Progress, Settings and Meals', async ({
+test('a whole journey in Greek: sign-up, onboarding, reveal, Today, Check-in, Progress, Settings, Meals, feedback and invites', async ({
   page,
 }, testInfo) => {
   test.setTimeout(JOURNEY_TIMEOUT_MS);
@@ -60,4 +62,26 @@ test('a whole journey in Greek: sign-up, onboarding, reveal, Today, Check-in, Pr
   await expect(page).toHaveURL(/\/meals$/);
   await expect(page.getByTestId('unlock-meals')).toBeVisible();
   await checkGreekScreen(page, 'meals.unlock.title', ENGLISH_KEYS.meals);
+
+  // Feedback, from the button on Today.
+  await page.goto('/today');
+  await page.getByTestId('feedback-open').click();
+  const sheet = page.getByTestId('feedback-sheet');
+  await expect(
+    page.getByRole('dialog').getByRole('heading', exact('feedback.title')),
+  ).toBeVisible();
+  await expectNoEnglishIn(sheet, ENGLISH_KEYS.feedback);
+  await page
+    .getByLabel(el('feedback.message.label'))
+    .fill('Ο χρονομετρητής ανάπαυσης είναι τέλειος.');
+  await expectNoAccessibilityViolations(page);
+  await page.getByTestId('feedback-send').click();
+  await expect(page.getByTestId('feedback-done')).toHaveText(el('feedback.sent'));
+  await page.getByTestId('feedback-close').click();
+  await expect(sheet).toBeHidden();
+
+  // Invites: the Check-in above made this person active, so the codes are there.
+  await page.goto('/settings/invites');
+  await expect(page.getByTestId('invite-row')).toHaveCount(INVITES_PER_ACTIVE_USER);
+  await checkGreekScreen(page, 'invites.title', ENGLISH_KEYS.invites);
 });

@@ -229,14 +229,24 @@ jobs:
           fetch --output /dev/null "$PROD_API_URL/health"
           fetch --output /dev/null "$PROD_WEB_URL/"
           # The deployed web bundle must point at the production API: every built asset that carries the
-          # API URL must carry it on the live site too (and at least one must).
+          # API URL must carry it on the live site too (and at least one must). A new Pages deployment takes
+          # a moment to reach every edge, and until then a not-yet-served asset is answered with index.html
+          # (HTTP 200), so the live copy is fetched again for up to a minute before it counts as wrong.
+          live_has_api_url() {
+            local name="$1" attempt
+            for attempt in 1 2 3 4 5 6 7 8 9 10; do
+              fetch --output "$RUNNER_TEMP/live.js" "$PROD_WEB_URL/assets/$name"
+              if grep -qF "$PROD_API_URL" "$RUNNER_TEMP/live.js"; then return 0; fi
+              sleep 6
+            done
+            return 1
+          }
           shopt -s nullglob
           checked=0
           for file in apps/web/dist/assets/*.js; do
             grep -qF "$PROD_API_URL" "$file" || continue
             name="$(basename "$file")"
-            fetch --output "$RUNNER_TEMP/live.js" "$PROD_WEB_URL/assets/$name"
-            grep -qF "$PROD_API_URL" "$RUNNER_TEMP/live.js" \
+            live_has_api_url "$name" \
               || { echo "::error::$PROD_WEB_URL/assets/$name does not contain $PROD_API_URL"; exit 1; }
             checked=$((checked + 1))
           done
