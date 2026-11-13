@@ -254,7 +254,7 @@ Stamina is a mobile-first web app (PWA) and an AI coach that plans my training, 
 
 **Phase A, owner-only (now).** Vang is the only user. **Nothing may need a payment method**: every service is on a free tier that asks for no card, and the AI runs in rules-only mode (the "unavailable" provider: rules-picked Sessions, fixed meal templates). Tickets 01-20 and 25.
 
-**Phase B, launch.** Other users, real data, payment methods. Tickets 21-24: beta operations, Greek completion, launch hardening and Backblaze B2 backups (ticket 24 needs no card and can run in Phase A), plus the items that need a card: Anthropic with its monthly cap, an EU-guaranteed API host, subscriptions. Vang adds production data and payments after Phase A, and only if the app earns a launch.
+**Phase B, launch.** Other users, real data, payment methods. Tickets 21-24: beta operations, Greek completion, launch hardening and Backblaze B2 backups (ticket 24 needs no card, but Vang deferred it to the production phase on 2026-11-13: until then the only safety net is Neon's 6-hour restore window), plus the items that need a card: Anthropic with its monthly cap, an EU-guaranteed API host, subscriptions. Vang adds production data and payments after Phase A, and only if the app earns a launch.
 
 Rule for Phase A work: never add a dependency or a service that needs a card. If one is unavoidable, stop and record it as a Phase B item.
 
