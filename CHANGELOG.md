@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.4.0](https://github.com/vangaris/stamina/compare/v1.3.0...v1.4.0) (2026-11-13)
+
+
+### Features
+
+* 22 apply the Greek style guide (sentence case, one word per term, sport names) ([#49](https://github.com/vangaris/stamina/issues/49)) ([0ccb7a9](https://github.com/vangaris/stamina/commit/0ccb7a9efa50ba56276da5f88366da1d2cecfc07))
+
+
+### Bug Fixes
+
+* bump hono and @hono/node-server past the new advisories ([#45](https://github.com/vangaris/stamina/issues/45)) ([3672e32](https://github.com/vangaris/stamina/commit/3672e328b391b9b7b719276d0106fcbe96701c8e))
+
 ## [1.3.0](https://github.com/vangaris/stamina/compare/v1.2.0...v1.3.0) (2026-11-10)
 
 
