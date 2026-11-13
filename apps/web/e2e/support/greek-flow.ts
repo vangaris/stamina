@@ -58,6 +58,8 @@ export const ENGLISH_KEYS = {
     'progress.load.title',
   ],
   settings: ['settings.title', 'settings.safety.link', 'settings.data.link'],
+  feedback: ['feedback.title', 'feedback.intro', 'feedback.message.label', 'feedback.send'],
+  invites: ['invites.title', 'invites.intro', 'invites.codes.label'],
   meals: [
     'meals.unlock.title',
     'meals.unlock.intro',
