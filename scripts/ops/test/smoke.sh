@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Local end-to-end smoke test of the backup/restore scripts against a throwaway embedded
-# Postgres (the same one the API tests use). No network, no real R2/Neon, no secrets.
+# Postgres (the same one the API tests use). No network, no real S3/Neon, no secrets.
 #   scripts/ops/test/smoke.sh        (needs: node, pnpm install done, age, jq, pg_dump/pg_restore/psql)
 # SMOKE_DB_PORT overrides the port (default 54391).
 # shellcheck disable=SC2016,SC2034  # check() evals single-quoted conditions that read these variables
@@ -156,8 +156,8 @@ set -e
 check "invalid age public key exits non-zero" '[ "$rc" -ne 0 ]'
 check "invalid key leaves no file" '! compgen -G "$work/bad/*" > /dev/null'
 
-echo "== upload, prune and fetch against a fake R2 (aws test double)"
-fake="$work/r2"
+echo "== upload, prune and fetch against a fake S3 store (aws test double)"
+fake="$work/s3"
 mkdir -p "$fake/bkt"
 age_file() { # file days: backdate the modification time
   touch -t "$(date -u -d "$2 days ago" +%Y%m%d%H%M.%S 2> /dev/null || date -u -v-"$2"d +%Y%m%d%H%M.%S)" "$1"
@@ -168,11 +168,11 @@ echo recent > "$fake/bkt/stamina-20200102T000000Z.dump.age"
 age_file "$fake/bkt/stamina-20200102T000000Z.dump.age" 29
 echo keepme > "$fake/bkt/unrelated.txt"
 age_file "$fake/bkt/unrelated.txt" 400
-r2() { # run a script with the fake aws first on PATH and dummy R2 settings
-  FAKE_R2_DIR="$fake" PATH="$here/fake-bin:$PATH" R2_ENDPOINT=https://example.invalid R2_BACKUP_BUCKET=bkt \
-    R2_ACCESS_KEY_ID=x R2_SECRET_ACCESS_KEY=y "$@"
+s3() { # run a script with the fake aws first on PATH and dummy bucket settings
+  FAKE_S3_DIR="$fake" PATH="$here/fake-bin:$PATH" BACKUP_S3_ENDPOINT=https://example.invalid BACKUP_S3_REGION=test \
+    BACKUP_S3_BUCKET=bkt BACKUP_S3_ACCESS_KEY_ID=x BACKUP_S3_SECRET_ACCESS_KEY=y "$@"
 }
-upload_out="$(r2 "$ops/backup-upload.sh" "$backup")"
+upload_out="$(s3 "$ops/backup-upload.sh" "$backup")"
 echo "     $(printf '%s' "$upload_out" | tr '\n' ' ')"
 check "upload prints key, bytes and one pruned object" '[ "$upload_out" = "key=$(basename "$backup")
 bytes=$(wc -c < "$backup" | tr -d " ")
@@ -180,17 +180,17 @@ pruned=1" ]'
 check "upload stored an identical copy" 'cmp -s "$backup" "$fake/bkt/$(basename "$backup")"'
 check "backup older than 30 days was pruned" '[ ! -e "$fake/bkt/stamina-20200101T000000Z.dump.age" ]'
 check "backup 29 days old and foreign keys were kept" '[ -e "$fake/bkt/stamina-20200102T000000Z.dump.age" ] && [ -e "$fake/bkt/unrelated.txt" ]'
-fetched="$(r2 "$ops/restore-fetch.sh" "$work/fetched")"
+fetched="$(s3 "$ops/restore-fetch.sh" "$work/fetched")"
 check "fetch downloads the newest backup, byte for byte" '[ "$(basename "$fetched")" = "$(basename "$backup")" ] && cmp -s "$backup" "$fetched"'
 scratch_url="$(prepare)"
 out="$(SCRATCH_DATABASE_URL="$scratch_url" BACKUP_AGE_PRIVATE_KEY="$private_key" "$ops/restore-verify.sh" "$fetched")" && rc=0 || rc=$?
 echo "     $out"
 check "fetched backup restores and verifies" '[ "$rc" -eq 0 ] && [ "${out%% *}" = "RESULT=pass" ]'
 rm -f "$fake/bkt/$(basename "$backup")"
-r2 "$ops/restore-fetch.sh" "$work/stale" > /dev/null 2>&1 && rc=0 || rc=$?
+s3 "$ops/restore-fetch.sh" "$work/stale" > /dev/null 2>&1 && rc=0 || rc=$?
 check "fetch refuses a newest backup older than 30 hours" '[ "$rc" -ne 0 ]'
 rm -f "$fake"/bkt/*
-r2 "$ops/restore-fetch.sh" "$work/stale" > /dev/null 2>&1 && rc=0 || rc=$?
+s3 "$ops/restore-fetch.sh" "$work/stale" > /dev/null 2>&1 && rc=0 || rc=$?
 check "fetch fails on an empty bucket" '[ "$rc" -ne 0 ]'
 
 echo "== retention rule"

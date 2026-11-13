@@ -18,15 +18,19 @@ terraform {
     }
   }
 
-  # State lives in the EU-jurisdiction R2 bucket made by infra/bootstrap.sh. Cloudflare's documented
-  # S3-compatible settings (https://developers.cloudflare.com/terraform/advanced-topics/remote-backend/).
-  # The bucket's S3 endpoint (https://<account>.eu.r2.cloudflarestorage.com) and the R2 access key
-  # come from AWS_ENDPOINT_URL_S3, AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY, which infra/tofu.sh
-  # sets; backends cannot read variables, and none of those values belong in a file.
+  # State lives in a private Backblaze B2 bucket in the EU Central (Amsterdam) region, reached through
+  # B2's S3-compatible API. The bucket is created by hand (docs/infra.md): a configuration cannot create
+  # the bucket that stores its own state. The access key comes from AWS_ACCESS_KEY_ID and
+  # AWS_SECRET_ACCESS_KEY, which infra/tofu.sh sets; backends cannot read variables, and no secret
+  # belongs in a file.
   backend "s3" {
     bucket = "stamina-tfstate"
     key    = "production/terraform.tfstate"
-    region = "auto"
+    region = "eu-central-003"
+
+    endpoints = {
+      s3 = "https://s3.eu-central-003.backblazeb2.com"
+    }
 
     skip_credentials_validation = true
     skip_metadata_api_check     = true
@@ -35,8 +39,9 @@ terraform {
     skip_s3_checksum            = true
     use_path_style              = true
 
-    # A lock object next to the state; R2 evaluates If-None-Match writes atomically.
-    use_lockfile = true
+    # No lock object: B2 does not support the conditional writes the lockfile relies on [unverified, see
+    # docs/infra.md]. One operator runs apply, and CI only plans, so the risk is two runs at once.
+    use_lockfile = false
   }
 }
 

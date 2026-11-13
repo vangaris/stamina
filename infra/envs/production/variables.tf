@@ -1,4 +1,4 @@
-# Identifiers only. Secrets (API tokens, R2 access keys) are never variables: they come from the
+# Identifiers only. Secrets (API tokens, access keys) are never variables: they come from the
 # environment, see docs/infra.md.
 
 variable "adopt_existing_resources" {
@@ -22,29 +22,6 @@ variable "pages_production_branch" {
   description = "Pages branch that counts as production. Deploys to any other branch name are previews."
   type        = string
   default     = "main"
-}
-
-variable "backup_bucket_name" {
-  description = "R2 bucket (EU jurisdiction) for the nightly encrypted pg_dump."
-  type        = string
-  default     = "stamina-backups"
-}
-
-variable "import_existing_backup_bucket" {
-  description = "Adopt a backup bucket that already exists instead of creating it (first apply only)."
-  type        = bool
-  default     = false
-}
-
-variable "backup_retention_days" {
-  description = "Objects in the backup bucket are deleted after this many days."
-  type        = number
-  default     = 30
-
-  validation {
-    condition     = var.backup_retention_days >= 1
-    error_message = "backup_retention_days must be at least 1."
-  }
 }
 
 variable "zone_id" {

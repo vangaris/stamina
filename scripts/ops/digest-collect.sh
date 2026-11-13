@@ -3,7 +3,7 @@
 #   { generatedAt, beta: <the beta_digest row>, backup: <run|null>, restoreTest: <run|null> }
 # where a run is gh's { conclusion, status, createdAt, url } of the newest run of backup.yml or
 # restore-test.yml. `null` means "not run yet": the workflow never ran, or every run so far was
-# skipped because R2 is not set up (ticket 24); that is reported, never an error. Any other failure
+# skipped because the backup bucket is not set up (ticket 24); that is reported, never an error. Any other failure
 # (database, gh) fails the script.
 #
 # Aggregates only (the beta_digest view, migration 0019): no person identifiers, no health data.
@@ -25,7 +25,7 @@ if [ -z "$beta" ]; then
   exit 1
 fi
 
-# The newest run that was not skipped (a scheduled run skipped for missing R2 settings is not a run).
+# The newest run that was not skipped (a scheduled run skipped for missing bucket settings is not a run).
 last_run() { # last_run workflow-file
   gh run list --workflow "$1" --limit 10 --json conclusion,status,createdAt,url \
     | jq 'map(select(.conclusion != "skipped")) | first // null'

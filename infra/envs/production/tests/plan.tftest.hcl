@@ -32,20 +32,6 @@ run "default_plan_has_no_dns_and_no_dev_branch" {
   }
 }
 
-run "backups_are_eu_and_expire_after_30_days" {
-  command = plan
-
-  assert {
-    condition     = cloudflare_r2_bucket.backups.jurisdiction == "eu" && cloudflare_r2_bucket_lifecycle.backups.jurisdiction == "eu"
-    error_message = "The backup bucket must be in the EU jurisdiction."
-  }
-
-  assert {
-    condition     = cloudflare_r2_bucket_lifecycle.backups.rules[0].delete_objects_transition.condition.max_age == 30 * 86400
-    error_message = "Backups must expire after 30 days."
-  }
-}
-
 run "zone_creates_web_domain_and_extra_records" {
   command = plan
 
