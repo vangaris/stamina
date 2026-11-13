@@ -3,16 +3,6 @@ output "pages_project_subdomain" {
   value       = cloudflare_pages_project.web.subdomain
 }
 
-output "backup_bucket" {
-  description = "EU-jurisdiction R2 bucket for nightly backups (R2_BACKUP_BUCKET)."
-  value       = cloudflare_r2_bucket.backups.name
-}
-
-output "r2_endpoint" {
-  description = "S3 endpoint of the EU-jurisdiction R2 buckets (R2_ENDPOINT)."
-  value       = "https://${var.cloudflare_account_id}.eu.r2.cloudflarestorage.com"
-}
-
 output "neon_project_id" {
   description = "Neon project ID (NEON_PROJECT_ID)."
   value       = neon_project.stamina.id

@@ -39,7 +39,7 @@ Read one by hand with the production owner connection: `psql "$PROD_DATABASE_URL
 
 `.github/workflows/digest.yml` runs at 06:15 UTC every day and on demand. It runs in GitHub Actions, not in the Worker, because it needs the run history of the backup and restore-test workflows. Three scripts in `scripts/ops/`, piped:
 
-1. `digest-collect.sh`: `select row_to_json(d) from beta_digest d` (a read-only session on `PROD_DATABASE_URL`), plus `gh run list` for `backup.yml` and `restore-test.yml`. One JSON document out. A workflow that never ran, or whose runs were all skipped (R2 not set up yet), is `null`, rendered as `not run yet`, never an error.
+1. `digest-collect.sh`: `select row_to_json(d) from beta_digest d` (a read-only session on `PROD_DATABASE_URL`), plus `gh run list` for `backup.yml` and `restore-test.yml`. One JSON document out. A workflow that never ran, or whose runs were all skipped (backup bucket not set up yet), is `null`, rendered as `not run yet`, never an error.
 2. `digest-render.mjs`: pure, JSON in, `{ subject, text }` out. Percentages with one decimal, AI cost in US dollars with two, `n/a` for a missing value. A backup that failed or is older than 36 hours, or a restore test that failed or is older than 40 days, is marked `ATTENTION` in the body and in the subject.
 3. `digest-send.sh`: one plain-text email through Brevo's transactional API (`POST https://api.brevo.com/v3/smtp/email`, header `api-key`), the account the reminder emails use. The key never appears in output.
 
@@ -69,7 +69,7 @@ gh workflow run digest.yml
 gh run watch
 ```
 
-The job summary shows the same text as the email. Until ticket 24 (R2 and the backup) is done, the backup and restore-test lines read `not run yet`; that is expected and does not raise `ATTENTION`.
+The job summary shows the same text as the email. Until ticket 24 (the backup bucket and the backup) is done, the backup and restore-test lines read `not run yet`; that is expected and does not raise `ATTENTION`.
 
 ## Meal Log rate is an upper bound
 

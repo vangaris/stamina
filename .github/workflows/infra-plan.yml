@@ -6,7 +6,7 @@
 # Needs (see docs/infra.md, "Tokens and where they live"). Without them the plan is skipped with a note;
 # the other checks still run.
 #   secrets: TOFU_CLOUDFLARE_API_TOKEN, NEON_API_KEY, SENTRY_AUTH_TOKEN,
-#            TF_STATE_R2_ACCESS_KEY_ID, TF_STATE_R2_SECRET_ACCESS_KEY
+#            TF_STATE_ACCESS_KEY_ID, TF_STATE_SECRET_ACCESS_KEY
 #   vars:    CLOUDFLARE_ACCOUNT_ID, NEON_PROJECT_ID, SENTRY_ORG; optional NEON_DEV_BRANCH_ID
 name: Infra plan
 
@@ -41,8 +41,8 @@ jobs:
       TOFU_CLOUDFLARE_API_TOKEN: ${{ secrets.TOFU_CLOUDFLARE_API_TOKEN }}
       NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
       SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
-      TF_STATE_R2_ACCESS_KEY_ID: ${{ secrets.TF_STATE_R2_ACCESS_KEY_ID }}
-      TF_STATE_R2_SECRET_ACCESS_KEY: ${{ secrets.TF_STATE_R2_SECRET_ACCESS_KEY }}
+      TF_STATE_ACCESS_KEY_ID: ${{ secrets.TF_STATE_ACCESS_KEY_ID }}
+      TF_STATE_SECRET_ACCESS_KEY: ${{ secrets.TF_STATE_SECRET_ACCESS_KEY }}
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
       NEON_PROJECT_ID: ${{ vars.NEON_PROJECT_ID }}
       SENTRY_ORG: ${{ vars.SENTRY_ORG }}
@@ -75,8 +75,8 @@ jobs:
         name: Plan credentials present?
         run: |
           missing=()
-          for name in TOFU_CLOUDFLARE_API_TOKEN NEON_API_KEY SENTRY_AUTH_TOKEN TF_STATE_R2_ACCESS_KEY_ID \
-            TF_STATE_R2_SECRET_ACCESS_KEY CLOUDFLARE_ACCOUNT_ID NEON_PROJECT_ID SENTRY_ORG; do
+          for name in TOFU_CLOUDFLARE_API_TOKEN NEON_API_KEY SENTRY_AUTH_TOKEN TF_STATE_ACCESS_KEY_ID \
+            TF_STATE_SECRET_ACCESS_KEY CLOUDFLARE_ACCOUNT_ID NEON_PROJECT_ID SENTRY_ORG; do
             [[ -n "${!name:-}" ]] || missing+=("$name")
           done
           if [[ ${#missing[@]} -eq 0 ]]; then
@@ -118,7 +118,7 @@ jobs:
               # Redact the credentials, then keep the comment under GitHub's size limit.
               node -e '
                 let text = require("fs").readFileSync(process.env.RUNNER_TEMP + "/plan.txt", "utf8");
-                for (const name of ["TOFU_CLOUDFLARE_API_TOKEN", "NEON_API_KEY", "SENTRY_AUTH_TOKEN", "TF_STATE_R2_ACCESS_KEY_ID", "TF_STATE_R2_SECRET_ACCESS_KEY"]) {
+                for (const name of ["TOFU_CLOUDFLARE_API_TOKEN", "NEON_API_KEY", "SENTRY_AUTH_TOKEN", "TF_STATE_ACCESS_KEY_ID", "TF_STATE_SECRET_ACCESS_KEY"]) {
                   const value = process.env[name];
                   if (value) text = text.split(value).join("***");
                 }

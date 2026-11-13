@@ -1,4 +1,4 @@
-// Offline tests for the setup scripts OpenTofu cannot replace: infra/bootstrap.sh,
+// Offline tests for the setup scripts OpenTofu cannot replace: infra/tofu.sh,
 // scripts/ops/{uptimerobot,brevo}-setup.sh, scripts/ops/neon-auth-setup.mjs, scripts/ops/vapid-keys.mjs,
 // scripts/ops/digest-{collect,render,send} and scripts/workers-deploy.mjs
 // (with a stub wrangler on PATH). Each script runs for real against a mock HTTP server started
@@ -968,59 +968,6 @@ describe('vapid-keys.mjs', () => {
     assert.deepEqual(readdirSync(cwd), [], 'nothing is written to the working directory');
     assert.ok(!first.stderr.includes(keysOf(first.stdout).VAPID_PRIVATE_KEY));
     assert.match(first.stderr, /wrangler secret put VAPID_PRIVATE_KEY --name stamina-api/);
-  });
-});
-
-describe('infra/bootstrap.sh', () => {
-  const token = 'cf-secret-token-000';
-  const handler = (req, url, body, state) => {
-    const path = '/accounts/acc123/r2/buckets';
-    if (req.method === 'GET' && url.pathname === `${path}/stamina-tfstate`) {
-      return state.created
-        ? [200, { success: true }]
-        : [404, { success: false, errors: [{ code: 10006 }] }];
-    }
-    if (req.method === 'POST' && url.pathname === path) {
-      state.created = true;
-      return [200, { success: true }];
-    }
-    return [500, {}];
-  };
-
-  it('creates the state bucket in the EU jurisdiction once', async () => {
-    const api = await mock(handler);
-    const env = {
-      TOFU_CLOUDFLARE_API_TOKEN: token,
-      CLOUDFLARE_ACCOUNT_ID: 'acc123',
-      CLOUDFLARE_API_BASE: api.url,
-    };
-    const first = await run('infra/bootstrap.sh', [], env);
-    const second = await run('infra/bootstrap.sh', [], env);
-    api.close();
-    assert.equal(first.code, 0, first.all);
-    assert.match(first.stdout, /created bucket stamina-tfstate in the eu jurisdiction/);
-    assert.equal(second.code, 0, second.all);
-    assert.match(second.stdout, /already exists/);
-    assert.equal(api.count('POST'), 1);
-    const post = api.requests.find((r) => r.method === 'POST');
-    assert.deepEqual(post.body, { name: 'stamina-tfstate' });
-    for (const r of api.requests) {
-      assert.equal(r.headers['cf-r2-jurisdiction'], 'eu');
-      assert.equal(r.headers.authorization, `Bearer ${token}`);
-    }
-    assert.ok(!first.all.includes(token) && !second.all.includes(token));
-  });
-
-  it('fails when the API answers with an error', async () => {
-    const api = await mock(() => [403, { success: false }]);
-    const result = await run('infra/bootstrap.sh', [], {
-      TOFU_CLOUDFLARE_API_TOKEN: token,
-      CLOUDFLARE_ACCOUNT_ID: 'acc123',
-      CLOUDFLARE_API_BASE: api.url,
-    });
-    api.close();
-    assert.equal(result.code, 1);
-    assert.match(result.stderr, /HTTP 403/);
   });
 });
 

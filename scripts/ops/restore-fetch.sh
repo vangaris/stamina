@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Downloads the newest backup from the R2 bucket into <dir> and prints the file path.
+# Downloads the newest backup from the backup bucket into <dir> and prints the file path.
 # Fails when the newest backup is older than MAX_BACKUP_AGE_HOURS (default 30): an old dump that
 # restores fine would otherwise hide a nightly job that silently stopped.
 #
@@ -8,11 +8,11 @@ set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 dir="${1:?usage: restore-fetch.sh <dir>}"
-# shellcheck source=scripts/ops/backup-r2-env.sh
-. "$here/backup-r2-env.sh"
+# shellcheck source=scripts/ops/backup-s3-env.sh
+. "$here/backup-s3-env.sh"
 
 mkdir -p "$dir"
-key="$(aws_r2 s3api list-objects-v2 --bucket "$R2_BACKUP_BUCKET" --output json \
+key="$(aws_s3 s3api list-objects-v2 --bucket "$BACKUP_S3_BUCKET" --output json \
   | "$here/backup-latest.sh")"
 
 # The UTC timestamp in the name is the backup time.
@@ -23,5 +23,5 @@ if [ "$age_hours" -gt "${MAX_BACKUP_AGE_HOURS:-30}" ]; then
   exit 1
 fi
 
-aws_r2 s3 cp "s3://$R2_BACKUP_BUCKET/$key" "$dir/$key" --only-show-errors
+aws_s3 s3 cp "s3://$BACKUP_S3_BUCKET/$key" "$dir/$key" --only-show-errors
 echo "$dir/$key"

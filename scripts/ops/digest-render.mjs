@@ -27,7 +27,7 @@ const utcDay = (iso) => new Date(iso).toISOString().slice(0, 10);
 
 /**
  * One workflow's last run as a line, and the reasons it needs attention. `run` is null when the
- * workflow never ran (R2 not set up yet, ticket 24): that is a state, not a problem.
+ * workflow never ran (backup bucket not set up yet, ticket 24): that is a state, not a problem.
  */
 function describeRun(label, run, now, maxAgeHours, failedReason, staleReason) {
   if (run === null || run === undefined) return { line: `${label}: ${NOT_RUN_YET}`, attention: [] };

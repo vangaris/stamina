@@ -8,11 +8,11 @@
 # same names from repository secrets and variables. No secret is written to a file or printed.
 #
 # Required (docs/infra.md lists scopes and where each value comes from):
-#   TOFU_CLOUDFLARE_API_TOKEN      Cloudflare token for Pages, R2 and DNS (read-only is enough for `plan`)
+#   TOFU_CLOUDFLARE_API_TOKEN      Cloudflare token for Pages and DNS (read-only is enough for `plan`)
 #   CLOUDFLARE_ACCOUNT_ID          Cloudflare account
 #   NEON_API_KEY, NEON_PROJECT_ID  Neon
 #   SENTRY_AUTH_TOKEN, SENTRY_ORG  Sentry (EU region)
-#   TF_STATE_R2_ACCESS_KEY_ID, TF_STATE_R2_SECRET_ACCESS_KEY   R2 key with object read/write on the state bucket
+#   TF_STATE_ACCESS_KEY_ID, TF_STATE_SECRET_ACCESS_KEY   Backblaze B2 key with read/write on the state bucket
 # Optional:
 #   NEON_DEV_BRANCH_ID             adopt the existing `dev` branch (see neon.tf)
 set -euo pipefail
@@ -41,7 +41,7 @@ fi
 
 missing=()
 for name in TOFU_CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID NEON_API_KEY NEON_PROJECT_ID \
-  SENTRY_AUTH_TOKEN SENTRY_ORG TF_STATE_R2_ACCESS_KEY_ID TF_STATE_R2_SECRET_ACCESS_KEY; do
+  SENTRY_AUTH_TOKEN SENTRY_ORG TF_STATE_ACCESS_KEY_ID TF_STATE_SECRET_ACCESS_KEY; do
   [[ -n "${!name:-}" ]] || missing+=("$name")
 done
 if [[ ${#missing[@]} -gt 0 ]]; then
@@ -58,10 +58,9 @@ if [[ -n "${NEON_DEV_BRANCH_ID:-}" ]]; then
   export TF_VAR_neon_dev_branch_id="$NEON_DEV_BRANCH_ID"
 fi
 
-# R2 as the S3 backend (EU jurisdiction endpoint); see versions.tf.
-export AWS_ACCESS_KEY_ID="$TF_STATE_R2_ACCESS_KEY_ID"
-export AWS_SECRET_ACCESS_KEY="$TF_STATE_R2_SECRET_ACCESS_KEY"
-export AWS_ENDPOINT_URL_S3="https://${CLOUDFLARE_ACCOUNT_ID}.eu.r2.cloudflarestorage.com"
-unset AWS_PROFILE AWS_SESSION_TOKEN
+# Backblaze B2 (EU Central) as the S3 backend; bucket, region and endpoint are in versions.tf.
+export AWS_ACCESS_KEY_ID="$TF_STATE_ACCESS_KEY_ID"
+export AWS_SECRET_ACCESS_KEY="$TF_STATE_SECRET_ACCESS_KEY"
+unset AWS_PROFILE AWS_SESSION_TOKEN AWS_ENDPOINT_URL_S3
 
 exec tofu -chdir="$dir" "$@"

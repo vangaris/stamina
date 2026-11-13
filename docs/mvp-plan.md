@@ -220,7 +220,7 @@ Source: [Data model, database, privacy and backups](../.scratch/mvp-plan/issues/
 - **History you can trace:** nothing is edited in place. Logs, Check-ins, Activities, Adaptations and consents only get new rows; an accepted Adaptation creates a new Session revision.
 - **Backups:**
   - Neon's 6-hour restore window.
-  - A **nightly encrypted dump to an EU Cloudflare R2 bucket**, kept 30 days.
+  - A **nightly encrypted dump to an EU Backblaze B2 bucket**, kept 30 days (changed from Cloudflare R2 on 2026-11-13: R2 needs a card on file, B2's free 10 GB does not).
   - **A restore test every month.**
 - **Retention:**
   - Deleting an account removes everything within 30 days, including from backups.
@@ -290,7 +290,7 @@ Sources: [Generation engine](../.scratch/mvp-plan/issues/18-generation-engine.md
 Source: [Cloud setup, environments, monitoring and cost guardrails](../.scratch/mvp-plan/issues/21-cloud-and-environments.md).
 
 - **Environments:** local (on a Neon `dev` branch) · **one preview per pull request** (Cloudflare Pages + a Cloudflare Worker + its own Neon branch, deleted on merge) · production. **No staging** until there are paying users.
-- **Infrastructure as code:** **OpenTofu**, with its state in R2. It manages Cloudflare, Neon and Sentry. UptimeRobot, Brevo and Neon Auth are set up by script; the Worker is deployed by `wrangler` in GitHub Actions. App deploys run in GitHub Actions.
+- **Infrastructure as code:** **OpenTofu**, with its state in a private Backblaze B2 bucket (EU Central). It manages Cloudflare, Neon and Sentry. UptimeRobot, Brevo and Neon Auth are set up by script; the Worker is deployed by `wrangler` in GitHub Actions. App deploys run in GitHub Actions.
 - **Secrets:** CI keys in GitHub repository secrets; runtime secrets in each platform's own settings; separate keys for previews. The encryption key exists only in Deno production and your password manager.
 - **Monitoring:**
   - **Sentry, EU region**, with personal data scrubbed.
@@ -302,7 +302,7 @@ Source: [Cloud setup, environments, monitoring and cost guardrails](../.scratch/
   - A **€5 budget alert** on any account that holds a card.
   - **AI spend capped three ways:** provider cap, per-user cap, kill switch.
   - GitHub Actions simply stops when its free minutes run out.
-- **Multi-region path:** one OpenTofu environment per region, with its own Neon project, R2 bucket and Deno (or Cloud Run) region. Users are pinned by `home_region`. **Cloud Run in europe-west1** is the place to move the API if Deno's free limits are outgrown.
+- **Multi-region path:** one OpenTofu environment per region, with its own Neon project, backup bucket and Deno (or Cloud Run) region. Users are pinned by `home_region`. **Cloud Run in europe-west1** is the place to move the API if Deno's free limits are outgrown.
 
 ## 10. Engineering process
 
@@ -349,7 +349,7 @@ Source: [8-week roadmap and top risks](../.scratch/mvp-plan/issues/27-roadmap-an
 | Database | **Neon Postgres, Frankfurt** + Drizzle | Postgres + row-level security, EU, no idle pause, 6 h restore | 1 GB, 100 compute-hours/mo | Launch: $0.106 per compute-hour, $0.35 per GB-month, no minimum |
 | Auth | **Neon Auth** (Better Auth) | Bundled with the database; email code + Google | 60k monthly users | Neon Launch |
 | Sign-in email | **Brevo** (EU servers) | EU, no card | 300/day | Over 300/day (price unverified) |
-| Backups, infra state | **Cloudflare R2**, EU jurisdiction | EU, cheap | 10 GB | Over 10 GB |
+| Backups, infra state | **Backblaze B2**, EU Central (Amsterdam), S3-compatible API | EU region, free 10 GB, no card; backups are age-encrypted before upload | 10 GB | Over 10 GB |
 | AI | **Anthropic Claude Haiku 5.5** | Hard spend cap, structured output, no training on our data | **No free tier** | **First paid cost: ≈ $2/mo, capped at $10** |
 | Errors | **Sentry**, EU region | Scrubs personal data, EU storage | 5k errors/mo, 1 user | Team $26/mo |
 | Uptime | **UptimeRobot** | Commercial use allowed, no card | 50 monitors, every 5 min | – |

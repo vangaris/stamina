@@ -227,7 +227,7 @@ TOTAL_STAGES=5
 banner "Stamina ops: Sentry, first release, UptimeRobot, Brevo"
 command -v gh >/dev/null 2>&1 || die "gh is not installed (brew install gh)."
 gh auth status >/dev/null 2>&1 || die "gh is not signed in (gh auth login)."
-note "Skipped on purpose: Cloudflare R2 (backups + OpenTofu state). Those boxes of ticket 02 stay open."
+note "Skipped on purpose: the Backblaze B2 backups and OpenTofu state (ticket 24, scripts/ops/b2-setup-wizard.sh)."
 
 # ── 1. Sentry ─────────────────────────────────────────────────────────────
 stage "Sentry (EU region): one project for the web app, one for the API"
@@ -322,7 +322,7 @@ write_env BREVO_API_KEY "$BREVO_API_KEY"
 ./scripts/ops/brevo-setup.sh || die "brevo-setup.sh failed; read the message above."
 note "Brevo will email you to verify the sender address. Domain authentication waits for a domain."
 
-SKIPPED+=("Cloudflare R2: backups, restore test and OpenTofu state (ticket 02 boxes 1 and 3)")
+SKIPPED+=("Backblaze B2: backups, restore test and OpenTofu state (ticket 24: scripts/ops/b2-setup-wizard.sh)")
 SKIPPED+=("EUR 5 budget alert on every account that holds a card (none yet, see docs/infra.md)")
 finish
 }

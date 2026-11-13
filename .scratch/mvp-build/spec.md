@@ -242,8 +242,8 @@ Stamina is a mobile-first web app (PWA) and an AI coach that plans my training, 
 | Concern | Choice |
 |---|---|
 | Environments | local / per-PR preview (Cloudflare Pages + Cloudflare Worker + Neon branch) / production |
-| Infrastructure as code | OpenTofu for Cloudflare, Neon, Sentry (state in R2 from Phase B; local state until then); scripts for UptimeRobot, Brevo, Neon Auth; the Worker is deployed by `wrangler` in GitHub Actions |
-| Backups | Phase B: nightly encrypted `pg_dump` to EU R2, kept 30 days; monthly restore test |
+| Infrastructure as code | OpenTofu for Cloudflare, Neon, Sentry (state in a private Backblaze B2 bucket, EU Central, no card; local state until applied); scripts for UptimeRobot, Brevo, Neon Auth; the Worker is deployed by `wrangler` in GitHub Actions |
+| Backups | Nightly encrypted `pg_dump` to an EU Backblaze B2 bucket (free 10 GB, no card), kept 30 days; monthly restore test. Changed from R2 on 2026-11-13: R2 needs a card |
 | Monitoring | Sentry EU with PII scrubbing; UptimeRobot on `/health`; daily digest |
 | Logging | allowlisted fields only, 14-day retention |
 | Rate limits | per user |
@@ -254,7 +254,7 @@ Stamina is a mobile-first web app (PWA) and an AI coach that plans my training, 
 
 **Phase A, owner-only (now).** Vang is the only user. **Nothing may need a payment method**: every service is on a free tier that asks for no card, and the AI runs in rules-only mode (the "unavailable" provider: rules-picked Sessions, fixed meal templates). Tickets 01-20 and 25.
 
-**Phase B, launch.** Other users, real data, payment methods. Tickets 21-24: beta operations, Greek completion, launch hardening and R2 backups, plus the items that need a card: Anthropic with its monthly cap, an EU-guaranteed API host, R2, subscriptions. Vang adds production data and payments after Phase A, and only if the app earns a launch.
+**Phase B, launch.** Other users, real data, payment methods. Tickets 21-24: beta operations, Greek completion, launch hardening and Backblaze B2 backups (ticket 24 needs no card and can run in Phase A), plus the items that need a card: Anthropic with its monthly cap, an EU-guaranteed API host, subscriptions. Vang adds production data and payments after Phase A, and only if the app earns a launch.
 
 Rule for Phase A work: never add a dependency or a service that needs a card. If one is unavoidable, stop and record it as a Phase B item.
 
