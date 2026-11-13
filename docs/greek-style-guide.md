@@ -5,7 +5,7 @@ One page for everyone who writes or reviews Greek in Stamina: UI strings (`packa
 ## Rules
 
 1. **Informal «εσύ».** Second person singular («Διάλεξε», «σου»). Never «εσείς», «σας» or plural imperatives («Επιλέξτε»). `greek-address.test.ts` in `packages/i18n` fails on «σας»/«εσείς».
-2. **Sentence case.** A capital only at the start of a sentence and for proper names (Stamina, Safari, iPhone). This holds for headings, buttons and labels: «Ολοκλήρωση προπόνησης», not «Ολοκλήρωση Προπόνησης».
+2. **Sentence case.** A capital only at the start of a sentence and for proper names (Stamina, Safari, iPhone). This holds for headings, buttons and labels: «Ολοκλήρωση προπόνησης», not «Ολοκλήρωση Προπόνησης». Domain nouns (προπόνηση, πρόγραμμα, στόχος, φορτίο, διατροφή, γεύματα, δραστηριότητα, check-in) are never capitalised mid-sentence. Names that keep a capital: the app's own screens «Σήμερα» and «Ρυθμίσεις», Apple's «Οθόνη Αφετηρίας», the Safari button «Κοινοποίηση» and «Ελλάδα». `greek-sentence-case.test.ts` in `packages/i18n` fails on any other mid-sentence capital; add a name there and here together.
 3. **Natural, modern demotic Greek.** Monotonic accents, correct final sigma (ς), no katharevousa. Rewrite the sentence if a literal translation sounds foreign.
 4. **Gym terms keep the English name in brackets on first use** in a given text, then Greek only: «Κάθισμα (squat)». Not repeated later in the same text. A text is one screen message, one paragraph, one exercise description, not the whole app.
 5. **Metric units, Greek number format.** Format with `Intl` and `el`, never by hand.
@@ -35,6 +35,18 @@ The bracket holds the English term as gym-goers know it, lowercase unless it is 
 - Safety copy (Screening, outcomes, stop flags, disclaimers) is written by Vang in EN and EL together, and the physio and dietitian check the Greek in their scope. Privacy, consent and terms are drafted by Vang and reviewed by the lawyer.
 - "Reviewed" means Vang said so in this repo (a PR approval or a note). Then the draft flag is removed in the same change.
 
+## Decisions (Vang, 2026-11-13)
+
+Applied to `el.json` in the same change as this section.
+
+- **Case:** lowercase everywhere (rule 2). 59 values fixed, plus the plural forms inside ICU messages.
+- **One word each:** recovery «αποκατάσταση» (was also «ανάκαμψη»), phone «κινητό» (was also «τηλέφωνο»), day «μέρα» (was also «ημέρα»), Block «μπλοκ» (a bare Latin `Block` is gone from `adaptation.change.restart-block`).
+- **Sport names:** keep Padel, Kitesurfing, Windsurfing, CrossFit, Hyrox; «Καλισθενική (calisthenics)»; «Μπιτς βόλεϊ»; «Βίγκαν».
+- **Check-in** is lowercase mid-sentence in Greek.
+- **Still DRAFT:** these are style fixes, not a review. Vang's read of the Greek strings is a separate step (ticket 22).
+
+The glossary and the audit below describe `el.json` before this change; their counts no longer match it.
+
 ## Glossary of terms the app uses today
 
 Derived from `el.json` (709 messages). The Greek column is the term in the UI now; the last column flags what is inconsistent. Terms mirror `GLOSSARY.md`.
@@ -62,7 +74,7 @@ Derived from `el.json` (709 messages). The Greek column is the term in the UI no
 | Phone | τηλέφωνο (9), κινητό (4) | Two words. Finding 6. |
 | Day | μέρα (18+5), ημέρα (6) | Two registers. Finding 7. |
 
-## Audit of `el.json` (read only; nothing was changed)
+## Audit of `el.json` (as found, before the 2026-11-13 fixes)
 
 ### 1. Values equal to English or with no Greek letters
 
