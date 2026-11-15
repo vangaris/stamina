@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.6.0](https://github.com/vangaris/stamina/compare/v1.5.0...v1.6.0) (2026-11-15)
+
+
+### Features
+
+* 26 invite and sign-in screens restyle (part 5) ([#62](https://github.com/vangaris/stamina/issues/62)) ([99d1a94](https://github.com/vangaris/stamina/commit/99d1a9468608271c07ae9ac06a9cff47deebbbd6))
+* 26 onboarding step frame restyle (part 4) ([#61](https://github.com/vangaris/stamina/issues/61)) ([b357f56](https://github.com/vangaris/stamina/commit/b357f565a1a7924ebcd2db017f8544c18833d8ac))
+
 ## [1.5.0](https://github.com/vangaris/stamina/compare/v1.4.0...v1.5.0) (2026-11-15)
 
 
