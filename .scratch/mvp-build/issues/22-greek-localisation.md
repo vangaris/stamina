@@ -23,3 +23,4 @@
 - Box 3: reviewers' check and the legal documents (none exist yet) are Vang's.
 - Greek journey `apps/web/e2e/greek-journey.spec.ts` covers invite to Progress, Settings, Meals unlock, the feedback sheet (sent in Greek) and the Invites page (three codes after the first Check-in), each with the English-leak and accessibility checks.
 - The AI pick prompt and validator change (`session-picks-v2`, `findReasonProblem`) is a safety-critical path: Vang's sign-off note in the PR.
+- Legal drafts (privacy notice, terms of use; EN and EL, Greek authoritative) added 2026-11-15 in `docs/legal/`, AI-drafted, DRAFT until Vang and a lawyer review; placeholders in [brackets] are unknown facts. Box 3 stays open.
