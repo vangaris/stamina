@@ -148,10 +148,23 @@ export interface NextMealCardEmits {
 
 export interface MealDayListProps {
   meals: readonly MealView[];
+  /** Position of the meal to show first (the next meal); 0 when every meal is logged. */
+  startIndex: number;
   /** True while another idea is being fetched for a slot. */
   anotherBusy: boolean;
   /** Changes each time another idea lands, to announce it even when the dish is the same. */
   anotherDone: number;
+}
+
+export interface MealDaySlideProps {
+  meal: MealView;
+  /** True while another idea is being fetched for a slot. */
+  anotherBusy: boolean;
+}
+
+export interface MealDaySlideEmits {
+  (event: 'log', index: number, status: MealLogStatus): void;
+  (event: 'another', index: number): void;
 }
 
 export interface MealDayListEmits {

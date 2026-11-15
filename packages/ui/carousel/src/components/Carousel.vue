@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Key } from '@stamina/a11y';
 import { onMounted, useTemplateRef, watch } from 'vue';
-import { REDUCED_MOTION_QUERY, SLIDE_WIDTH_PERCENT } from '../config.ts';
+import { PROGRAMMATIC_SCROLL_MS, REDUCED_MOTION_QUERY, SLIDE_WIDTH_PERCENT } from '../config.ts';
 import type { CarouselProps } from '../types.ts';
 import { clampIndex } from '../utils/clamp-index.ts';
 import { indexFromScroll } from '../utils/index-from-scroll.ts';
@@ -23,12 +23,19 @@ function slideStep(): number {
   return second ? second.offsetLeft - first.offsetLeft : first.offsetWidth;
 }
 
+/** True while the change of `model` came from the person scrolling: it must not scroll again. */
+let fromScroll = false;
+/** Until this time our own smooth scroll is running and its scroll events say nothing new. */
+let programmaticUntil = 0;
+
 function scrollTo(index: number, animate: boolean) {
   const element = track.value;
   const step = slideStep();
   if (!element || step <= 0 || typeof element.scrollTo !== 'function') return;
   const reduced = window.matchMedia?.(REDUCED_MOTION_QUERY).matches === true;
-  element.scrollTo({ left: index * step, behavior: animate && !reduced ? 'smooth' : 'auto' });
+  const smooth = animate && !reduced;
+  programmaticUntil = smooth ? Date.now() + PROGRAMMATIC_SCROLL_MS : 0;
+  element.scrollTo({ left: index * step, behavior: smooth ? 'smooth' : 'auto' });
 }
 
 function go(index: number) {
@@ -37,8 +44,11 @@ function go(index: number) {
 
 function onScroll() {
   const element = track.value;
-  if (!element) return;
-  model.value = indexFromScroll(element.scrollLeft, slideStep(), props.count);
+  if (!element || Date.now() < programmaticUntil) return;
+  const index = indexFromScroll(element.scrollLeft, slideStep(), props.count);
+  if (index === model.value) return;
+  fromScroll = true;
+  model.value = index;
 }
 
 function onKeydown(event: KeyboardEvent) {
@@ -58,7 +68,13 @@ function onKeydown(event: KeyboardEvent) {
   go(target);
 }
 
-watch(model, (index) => scrollTo(index, true));
+watch(model, (index) => {
+  if (fromScroll) {
+    fromScroll = false;
+    return;
+  }
+  scrollTo(index, true);
+});
 onMounted(() => scrollTo(model.value, false));
 </script>
 
@@ -67,13 +83,13 @@ onMounted(() => scrollTo(model.value, false));
     role="region"
     aria-roledescription="carousel"
     :aria-label="label"
-    class="flex flex-col gap-3"
+    class="flex w-full min-w-0 max-w-full flex-col gap-3"
     data-testid="carousel"
   >
     <div
       ref="track"
       tabindex="0"
-      class="flex snap-x snap-mandatory gap-3 overflow-x-auto rounded-lg focus-ring"
+      class="relative flex w-full min-w-0 snap-x snap-mandatory gap-3 overflow-x-auto rounded-lg focus-ring"
       style="scrollbar-width: none"
       @scroll.passive="onScroll"
       @keydown="onKeydown"

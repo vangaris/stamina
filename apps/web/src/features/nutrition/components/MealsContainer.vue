@@ -110,6 +110,7 @@ onMounted(() => {
         />
         <MealDayList
           :meals="meals"
+          :start-index="nextMeal?.index ?? 0"
           :another-busy="anotherBusy"
           :another-done="anotherDone"
           @log="flow.addMeal"

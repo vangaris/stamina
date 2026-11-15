@@ -76,7 +76,9 @@ test('unlock Meals, see the targets, log water, and Today shows the meal slots a
   await expect(nextMeal.getByRole('button', { name: /^Ate it: / })).toBeVisible();
   await expect(nextMeal.getByRole('button', { name: /^Something else: / })).toBeVisible();
   await expect(nextMeal.getByRole('button', { name: /^Skipped: / })).toBeVisible();
-  await expect(page.getByTestId('meal-day').getByRole('listitem')).toHaveCount(DEFAULT_MEAL_SLOTS);
+  await expect(page.getByTestId('meal-day').locator('[aria-roledescription="slide"]')).toHaveCount(
+    DEFAULT_MEAL_SLOTS,
+  );
   await expectNoAccessibilityViolations(page);
 
   // Phase A has no AI provider: no idea is labelled as AI. Another idea swaps the dish for a
@@ -91,7 +93,9 @@ test('unlock Meals, see the targets, log water, and Today shows the meal slots a
   const swapped = (await page.getByTestId('next-meal-title').innerText()).trim();
   await expect(page.getByTestId('next-meal-announcement')).toContainText(swapped);
   await expect(page.getByTestId('meal-day-title').filter({ hasText: swapped })).toHaveCount(1);
-  await expect(page.getByTestId('meal-day').getByRole('listitem')).toHaveCount(DEFAULT_MEAL_SLOTS);
+  await expect(page.getByTestId('meal-day').locator('[aria-roledescription="slide"]')).toHaveCount(
+    DEFAULT_MEAL_SLOTS,
+  );
   await expectNoAccessibilityViolations(page);
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Today' }).click();
   await expect(page).toHaveURL(/\/today$/);

@@ -956,7 +956,11 @@
         "announcedAllLogged": "Logged: {status}, {meal}. All meals are logged for today."
       },
       "day": {
-        "title": "Your meals today"
+        "title": "Your meals today",
+        "carousel": "Meals today",
+        "previous": "Previous meal",
+        "next": "Next meal",
+        "slide": "Meal {position} of {total}"
       },
       "slotAt": "{slot}, {time}",
       "status": {

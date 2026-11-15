@@ -39,3 +39,15 @@ test('every control is at least 44 px and the arrow keys move the slide', async 
     '2 of 4',
   );
 });
+
+test('slides that are out of view, with screen-reader-only text, do not widen the page', async ({
+  page,
+}) => {
+  await page.goto('/dev/ui');
+  await expect(page.locator(`${demo} [role="region"]`)).toBeVisible();
+  const { scrollWidth, clientWidth } = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }));
+  expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
+});
