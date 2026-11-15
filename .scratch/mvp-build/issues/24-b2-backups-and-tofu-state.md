@@ -4,7 +4,7 @@
 
 **Blocked by:** 02: Release, infrastructure and ops pipeline
 
-**Status:** deferred
+**Status:** in-progress
 
 **Phase:** production (deferred by Vang on 2026-11-13: the owner-only and friends phases run without backups, on Neon's own restore window; this ticket must be done before real users, and ticket 23 stays blocked on it)
 
