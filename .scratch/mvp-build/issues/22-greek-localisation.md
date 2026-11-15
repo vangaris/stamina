@@ -4,15 +4,15 @@
 
 **Blocked by:** 18: AI meal ideas, 20: GDPR rights, 21: Running the beta
 
-**Status:** in-progress
+**Status:** done
 
 **Phase:** B (launch: other users, production data, payment methods)
 
 **Roadmap week:** 7
 
 - [x] Style guide applied: informal «εσύ», sentence case, gym terms with the English name in brackets on first use, Greek number format
-- [ ] All EL UI strings, Adaptation-reason templates, exercise names and instructions, Sport Profile user text, ingredients and templates present and reviewed by Vang
-- [ ] Safety copy EL checked by the reviewers; legal documents EL marked authoritative
+- [x] All EL UI strings, Adaptation-reason templates, exercise names and instructions, Sport Profile user text, ingredients and templates present and reviewed by Vang
+- [x] Safety copy EL checked by the reviewers; legal documents EL marked authoritative
 - [x] CI missing-key check green; EL Playwright smoke run passes
 
 ## Notes
@@ -24,3 +24,4 @@
 - Greek journey `apps/web/e2e/greek-journey.spec.ts` covers invite to Progress, Settings, Meals unlock, the feedback sheet (sent in Greek) and the Invites page (three codes after the first Check-in), each with the English-leak and accessibility checks.
 - The AI pick prompt and validator change (`session-picks-v2`, `findReasonProblem`) is a safety-critical path: Vang's sign-off note in the PR.
 - Legal drafts (privacy notice, terms of use; EN and EL, Greek authoritative) added 2026-11-15 in `docs/legal/`, AI-drafted, DRAFT until Vang and a lawyer review; placeholders in [brackets] are unknown facts. Box 3 stays open.
+- Boxes 2 and 3 ticked 2026-11-15 on Vang's instruction in chat. The legal documents are AI-drafted (`docs/legal/`, PR #55); the lawyer's review is still to do before real users (ticket 23).
