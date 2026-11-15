@@ -27,7 +27,7 @@ async function moveSessionToToday(sessionId: string) {
   }
 }
 
-test('Today lists the Session with Start and the wind-down in order, and "I played" stays in reach', async ({
+test('Today shows the Session as the Up next card with Start, the wind-down closes the day, and "I played" stays in reach', async ({
   page,
 }, testInfo) => {
   test.setTimeout(JOURNEY_TIMEOUT_MS);
@@ -44,10 +44,13 @@ test('Today lists the Session with Start and the wind-down in order, and "I play
   await expect(page.getByTestId('today-date')).toBeVisible();
   await expect(page.getByTestId('today-load-this-week')).toContainText(/Load \d+/);
 
-  // The Session first, with its Start button; the wind-down closes the day.
+  // The Session is the "Up next" card on top, with its Start button and in view without
+  // scrolling; the timeline no longer repeats it and the wind-down closes the day.
+  const next = page.getByTestId('next-session');
+  await expect(next).toBeInViewport();
+  await expect(next.getByTestId('session-slide-open')).toHaveText('Start Session');
   const entries = page.getByTestId('timeline-entry');
-  await expect(entries.first()).toHaveAttribute('data-kind', 'session');
-  await expect(entries.first().getByTestId('session-start')).toHaveText('Start Session');
+  await expect(entries.filter({ has: page.getByTestId('session-start') })).toHaveCount(0);
   await expect(entries.last()).toHaveAttribute('data-kind', 'wind-down');
   await expect(entries.last()).toContainText(WIND_DOWN_TIME);
   await expectNoAccessibilityViolations(page);
@@ -61,7 +64,7 @@ test('Today lists the Session with Start and the wind-down in order, and "I play
   await expect(played).toBeInViewport();
 
   // Start opens the Session.
-  await entries.first().getByTestId('session-start').click();
+  await next.getByTestId('session-slide-open').click();
   await expect(page).toHaveURL(/\/session\/[0-9a-f-]{36}$/);
 });
 

@@ -748,7 +748,8 @@
     "errors": {
       "failed": "We could not load your day. Check your connection and try again.",
       "retry": "Try again"
-    }
+    },
+    "upNext": "Up next"
   },
   "progress": {
     "loading": "Loading your progress…",

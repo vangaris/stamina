@@ -11,6 +11,7 @@ import { PlayedContainer } from '../../activity/index.ts';
 import { AdaptationContainer } from '../../adaptation/index.ts';
 import { CheckinContainer } from '../../checkin/index.ts';
 import { UnlockMealsCard, useNutrition } from '../../nutrition/index.ts';
+import { NextSessionContainer } from '../../program/index.ts';
 import { ReminderPromptContainer } from '../../reminders/index.ts';
 import { RestNoticeContainer } from '../../stop-flag/index.ts';
 import { Week4PromptContainer } from '../../week4-prompt/index.ts';
@@ -18,6 +19,7 @@ import { useAskAboutReminder } from '../composables/useAskAboutReminder.ts';
 import { useToday } from '../composables/useToday.ts';
 import { TodayStatus } from '../enums/today-status.ts';
 import { toTimelineExtras } from '../utils/to-timeline-extras.ts';
+import { withoutSessions } from '../utils/without-sessions.ts';
 import TodayHeader from './TodayHeader.vue';
 import TodayTimeline from './TodayTimeline.vue';
 
@@ -61,12 +63,10 @@ onMounted(() => {
 <template>
   <section class="flex flex-col gap-4">
     <TodayHeader :date="date" :locale="locale" :summary="summary" />
-    <p data-testid="api-status" :data-state="state.kind" class="text-sm text-text-muted">
-      {{ t('status.server', { state: apiStatus }) }}
-    </p>
     <div class="flex flex-col gap-4">
       <AdaptationContainer :refresh-key="suggestionsKey" />
       <RestNoticeContainer />
+      <NextSessionContainer />
       <CheckinContainer @saved="readSuggestions" @exists="reminderQuestion.checkinExists" />
       <ReminderPromptContainer v-if="reminderQuestion.asking.value" />
       <Week4PromptContainer />
@@ -86,7 +86,11 @@ onMounted(() => {
         </Button>
       </div>
       <UnlockMealsCard v-if="nutrition?.status === NutritionStatus.Locked" />
-      <TodayTimeline :entries="entries" :locale="locale" @log-water="nutritionFlow.addWater" />
+      <TodayTimeline
+        :entries="withoutSessions(entries)"
+        :locale="locale"
+        @log-water="nutritionFlow.addWater"
+      />
     </template>
     <RouterLink
       :to="RoutePath.Settings"
@@ -102,6 +106,9 @@ onMounted(() => {
     >
       {{ t('week.link') }}
     </RouterLink>
+    <p data-testid="api-status" :data-state="state.kind" class="text-sm text-text-muted">
+      {{ t('status.server', { state: apiStatus }) }}
+    </p>
     <PlayedContainer @saved="playedSaved" />
   </section>
 </template>

@@ -1,3 +1,4 @@
+export { default as NextSessionContainer } from './components/NextSessionContainer.vue';
 export { default as RevealContainer } from './components/RevealContainer.vue';
 export { default as SessionsTabContainer } from './components/SessionsTabContainer.vue';
 export { default as WeekContainer } from './components/WeekContainer.vue';
