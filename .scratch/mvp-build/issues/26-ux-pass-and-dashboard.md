@@ -27,7 +27,7 @@
 ## Acceptance
 
 - [ ] Audit done and recorded in Notes: for each tab (Today, Session, Meals, Progress) and Settings, the main task, what has to be scrolled at phone width (375 x 667), and the chosen fix (slider, tabs within the screen, collapsed section, or leave)
-- [ ] Session tab shows the week's Sessions (day, focus, minutes, done state), opens one on tap, and has an empty state before a Program exists; no longer a bare heading
+- [x] Session tab shows the week's Sessions (day, focus, minutes, done state), opens one on tap, and has an empty state before a Program exists; no longer a bare heading
 - [ ] Today is a Dashboard: today's Session, next Session, week Load, water and the Check-in prompt are visible without scrolling at 375 x 667
 - [x] A slider component in `packages/ui` (swipe, snap, dots, prev/next buttons, arrow keys, `aria-roledescription="carousel"`), with unit tests, dev-page demo and its a11y spec
 - [ ] Long lists replaced by sliders or in-screen tabs where the audit says so; every primary action is reachable in one tap and no tap target is under 44 x 44 px
