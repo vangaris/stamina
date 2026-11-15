@@ -45,9 +45,17 @@ test('slides that are out of view, with screen-reader-only text, do not widen th
 }) => {
   await page.goto('/dev/ui');
   await expect(page.locator(`${demo} [role="region"]`)).toBeVisible();
-  const { scrollWidth, clientWidth } = await page.evaluate(() => ({
-    scrollWidth: document.documentElement.scrollWidth,
-    clientWidth: document.documentElement.clientWidth,
-  }));
-  expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
+  // Other demos may already be wider than the phone in some fonts, so measure only what the
+  // carousel adds: the page width with it, against the page width without it.
+  const { withCarousel, withoutCarousel } = await page.evaluate((selector) => {
+    const root = document.documentElement;
+    const target = document.querySelector<HTMLElement>(selector);
+    if (!target) throw new Error('carousel demo not found');
+    const withCarousel = root.scrollWidth;
+    target.style.display = 'none';
+    const withoutCarousel = root.scrollWidth;
+    target.style.display = '';
+    return { withCarousel, withoutCarousel };
+  }, '[data-testid="theme-light"] [data-demo="Carousel"]');
+  expect(withCarousel).toBeLessThanOrEqual(withoutCarousel);
 });
