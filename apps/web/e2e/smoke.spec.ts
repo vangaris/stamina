@@ -53,9 +53,13 @@ test.describe('signed in and cleared', () => {
     await signUpToToday(page, testInfo.title);
     const nav = page.getByRole('navigation', { name: 'Main' });
 
+    // The Session tab's own heading is "Your Sessions" (the week as a slider); the others match their tab.
+    const headings: Record<string, string> = { Session: 'Your Sessions' };
     for (const tab of ['Session', 'Meals', 'Progress', 'Today']) {
       await nav.getByRole('link', { name: tab }).click();
-      await expect(page.getByRole('heading', { name: tab, level: 1, exact: true })).toBeVisible();
+      await expect(
+        page.getByRole('heading', { name: headings[tab] ?? tab, level: 1, exact: true }),
+      ).toBeVisible();
       await expect(nav.getByRole('link', { name: tab })).toHaveAttribute('aria-current', 'page');
     }
   });
