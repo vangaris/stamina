@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.5.0](https://github.com/vangaris/stamina/compare/v1.4.0...v1.5.0) (2026-11-15)
+
+
+### Features
+
+* 26 carousel component and Session tab slider (part 1) ([#58](https://github.com/vangaris/stamina/issues/58)) ([866b95e](https://github.com/vangaris/stamina/commit/866b95e21679d28ddbc9672fd8fea843547e1f19))
+* 26 Meals slider and carousel overflow fix (part 3) ([#60](https://github.com/vangaris/stamina/issues/60)) ([a20f590](https://github.com/vangaris/stamina/commit/a20f590cd0785fc5586bd773d5a47e6e0da37ee8))
+* 26 Today dashboard: Up next card (part 2) ([#59](https://github.com/vangaris/stamina/issues/59)) ([0a405ce](https://github.com/vangaris/stamina/commit/0a405ce807e22dbd7f90ba1cef768a458f489057))
+
+
+### Bug Fixes
+
+* release smoke check waits for the new Pages assets to propagate ([#51](https://github.com/vangaris/stamina/issues/51)) ([bdc7c1c](https://github.com/vangaris/stamina/commit/bdc7c1c8c22db2fe5d07d799444d4d3536a35552))
+
 ## [1.4.0](https://github.com/vangaris/stamina/compare/v1.3.0...v1.4.0) (2026-11-13)
 
 
