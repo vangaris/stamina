@@ -1,4 +1,5 @@
 export { default as RevealContainer } from './components/RevealContainer.vue';
+export { default as SessionsTabContainer } from './components/SessionsTabContainer.vue';
 export { default as WeekContainer } from './components/WeekContainer.vue';
 export { LoadMessageKey } from './enums/load-message-key.ts';
 export { SessionProgress } from './enums/session-progress.ts';

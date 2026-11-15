@@ -33,6 +33,7 @@
     "@stamina/ui-bottom-nav": "workspace:^",
     "@stamina/ui-button": "workspace:^",
     "@stamina/ui-card": "workspace:^",
+    "@stamina/ui-carousel": "workspace:^",
     "@stamina/ui-checkbox": "workspace:^",
     "@stamina/ui-chip": "workspace:^",
     "@stamina/ui-chip-group": "workspace:^",
