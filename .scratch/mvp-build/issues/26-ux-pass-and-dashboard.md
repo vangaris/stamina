@@ -38,3 +38,4 @@
 
 - Created 2026-11-15 from Vang's request in chat. Confirmed in the repo that `SessionPage.vue` is a stub (11 lines, heading only); the rest of the findings come from the audit step.
 - Safety-critical copy (`screening.*`, `referred.*`, `stopFlag.*`, `settings.data.*`) must not change wording; only layout. Any change there needs Vang's sign-off note in the PR.
+- Design brief for Claude Design: `docs/design/ux-pass-brief.md` (screens, tokens, rules). Its output is reference only; the UI stays Vue in `packages/ui`.
