@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { Button, ButtonType, ButtonVariant } from '@stamina/ui-button';
-import { Card, CardElement } from '@stamina/ui-card';
 import { TextField, TextFieldInputmode } from '@stamina/ui-text-field';
 import { computed, onMounted, ref, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -21,11 +20,11 @@ onMounted(() => field.value?.focus());
 </script>
 
 <template>
-  <Card :as="CardElement.Section" :labelled-by="headingId">
-    <form class="flex flex-col gap-4" novalidate @submit.prevent="emit('submit')">
+  <section :aria-labelledby="headingId">
+    <form class="flex flex-col gap-6" novalidate @submit.prevent="emit('submit')">
       <div class="flex flex-col gap-1">
-        <h1 :id="headingId" class="text-xl font-semibold">{{ t('signIn.code.title') }}</h1>
-        <p class="text-sm text-text-muted">{{ t('signIn.code.description', { email }) }}</p>
+        <h1 :id="headingId" class="text-2xl font-medium text-text">{{ t('signIn.code.title') }}</h1>
+        <p class="text-base text-text-muted">{{ t('signIn.code.description', { email }) }}</p>
       </div>
       <TextField
         ref="field"
@@ -61,5 +60,5 @@ onMounted(() => field.value?.focus());
         {{ t('signIn.code.back') }}
       </Button>
     </form>
-  </Card>
+  </section>
 </template>
