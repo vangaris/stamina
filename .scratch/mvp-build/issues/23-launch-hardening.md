@@ -4,7 +4,7 @@
 
 **Blocked by:** 02: Release, infrastructure and ops pipeline, 15: Today timeline and Progress, 19: Reminders and iOS install guide, 22: Greek localisation complete, 24: Backblaze B2 backups, restore test and OpenTofu state
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 **Phase:** B (launch: other users, production data, payment methods)
 
