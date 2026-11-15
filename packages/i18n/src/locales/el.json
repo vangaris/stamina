@@ -957,7 +957,11 @@
         "announcedAllLogged": "Καταγράφηκε: {status}, {meal}. Όλα τα γεύματα της μέρας καταγράφηκαν."
       },
       "day": {
-        "title": "Τα γεύματά σου σήμερα"
+        "title": "Τα γεύματά σου σήμερα",
+        "carousel": "Γεύματα σήμερα",
+        "previous": "Προηγούμενο γεύμα",
+        "next": "Επόμενο γεύμα",
+        "slide": "Γεύμα {position} από {total}"
       },
       "slotAt": "{slot}, {time}",
       "status": {

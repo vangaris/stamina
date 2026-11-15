@@ -85,3 +85,26 @@ describe('Carousel', () => {
     await expectNoA11yViolations(w.element);
   });
 });
+
+describe('Carousel scrolling', () => {
+  it('follows the person’s scroll without scrolling back, and scrolls when the index is set', async () => {
+    const w = mountCarousel(3, 0);
+    const track = w.get('[tabindex="0"]').element as HTMLElement;
+    const calls: unknown[] = [];
+    track.scrollTo = ((options: unknown) => {
+      calls.push(options);
+    }) as typeof track.scrollTo;
+    const slides = w.findAll('[aria-roledescription="slide"]');
+    slides.forEach((slide, index) => {
+      Object.defineProperty(slide.element, 'offsetLeft', { value: index * 300 });
+    });
+
+    track.scrollLeft = 310;
+    await w.get('[tabindex="0"]').trigger('scroll');
+    expect(current(w)).toBe('2 of 3');
+    expect(calls).toEqual([]);
+
+    await w.get('[aria-label="Next"]').trigger('click');
+    expect(calls).toHaveLength(1);
+  });
+});
