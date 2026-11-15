@@ -29,7 +29,7 @@
 - [ ] Audit done and recorded in Notes: for each tab (Today, Session, Meals, Progress) and Settings, the main task, what has to be scrolled at phone width (375 x 667), and the chosen fix (slider, tabs within the screen, collapsed section, or leave)
 - [ ] Session tab shows the week's Sessions (day, focus, minutes, done state), opens one on tap, and has an empty state before a Program exists; no longer a bare heading
 - [ ] Today is a Dashboard: today's Session, next Session, week Load, water and the Check-in prompt are visible without scrolling at 375 x 667
-- [ ] A slider component in `packages/ui` (swipe, snap, dots, prev/next buttons, arrow keys, `aria-roledescription="carousel"`), with unit tests, dev-page demo and its a11y spec
+- [x] A slider component in `packages/ui` (swipe, snap, dots, prev/next buttons, arrow keys, `aria-roledescription="carousel"`), with unit tests, dev-page demo and its a11y spec
 - [ ] Long lists replaced by sliders or in-screen tabs where the audit says so; every primary action is reachable in one tap and no tap target is under 44 x 44 px
 - [ ] Onboarding and sign-in restyled in the Notion-style language of `docs/design/notion-style-prompt.md` (quiet canvas, big left-aligned headline, one pinned primary button, option cards and tiles with selected state, round back button): the existing steps only, with the real sign-in methods (emailed code, Google) and the real launch sports; the new "help with" step and Apple sign-in need a product decision first and are out unless Vang adds them
 - [ ] Every new string in EN and EL (CI missing-key check green); the Greek journey and the other Playwright specs updated and passing with axe (light and dark, phone width)
