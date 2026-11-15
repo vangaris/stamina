@@ -11,6 +11,9 @@ concurrency:
 
 permissions:
   contents: read
+  # nrwl/nx-set-shas reads the last successful run of this workflow to pick the base commit;
+  # without this it fails on every push to main with "Resource not accessible by integration".
+  actions: read
 
 jobs:
   check:
