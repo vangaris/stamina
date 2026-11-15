@@ -4,7 +4,7 @@
 
 **Blocked by:** none (does not depend on 23 or 24; touches Greek copy, so the EL strings ride along)
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 **Phase:** A (owner-only; nothing here needs a payment method)
 
