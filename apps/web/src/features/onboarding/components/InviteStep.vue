@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { INVITE_CODE_INPUT_MAX_LENGTH } from '@stamina/domain';
 import { Button, ButtonType, ButtonVariant } from '@stamina/ui-button';
-import { Card, CardElement } from '@stamina/ui-card';
 import { TextField } from '@stamina/ui-text-field';
 import { computed, onMounted, ref, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -20,11 +19,11 @@ onMounted(() => field.value?.focus());
 </script>
 
 <template>
-  <Card :as="CardElement.Section" :labelled-by="headingId">
-    <form class="flex flex-col gap-4" novalidate @submit.prevent="emit('submit')">
+  <section :aria-labelledby="headingId">
+    <form class="flex flex-col gap-6" novalidate @submit.prevent="emit('submit')">
       <div class="flex flex-col gap-1">
-        <h1 :id="headingId" class="text-xl font-semibold">{{ t('start.title') }}</h1>
-        <p class="text-sm text-text-muted">{{ t('start.description') }}</p>
+        <h1 :id="headingId" class="text-2xl font-medium text-text">{{ t('start.title') }}</h1>
+        <p class="text-base text-text-muted">{{ t('start.description') }}</p>
       </div>
       <!-- Always rendered so that the notice is announced when it appears. -->
       <div role="status" class="empty:hidden">
@@ -50,5 +49,5 @@ onMounted(() => field.value?.focus());
         {{ t('start.haveAccount') }}
       </Button>
     </form>
-  </Card>
+  </section>
 </template>

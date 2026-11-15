@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { Button, ButtonType, ButtonVariant } from '@stamina/ui-button';
-import { Card, CardElement } from '@stamina/ui-card';
 import { TextField, TextFieldInputmode, TextFieldType } from '@stamina/ui-text-field';
 import { computed, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -16,9 +15,9 @@ const error = computed(() => (props.errorKey ? t(props.errorKey) : undefined));
 </script>
 
 <template>
-  <Card :as="CardElement.Section" :labelled-by="headingId">
-    <form class="flex flex-col gap-4" novalidate @submit.prevent="emit('submit')">
-      <h1 :id="headingId" class="text-xl font-semibold">{{ t('signIn.email.title') }}</h1>
+  <section :aria-labelledby="headingId">
+    <form class="flex flex-col gap-6" novalidate @submit.prevent="emit('submit')">
+      <h1 :id="headingId" class="text-2xl font-medium text-text">{{ t('signIn.email.title') }}</h1>
       <TextField
         :model-value="email"
         :label="t('signIn.email.label')"
@@ -38,5 +37,5 @@ const error = computed(() => (props.errorKey ? t(props.errorKey) : undefined));
         {{ t('signIn.email.google') }}
       </Button>
     </form>
-  </Card>
+  </section>
 </template>
