@@ -31,6 +31,7 @@
 - [ ] Today is a Dashboard: today's Session, next Session, week Load, water and the Check-in prompt are visible without scrolling at 375 x 667
 - [ ] A slider component in `packages/ui` (swipe, snap, dots, prev/next buttons, arrow keys, `aria-roledescription="carousel"`), with unit tests, dev-page demo and its a11y spec
 - [ ] Long lists replaced by sliders or in-screen tabs where the audit says so; every primary action is reachable in one tap and no tap target is under 44 x 44 px
+- [ ] Onboarding and sign-in restyled in the Notion-style language of `docs/design/notion-style-prompt.md` (quiet canvas, big left-aligned headline, one pinned primary button, option cards and tiles with selected state, round back button): the existing steps only, with the real sign-in methods (emailed code, Google) and the real launch sports; the new "help with" step and Apple sign-in need a product decision first and are out unless Vang adds them
 - [ ] Every new string in EN and EL (CI missing-key check green); the Greek journey and the other Playwright specs updated and passing with axe (light and dark, phone width)
 - [ ] Full test suite and typecheck green; `/code-review` run
 
@@ -38,4 +39,5 @@
 
 - Created 2026-11-15 from Vang's request in chat. Confirmed in the repo that `SessionPage.vue` is a stub (11 lines, heading only); the rest of the findings come from the audit step.
 - Safety-critical copy (`screening.*`, `referred.*`, `stopFlag.*`, `settings.data.*`) must not change wording; only layout. Any change there needs Vang's sign-off note in the PR.
+- Notion-style design prompt for Claude Design: `docs/design/notion-style-prompt.md` (it lists where the prompt differs from the product: no Apple sign-in, different launch sports, no "help with" step yet).
 - Design brief for Claude Design: `docs/design/ux-pass-brief.md` (screens, tokens, rules). Its output is reference only; the UI stays Vue in `packages/ui`.
