@@ -58,13 +58,13 @@ test('a whole journey in Greek: sign-up, onboarding, reveal, Today, Check-in, Pr
   await checkGreekScreen(page, 'settings.title', ENGLISH_KEYS.settings);
 
   // The screens Settings opens.
-  for (const [path, headingKey] of [
-    ['/settings/reminders', 'reminders.title'],
-    ['/settings/safety', 'settings.safety.title'],
-    ['/settings/data', 'settings.data.title'],
+  for (const [path, headingKey, introKey] of [
+    ['/settings/reminders', 'reminders.title', 'reminders.intro'],
+    ['/settings/safety', 'settings.safety.title', 'settings.safety.intro'],
+    ['/settings/data', 'settings.data.title', 'settings.data.intro'],
   ] as const) {
     await page.goto(path);
-    await checkGreekScreen(page, headingKey, []);
+    await checkGreekScreen(page, headingKey, [headingKey, introKey]);
   }
 
   // The Session tab: the week as slides.

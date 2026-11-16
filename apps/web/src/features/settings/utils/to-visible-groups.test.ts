@@ -14,7 +14,10 @@ describe('toVisibleGroups', () => {
   });
 
   it('drops a group left with no entries', () => {
-    const groups = [{ group: SettingsGroup.Daily, entries: [SETTINGS_GROUPS[0]!.entries[1]!] }];
+    const install = SETTINGS_GROUPS.flatMap((g) => g.entries).find(
+      ({ entry }) => entry === SettingsEntry.Install,
+    )!;
+    const groups = [{ group: SettingsGroup.Daily, entries: [install] }];
     expect(toVisibleGroups(groups, { showInstall: false })).toEqual([]);
   });
 });

@@ -16,9 +16,8 @@ const progress = computed(() =>
 </script>
 
 <template>
-  <section
+  <div
     class="flex flex-col gap-2 rounded-md border border-border px-3 py-2"
-    :aria-label="t('today.water.title')"
     data-testid="today-water"
   >
     <ProgressBar
@@ -45,5 +44,5 @@ const progress = computed(() =>
         {{ t('meals.water.add', { ml: amount }) }}
       </Button>
     </div>
-  </section>
+  </div>
 </template>

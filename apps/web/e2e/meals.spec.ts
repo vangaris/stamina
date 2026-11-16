@@ -135,8 +135,10 @@ test('unlock Meals, see the targets, log water, and Today shows the meal slots a
   await expect(page).toHaveURL(/\/today$/);
   await expect(page.getByTestId('unlock-meals-card')).toHaveCount(0);
   await expect(page.locator('[data-kind="meal-slot"]')).toHaveCount(DEFAULT_MEAL_SLOTS);
-  // The water bar is at the top of Today, in view without scrolling at phone size.
-  await expect(page.getByTestId('water-bar')).toBeInViewport();
+  // The water bar and the Check-in are both in view without scrolling on a small phone.
+  await page.setViewportSize({ width: 375, height: 667 });
+  await expect(page.getByTestId('water-bar')).toBeInViewport({ ratio: 1 });
+  await expect(page.getByTestId('checkin-score-5')).toBeInViewport({ ratio: 1 });
   await expect(page.getByTestId('meal-title').first()).not.toBeEmpty();
   await expect(page.locator('[data-kind="meal-slot"]').filter({ hasText: dish })).toContainText(
     'Ate it',
