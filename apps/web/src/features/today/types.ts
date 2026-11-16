@@ -29,16 +29,9 @@ export interface TimelineMeal {
   status: MealLogStatus | null;
 }
 
-/** Water drunk so far today against the day's target, in millilitres. */
-export interface TimelineWater {
-  ml: number;
-  targetMl: number;
-}
-
 /** The data Nutrition adds to Today's timeline; nothing is drawn for what is left out. */
 export interface TimelineExtras {
   meals?: readonly TimelineMeal[] | undefined;
-  water?: TimelineWater | undefined;
 }
 
 export interface TimelineInput extends TimelineExtras {
@@ -56,7 +49,6 @@ interface TimelineEntryBase {
 export type TimelineEntry =
   | (TimelineEntryBase & { kind: TimelineEntryKind.Session; session: TimelineSession })
   | (TimelineEntryBase & { kind: TimelineEntryKind.Activity; activity: ActivityRowView })
-  | (TimelineEntryBase & { kind: TimelineEntryKind.Water; water: TimelineWater })
   | (TimelineEntryBase & { kind: TimelineEntryKind.MealSlot; meal: TimelineMeal })
   | (TimelineEntryBase & { kind: TimelineEntryKind.WindDown });
 
@@ -67,7 +59,7 @@ export interface UseTodayOptions {
   mediator?: Mediator;
   /** The time now, for "today" on the person's calendar. Defaults to the browser's clock. */
   now?: () => Date;
-  /** The meals and water to draw, read each time the timeline is built. */
+  /** The meals to draw, read each time the timeline is built. */
   extras?: () => TimelineExtras;
 }
 
@@ -84,10 +76,6 @@ export interface TodayTimelineProps {
   locale: Locale;
 }
 
-export interface TodayTimelineEmits {
-  (event: 'logWater', amount: WaterAmount): void;
-}
-
 export interface TimelineSessionEntryProps {
   session: TimelineSession;
 }
@@ -100,10 +88,12 @@ export interface TimelineMealEntryProps {
   meal: TimelineMeal;
 }
 
-export interface TimelineWaterEntryProps {
-  water: TimelineWater;
+/** Water drunk so far today against the day's target, in millilitres. */
+export interface TodayWaterBarProps {
+  ml: number;
+  targetMl: number;
 }
 
-export interface TimelineWaterEntryEmits {
+export interface TodayWaterBarEmits {
   (event: 'log', amount: WaterAmount): void;
 }

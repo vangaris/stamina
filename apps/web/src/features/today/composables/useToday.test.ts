@@ -101,7 +101,7 @@ describe('useToday', () => {
     });
   });
 
-  it('draws the meals and water it is given, in time order, and none otherwise', async () => {
+  it('draws the meals it is given, in time order, and none otherwise', async () => {
     const setup = setupToday(() => ({
       meals: [
         {
@@ -121,14 +121,12 @@ describe('useToday', () => {
           status: null,
         },
       ],
-      water: { ml: 500, targetMl: 2500 },
     }));
 
     await setup.flow.load();
 
     expect(kinds(setup.flow.entries.value)).toEqual([
       TimelineEntryKind.Session,
-      TimelineEntryKind.Water,
       TimelineEntryKind.MealSlot,
       TimelineEntryKind.MealSlot,
       TimelineEntryKind.WindDown,

@@ -13,7 +13,7 @@
 ## To do (agent)
 
 - [ ] **Screenshots for review:** every main screen at 375 x 667 in light, dark and Greek (Sign in, Invite, onboarding steps, Today, Session, Meals, Progress, Settings, Check-in, Week), sent to Vang in one pass; list what looks wrong
-- [ ] **Dashboard water bar:** water (250 / 500 ml quick-add and the day's total) on Today without scrolling at 375 x 667, shown only once Meals are unlocked
+- [x] **Dashboard water bar:** water (250 / 500 ml quick-add and the day's total) on Today without scrolling at 375 x 667, shown only once Meals are unlocked
 - [ ] **Settings audit:** long list at phone width; group it (sections or a slider) so each task is one tap
 - [ ] **Stop-flag and Check-in cards:** restyle to the quiet card language without changing their wording (safety copy: Vang's sign-off note in the PR)
 - [ ] **Greek check on every screen:** no truncation of long labels (about 20 percent longer than English), the full Greek journey passes with axe
