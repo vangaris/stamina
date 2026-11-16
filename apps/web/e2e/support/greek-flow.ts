@@ -7,6 +7,7 @@ import {
   OTP,
   uniqueEmail,
 } from './onboarding-flow.ts';
+import { expectNoTruncation } from './truncation.ts';
 
 /** English key phrases per screen: the check in `expectGreekScreen` fails if any of them shows. */
 export const ENGLISH_KEYS = {
@@ -69,13 +70,14 @@ export const ENGLISH_KEYS = {
   ],
 } as const;
 
-/** Waits for a screen's Greek heading, runs the English-leak check and the accessibility check. */
+/** Waits for a screen's Greek heading, runs the English-leak, truncation and accessibility checks. */
 export async function checkGreekScreen(
   page: Page,
   headingKey: string,
   englishKeys: readonly string[],
 ) {
   await expectGreekScreen(page, { headingKey, englishKeys });
+  await expectNoTruncation(page);
   await expectNoAccessibilityViolations(page);
 }
 

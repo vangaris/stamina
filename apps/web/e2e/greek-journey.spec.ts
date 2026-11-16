@@ -7,7 +7,7 @@ import { expectNoAccessibilityViolations } from './support/onboarding-flow.ts';
 test.skip(!!process.env.PLAYWRIGHT_BASE_URL, 'needs the local stack with the seed script');
 
 // A phone set to Greek, signed up and driven in Greek from the invite screen on.
-test.use({ locale: 'el-GR' });
+test.use({ locale: 'el-GR', viewport: { width: 375, height: 667 } });
 
 const JOURNEY_TIMEOUT_MS = 180_000;
 const INVITES_PER_ACTIVE_USER = 3;
@@ -56,6 +56,20 @@ test('a whole journey in Greek: sign-up, onboarding, reveal, Today, Check-in, Pr
   await page.getByTestId('settings-link').click();
   await expect(page).toHaveURL(/\/settings$/);
   await checkGreekScreen(page, 'settings.title', ENGLISH_KEYS.settings);
+
+  // The screens Settings opens.
+  for (const [path, headingKey] of [
+    ['/settings/reminders', 'reminders.title'],
+    ['/settings/safety', 'settings.safety.title'],
+    ['/settings/data', 'settings.data.title'],
+  ] as const) {
+    await page.goto(path);
+    await checkGreekScreen(page, headingKey, []);
+  }
+
+  // The Session tab: the week as slides.
+  await page.goto('/session');
+  await checkGreekScreen(page, 'sessionTab.title', []);
 
   // Meals: locked, so the unlock form (no extra setup).
   await nav.getByRole('link', exact('nav.meals')).click();
