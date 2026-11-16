@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Card, CardElement, CardTone } from '@stamina/ui-card';
+import { Card, CardElement } from '@stamina/ui-card';
 import { onMounted, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRestNotice } from '../composables/useRestNotice.ts';
@@ -16,7 +16,6 @@ onMounted(load);
   <Card
     v-if="visible"
     :as="CardElement.Section"
-    :tone="CardTone.Suggest"
     :labelled-by="headingId"
     data-testid="rest-notice"
   >
