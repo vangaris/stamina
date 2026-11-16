@@ -18,7 +18,7 @@
 - [ ] **Stop-flag and Check-in cards:** restyle to the quiet card language without changing their wording (safety copy: Vang's sign-off note in the PR)
 - [ ] **Greek check on every screen:** no truncation of long labels (about 20 percent longer than English), the full Greek journey passes with axe
 - [ ] **Pending from 26:** run `/code-review` on the combined UX work and fix what it finds
-- [ ] **Visual regression guard:** a Playwright screenshot check for the four tabs at phone width (light and dark), so a layout change is seen before it merges
+- [x] **Visual regression guard:** a Playwright screenshot check for the four tabs at phone width (light and dark), so a layout change is seen before it merges
 
 ## Decisions for Vang
 
