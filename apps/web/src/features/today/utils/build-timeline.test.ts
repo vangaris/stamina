@@ -78,14 +78,6 @@ describe('buildTimeline', () => {
     ]);
   });
 
-  it('draws water only when its data is given', () => {
-    expect(kinds({})).not.toContain(TimelineEntryKind.Water);
-    expect(kinds({ water: { ml: 500, targetMl: 2000 } })).toEqual([
-      TimelineEntryKind.Water,
-      TimelineEntryKind.WindDown,
-    ]);
-  });
-
   it('draws no meals when none are given', () => {
     expect(kinds({ session: SESSION })).toEqual([
       TimelineEntryKind.Session,
@@ -98,13 +90,11 @@ describe('buildTimeline', () => {
       kinds({
         session: SESSION,
         activities: [activity('a')],
-        water: { ml: 0, targetMl: 2000 },
         meals: [meal('lunch', 780)],
       }),
     ).toEqual([
       TimelineEntryKind.Session,
       TimelineEntryKind.Activity,
-      TimelineEntryKind.Water,
       TimelineEntryKind.MealSlot,
       TimelineEntryKind.WindDown,
     ]);

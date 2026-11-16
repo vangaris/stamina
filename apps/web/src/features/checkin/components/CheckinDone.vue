@@ -34,7 +34,7 @@ const headingId = useId();
       <p v-if="unusualDone" class="text-base text-text" data-testid="unusual-done">
         {{ t('checkin.unusual.done') }}
       </p>
-      <div v-else class="flex flex-col gap-3" data-testid="unusual-row">
+      <div v-else class="flex flex-col gap-3 border-t border-border pt-3" data-testid="unusual-row">
         <h3 class="text-base font-semibold">{{ t('checkin.unusual.title') }}</h3>
         <div class="flex flex-col gap-2 sm:flex-row">
           <Button

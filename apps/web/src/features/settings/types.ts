@@ -1,5 +1,7 @@
 import type { Mediator } from '@stamina/app-core';
 import type { ApiClient } from '@stamina/contracts';
+import type { SettingsEntry } from './enums/settings-entry.ts';
+import type { SettingsGroup } from './enums/settings-group.ts';
 import type { YourDataMessageKey } from './enums/your-data-message-key.ts';
 import type { RoutePath } from '../../enums/route-path.ts';
 import type { UseDataRightsOptions } from '../safety/index.ts';
@@ -58,4 +60,20 @@ export interface SetupYourDataOptions {
 export interface OverviewCopy {
   titleKey: YourDataMessageKey;
   introKey: YourDataMessageKey;
+}
+
+export interface SettingsEntryConfig {
+  entry: SettingsEntry;
+  /** The screen it opens. */
+  to: RoutePath;
+}
+
+export interface SettingsGroupConfig {
+  group: SettingsGroup;
+  entries: readonly SettingsEntryConfig[];
+}
+
+export interface SettingsGroupListProps {
+  group: SettingsGroup;
+  entries: readonly SettingsEntryConfig[];
 }

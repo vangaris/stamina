@@ -1,31 +1,38 @@
 <script setup lang="ts">
 import { Button, ButtonVariant } from '@stamina/ui-button';
 import { ProgressBar, ProgressBarTone } from '@stamina/ui-progress-bar';
+import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { WATER_AMOUNTS } from '../../nutrition/index.ts';
-import type { TimelineWaterEntryEmits, TimelineWaterEntryProps } from '../types.ts';
+import type { TodayWaterBarEmits, TodayWaterBarProps } from '../types.ts';
 
-defineProps<TimelineWaterEntryProps>();
-const emit = defineEmits<TimelineWaterEntryEmits>();
+const props = defineProps<TodayWaterBarProps>();
+const emit = defineEmits<TodayWaterBarEmits>();
 
 const { t } = useI18n();
+const progress = computed(() =>
+  t('today.water.progress', { ml: props.ml, target: props.targetMl }),
+);
 </script>
 
 <template>
-  <div class="flex flex-1 flex-col gap-2 rounded-md border border-border px-3 py-2">
+  <div
+    class="flex flex-col gap-2 rounded-md border border-border px-3 py-2"
+    data-testid="today-water"
+  >
     <ProgressBar
-      :value="water.ml"
-      :max="water.targetMl"
+      :value="ml"
+      :max="targetMl"
       :label="t('today.water.title')"
-      :value-text="t('today.water.progress', { ml: water.ml, target: water.targetMl })"
+      :value-text="progress"
       :tone="ProgressBarTone.Accent"
       show-label
       data-testid="water-bar"
     />
-    <p role="status" aria-live="polite" class="text-sm text-text-muted">
-      {{ t('today.water.progress', { ml: water.ml, target: water.targetMl }) }}
-    </p>
-    <div class="flex gap-2">
+    <div class="flex items-center gap-2">
+      <p role="status" aria-live="polite" class="flex-1 text-sm text-text-muted tabular-nums">
+        {{ progress }}
+      </p>
       <Button
         v-for="amount in WATER_AMOUNTS"
         :key="amount"

@@ -135,16 +135,19 @@ test('unlock Meals, see the targets, log water, and Today shows the meal slots a
   await expect(page).toHaveURL(/\/today$/);
   await expect(page.getByTestId('unlock-meals-card')).toHaveCount(0);
   await expect(page.locator('[data-kind="meal-slot"]')).toHaveCount(DEFAULT_MEAL_SLOTS);
-  await expect(page.getByTestId('water-bar')).toBeVisible();
+  // The water bar and the Check-in are both in view without scrolling on a small phone.
+  await page.setViewportSize({ width: 375, height: 667 });
+  await expect(page.getByTestId('water-bar')).toBeInViewport({ ratio: 1 });
+  await expect(page.getByTestId('checkin-score-5')).toBeInViewport({ ratio: 1 });
   await expect(page.getByTestId('meal-title').first()).not.toBeEmpty();
   await expect(page.locator('[data-kind="meal-slot"]').filter({ hasText: dish })).toContainText(
     'Ate it',
   );
-  await expect(page.getByTestId('timeline')).toContainText('250 of');
+  await expect(page.getByTestId('today-water')).toContainText('250 of');
 
   // The same buttons are on Today.
   await page.getByTestId('today-water-add-500').click();
-  await expect(page.getByTestId('timeline')).toContainText('750 of');
+  await expect(page.getByTestId('today-water')).toContainText('750 of');
 });
 
 test('Settings -> Safety shows the warning-signs card', async ({ page }, testInfo) => {

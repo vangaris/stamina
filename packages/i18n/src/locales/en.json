@@ -1121,6 +1121,14 @@
   "settings": {
     "link": "Settings",
     "title": "Settings",
+    "groups": {
+      "daily": "Every day",
+      "privacy": "Safety and privacy",
+      "beta": "Beta"
+    },
+    "install": {
+      "link": "Add to Home Screen"
+    },
     "back": "Back to Settings",
     "safety": {
       "link": "Safety",

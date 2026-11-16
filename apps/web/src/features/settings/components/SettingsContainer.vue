@@ -1,41 +1,22 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
-import { RouterLink } from 'vue-router';
-import { RoutePath } from '../../../enums/route-path.ts';
+import { SETTINGS_GROUPS } from '../config.ts';
+import { toVisibleGroups } from '../utils/to-visible-groups.ts';
+import { shouldShowInstallGuide } from '../../install-guide/index.ts';
+import SettingsGroupList from './SettingsGroupList.vue';
 
 const { t } = useI18n();
+const groups = toVisibleGroups(SETTINGS_GROUPS, { showInstall: shouldShowInstallGuide(window) });
 </script>
 
 <template>
   <section class="flex flex-col gap-4">
     <h1 class="text-xl font-semibold">{{ t('settings.title') }}</h1>
-    <RouterLink
-      :to="RoutePath.SettingsSafety"
-      data-testid="settings-safety-link"
-      class="inline-block text-base font-medium text-accent underline"
-    >
-      {{ t('settings.safety.link') }}
-    </RouterLink>
-    <RouterLink
-      :to="RoutePath.SettingsData"
-      data-testid="settings-data-link"
-      class="inline-block text-base font-medium text-accent underline"
-    >
-      {{ t('settings.data.link') }}
-    </RouterLink>
-    <RouterLink
-      :to="RoutePath.SettingsReminders"
-      data-testid="settings-reminders-link"
-      class="inline-block text-base font-medium text-accent underline"
-    >
-      {{ t('settings.reminders.link') }}
-    </RouterLink>
-    <RouterLink
-      :to="RoutePath.SettingsInvites"
-      data-testid="settings-invites-link"
-      class="inline-block text-base font-medium text-accent underline"
-    >
-      {{ t('settings.invites.link') }}
-    </RouterLink>
+    <SettingsGroupList
+      v-for="{ group, entries } in groups"
+      :key="group"
+      :group="group"
+      :entries="entries"
+    />
   </section>
 </template>

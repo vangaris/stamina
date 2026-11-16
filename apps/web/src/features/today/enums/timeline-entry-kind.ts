@@ -3,6 +3,5 @@ export enum TimelineEntryKind {
   MealSlot = 'meal-slot',
   Session = 'session',
   Activity = 'activity',
-  Water = 'water',
   WindDown = 'wind-down',
 }

@@ -6,5 +6,4 @@ export type {
   TimelineExtras,
   TimelineMeal,
   TimelineSession,
-  TimelineWater,
 } from './types.ts';

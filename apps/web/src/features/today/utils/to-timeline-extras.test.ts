@@ -21,7 +21,7 @@ const ready = {
 } as unknown as NutritionState;
 
 describe('toTimelineExtras', () => {
-  it('turns the ready meal slots and water into timeline extras', () => {
+  it('turns the ready meal slots into timeline extras', () => {
     expect(toTimelineExtras(ready, Locale.En)).toEqual({
       meals: [
         {
@@ -49,7 +49,6 @@ describe('toTimelineExtras', () => {
           status: null,
         },
       ],
-      water: { ml: 250, targetMl: 2200 },
     });
   });
 

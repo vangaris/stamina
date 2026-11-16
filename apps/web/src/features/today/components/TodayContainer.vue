@@ -22,6 +22,7 @@ import { toTimelineExtras } from '../utils/to-timeline-extras.ts';
 import { withoutSessions } from '../utils/without-sessions.ts';
 import TodayHeader from './TodayHeader.vue';
 import TodayTimeline from './TodayTimeline.vue';
+import TodayWaterBar from './TodayWaterBar.vue';
 
 const { t } = useI18n();
 const { locale } = i18n.global;
@@ -67,6 +68,12 @@ onMounted(() => {
       <AdaptationContainer :refresh-key="suggestionsKey" />
       <RestNoticeContainer />
       <NextSessionContainer />
+      <TodayWaterBar
+        v-if="nutrition?.status === NutritionStatus.Ready"
+        :ml="nutrition.water.ml"
+        :target-ml="nutrition.water.targetMl"
+        @log="nutritionFlow.addWater"
+      />
       <CheckinContainer @saved="readSuggestions" @exists="reminderQuestion.checkinExists" />
       <ReminderPromptContainer v-if="reminderQuestion.asking.value" />
       <Week4PromptContainer />
@@ -89,7 +96,6 @@ onMounted(() => {
       <TodayTimeline
         :entries="withoutSessions(entries)"
         :locale="locale"
-        @log-water="nutritionFlow.addWater"
       />
     </template>
     <RouterLink
