@@ -4,7 +4,7 @@
 
 **Blocked by:** none (builds on the Carousel from 26 and the `adaptations` and `feedback` features; check them before designing)
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 **Phase:** A (owner-only; nothing here needs a payment method)
 
