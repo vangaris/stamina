@@ -1,6 +1,7 @@
 import { finishSession } from '@stamina/app-core';
 import { newId } from '@stamina/ids';
 import { describe, expect, it, vi } from 'vitest';
+import { watch } from 'vue';
 import { ProgramMessageKey } from '../enums/program-message-key.ts';
 import { ProgramPhase } from '../enums/program-phase.ts';
 import { setupProgram } from '../testing/setup-program.ts';
@@ -31,6 +32,22 @@ describe('useSessionsTab', () => {
     await tab.load();
 
     expect(tab.index.value).toBe(1);
+  });
+
+  it('is not Ready until the start slide is set, so the carousel mounts on it', async () => {
+    const { mediator, services } = await setupProgram();
+    const created = await services.api.createProgram();
+    if (!('program' in created)) throw new Error('no Program');
+    await mediator.send(finishSession(created.program.sessions[0]!.id, { id: newId(), rpe: 7 }));
+    const tab = useSessionsTab({ onNavigate: vi.fn(), mediator });
+    const seen: [ProgramPhase, number][] = [];
+    watch(tab.phase, (phase) => seen.push([phase, tab.index.value]), { flush: 'sync' });
+
+    await tab.load();
+
+    expect(seen.filter(([phase]) => phase === ProgramPhase.Ready)).toEqual([
+      [ProgramPhase.Ready, 1],
+    ]);
   });
 
   it('says there is no Program yet, with no Sessions, and does not create one', async () => {

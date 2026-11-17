@@ -23,8 +23,8 @@ function slideStep(): number {
   return second ? second.offsetLeft - first.offsetLeft : first.offsetWidth;
 }
 
-/** True while the change of `model` came from the person scrolling: it must not scroll again. */
-let fromScroll = false;
+/** The index the person's scroll last set: a change of `model` to it must not scroll again. */
+let scrolledTo: number | undefined;
 /** Until this time our own smooth scroll is running and its scroll events say nothing new. */
 let programmaticUntil = 0;
 
@@ -47,11 +47,13 @@ function onScroll() {
   if (!element || Date.now() < programmaticUntil) return;
   const index = indexFromScroll(element.scrollLeft, slideStep(), props.count);
   if (index === model.value) return;
-  fromScroll = true;
+  scrolledTo = index;
   model.value = index;
 }
 
 function onKeydown(event: KeyboardEvent) {
+  // Keys typed inside a slide (a text field, a select) belong to that control, not to the carousel.
+  if (event.target !== track.value) return;
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   const target =
     event.key === Key.ArrowLeft
@@ -69,10 +71,11 @@ function onKeydown(event: KeyboardEvent) {
 }
 
 watch(model, (index) => {
-  if (fromScroll) {
-    fromScroll = false;
-    return;
-  }
+  // The track is already there when the change came from the person's scroll. Matching on the
+  // index (not a flag) means a parent that ignored that value cannot leave a stale skip armed.
+  const fromScroll = index === scrolledTo;
+  scrolledTo = undefined;
+  if (fromScroll) return;
   scrollTo(index, true);
 });
 onMounted(() => scrollTo(model.value, false));

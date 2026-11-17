@@ -5,12 +5,13 @@ import { i18n } from '../../../i18n.ts';
 import { useRouter } from 'vue-router';
 import { useSessionsTab } from '../composables/useSessionsTab.ts';
 import { ProgramPhase } from '../enums/program-phase.ts';
+import ProgramGate from './ProgramGate.vue';
 import SessionSlide from './SessionSlide.vue';
 
 const { t } = useI18n();
 const { locale } = i18n.global;
 const router = useRouter();
-const { phase, progress, sessions, index, load } = useSessionsTab({
+const { phase, messageKey, progress, sessions, index, load } = useSessionsTab({
   onNavigate: (path) => void router.replace(path),
 });
 
@@ -27,4 +28,10 @@ onMounted(load);
     <h2 class="text-base font-semibold text-text-muted">{{ t('today.upNext') }}</h2>
     <SessionSlide :session="next" :locale="locale" :progress="progress[next.id]" />
   </section>
+  <ProgramGate
+    v-else-if="phase === ProgramPhase.Failed"
+    :phase="phase"
+    :message-key="messageKey"
+    @retry="load"
+  />
 </template>
