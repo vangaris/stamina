@@ -27,6 +27,7 @@ import { toCheckin } from '../checkins/index.ts';
 import { toExportedFeedback } from '../feedback/index.ts';
 import { readIssuedInvites } from '../invites/read-issued-invites.ts';
 import { readProgram, readProgramHistory } from '../program/index.ts';
+import { readExerciseDislikeIds } from '../exercise-dislikes/index.ts';
 import { toExportedReminder } from '../reminders/index.ts';
 import { toFinishedSession } from '../sessions/index.ts';
 import { toNutritionSetup } from '../nutrition/index.ts';
@@ -35,7 +36,7 @@ import { storedAnswersSchema } from './stored-answers-schema.ts';
 import { toSavedScreening } from './to-saved-screening.ts';
 
 /**
- * Everything held about the user: profile, every consent row, the Program week (and every Program, Block, Session revision and exercise ever stored), every logged set, finished Session, Activity, Check-in, Adaptation (with its decision), stop flag, weigh-in, water log, meal log and the stored meal ideas of each day, the Unlock Meals setup, the reminder settings (never the push keys), every note and week-4 answer sent, every invite code issued (used or not, never by whom), every sport they asked for and every Screening with its
+ * Everything held about the user: profile, every consent row, the Program week (and every Program, Block, Session revision and exercise ever stored), every logged set, finished Session, Activity, Check-in, Adaptation (with its decision), stop flag, weigh-in, water log, meal log and the stored meal ideas of each day, the Unlock Meals setup, the reminder settings (never the push keys), the exercises disliked, every note and week-4 answer sent, every invite code issued (used or not, never by whom), every sport they asked for and every Screening with its
  * answers decrypted, oldest first. The one place answers leave the server.
  */
 export async function exportUserData(
@@ -60,6 +61,7 @@ export async function exportUserData(
     mealRows,
     mealIdeaDayRows,
     reminderRow,
+    exerciseDislikeIds,
     feedbackRows,
     issuedInvites,
   } = await withUser(db, userId, async (tx) => ({
@@ -123,6 +125,7 @@ export async function exportUserData(
       .where(eq(mealIdeaDay.userId, userId))
       .orderBy(asc(mealIdeaDay.date)),
     reminderRow: (await tx.select().from(reminder).where(eq(reminder.userId, userId)))[0],
+    exerciseDislikeIds: await readExerciseDislikeIds(tx, userId),
     feedbackRows: await tx
       .select()
       .from(feedback)
@@ -223,6 +226,7 @@ export async function exportUserData(
       updatedAt: row.updatedAt.toISOString(),
     })),
     reminder: toExportedReminder(reminderRow),
+    exerciseDislikes: exerciseDislikeIds,
     feedback: feedbackRows.map(toExportedFeedback),
     invitesIssued: issuedInvites,
     sportRequests: sportRequestRows.map((row) => ({

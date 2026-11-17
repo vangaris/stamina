@@ -22,3 +22,6 @@ export const MAX_PUSH_KEY_LENGTH = 128;
 export const BASE64_URL = /^[A-Za-z0-9_-]+$/;
 /** The only protocol a push endpoint may have. */
 export const PUSH_ENDPOINT_PROTOCOL = /^https$/;
+
+/** Longest exercise library id the API accepts (ids are checked against the library when saved). */
+export const EXERCISE_ID_MAX_LENGTH = 100;

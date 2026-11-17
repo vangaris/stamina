@@ -18,6 +18,7 @@ import type {
   invitesResponseSchema,
   issuedInviteSchema,
 } from './invites-schema.ts';
+import type { exerciseDislikesSchema } from './exercise-dislikes-schema.ts';
 import type {
   exportedReminderSchema,
   pushSubscriptionSchema,
@@ -179,6 +180,7 @@ export type ExportedInvite = z.infer<typeof exportedInviteSchema>;
 export type ReminderSettings = z.infer<typeof reminderSettingsSchema>;
 export type PushSubscriptionJson = z.infer<typeof pushSubscriptionSchema>;
 export type ReminderState = z.infer<typeof reminderStateSchema>;
+export type ExerciseDislikes = z.infer<typeof exerciseDislikesSchema>;
 export type ExportedReminder = z.infer<typeof exportedReminderSchema>;
 export type ReportStopFlag = z.infer<typeof reportStopFlagSchema>;
 export type StopStateResponse = z.infer<typeof stopStateSchema>;

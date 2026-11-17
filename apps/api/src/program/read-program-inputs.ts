@@ -1,13 +1,16 @@
 import { ProgramRejection, SportKind } from '@stamina/contracts';
 import {
+  type GenerateWeekInput,
   addDays,
   ConsentPurpose,
   DEFAULT_EQUIPMENT,
   TrainingMode,
+  libraryWithoutDislikes,
   mergeExcludedAreas,
 } from '@stamina/domain';
 import { eq, sql } from 'drizzle-orm';
 import { exercise, profile } from '../db/schema.ts';
+import { readExerciseDislikeIds } from '../exercise-dislikes/index.ts';
 import type { UserTx } from '../db/types.ts';
 import { toExercise } from '../exercises/to-exercise.ts';
 import { toSavedProfile } from '../profile/to-saved-profile.ts';
@@ -27,7 +30,7 @@ const refused = (reason: ProgramRejection): ProgramInputs => ({
 
 /**
  * Everything the engine reads for the signed-in user's first week, or why it cannot run.
- * Refusals, in order: no saved profile, missing consent or no Screening (`NotReady`); a Referred
+ * The library is the person's without the exercises they dislike (`libraryWithoutDislikes`). Refusals, in order: no saved profile, missing consent or no Screening (`NotReady`); a Referred
  * Training mode (`Referred`); an unconfirmed pausing stop flag (`Paused`); food only (`NoTrainingWeek`). The week starts the day after
  * `now`, in UTC. The excluded areas are the Screening's plus those of reported new pain. Reads as the app role, so what the person may see is what the engine sees.
  */
@@ -57,24 +60,30 @@ export async function readProgramInputs(
       .from(exercise)
       .orderBy(sql`${exercise.id} collate "C"`)
   ).map(toExercise);
+  const input: GenerateWeekInput = {
+    goal: saved.goal,
+    playDays: saved.playDays,
+    playVaries: saved.playVaries,
+    playIntensity: saved.playIntensity,
+    trainingWeek: saved.trainingWeek,
+    sport: await findProfileSport(tx, saved),
+    mode: screening.trainingMode,
+    excludedAreas: mergeExcludedAreas(screening.excludedAreas, stop),
+    equipment: DEFAULT_EQUIPMENT,
+    library,
+    weekInBlock: FIRST_WEEK_IN_BLOCK,
+    startsOn: addDays(now.toISOString().slice(0, 10), START_DELAY_DAYS),
+  };
   return {
     status: ProgramInputsStatus.Ready,
     beta: saved.sport.kind === SportKind.Other,
     sport: saved.sport.kind === SportKind.Launch ? saved.sport.sport : null,
     locale: saved.locale,
+    // Plans and swaps use the library without the exercises the person dislikes, unless that
+    // would leave a Session unfillable.
     input: {
-      goal: saved.goal,
-      playDays: saved.playDays,
-      playVaries: saved.playVaries,
-      playIntensity: saved.playIntensity,
-      trainingWeek: saved.trainingWeek,
-      sport: await findProfileSport(tx, saved),
-      mode: screening.trainingMode,
-      excludedAreas: mergeExcludedAreas(screening.excludedAreas, stop),
-      equipment: DEFAULT_EQUIPMENT,
-      library,
-      weekInBlock: FIRST_WEEK_IN_BLOCK,
-      startsOn: addDays(now.toISOString().slice(0, 10), START_DELAY_DAYS),
+      ...input,
+      library: libraryWithoutDislikes(input, library, await readExerciseDislikeIds(tx, userId)),
     },
   };
 }

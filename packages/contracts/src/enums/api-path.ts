@@ -45,6 +45,8 @@ export enum ApiPath {
   Nutrition = '/nutrition',
   /** `POST /water` logs 250 or 500 ml, idempotent on the client-made id. */
   Water = '/water',
+  /** The exercises the person does not want in their plan: `GET` reads the list, `PUT` replaces it. */
+  ExerciseDislikes = '/exercise-dislikes',
   /** `POST /meal-logs` records ate it / something else / skipped for a meal slot, idempotent on the client-made id. */
   MealLogs = '/meal-logs',
 }

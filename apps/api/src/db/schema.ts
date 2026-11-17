@@ -1300,6 +1300,45 @@ export const reminder = pgTable(
 ).enableRLS();
 
 /**
+ * An exercise the person does not want in their plan: one row per (person, library exercise).
+ * The engine leaves these out of the library it plans and swaps from, unless that would leave a
+ * Session unfillable (a dislike never overrides a safety exclusion or blocks a Program). The app
+ * role reads, adds and removes its own rows; deleting the exercise or the person removes them.
+ * Health-adjacent (a dislike can point at an injury): never logged, returned only to the person
+ * and in the export.
+ */
+export const exerciseDislike = pgTable(
+  'exercise_dislike',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => appUser.id, { onDelete: 'cascade' }),
+    exerciseId: text('exercise_id')
+      .notNull()
+      .references(() => exercise.id, { onDelete: 'cascade' }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.userId, table.exerciseId] }),
+    pgPolicy('exercise_dislike_owner_select', {
+      for: 'select',
+      to: APP_ROLE,
+      using: sql`user_id = app_user_id()::uuid`,
+    }),
+    pgPolicy('exercise_dislike_owner_insert', {
+      for: 'insert',
+      to: APP_ROLE,
+      withCheck: sql`user_id = app_user_id()::uuid`,
+    }),
+    pgPolicy('exercise_dislike_owner_delete', {
+      for: 'delete',
+      to: APP_ROLE,
+      using: sql`user_id = app_user_id()::uuid`,
+    }),
+  ],
+).enableRLS();
+
+/**
  * One Adaptation: a suggestion the rules raised, stored once and never rewritten. `rule_id` and
  * `trigger_key` name the facts it was raised on (an Activity id, a Check-in id, a week's first day),
  * so the same facts raise it once; `ask` counts a declined Deload asked again. `change`, `params`

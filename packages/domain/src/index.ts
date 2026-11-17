@@ -42,6 +42,7 @@ export {
   FAT_MIN_ENERGY_SHARE,
   MAX_DISLIKE_LENGTH,
   MAX_DISLIKES,
+  MAX_EXERCISE_DISLIKES,
   PORTION_UNIT_STEP,
   MAX_HEIGHT_CM,
   MAX_MEALS_PER_DAY,
@@ -313,6 +314,7 @@ export { validateMealIdea } from './utils/validate-meal-idea.ts';
 export { weekStartOf } from './utils/week-start-of.ts';
 export { weekVerdict } from './utils/week-verdict.ts';
 export { isTrainingBlocked } from './utils/is-training-blocked.ts';
+export { libraryWithoutDislikes } from './utils/library-without-dislikes.ts';
 export { mergeExcludedAreas } from './utils/merge-excluded-areas.ts';
 export { resolveStopState } from './utils/resolve-stop-state.ts';
 export { stopFlagEffect } from './utils/stop-flag-effect.ts';

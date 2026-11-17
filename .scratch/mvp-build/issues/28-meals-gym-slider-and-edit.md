@@ -59,6 +59,8 @@ Slices (each its own PR, in this order): (A) exercise preference table, engine f
 
 - [x] **Design note:** modules, interface and seams (API over HTTP for the preference and edit endpoints, `app-core` mediator for the container-composable flow); decide where preferences live (profile or a new `food_preference` / `exercise_preference` table) and what `feedback` and `adaptations` already cover
 - [ ] **Preferences API:** save, read and delete liked and disliked ingredients and exercises, and "I ate this" per item; domain rules filter the pools; test through the API seam
+  - [x] Slice A (exercises): `GET`/`PUT /exercise-dislikes`, `exercise_dislike` table (migration 0020), `libraryWithoutDislikes` in the engine inputs, export and consent gate, `apps/api/test/exercise-dislikes.test.ts`. Liked exercises are not stored: nothing reads them yet.
+  - [ ] Slice B (food dislikes after unlock, "I ate this" per item)
 - [ ] **Meals slider** (meals, then items) with skeleton, error and Retry; opens on the next meal; position kept after an edit
 - [ ] **Gym slider** (Sessions, then exercises) with the same states
 - [ ] **Edit icon and sheet** as a UI-kit component in `packages/ui` (own package, dev-page demo, tests, 44 px target), used for item, meal or Session, and whole plan

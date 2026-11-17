@@ -57,6 +57,8 @@ const GATED_REQUESTS: readonly { method: HttpMethod; path: string }[] = [
   { method: HttpMethod.Post, path: `${ApiPath.Nutrition}/another-idea` },
   { method: HttpMethod.Post, path: ApiPath.Water },
   { method: HttpMethod.Post, path: ApiPath.MealLogs },
+  { method: HttpMethod.Get, path: ApiPath.ExerciseDislikes },
+  { method: HttpMethod.Put, path: ApiPath.ExerciseDislikes },
 ];
 
 describe('POST /consent/withdraw', () => {

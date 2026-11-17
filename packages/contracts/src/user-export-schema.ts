@@ -17,6 +17,7 @@ import { nutritionSetupSchema } from './nutrition-schema.ts';
 import { exportedMealLogSchema } from './meal-log-schema.ts';
 import { exportedMealIdeaDaySchema } from './meal-idea-schema.ts';
 import { exportedWaterLogSchema } from './water-schema.ts';
+import { exerciseDislikesSchema } from './exercise-dislikes-schema.ts';
 import { exportedReminderSchema } from './reminder-schema.ts';
 
 /**
@@ -71,6 +72,8 @@ export const userExportSchema = z.object({
   mealIdeaDays: z.array(exportedMealIdeaDaySchema),
   /** The daily reminder: its settings and whether a device is registered (never the push keys), or `null` before the person saved any. */
   reminder: exportedReminderSchema.nullable(),
+  /** The exercises the person marked as disliked, as library ids, sorted. */
+  exerciseDislikes: exerciseDislikesSchema.shape.exerciseIds,
   /** Every note and week-4 answer the person sent, oldest first. */
   feedback: z.array(exportedFeedbackSchema),
   /** Every invite code the person issued, oldest first; whether it was used, never by whom. */

@@ -82,6 +82,7 @@ export const EXPORT_COVERAGE: ReadonlyMap<PgTable, ExportCoverage> = new Map<
   [schema.weighIn, { exportedAs: 'weighIns' }],
   [schema.stopFlag, { exportedAs: 'stopFlags' }],
   [schema.reminder, { exportedAs: 'reminder' }],
+  [schema.exerciseDislike, { exportedAs: 'exerciseDislikes' }],
   // A suggestion and the person's decision on it are exported together.
   [schema.adaptation, { exportedAs: 'adaptations' }],
   [schema.adaptationDecision, { exportedAs: 'adaptations' }],
