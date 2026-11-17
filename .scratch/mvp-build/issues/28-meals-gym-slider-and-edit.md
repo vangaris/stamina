@@ -37,6 +37,24 @@
 - **Vang's sign-off note in the PR:** copy, any change to AI prompts or validators (`MEAL_IDEAS_PROMPT_VERSION` and the evaluation set run when they change), and migrations for the preference tables.
 - **Free tier only.** Regenerating a weekend of meals costs Workers AI Neurons (about 470 per meal-day call, 10,000 a day); the per-user cap and the fallback to templates stay.
 
+## Design (2026-11-17, from reading the code; refine slice by slice)
+
+What exists already, so this ticket builds on it and does not duplicate it:
+
+- **Food dislikes** are already stored on the profile (`profile.dislikes`, max `MAX_DISLIKES`) and set once in the Unlock Meals form (`PUT /nutrition/setup`, `add-dislike.ts`); the AI prompt gets them as an avoid list and the allergen and dislike checks are rule checks. What is missing is editing them after unlock, per item.
+- **Meal slots** are logged with `POST /meal-logs` (status per slot) and "another idea" is `POST /nutrition/another-idea`; Meals is already a slider per meal (ticket 26).
+- **Gym Sessions** already have a slider (Session tab) and Adaptations already swap exercises (`swap-session-exercises`, `apply-adaptation`); the Program engine builds its pre-filtered exercise pool from the library minus excluded body areas (`readProgramInputs`, `mergeExcludedAreas`), which is where an exercise dislike belongs.
+
+Modules and where tests cross them:
+
+1. **Preferences (api + domain).** Interface: `savePreference(userId, { kind: food | exercise, id, state: liked | disliked | cleared })` and `readPreferences(userId)`. Food dislikes keep using `profile.dislikes` (no new store for them); exercise dislikes and likes need one new table (`exercise_preference`), a **migration, so Vang's sign-off in the PR**. Behind it: the engine filters `library` by disliked exercise IDs next to the excluded areas (a dislike never overrides a safety exclusion, and never empties a slot: when nothing is left the slot keeps the rules' pick and says so). Tested through the API seam with the real app and Postgres.
+2. **Item edits (api).** "I ate this" is a meal log with an optional ingredient ID; "Swap it" reuses the existing swap rules (exercise) and another-idea (meal). "I'm tired" creates an Adaptation proposal through the existing adaptation rules, never a new rule. Tested at the API seam; the fake AI provider covers the meal path.
+3. **Edit sheet (ui + web).** One `Sheet` (exists in `packages/ui/sheet`) opened by an edit icon button on each slide; choices are chips (`ChipGroup`), the optional note a `Textarea` (exists). Props in, events out; the container calls one composable which calls `mediator.send()`. Tested in jsdom at the component interface and in one Playwright journey per side.
+4. **Onboarding steps (web).** Food (reuse the dislike field of Unlock Meals) and gym (a list of exercises to avoid), skippable, same sheet content in Settings.
+5. **Slider depth (web).** Meals: a meal's items as slides inside the meal; Gym: a Session's exercises as slides. Uses the existing `Carousel`.
+
+Slices (each its own PR, in this order): (A) exercise preference table, engine filter and API, with tests; (B) food dislike edit after unlock and "I ate this" per item; (C) edit icon and sheet on Meals and Session slides; (D) onboarding and Settings steps; (E) the item sliders, loading skeleton and the first-open wait (see Scope). Slices A and B are API-only and can be built in parallel; C needs both.
+
 ## To do (agent)
 
 - [ ] **Design note:** modules, interface and seams (API over HTTP for the preference and edit endpoints, `app-core` mediator for the container-composable flow); decide where preferences live (profile or a new `food_preference` / `exercise_preference` table) and what `feedback` and `adaptations` already cover
