@@ -1,6 +1,8 @@
-# 28: Meals and Gym program as sliders, with onboarding preferences and an edit icon per item
+# 28: Meals and Gym program preferences: dislikes, "I ate this" and onboarding (sliders and edit moved to 30)
 
-**What to build:** Meals and the Gym program are read as sliders (one meal or one exercise per slide), and each slide, and each whole plan, has an edit icon where the person tells the app what is true: "I ate this", "I don't like this", "I'm tired", "change my weekend meals, I prefer these foods". The same preferences are asked once in onboarding. The plan then adapts through the rules; the person never types a number.
+**Scope change (2026-11-17, Vang):** the sliders and the edit icon moved to ticket 30 (one slider that opens on "next", and an Advice chat in place of the edit). This ticket keeps the preference API (slices A and B, done), the onboarding and Settings preference steps (slice D) and "I ate this" and "I don't like this" as plain buttons on an item. Slices C and E and the slider and edit boxes below are superseded by 30.
+
+**What to build (original):** Meals and the Gym program are read as sliders (one meal or one exercise per slide), and each slide, and each whole plan, has an edit icon where the person tells the app what is true: "I ate this", "I don't like this", "I'm tired", "change my weekend meals, I prefer these foods". The same preferences are asked once in onboarding. The plan then adapts through the rules; the person never types a number.
 
 **Blocked by:** none (builds on the Carousel from 26 and the `adaptations` and `feedback` features; check them before designing)
 
@@ -61,12 +63,12 @@ Slices (each its own PR, in this order): (A) exercise preference table, engine f
 - [ ] **Preferences API:** save, read and delete liked and disliked ingredients and exercises, and "I ate this" per item; domain rules filter the pools; test through the API seam
   - [x] Slice A (exercises): `GET`/`PUT /exercise-dislikes`, `exercise_dislike` table (migration 0020), `libraryWithoutDislikes` in the engine inputs, export and consent gate, `apps/api/test/exercise-dislikes.test.ts`. Liked exercises are not stored: nothing reads them yet.
   - [x] Slice B (food dislikes after unlock, "I ate this" per item): `PUT /nutrition/dislikes` (profile dislikes only, `apps/api/test/food-dislikes.test.ts`) and `ingredientId` on `POST /meal-logs` (`meal_log.ingredient_id`, migration 0021, export), tests in `meal-log.test.ts`. Meals reads need no change: the inputs hash already regenerates unlogged slots.
-- [ ] **Meals slider** (meals, then items) with skeleton, error and Retry; opens on the next meal; position kept after an edit
-- [ ] **Gym slider** (Sessions, then exercises) with the same states
-- [ ] **Edit icon and sheet** as a UI-kit component in `packages/ui` (own package, dev-page demo, tests, 44 px target), used for item, meal or Session, and whole plan
+- [x] ~~**Meals slider** (meals, then items) with skeleton, error and Retry; opens on the next meal; position kept after an edit~~ moved to 30
+- [x] ~~**Gym slider** (Sessions, then exercises) with the same states~~ moved to 30
+- [x] ~~**Edit icon and sheet**~~ replaced by the Advice chat in 30
 - [ ] **Onboarding steps** for food and gym preferences (skippable) and the same lists editable in Settings
 - [ ] **EN and EL strings**, no truncation in Greek at 375 x 667; axe passes in light and dark
-- [ ] **Playwright journey:** dislike an exercise, see it replaced; say "I ate the chicken", see the meal item marked; change the weekend meals
+- [ ] **Playwright journey:** dislike an exercise, see it replaced; say "I ate the chicken", see the meal item marked (the weekend-meals change is Phase B)
 - [ ] **`/code-review`** run and its findings fixed
 
 ## Decisions for Vang

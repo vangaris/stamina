@@ -1,0 +1,62 @@
+# 30: One slider that starts at "next", and an Advice chat on every plan item
+
+**What to build:** (1) Meals and the training program are each **one** slider whose first slide is the next meal or the next Session; the separate "Up next" card on Today goes away. (2) Where ticket 28 planned an edit icon, there is an **Advice** icon on the whole plan, a meal, a meal item, a Session and an exercise. It opens a chat modal that already shows what was picked ("This week's meals and training", "Lunch: chicken and rice", "Session 2", "Back squat", "Chicken") and lets the person ask a question about it.
+
+**Blocked by:** none (builds on 26 and on the preference API from 28 slices A and B)
+
+**Status:** ready-for-agent
+
+**Phase:** A (owner-only; nothing here needs a payment method). The only AI that may answer is the free Workers AI provider (`AI_PROVIDER=workers-ai`, see `docs/ai.md`).
+
+**Roadmap week:** after 28
+
+## Why
+
+Vang's request (2026-11-17): Meals and the program need one slider that opens on the next item, so the "next" card is not needed; and the changes ticket (28) should not be an edit but advice: an icon that opens a chat modal with the selection written in it (the week of meals and training, one meal, one Session, one exercise, one food).
+
+## Scope
+
+**One slider**
+- Meals: one slider of the day's meals, opening on the next meal; Gym: one slider of the week's Sessions, opening on the next Session. Inside a slide, the meal's items or the Session's exercises are shown, not a second slider unless the design step shows it is needed.
+- Remove the "Up next" card on Today; Today keeps what is not a duplicate (the Dashboard cards, water, Check-in). Position is kept after any action; skeleton while loading, error with Retry, never an endless spinner (the 56 s first-open wait of ticket 28 slice E is part of this).
+
+**Advice icon and chat modal**
+- Icon button (44 px target, labelled in EN and EL) on the whole plan, a meal, a meal item, a Session, an exercise and a food. It opens a modal chat. The first line is the selection as a chip the person can read ("Lunch · chicken and rice"); they type a question and read the answer.
+- The modal reuses `Sheet`/dialog and `Textarea` from the kit; the chat is its own UI-kit component in `packages/ui` (props in, events out).
+
+## Rules that apply (read before designing)
+
+- **Rules own the numbers.** The chat never changes a plan, a load, a set count or a calorie target. It explains and suggests in words; a change still goes through the existing flows (another idea, Adaptations, dislikes, "I ate this").
+- **Health data stays out of AI prompts.** The prompt gets only the selection's name and ID, the person's language and the question. Not Screening, Check-ins, stop flags, weight, age, sex, allergens' names or dislikes (an allergen or dislike filters what the chat is told about, it is never sent as a label). Needs checking against `docs/ai.md` and a test that inspects the outgoing prompt, like `test/ai-picks.test.ts`.
+- **Wellness wording only**, EN and EL. Every answer goes through the never-advise filter (`findNeverAdviseTerm`, EN and EL); an answer that fails it, or any pain, injury, illness, supplement, dose, medication or eating-disorder wording in the question, gets a fixed safe reply that points to the Check-in and the stop-flag path or to a professional, never an AI answer. The question text is not stored for the AI to read later; if kept for the person it is health data (never logged, in the export, deleted with the account).
+- **Phase A.** With `AI_PROVIDER` unset the chat says "Advice is not available right now" in plain words; it never needs a card. Free tier only: a per-user cap and a daily Workers AI Neuron budget, counted in `llm_call`; over the cap the modal says so.
+- **Vang's sign-off note in the PR:** the chat prompt and validators (a new prompt version and entries in the evaluation set), the copy, and any migration.
+
+## Design questions for the design step
+
+1. Is the chat one question and one answer (a "Q&A box"), or a short thread? Recommended for the MVP: one question, one answer, then "Ask another", no stored history.
+2. Where does the selection come from: a typed `AdviceTopic` (`plan | meal | meal-item | session | exercise | food`, with the item's ID), so the server builds the context from IDs and the client never sends free text about the plan.
+3. Endpoint: `POST /advice` with `{ topic, question, locale }`, consent-gated like the other health-data paths; answers `200` text, `422` with why not (unavailable, capped, safe-reply).
+
+## To do (agent)
+
+- [ ] **Design note:** modules, the `AdviceTopic` contract, the prompt and validators, the seam (fake AI provider in the API tests) and where the UI component sits
+- [ ] **Advice API:** `POST /advice` with the topic builder, the question screen for health words (safe reply), the never-advise filter on the answer, the cap and the Phase A unavailable answer; tested through the API seam, including the outgoing prompt
+- [ ] **Chat modal** as a UI-kit component in `packages/ui` (own package, dev-page demo, tests, 44 px target, focus trap, light and dark)
+- [ ] **Advice icon** on the whole plan, meal, meal item, Session, exercise and food, opening the modal with the selection written in it
+- [ ] **One Meals slider** opening on the next meal, with skeleton, error, Retry and a fast first open
+- [ ] **One Gym slider** opening on the next Session, with the same states
+- [ ] **Remove the "Up next" card** on Today and update the tests that name it
+- [ ] **EN and EL strings**, no truncation in Greek at 375 x 667; axe passes in light and dark
+- [ ] **Playwright journey:** open advice on a meal and on an exercise, see the selection in the modal, get an answer (fake provider), get the safe reply for a pain question
+- [ ] **`/code-review`** run and its findings fixed
+
+## Decisions for Vang
+
+- [ ] **Chat shape:** one question and one answer (recommended) or a thread with history?
+- [ ] **Free-text questions:** allowed (with the checks above) or only ready-made questions per topic ("Why this meal?", "What can I swap?")? Ready-made questions are safer and cost fewer Neurons.
+- [ ] **Keep the question:** stored for the person's own record, or not stored at all (recommended)?
+
+## Notes
+
+- Created 2026-11-17 from Vang's request in chat. It replaces ticket 28's edit icon, edit sheet and "Change the whole plan" boxes; 28 keeps the preference API (slices A and B, done), the onboarding and Settings preference steps, and the dislike and "I ate this" actions as plain buttons.
