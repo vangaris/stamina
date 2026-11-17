@@ -22,6 +22,11 @@ function validateSport(draft: OnboardingDraft): FieldErrors {
   if (draft.sport === SportKind.Other && draft.otherSportName.trim() === '') {
     errors.otherSportName = OnboardingMessageKey.OtherSportName;
   }
+  return errors;
+}
+
+function validatePlay(draft: OnboardingDraft): FieldErrors {
+  const errors: FieldErrors = {};
   if (!draft.playVaries && draft.playDays.length === 0) {
     errors.playDays = OnboardingMessageKey.PlayDays;
   }
@@ -59,6 +64,8 @@ export function validateStep(
       return validateAbout(draft, currentYear);
     case OnboardingStep.Sport:
       return validateSport(draft);
+    case OnboardingStep.Play:
+      return validatePlay(draft);
     case OnboardingStep.Goal:
       return validateGoal(draft);
     case OnboardingStep.Week:

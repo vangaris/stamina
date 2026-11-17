@@ -21,9 +21,9 @@ export const ENGLISH_KEYS = {
     'onboarding.about.birthYear.hint',
     'onboarding.about.country.placeholder',
   ],
-  sport: [
-    'onboarding.sport.title',
-    'onboarding.sport.sport.label',
+  sport: ['onboarding.sport.title', 'onboarding.sport.sport.label'],
+  play: [
+    'onboarding.play.title',
     'onboarding.sport.playDays.label',
     'onboarding.sport.playMinutes.label',
     'onboarding.sport.intensity.label',
@@ -113,6 +113,8 @@ export async function answerAboutInGreek(
 export async function answerSportInGreek(page: Page) {
   await checkGreekScreen(page, 'onboarding.sport.title', ENGLISH_KEYS.sport);
   await page.getByRole('radio', exact('onboarding.sport.sport.options.kitesurfing')).click();
+  await page.getByRole('button', exact('onboarding.actions.next')).click();
+  await checkGreekScreen(page, 'onboarding.play.title', ENGLISH_KEYS.play);
   await page.getByRole('checkbox', exact('onboarding.weekdays.sat')).click();
   await page.getByRole('radio', exact('onboarding.sport.intensity.options.hard')).click();
   await page.getByRole('button', exact('onboarding.actions.next')).click();
@@ -126,7 +128,7 @@ export async function answerGoalInGreek(page: Page, goalKey: string, buttonKey: 
 
 /** The training-week step: a 45-minute Session on Monday and Thursday, two a week. */
 export async function answerWeekInGreek(page: Page) {
-  await expect(page.getByText(el('onboarding.progress.step', { step: 4, total: 4 }))).toBeVisible();
+  await expect(page.getByText(el('onboarding.progress.step', { step: 5, total: 5 }))).toBeVisible();
   await checkGreekScreen(page, 'onboarding.week.title', ENGLISH_KEYS.week);
   await page
     .getByRole('radio', {

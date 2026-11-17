@@ -23,7 +23,7 @@
 
 **Edit icon (per item and for the whole plan)**
 - On a meal, a meal item, a Session and an exercise, and once on the whole Meals plan and the whole Gym program.
-- Choices, each a single tap with an optional short note: *I ate this* (logs it, with the item if it was one food, e.g. the chicken), *I don't like this* (this item or this kind of item, from now on), *I'm tired* (today's Session or the day's meals, wellness wording), *Swap it* (one item), *Change the whole plan* (e.g. "this weekend's meals, I like these foods more": pick liked foods from the ingredient list).
+- Choices, each a single tap with an optional short note: *I ate this* (logs it, with the item if it was one food, e.g. the chicken), *I don't like this* (this item or this kind of item, from now on), *I'm tired* (today's Session or the day's meals, wellness wording), *Swap it* (one item), *Change the whole plan* (e.g. "this weekend's meals, I like these foods more": pick liked foods from the ingredient list). **Phase B** (decided 2026-11-17): the MVP has no whole-plan regeneration.
 - Every choice is stored as a preference or a log against an ingredient ID or exercise ID, not as free text the AI reads.
 
 **Onboarding**
@@ -41,7 +41,6 @@
 
 - [ ] **Design note:** modules, interface and seams (API over HTTP for the preference and edit endpoints, `app-core` mediator for the container-composable flow); decide where preferences live (profile or a new `food_preference` / `exercise_preference` table) and what `feedback` and `adaptations` already cover
 - [ ] **Preferences API:** save, read and delete liked and disliked ingredients and exercises, and "I ate this" per item; domain rules filter the pools; test through the API seam
-- [ ] **Plan-level change:** "change my weekend meals / my whole gym program" regenerates from the preferences (rules and templates when the AI is unavailable or over its cap); never changes numbers
 - [ ] **Meals slider** (meals, then items) with skeleton, error and Retry; opens on the next meal; position kept after an edit
 - [ ] **Gym slider** (Sessions, then exercises) with the same states
 - [ ] **Edit icon and sheet** as a UI-kit component in `packages/ui` (own package, dev-page demo, tests, 44 px target), used for item, meal or Session, and whole plan
@@ -52,9 +51,9 @@
 
 ## Decisions for Vang
 
-- [ ] **Free text:** may a person type a note ("I ate the chicken, I prefer fish")? Proposed: yes for their own record, but only chosen IDs reach rules and the model. Or structured choices only for the MVP?
-- [ ] **How far does "tired" go?** Proposed: lighter Session for today through the existing adaptation rules. A repeated "tired" or any pain wording goes to the Check-in and stop-flag path, not to this screen.
-- [ ] **Is the whole-plan change in the MVP or Phase B?** It is the costliest part (AI regeneration); per-item edits and onboarding preferences work without it.
+- [x] **Free text:** decided 2026-11-17: yes, for the person's own record; only chosen IDs reach the rules and the model.
+- [x] **How far does "tired" go?** Decided 2026-11-17: a lighter Session for today through the existing adaptation rules. A repeated "tired" or any pain wording goes to the Check-in and stop-flag path, not to this screen.
+- [x] **Is the whole-plan change in the MVP or Phase B?** Decided 2026-11-17: Phase B. The MVP ships per-item edits and the onboarding preferences; "Change the whole plan" is out of this ticket's boxes.
 
 ## Notes
 

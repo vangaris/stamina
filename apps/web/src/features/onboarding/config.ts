@@ -58,12 +58,14 @@ export const WEEKDAYS: readonly Weekday[] = Object.values(Weekday);
 export const STEPS_WITH_TRAINING: readonly OnboardingStep[] = [
   OnboardingStep.About,
   OnboardingStep.Sport,
+  OnboardingStep.Play,
   OnboardingStep.Goal,
   OnboardingStep.Week,
 ];
 export const STEPS_FOOD_ONLY: readonly OnboardingStep[] = [
   OnboardingStep.About,
   OnboardingStep.Sport,
+  OnboardingStep.Play,
   OnboardingStep.Goal,
 ];
 

@@ -1,3 +1,5 @@
+import type { ChipGroupLayout } from './enums/chip-group-layout.ts';
+
 export type ChipGroupValue = string | number;
 
 export interface ChipGroupOption {
@@ -18,4 +20,6 @@ export interface ChipGroupProps {
   multiple?: boolean;
   /** Single mode only: clicking the selected chip clears the selection. */
   allowDeselect?: boolean;
+  /** `chips` (default) in a wrapping row, or `cards` stacked full width. */
+  layout?: ChipGroupLayout;
 }

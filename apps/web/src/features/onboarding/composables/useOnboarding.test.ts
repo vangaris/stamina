@@ -67,10 +67,11 @@ const answerAbout = (
     { field: 'country', value: overrides.country ?? 'GR' },
   );
 
-const answerSport = (flow: Flow) =>
+const answerSport = (flow: Flow) => set(flow, { field: 'sport', value: LaunchSport.Kitesurfing });
+
+const answerPlay = (flow: Flow) =>
   set(
     flow,
-    { field: 'sport', value: LaunchSport.Kitesurfing },
     { field: 'playDays', value: [Weekday.Sat] },
     { field: 'playIntensity', value: Intensity.Hard },
   );
@@ -87,6 +88,8 @@ async function reachLastScreen(flow: Flow, needs = Need.Both) {
   answerAbout(flow, { needs });
   await flow.next();
   answerSport(flow);
+  await flow.next();
+  answerPlay(flow);
   await flow.next();
   flow.update({ field: 'goal', value: Goal.SportPerformance });
   await flow.next();
@@ -231,10 +234,13 @@ describe('useOnboarding: the screens', () => {
     const { flow, onExit } = await setup();
 
     answerAbout(flow);
-    expect([flow.stepNumber.value, flow.stepCount.value]).toEqual([1, 4]);
+    expect([flow.stepNumber.value, flow.stepCount.value]).toEqual([1, 5]);
     await flow.next();
     expect(flow.step.value).toBe(OnboardingStep.Sport);
     answerSport(flow);
+    await flow.next();
+    expect(flow.step.value).toBe(OnboardingStep.Play);
+    answerPlay(flow);
     await flow.next();
     expect(flow.step.value).toBe(OnboardingStep.Goal);
     flow.update({ field: 'goal', value: Goal.Strength });
@@ -253,7 +259,7 @@ describe('useOnboarding: the screens', () => {
     await reachLastScreen(flow, Need.Food);
 
     expect(flow.step.value).toBe(OnboardingStep.Goal);
-    expect(flow.stepCount.value).toBe(3);
+    expect(flow.stepCount.value).toBe(4);
     await flow.next();
     expect(onExit).toHaveBeenCalledWith(OnboardingExit.Finished);
   });
@@ -265,11 +271,17 @@ describe('useOnboarding: the screens', () => {
 
     await flow.next();
     expect(flow.step.value).toBe(OnboardingStep.Sport);
-    expect(Object.keys(flow.errors.value).sort()).toEqual(['playDays', 'playIntensity', 'sport']);
+    expect(Object.keys(flow.errors.value)).toEqual(['sport']);
 
     set(flow, { field: 'sport', value: SportKind.Other });
     await flow.next();
     expect(flow.errors.value.otherSportName).toBe(OnboardingMessageKey.OtherSportName);
+
+    set(flow, { field: 'otherSportName', value: 'Surf-ski' });
+    await flow.next();
+    expect(flow.step.value).toBe(OnboardingStep.Play);
+    await flow.next();
+    expect(Object.keys(flow.errors.value).sort()).toEqual(['playDays', 'playIntensity']);
   });
 
   it('asks for as many available days as Sessions per week', async () => {

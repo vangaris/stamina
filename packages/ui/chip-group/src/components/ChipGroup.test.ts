@@ -3,6 +3,7 @@ import { expectNoA11yViolations } from '@stamina/ui-test';
 import { mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it } from 'vitest';
 import ChipGroup from './ChipGroup.vue';
+import { ChipGroupLayout } from '../enums/chip-group-layout.ts';
 import type { ChipGroupValue } from '../types.ts';
 
 afterEach(() => wrapper.unmount());
@@ -190,5 +191,20 @@ describe('ChipGroup multiple', () => {
   ])('has no axe violations (%s)', async (_name, props) => {
     wrapper = mountGroup({ options: allergens, label: 'Allergens', multiple: true, ...props });
     await expectNoA11yViolations(wrapper.element);
+  });
+});
+
+describe('ChipGroup cards layout', () => {
+  it('stacks full-width cards that still behave as radios', async () => {
+    wrapper = mountGroup({ modelValue: 'run', layout: ChipGroupLayout.Cards });
+    expect(wrapper.get('[role="radiogroup"]').classes()).toContain('flex-col');
+    expect(chips().every((chip) => chip.classes().includes('w-full'))).toBe(true);
+    await chips()[3]!.trigger('click');
+    expect(emitted().at(-1)).toEqual(['gym']);
+  });
+
+  it('has no a11y violations', async () => {
+    wrapper = mountGroup({ modelValue: 'run', layout: ChipGroupLayout.Cards });
+    await expectNoA11yViolations(wrapper.element as HTMLElement);
   });
 });

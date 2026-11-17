@@ -38,7 +38,7 @@ export async function signUpToReveal(
   await answerSport(page, { playVaries: flexibleWeek });
   await answerGoal(page, 'Get stronger', 'Continue');
 
-  await expect(page.getByText('Step 4 of 4')).toBeVisible();
+  await expect(page.getByText('Step 5 of 5')).toBeVisible();
   await page.getByRole('radio', { name: '45 min', exact: true }).click();
   const trainingDays = flexibleWeek ? ALL_WEEKDAYS : ['Mon', 'Thu'];
   for (const day of trainingDays) {
