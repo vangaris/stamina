@@ -70,5 +70,8 @@ export function validateStep(
       return validateGoal(draft);
     case OnboardingStep.Week:
       return validateWeek(draft);
+    case OnboardingStep.Avoid:
+      // Skippable: nothing picked is a valid answer.
+      return {};
   }
 }

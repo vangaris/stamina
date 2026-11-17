@@ -4,10 +4,12 @@ import {
   getProfile,
   getSession,
   ProfileStatus,
+  saveExerciseDislikes,
   saveProfile,
   SessionStatus,
 } from '@stamina/app-core';
 import { ProfileRejection, profileRejectionFor, SaveProfileStatus } from '@stamina/contracts';
+import { Need } from '@stamina/domain';
 import { computed, ref } from 'vue';
 import { i18n } from '../../../i18n.ts';
 import { useMediator } from '../../../mediator.ts';
@@ -110,6 +112,21 @@ export function useOnboarding(options: UseOnboardingOptions) {
     return true;
   }
 
+  /**
+   * The exercises the person ticked on the skippable Avoid screen, saved once the profile is. A
+   * failure here never blocks the end of onboarding: the list is editable in Settings, and the
+   * person has not lost anything else. Nothing is sent for food-only people or an empty list.
+   */
+  async function saveAvoidedExercises() {
+    const exerciseIds = draft.value.avoidExerciseIds;
+    if (draft.value.needs === Need.Food || exerciseIds.length === 0) return;
+    try {
+      await mediator.send(saveExerciseDislikes({ exerciseIds }));
+    } catch {
+      // Editable later in Settings → Exercises I avoid.
+    }
+  }
+
   async function submit() {
     const answers = toProfileAnswers(draft.value);
     if (!answers) {
@@ -120,7 +137,10 @@ export function useOnboarding(options: UseOnboardingOptions) {
     errorKey.value = undefined;
     try {
       const result = await mediator.send(saveProfile(answers));
-      if (result.status === SaveProfileStatus.Saved) return options.onExit(OnboardingExit.Finished);
+      if (result.status === SaveProfileStatus.Saved) {
+        await saveAvoidedExercises();
+        return options.onExit(OnboardingExit.Finished);
+      }
       if (result.reason === ProfileRejection.InviteInvalid) {
         return options.onExit(OnboardingExit.InviteRejected);
       }

@@ -69,6 +69,12 @@ const routes: RouteRecordRaw[] = [
     component: () => import('./features/nutrition/index.ts').then((m) => m.FoodDislikesContainer),
   },
   {
+    path: RoutePath.SettingsExercises,
+    name: RouteName.SettingsExercises,
+    component: () =>
+      import('./features/exercise-dislikes/index.ts').then((m) => m.ExerciseDislikesContainer),
+  },
+  {
     path: RoutePath.SettingsInvites,
     name: RouteName.SettingsInvites,
     component: () => import('./features/invites/index.ts').then((m) => m.InvitesContainer),

@@ -7,7 +7,7 @@ test.skip(!!process.env.PLAYWRIGHT_BASE_URL, 'needs the local stack with the see
 
 const JOURNEY_TIMEOUT_MS = 120_000;
 // The Home Screen guide is listed only on iOS, and these journeys run on an Android phone.
-const ENTRIES = ['reminders', 'safety', 'data', 'invites'];
+const ENTRIES = ['reminders', 'food', 'exercises', 'safety', 'data', 'invites'];
 
 test('Settings groups its screens, every one is in view at phone size and one tap away', async ({
   page,
@@ -20,6 +20,7 @@ test('Settings groups its screens, every one is in view at phone size and one ta
 
   await expect(page.getByRole('heading', { level: 2 })).toHaveText([
     'Every day',
+    'My preferences',
     'Safety and privacy',
     'Beta',
   ]);
@@ -31,4 +32,32 @@ test('Settings groups its screens, every one is in view at phone size and one ta
 
   await page.getByTestId('settings-data-link').click();
   await expect(page).toHaveURL(/\/settings\/data$/);
+});
+
+test('Settings -> Exercises I avoid saves a pick and keeps it after a reload', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(JOURNEY_TIMEOUT_MS);
+  await signUpToReveal(page, testInfo.title);
+  await page.getByTestId('reveal-continue').click();
+  await page.getByTestId('settings-link').click();
+  await page.getByTestId('settings-exercises-link').click();
+  await expect(page).toHaveURL(/\/settings\/exercises$/);
+
+  await expect(page.getByTestId('exercise-list')).toBeVisible();
+  await expect(page.getByTestId('exercises-count')).toContainText('0 of 30 picked');
+  await expectNoAccessibilityViolations(page);
+
+  await page.getByTestId('exercise-search').fill('squat');
+  const first = page.getByTestId('exercise-list').getByRole('checkbox').first();
+  const name = await first.evaluate((box) => box.closest('label')?.textContent?.trim() ?? '');
+  await first.click();
+  await expect(page.getByTestId('exercises-count')).toContainText('1 of 30 picked');
+  await page.getByTestId('exercises-save').click();
+  await expect(page.getByTestId('exercises-saved')).toBeVisible();
+
+  await page.reload();
+  await expect(page.getByTestId('exercises-count')).toContainText('1 of 30 picked');
+  await page.getByTestId('exercise-search').fill(name);
+  await expect(page.getByTestId('exercise-list').getByRole('checkbox').first()).toBeChecked();
 });

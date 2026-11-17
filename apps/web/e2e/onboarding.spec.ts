@@ -148,7 +148,7 @@ test('the happy path: invite, sign-in, every screen, saved, consent; the invite 
   await startAndSignIn(page, code!, uniqueEmail(testInfo.title));
 
   // Screen 1: language and units are pre-filled from the phone (en-US: English, imperial) and editable.
-  await expect(page.getByText('Step 1 of 5')).toBeVisible();
+  await expect(page.getByText('Step 1 of 6')).toBeVisible();
   await expect(page.getByRole('radio', { name: 'English' })).toBeChecked();
   await expect(page.getByRole('radio', { name: /^Imperial/ })).toBeChecked();
   await page.getByRole('radio', { name: /^Metric/ }).click();
@@ -157,7 +157,7 @@ test('the happy path: invite, sign-in, every screen, saved, consent; the invite 
   await answerAbout(page, { needs: 'Both', birthYear: ADULT_BIRTH_YEAR, country: 'GR' });
 
   // Screen 2: the sport, one question, as option cards.
-  await expect(page.getByText('Step 2 of 5')).toBeVisible();
+  await expect(page.getByText('Step 2 of 6')).toBeVisible();
   await page.getByRole('button', { name: 'Continue' }).click();
   await expect(page.getByText('Choose your sport.')).toBeVisible();
   await expectNoAccessibilityViolations(page);
@@ -165,7 +165,7 @@ test('the happy path: invite, sign-in, every screen, saved, consent; the invite 
   await page.getByRole('button', { name: 'Continue' }).click();
 
   // Screen 3: when you play, how long and how hard; hot conditions are announced.
-  await expect(page.getByText('Step 3 of 5')).toBeVisible();
+  await expect(page.getByText('Step 3 of 6')).toBeVisible();
   await expect(
     page.getByText(
       'Hot conditions will be on by default for kitesurfing, windsurfing and beach volleyball.',
@@ -182,14 +182,23 @@ test('the happy path: invite, sign-in, every screen, saved, consent; the invite 
   await expectNoAccessibilityViolations(page);
   await answerGoal(page, 'Get stronger', 'Continue');
 
-  // Screen 5: training week, validated before saving.
-  await expect(page.getByText('Step 5 of 5')).toBeVisible();
+  // Screen 5: training week, validated before going on.
+  await expect(page.getByText('Step 5 of 6')).toBeVisible();
   await page.getByRole('radio', { name: '45 min', exact: true }).click();
   await page.getByRole('checkbox', { name: 'Mon', exact: true }).click();
-  await page.getByRole('button', { name: 'Finish' }).click();
+  await page.getByRole('button', { name: 'Continue' }).click();
   await expect(page.getByText('Choose at least 3 days, one for each Session.')).toBeVisible();
   await page.getByRole('spinbutton', { name: 'Sessions per week' }).press('ArrowDown');
   await page.getByRole('checkbox', { name: 'Thu', exact: true }).click();
+  await expectNoAccessibilityViolations(page);
+  await page.getByRole('button', { name: 'Continue' }).click();
+
+  // Screen 6: exercises to skip, optional. Search, pick one, and it is counted.
+  await expect(page.getByText('Step 6 of 6')).toBeVisible();
+  await expect(page.getByTestId('exercise-list')).toBeVisible();
+  await page.getByTestId('avoid-search').fill('squat');
+  await page.getByTestId('exercise-list').getByRole('checkbox').first().click();
+  await expect(page.getByText('1 of 30 picked')).toBeVisible();
   await expectNoAccessibilityViolations(page);
 
   const saved = page.waitForResponse((response) => isProfilePost(response.request()));

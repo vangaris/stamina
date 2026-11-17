@@ -35,6 +35,7 @@ export const ENGLISH_KEYS = {
     'onboarding.week.sessionMinutes.label',
     'onboarding.week.availableDays.label',
   ],
+  avoid: ['onboarding.avoid.title', 'onboarding.avoid.intro', 'onboarding.avoid.skip'],
   consent: [
     'consent.title',
     'consent.disclaimer.text',
@@ -128,7 +129,7 @@ export async function answerGoalInGreek(page: Page, goalKey: string, buttonKey: 
 
 /** The training-week step: a 45-minute Session on Monday and Thursday, two a week. */
 export async function answerWeekInGreek(page: Page) {
-  await expect(page.getByText(el('onboarding.progress.step', { step: 5, total: 5 }))).toBeVisible();
+  await expect(page.getByText(el('onboarding.progress.step', { step: 5, total: 6 }))).toBeVisible();
   await checkGreekScreen(page, 'onboarding.week.title', ENGLISH_KEYS.week);
   await page
     .getByRole('radio', {
@@ -142,6 +143,11 @@ export async function answerWeekInGreek(page: Page) {
   await page
     .getByRole('spinbutton', exact('onboarding.week.sessionsPerWeek.label'))
     .press('ArrowDown');
+  await page.getByRole('button', exact('onboarding.actions.next')).click();
+
+  // The exercises to skip: optional, so Finish with nothing picked.
+  await expect(page.getByText(el('onboarding.progress.step', { step: 6, total: 6 }))).toBeVisible();
+  await checkGreekScreen(page, 'onboarding.avoid.title', ENGLISH_KEYS.avoid);
   await page.getByRole('button', exact('onboarding.actions.finish')).click();
 }
 

@@ -13,6 +13,7 @@ import GoalStep from './GoalStep.vue';
 import PlayStep from './PlayStep.vue';
 import SportStep from './SportStep.vue';
 import StopNotice from './StopNotice.vue';
+import AvoidStep from './AvoidStep.vue';
 import WeekStep from './WeekStep.vue';
 
 // Lives here, not in config.ts: the step components import config.ts, so a map of them in
@@ -23,6 +24,7 @@ const STEP_COMPONENTS: Record<OnboardingStep, Component> = {
   [OnboardingStep.Play]: PlayStep,
   [OnboardingStep.Goal]: GoalStep,
   [OnboardingStep.Week]: WeekStep,
+  [OnboardingStep.Avoid]: AvoidStep,
 };
 
 const { t } = useI18n();

@@ -83,8 +83,11 @@ const answerWeek = (flow: Flow) =>
     { field: 'availableDays', value: [Weekday.Mon, Weekday.Wed, Weekday.Fri] },
   );
 
-/** Walks every screen with valid answers, up to (not including) the last Continue. */
-async function reachLastScreen(flow: Flow, needs = Need.Both) {
+/**
+ * Walks every screen with valid answers, up to (not including) the last Continue. With
+ * `throughWeek` false it stops on the training week with its answers filled in.
+ */
+async function reachLastScreen(flow: Flow, needs = Need.Both, throughWeek = true) {
   answerAbout(flow, { needs });
   await flow.next();
   answerSport(flow);
@@ -93,7 +96,9 @@ async function reachLastScreen(flow: Flow, needs = Need.Both) {
   await flow.next();
   flow.update({ field: 'goal', value: Goal.SportPerformance });
   await flow.next();
-  if (needs !== Need.Food) answerWeek(flow);
+  if (needs === Need.Food) return;
+  answerWeek(flow);
+  if (throughWeek) await flow.next();
 }
 
 describe('useOnboarding: arriving', () => {
@@ -234,7 +239,7 @@ describe('useOnboarding: the screens', () => {
     const { flow, onExit } = await setup();
 
     answerAbout(flow);
-    expect([flow.stepNumber.value, flow.stepCount.value]).toEqual([1, 5]);
+    expect([flow.stepNumber.value, flow.stepCount.value]).toEqual([1, 6]);
     await flow.next();
     expect(flow.step.value).toBe(OnboardingStep.Sport);
     answerSport(flow);
@@ -249,8 +254,84 @@ describe('useOnboarding: the screens', () => {
     expect(onExit).not.toHaveBeenCalled();
     answerWeek(flow);
     await flow.next();
+    expect(flow.step.value).toBe(OnboardingStep.Avoid);
+    expect(onExit).not.toHaveBeenCalled();
+    await flow.next();
 
     expect(onExit).toHaveBeenCalledExactlyOnceWith(OnboardingExit.Finished);
+  });
+
+  describe('the exercises to skip', () => {
+    it('is skippable: nothing picked saves the profile and sends no list', async () => {
+      const saved: unknown[] = [];
+      const { flow, onExit } = await setup({
+        api: () => ({
+          saveExerciseDislikes: async (list) => {
+            saved.push(list);
+            return list;
+          },
+        }),
+      });
+      await reachLastScreen(flow);
+
+      await flow.next();
+
+      expect(onExit).toHaveBeenCalledWith(OnboardingExit.Finished);
+      expect(saved).toEqual([]);
+    });
+
+    it('saves what was picked once the profile is saved', async () => {
+      const saved: unknown[] = [];
+      const { flow, onExit } = await setup({
+        api: (base) => ({
+          saveExerciseDislikes: async (list) => {
+            saved.push(list);
+            return base.saveExerciseDislikes(list);
+          },
+        }),
+      });
+      await reachLastScreen(flow);
+      flow.update({ field: 'avoidExerciseIds', value: ['fake-push-up'] });
+
+      await flow.next();
+
+      expect(saved).toEqual([{ exerciseIds: ['fake-push-up'] }]);
+      expect(onExit).toHaveBeenCalledWith(OnboardingExit.Finished);
+    });
+
+    it('still finishes when the list cannot be saved, since Settings edits it later', async () => {
+      const { flow, onExit } = await setup({
+        api: () => ({
+          saveExerciseDislikes: async () => {
+            throw new Error('down');
+          },
+        }),
+      });
+      await reachLastScreen(flow);
+      flow.update({ field: 'avoidExerciseIds', value: ['fake-push-up'] });
+
+      await flow.next();
+
+      expect(onExit).toHaveBeenCalledWith(OnboardingExit.Finished);
+    });
+
+    it('sends no list for food only, which never sees the screen', async () => {
+      const saved: unknown[] = [];
+      const { flow } = await setup({
+        api: () => ({
+          saveExerciseDislikes: async (list) => {
+            saved.push(list);
+            return list;
+          },
+        }),
+      });
+      await reachLastScreen(flow, Need.Food);
+      flow.update({ field: 'avoidExerciseIds', value: ['fake-push-up'] });
+
+      await flow.next();
+
+      expect(saved).toEqual([]);
+    });
   });
 
   it('skips the training week and saves after the Goal for food only', async () => {
@@ -286,7 +367,7 @@ describe('useOnboarding: the screens', () => {
 
   it('asks for as many available days as Sessions per week', async () => {
     const { flow, onExit } = await setup();
-    await reachLastScreen(flow);
+    await reachLastScreen(flow, Need.Both, false);
     set(flow, { field: 'availableDays', value: [Weekday.Mon, Weekday.Wed] });
 
     await flow.next();
@@ -296,6 +377,8 @@ describe('useOnboarding: the screens', () => {
 
     set(flow, { field: 'sessionsPerWeek', value: 2 });
     expect(flow.errors.value.availableDays).toBeUndefined();
+    await flow.next();
+    expect(flow.step.value).toBe(OnboardingStep.Avoid);
     await flow.next();
     expect(onExit).toHaveBeenCalledWith(OnboardingExit.Finished);
   });

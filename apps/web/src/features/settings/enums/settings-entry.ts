@@ -4,6 +4,8 @@ export enum SettingsEntry {
   Install = 'install',
   /** The foods the person does not want in their meals. */
   Food = 'food',
+  /** The exercises the person does not want in their plan. */
+  Exercises = 'exercises',
   Safety = 'safety',
   Data = 'data',
   Invites = 'invites',

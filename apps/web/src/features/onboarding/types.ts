@@ -34,6 +34,8 @@ export interface OnboardingDraft {
   sessionsPerWeek: number;
   sessionMinutes: number | undefined;
   availableDays: Weekday[];
+  /** Library ids of exercises to leave out; saved after the profile, never part of it. */
+  avoidExerciseIds: string[];
 }
 
 /** The message to show beside each answer that is not usable yet. */
