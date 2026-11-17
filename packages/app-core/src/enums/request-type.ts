@@ -26,6 +26,7 @@ export enum RequestType {
   LogWeighIn = 'LogWeighIn',
   GetNutrition = 'GetNutrition',
   SaveNutritionSetup = 'SaveNutritionSetup',
+  SaveFoodDislikes = 'SaveFoodDislikes',
   LogWater = 'LogWater',
   LogMeal = 'LogMeal',
   AnotherIdea = 'AnotherIdea',

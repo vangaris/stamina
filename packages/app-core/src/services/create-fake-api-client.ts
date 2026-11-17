@@ -517,6 +517,9 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
         nutrition: nutrition.read(await nutritionContext(), today),
       };
     },
+    saveFoodDislikes: async ({ dislikes }) => ({
+      dislikes: [...nutrition.saveDislikes(await nutritionContext(), dislikes)],
+    }),
     logWater: async (water) => nutrition.logWater(await nutritionContext(), water),
     logMeal: async (meal) => nutrition.logMeal(await nutritionContext(), meal),
     anotherIdea: async (input) => nutrition.anotherIdea(await nutritionContext(), input),

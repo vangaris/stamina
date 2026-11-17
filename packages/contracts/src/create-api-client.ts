@@ -50,7 +50,11 @@ import { saveScreeningResultSchema } from './save-screening-result-schema.ts';
 import type { ApiClient, ApiClientOptions } from './types.ts';
 import { progressSchema } from './progress-schema.ts';
 import { logWeighInResultSchema } from './weigh-in-schema.ts';
-import { nutritionStateSchema, saveNutritionSetupResultSchema } from './nutrition-schema.ts';
+import {
+  foodDislikesSchema,
+  nutritionStateSchema,
+  saveNutritionSetupResultSchema,
+} from './nutrition-schema.ts';
 import { logMealResultSchema } from './meal-log-schema.ts';
 import { anotherIdeaResultSchema } from './another-idea-schema.ts';
 import { logWaterResultSchema } from './water-schema.ts';
@@ -231,6 +235,10 @@ export function createApiClient({
     async getNutrition(date) {
       const response = await send(`${nutritionPath()}?${new URLSearchParams({ date })}`, {});
       return nutritionStateSchema.parse(await response.json());
+    },
+    async saveFoodDislikes(dislikes) {
+      const response = await putJson(nutritionPath(NutritionSubpath.Dislikes), dislikes);
+      return foodDislikesSchema.parse(await response.json());
     },
     async saveNutritionSetup(setup) {
       const response = await putJson(nutritionPath(NutritionSubpath.Setup), setup, [

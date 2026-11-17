@@ -45,6 +45,7 @@ import {
   getNutrition,
   logMeal,
   logWater,
+  saveFoodDislikes,
   saveNutritionSetup,
   signOut,
 } from '../index.ts';
@@ -192,6 +193,38 @@ describe('Meals through the mediator', () => {
       expect(await mediator.send(saveNutritionSetup(setupOf()))).toEqual({
         status: SaveNutritionSetupStatus.Rejected,
         reason: SaveNutritionSetupRejection.NutritionOff,
+      });
+    });
+  });
+
+  describe('foods I avoid', () => {
+    it('replaces the dislikes of a saved setup and shows them in Meals', async () => {
+      const { mediator } = await setup();
+      await mediator.send(saveNutritionSetup(setupOf({ dislikes: ['olives'] })));
+
+      const saved = await mediator.send(saveFoodDislikes({ dislikes: ['okra', 'anchovies'] }));
+
+      expect(saved).toEqual({ dislikes: ['okra', 'anchovies'] });
+      const state = await mediator.send(getNutrition(today()));
+      expect(state.status === NutritionStatus.Ready && state.setup.dislikes).toEqual([
+        'okra',
+        'anchovies',
+      ]);
+    });
+
+    it('is refused before the setup, with a list over the limit, and while offline', async () => {
+      const { mediator, network } = await setup();
+      await expect(mediator.send(saveFoodDislikes({ dislikes: ['okra'] }))).rejects.toBeDefined();
+
+      await mediator.send(saveNutritionSetup(setupOf()));
+      await expect(
+        mediator.send(
+          saveFoodDislikes({ dislikes: Array.from({ length: 11 }, (_, i) => `food ${i}`) }),
+        ),
+      ).rejects.toMatchObject({ code: AppErrorCode.ValidationFailed });
+      network.online = false;
+      await expect(mediator.send(saveFoodDislikes({ dislikes: ['okra'] }))).rejects.toMatchObject({
+        code: AppErrorCode.Offline,
       });
     });
   });
