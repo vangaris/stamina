@@ -177,3 +177,20 @@ export const CSV_LINE_END = '\r\n';
 export const CSV_FORMULA_STARTS: readonly string[] = ['=', '+', '-', '@', '\t', '\r'];
 /** Put before a text cell that starts like a formula, so a spreadsheet shows it as text. */
 export const CSV_FORMULA_ESCAPE = "'";
+
+/** The exercises the fake library offers a picker: the ones the fake plan draws from. */
+export const FAKE_EXERCISE_LIBRARY: readonly {
+  id: string;
+  name: { en: string; el: string | null };
+}[] = [
+  FAKE_PROGRAM_EXERCISES.warmUp,
+  FAKE_PROGRAM_EXERCISES.coolDown,
+  ...FAKE_PROGRAM_EXERCISES.lower.main,
+  FAKE_PROGRAM_EXERCISES.lower.support,
+  FAKE_PROGRAM_EXERCISES.lower.accessory,
+  FAKE_PROGRAM_EXERCISES.lower.limitedAccessory,
+  ...FAKE_PROGRAM_EXERCISES.upper.main,
+  FAKE_PROGRAM_EXERCISES.upper.support,
+  FAKE_PROGRAM_EXERCISES.upper.accessory,
+  FAKE_PROGRAM_EXERCISES.upper.limitedAccessory,
+].map(({ exerciseId, name }) => ({ id: exerciseId, name: { ...name } }));

@@ -39,7 +39,13 @@ import {
   type LoadEntry,
   summariseProgress,
 } from '@stamina/domain';
-import { FAKE_AUTH, FAKE_INVITE, FAKE_KEY_SEPARATOR, HTTP_UNAUTHORIZED } from '../config.ts';
+import {
+  FAKE_AUTH,
+  FAKE_EXERCISE_LIBRARY,
+  FAKE_INVITE,
+  FAKE_KEY_SEPARATOR,
+  HTTP_UNAUTHORIZED,
+} from '../config.ts';
 import { buildFakeProgram } from '../utils/build-fake-program.ts';
 import { toHardActivityDates } from '../utils/to-hard-activity-dates.ts';
 import { createFakeAdaptations, type FakeAdaptationContext } from './create-fake-adaptations.ts';
@@ -154,6 +160,8 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
   const feedback = createFakeFeedback();
   const invites = createFakeInvites();
   const reminders = createFakeReminders();
+  /** The exercises each user does not want, sorted. */
+  const exerciseDislikes = new Map<string, string[]>();
   const stopFlags = createFakeStopFlags();
 
   const activityLog = createFakeActivityLog();
@@ -438,7 +446,7 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
         waterLogs: nutrition.allWater(userId),
         mealLogs: nutrition.allMeals(userId),
         mealIdeaDays: [],
-        exerciseDislikes: [],
+        exerciseDislikes: exerciseDislikes.get(userId) ?? [],
         consents: [...(consents.get(userId) ?? [])],
         sportRequests: sportRequests.has(userId) ? [sportRequests.get(userId)!] : [],
         adaptations: adaptations.all(userId),
@@ -466,6 +474,18 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
       adaptations.forget(userId);
       weighIns.forget(userId);
       nutrition.forget(userId);
+      exerciseDislikes.delete(userId);
+    },
+    listExercises: async () => [...FAKE_EXERCISE_LIBRARY],
+    getExerciseDislikes: async () => ({
+      exerciseIds: [...(exerciseDislikes.get(await requireUserId()) ?? [])].sort(),
+    }),
+    saveExerciseDislikes: async ({ exerciseIds }) => {
+      const userId = await requireUserId();
+      const known = new Set(FAKE_EXERCISE_LIBRARY.map(({ id }) => id));
+      if (exerciseIds.some((id) => !known.has(id))) throw new ApiError(HttpStatus.BadRequest);
+      exerciseDislikes.set(userId, [...exerciseIds].sort());
+      return { exerciseIds: [...exerciseIds].sort() };
     },
     getProgram: async () => readProgram(await requireUserId()),
     getSession: async (sessionId) => sessionLog.read(await sessionTarget(sessionId)),

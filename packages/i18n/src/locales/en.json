@@ -172,6 +172,14 @@
         "body-composition": "Body composition"
       }
     },
+    "avoid": {
+      "title": "Exercises you'd rather skip",
+      "intro": "Optional. Pick any exercise you don't want in your plan. We leave them out when we can, and a safety rule always comes first.",
+      "loading": "Loading the exercises…",
+      "loadFailed": "We couldn't load the exercises. You can set this later in Settings.",
+      "retry": "Try again",
+      "skip": "Nothing to skip? Just continue. You can change this any time in Settings."
+    },
     "week": {
       "title": "Your training week",
       "sessionsPerWeek": {
@@ -1126,6 +1134,7 @@
     "title": "Settings",
     "groups": {
       "daily": "Every day",
+      "preferences": "My preferences",
       "privacy": "Safety and privacy",
       "beta": "Beta"
     },
@@ -1159,6 +1168,24 @@
       "off": "Meals are switched off for now, so there is no list to change.",
       "save": "Save",
       "saved": "Saved. Your next meal ideas leave these out.",
+      "errors": {
+        "offline": "You're offline. Connect and try again.",
+        "failed": "We couldn't save your list. Try again."
+      }
+    },
+    "exercises": {
+      "link": "Exercises I avoid",
+      "title": "Exercises I avoid",
+      "intro": "Pick exercises you'd rather not do. New plans leave them out when they can. A safety rule always comes first, and a plan you already have stays as it is.",
+      "loading": "Loading the exercises…",
+      "loadFailed": "We couldn't load the exercises.",
+      "retry": "Try again",
+      "search": "Search exercises",
+      "count": "{count} of {max} picked",
+      "listLabel": "Exercises",
+      "empty": "No exercise matches your search.",
+      "save": "Save",
+      "saved": "Saved. Your next plan leaves these out when it can.",
       "errors": {
         "offline": "You're offline. Connect and try again.",
         "failed": "We couldn't save your list. Try again."

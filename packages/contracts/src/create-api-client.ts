@@ -19,6 +19,8 @@ import { stopFlagPath } from './utils/stop-flag-path.ts';
 import { ActivitySubpath } from './enums/activity-subpath.ts';
 import { activityPath } from './utils/activity-path.ts';
 import { ApiPath } from './enums/api-path.ts';
+import { exerciseDislikesSchema } from './exercise-dislikes-schema.ts';
+import { exerciseListResponseSchema } from './exercise-schema.ts';
 import { NutritionSubpath } from './enums/nutrition-subpath.ts';
 import { HttpHeaderName } from './enums/http-header-name.ts';
 import { HttpMethod } from './enums/http-method.ts';
@@ -193,6 +195,20 @@ export function createApiClient({
     async recordDoctorOk() {
       const response = await postEmpty(ApiPath.DoctorOk, [HttpStatus.UnprocessableEntity]);
       return recordDoctorOkResultSchema.parse(await response.json());
+    },
+    async listExercises() {
+      const response = await send(ApiPath.Exercises, {});
+      return exerciseListResponseSchema
+        .parse(await response.json())
+        .exercises.map(({ id, name }) => ({ id, name }));
+    },
+    async getExerciseDislikes() {
+      const response = await send(ApiPath.ExerciseDislikes, {});
+      return exerciseDislikesSchema.parse(await response.json());
+    },
+    async saveExerciseDislikes(dislikes) {
+      const response = await putJson(ApiPath.ExerciseDislikes, dislikes);
+      return exerciseDislikesSchema.parse(await response.json());
     },
     async getProgram() {
       const response = await send(ApiPath.Program, {});

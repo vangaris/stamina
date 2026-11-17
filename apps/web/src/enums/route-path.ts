@@ -11,6 +11,8 @@ export enum RoutePath {
   SettingsReminders = '/settings/reminders',
   /** The foods the person does not want in their meals. */
   SettingsFood = '/settings/food',
+  /** The exercises the person does not want in their plan. */
+  SettingsExercises = '/settings/exercises',
   /** The person's own invite codes. */
   SettingsInvites = '/settings/invites',
   /** Export, withdraw health-data consent, delete everything. Open to anyone signed in, consent or not. */

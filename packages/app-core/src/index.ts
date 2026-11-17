@@ -45,6 +45,9 @@ export { anotherIdea } from './handlers/another-idea.ts';
 export { getNutrition } from './handlers/get-nutrition.ts';
 export { logWater } from './handlers/log-water.ts';
 export { logMeal } from './handlers/log-meal.ts';
+export { getExerciseDislikes } from './handlers/get-exercise-dislikes.ts';
+export { listExercises } from './handlers/list-exercises.ts';
+export { saveExerciseDislikes } from './handlers/save-exercise-dislikes.ts';
 export { saveFoodDislikes } from './handlers/save-food-dislikes.ts';
 export { saveNutritionSetup } from './handlers/save-nutrition-setup.ts';
 export { logActivity } from './handlers/log-activity.ts';
@@ -137,6 +140,9 @@ export type {
   AnotherIdeaRequest,
   LogMealRequest,
   LogWeighInRequest,
+  GetExerciseDislikesRequest,
+  ListExercisesRequest,
+  SaveExerciseDislikesRequest,
   SaveFoodDislikesRequest,
   SaveNutritionSetupRequest,
   RecheckScreeningRequest,

@@ -44,6 +44,8 @@ import type {
   SavedScreening,
   SaveNutritionSetupResult,
   FoodDislikes,
+  ExerciseChoice,
+  ExerciseDislikes,
   SaveProfileResult,
   SaveScreeningResult,
   ScreeningSubmission,
@@ -691,6 +693,19 @@ export interface AnotherIdeaRequest extends Request<AnotherIdeaResult> {
 export interface LogMealRequest extends Request<LogMealResult | Queued> {
   readonly type: RequestType.LogMeal;
   readonly meal: LogMealBody;
+}
+
+export interface ListExercisesRequest extends Request<ExerciseChoice[]> {
+  readonly type: RequestType.ListExercises;
+}
+
+export interface GetExerciseDislikesRequest extends Request<ExerciseDislikes> {
+  readonly type: RequestType.GetExerciseDislikes;
+}
+
+export interface SaveExerciseDislikesRequest extends Request<ExerciseDislikes> {
+  readonly type: RequestType.SaveExerciseDislikes;
+  readonly dislikes: ExerciseDislikes;
 }
 
 export interface GetProgram extends Request<ProgramWeek | null> {

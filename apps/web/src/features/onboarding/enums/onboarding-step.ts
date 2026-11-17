@@ -6,4 +6,6 @@ export enum OnboardingStep {
   Play = 'play',
   Goal = 'goal',
   Week = 'week',
+  /** Exercises to leave out of the plan; skippable. Only for people who train. */
+  Avoid = 'avoid',
 }
