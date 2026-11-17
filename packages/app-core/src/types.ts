@@ -43,6 +43,7 @@ import type {
   SavedProfile,
   SavedScreening,
   SaveNutritionSetupResult,
+  FoodDislikes,
   SaveProfileResult,
   SaveScreeningResult,
   ScreeningSubmission,
@@ -663,6 +664,11 @@ export interface GetNutritionRequest extends Request<NutritionState> {
   readonly type: RequestType.GetNutrition;
   /** The person's calendar day, `YYYY-MM-DD`. */
   readonly date: string;
+}
+
+export interface SaveFoodDislikesRequest extends Request<FoodDislikes> {
+  readonly type: RequestType.SaveFoodDislikes;
+  readonly dislikes: FoodDislikes;
 }
 
 export interface SaveNutritionSetupRequest extends Request<SaveNutritionSetupResult> {

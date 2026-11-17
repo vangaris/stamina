@@ -8,6 +8,7 @@ import {
   type Mediator,
   type ProfileState,
   type Request,
+  type SaveFoodDislikesRequest,
   type SaveNutritionSetupRequest,
 } from '@stamina/app-core';
 import {
@@ -16,6 +17,7 @@ import {
   NutritionStatus,
   SaveNutritionSetupStatus,
   type AnotherIdea,
+  type FoodDislikes,
   type LogMeal,
   type LogWater,
   type NutritionSetup,
@@ -45,6 +47,7 @@ export function createMockMediator() {
     waterError: undefined as Error | undefined,
     mealError: undefined as Error | undefined,
     anotherError: undefined as Error | undefined,
+    dislikesError: undefined as Error | undefined,
     /** Set: another idea answers with this rejection. */
     anotherRejection: undefined as AnotherIdeaRejection | undefined,
   };
@@ -54,6 +57,7 @@ export function createMockMediator() {
   const waterLogs: LogWater[] = [];
   const mealLogs: LogMeal[] = [];
   const anotherRequests: AnotherIdea[] = [];
+  const dislikeSaves: FoodDislikes[] = [];
 
   async function answer(request: Request): Promise<unknown> {
     switch (request.type) {
@@ -70,6 +74,18 @@ export function createMockMediator() {
         if (state.saveOutcome) return state.saveOutcome;
         state.nutrition = makeReadyNutrition({ setup });
         return { status: SaveNutritionSetupStatus.Saved, nutrition: state.nutrition };
+      }
+      case RequestType.SaveFoodDislikes: {
+        const { dislikes } = request as SaveFoodDislikesRequest;
+        dislikeSaves.push(dislikes);
+        if (state.dislikesError) throw state.dislikesError;
+        if (state.nutrition.status === NutritionStatus.Ready) {
+          state.nutrition = {
+            ...state.nutrition,
+            setup: { ...state.nutrition.setup, dislikes: dislikes.dislikes },
+          };
+        }
+        return dislikes;
       }
       case RequestType.LogWater: {
         const { water } = request as LogWaterRequest;
@@ -141,6 +157,7 @@ export function createMockMediator() {
     waterLogs,
     mealLogs,
     anotherRequests,
+    dislikeSaves,
     setProfile,
   };
 }

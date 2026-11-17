@@ -324,6 +324,8 @@ export interface ApiClient {
   getNutrition(date: string): Promise<NutritionState>;
   /** Saves the Unlock Meals setup; `422` (Nutrition off, or a body direction without a body-composition Goal) is a `Rejected` result, not an error. */
   saveNutritionSetup(setup: NutritionSetup): Promise<SaveNutritionSetupResult>;
+  /** Replaces the foods the person does not want, after the Unlock Meals setup (`404` before it and `422` while Nutrition is off are an `ApiError`). */
+  saveFoodDislikes(dislikes: FoodDislikes): Promise<FoodDislikes>;
   /** A repeat of a water log id the server has returns the stored row and counts once. A day too far ahead is an `ApiError` 400; while the latest Screening has Nutrition off it is an `ApiError` 422 and nothing is stored. */
   logWater(water: LogWater): Promise<LogWaterResult>;
   /** A repeat of a meal log id the server has returns the stored row and stores nothing new; the latest log of a slot wins. A day too far ahead is an `ApiError` 400; while the latest Screening has Nutrition off it is an `ApiError` 422 and nothing is stored. */

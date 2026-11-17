@@ -67,6 +67,8 @@ Slices (each its own PR, in this order): (A) exercise preference table, engine f
 - [x] ~~**Gym slider** (Sessions, then exercises) with the same states~~ moved to 30
 - [x] ~~**Edit icon and sheet**~~ replaced by the Advice chat in 30
 - [ ] **Onboarding steps** for food and gym preferences (skippable) and the same lists editable in Settings
+  - [x] Food, slice D1: foods are asked in Unlock Meals (the existing dislike field, now `DislikeField`); Settings → Foods I avoid (`/settings/food`) edits the list after unlock (`saveFoodDislikes` in app-core and the client, `useFoodDislikes`, e2e in `meals.spec.ts`). The Greek strings under `settings.food` are drafts for Vang to read.
+  - [ ] Gym, slice D2: `GET /exercises` in the client, an exercise picker, Settings → Exercises I avoid and a skippable onboarding step that saves after the profile
 - [ ] **EN and EL strings**, no truncation in Greek at 375 x 667; axe passes in light and dark
 - [ ] **Playwright journey:** dislike an exercise, see it replaced; say "I ate the chicken", see the meal item marked (the weekend-meals change is Phase B)
 - [ ] **`/code-review`** run and its findings fixed

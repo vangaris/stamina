@@ -234,6 +234,14 @@ export function createFakeNutrition() {
       setups.set(userId, setup);
       return null;
     },
+    /** Replaces the dislikes of a saved setup; `null` before the setup (`ApiError` 404), Nutrition off is a 422. */
+    saveDislikes(context: FakeNutritionContext, dislikes: readonly string[]): readonly string[] {
+      const saved = setups.get(context.userId);
+      if (!context.profile || !saved) throw new ApiError(HttpStatus.NotFound);
+      if (context.nutritionOff) throw new ApiError(HttpStatus.UnprocessableEntity);
+      setups.set(context.userId, { ...saved, dislikes: [...dislikes] });
+      return dislikes;
+    },
     /**
      * After a weigh-in of `weightKg` dated `date`: the basis weight follows it when it is the
      * current weight (no later day) and `RECALCULATE_AT_KG_CHANGE` or more away from the basis.

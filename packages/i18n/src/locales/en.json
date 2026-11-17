@@ -1147,6 +1147,23 @@
         "greece": "In Greece you can also call {number} for an ambulance."
       }
     },
+    "food": {
+      "link": "Foods I avoid",
+      "title": "Foods I avoid",
+      "intro": "Tell us what you don't want in your meals. New meal ideas leave these out; meals you already logged stay as they are.",
+      "loading": "Loading your list…",
+      "loadFailed": "We couldn't load your list.",
+      "retry": "Try again",
+      "locked": "Set up Meals first: the list starts there.",
+      "openMeals": "Open Meals",
+      "off": "Meals are switched off for now, so there is no list to change.",
+      "save": "Save",
+      "saved": "Saved. Your next meal ideas leave these out.",
+      "errors": {
+        "offline": "You're offline. Connect and try again.",
+        "failed": "We couldn't save your list. Try again."
+      }
+    },
     "reminders": {
       "link": "Reminders"
     },

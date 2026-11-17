@@ -69,6 +69,25 @@ export interface UnlockMealsFormProps {
   messageKey: UnlockMessageKey | undefined;
 }
 
+export interface DislikeFieldProps {
+  /** The foods already added, in the order added. */
+  dislikes: readonly string[];
+}
+
+export interface DislikeFieldEmits {
+  (event: 'add'): void;
+  (event: 'remove', dislike: string): void;
+}
+
+export interface UseFoodDislikesOptions {
+  /** Called when the person must sign in again. */
+  onNavigate: (path: RoutePath) => void;
+  /** Defaults to the app mediator. */
+  mediator?: Mediator;
+  /** The person's now, to read today's Meals; defaults to the device clock. */
+  now?: () => Date;
+}
+
 export interface UnlockMealsFormEmits {
   (event: 'submit'): void;
   (event: 'addDislike'): void;

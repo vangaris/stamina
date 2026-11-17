@@ -1,12 +1,10 @@
 <script setup lang="ts">
-import { Button, ButtonType, ButtonVariant } from '@stamina/ui-button';
+import { Button, ButtonType } from '@stamina/ui-button';
 import { Card, CardElement } from '@stamina/ui-card';
 import { ChipGroup } from '@stamina/ui-chip-group';
 import { TextField, TextFieldInputmode } from '@stamina/ui-text-field';
 import {
   MAX_BODY_WEIGHT_KG,
-  MAX_DISLIKE_LENGTH,
-  MAX_DISLIKES,
   MAX_HEIGHT_CM,
   MIN_BODY_WEIGHT_KG,
   MIN_HEIGHT_CM,
@@ -24,8 +22,9 @@ import {
   SEX_OPTIONS,
 } from '../config.ts';
 import { UnlockField } from '../enums/unlock-field.ts';
-import { DISLIKE_INPUT_ID, unlockFieldId } from '../utils/focus-unlock-field.ts';
+import { unlockFieldId } from '../utils/focus-unlock-field.ts';
 import { UnlockStatus } from '../enums/unlock-status.ts';
+import DislikeField from './DislikeField.vue';
 import type { UnlockDraft, UnlockMealsFormEmits, UnlockMealsFormProps } from '../types.ts';
 
 const props = defineProps<UnlockMealsFormProps>();
@@ -59,7 +58,6 @@ const errorFor = (field: UnlockField) =>
   props.missing.includes(field)
     ? t(`meals.unlock.errors.${field}`, field === UnlockField.Height ? heightLimits : weightLimits)
     : undefined;
-const dislikesFull = computed(() => draft.value.dislikes.length >= MAX_DISLIKES);
 const saving = computed(() => props.status === UnlockStatus.Saving);
 </script>
 
@@ -159,45 +157,12 @@ const saving = computed(() => props.status === UnlockStatus.Saving);
         <p class="text-sm text-text-muted">{{ t('meals.unlock.allergens.hint') }}</p>
       </div>
 
-      <div class="flex flex-col gap-2">
-        <TextField
-          :id="DISLIKE_INPUT_ID"
-          v-model="draft.dislikeText"
-          :label="t('meals.unlock.dislikes.label')"
-          :hint="t('meals.unlock.dislikes.hint', { max: MAX_DISLIKES })"
-          :maxlength="MAX_DISLIKE_LENGTH"
-          :readonly="dislikesFull"
-          :aria-disabled="dislikesFull ? 'true' : undefined"
-          autocomplete="off"
-          data-testid="unlock-dislike"
-          @keydown.enter.prevent="emit('addDislike')"
-        />
-        <Button
-          :variant="ButtonVariant.Secondary"
-          :disabled="dislikesFull"
-          data-testid="unlock-dislike-add"
-          @click="emit('addDislike')"
-        >
-          {{ t('meals.unlock.dislikes.add') }}
-        </Button>
-        <ul
-          v-if="draft.dislikes.length > 0"
-          class="flex flex-wrap gap-2"
-          :aria-label="t('meals.unlock.dislikes.listLabel')"
-          data-testid="unlock-dislikes"
-        >
-          <li v-for="dislike in draft.dislikes" :key="dislike">
-            <button
-              type="button"
-              class="inline-flex min-h-tap items-center gap-1 rounded-pill border-2 border-border-strong bg-surface px-4 text-sm font-medium text-text focus-ring"
-              :aria-label="t('meals.unlock.dislikes.remove', { name: dislike })"
-              @click="emit('removeDislike', dislike)"
-            >
-              <span aria-hidden="true">{{ dislike }} ×</span>
-            </button>
-          </li>
-        </ul>
-      </div>
+      <DislikeField
+        v-model="draft.dislikeText"
+        :dislikes="draft.dislikes"
+        @add="emit('addDislike')"
+        @remove="emit('removeDislike', $event)"
+      />
 
       <ChipGroup
         :model-value="draft.mealsPerDay"

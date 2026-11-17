@@ -13,6 +13,7 @@ import {
 } from '@stamina/domain';
 import { RoutePath } from '../../enums/route-path.ts';
 import { NutritionMessageKey } from './enums/nutrition-message-key.ts';
+import { FoodDislikesMessageKey } from './enums/food-dislikes-message-key.ts';
 import { UnlockMessageKey } from './enums/unlock-message-key.ts';
 
 export const ROUTE_WHEN_SIGNED_OUT = RoutePath.Start;
@@ -25,6 +26,11 @@ export const LOAD_ERROR_KEYS: Partial<Record<AppErrorCode, NutritionMessageKey>>
 /** What a setup that could not be saved shows: the message for its error code, else the generic one. */
 export const UNLOCK_ERROR_KEYS: Partial<Record<AppErrorCode, UnlockMessageKey>> = {
   [AppErrorCode.Offline]: UnlockMessageKey.Offline,
+};
+
+/** What a failed save of the dislikes says, by error code; anything else is `Failed`. */
+export const FOOD_DISLIKES_ERROR_KEYS: Partial<Record<AppErrorCode, FoodDislikesMessageKey>> = {
+  [AppErrorCode.Offline]: FoodDislikesMessageKey.Offline,
 };
 
 /** The water buttons, in the order they are shown. */
