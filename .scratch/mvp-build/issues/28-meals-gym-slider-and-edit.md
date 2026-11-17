@@ -57,7 +57,7 @@ Slices (each its own PR, in this order): (A) exercise preference table, engine f
 
 ## To do (agent)
 
-- [ ] **Design note:** modules, interface and seams (API over HTTP for the preference and edit endpoints, `app-core` mediator for the container-composable flow); decide where preferences live (profile or a new `food_preference` / `exercise_preference` table) and what `feedback` and `adaptations` already cover
+- [x] **Design note:** modules, interface and seams (API over HTTP for the preference and edit endpoints, `app-core` mediator for the container-composable flow); decide where preferences live (profile or a new `food_preference` / `exercise_preference` table) and what `feedback` and `adaptations` already cover
 - [ ] **Preferences API:** save, read and delete liked and disliked ingredients and exercises, and "I ate this" per item; domain rules filter the pools; test through the API seam
 - [ ] **Meals slider** (meals, then items) with skeleton, error and Retry; opens on the next meal; position kept after an edit
 - [ ] **Gym slider** (Sessions, then exercises) with the same states
