@@ -93,10 +93,7 @@ onMounted(() => {
         </Button>
       </div>
       <UnlockMealsCard v-if="nutrition?.status === NutritionStatus.Locked" />
-      <TodayTimeline
-        :entries="withoutSessions(entries)"
-        :locale="locale"
-      />
+      <TodayTimeline :entries="withoutSessions(entries)" :locale="locale" />
     </template>
     <RouterLink
       :to="RoutePath.Settings"

@@ -12,20 +12,30 @@ import { useWeekView } from './useWeekView.ts';
 export function useSessionsTab(options: UseProgramOptions) {
   const week = useWeekView(options);
   const index = ref(0);
+  /** True once `index` holds the start slide; the screen is not Ready before that. */
+  const positioned = ref(false);
+  const phase = computed(() =>
+    week.phase.value === ProgramPhase.Ready && !positioned.value
+      ? ProgramPhase.Loading
+      : week.phase.value,
+  );
 
   const sessions = computed<ProgramSession[]>(() =>
     week.days.value.flatMap(({ session }) => (session ? [session] : [])),
   );
 
   async function load() {
+    positioned.value = false;
     await week.load();
+    // The start index is set before the phase turns Ready, so the carousel mounts on it.
     if (week.phase.value === ProgramPhase.Ready) {
       index.value = firstOpenIndex(sessions.value, week.progress.value);
     }
+    positioned.value = true;
   }
 
   return {
-    phase: week.phase,
+    phase,
     messageKey: week.messageKey,
     progress: week.progress,
     program: week.program,

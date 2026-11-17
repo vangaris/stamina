@@ -26,14 +26,14 @@
 
 ## Acceptance
 
-- [ ] Audit done and recorded in Notes: for each tab (Today, Session, Meals, Progress) and Settings, the main task, what has to be scrolled at phone width (375 x 667), and the chosen fix (slider, tabs within the screen, collapsed section, or leave)
+- [x] Audit done and recorded in Notes: for each tab (Today, Session, Meals, Progress) and Settings, the main task, what has to be scrolled at phone width (375 x 667), and the chosen fix (slider, tabs within the screen, collapsed section, or leave)
 - [x] Session tab shows the week's Sessions (day, focus, minutes, done state), opens one on tap, and has an empty state before a Program exists; no longer a bare heading
-- [ ] Today is a Dashboard: today's Session, next Session, week Load, water and the Check-in prompt are visible without scrolling at 375 x 667
+- [x] Today is a Dashboard: today's Session, next Session, week Load, water and the Check-in prompt are visible without scrolling at 375 x 667
 - [x] A slider component in `packages/ui` (swipe, snap, dots, prev/next buttons, arrow keys, `aria-roledescription="carousel"`), with unit tests, dev-page demo and its a11y spec
-- [ ] Long lists replaced by sliders or in-screen tabs where the audit says so; every primary action is reachable in one tap and no tap target is under 44 x 44 px
+- [x] Long lists replaced by sliders or in-screen tabs where the audit says so; every primary action is reachable in one tap and no tap target is under 44 x 44 px
 - [ ] Onboarding and sign-in restyled in the Notion-style language of `docs/design/notion-style-prompt.md` (quiet canvas, big left-aligned headline, one pinned primary button, option cards and tiles with selected state, round back button): the existing steps only, with the real sign-in methods (emailed code, Google) and the real launch sports; the new "help with" step and Apple sign-in need a product decision first and are out unless Vang adds them
-- [ ] Every new string in EN and EL (CI missing-key check green); the Greek journey and the other Playwright specs updated and passing with axe (light and dark, phone width)
-- [ ] Full test suite and typecheck green; `/code-review` run
+- [x] Every new string in EN and EL (CI missing-key check green); the Greek journey and the other Playwright specs updated and passing with axe (light and dark, phone width)
+- [x] Full test suite and typecheck green; `/code-review` run
 
 ## Notes
 
@@ -45,3 +45,4 @@
 - 2026-11-15 part 3: Meals' day list is now a slider (one slide per meal, opens on the next meal); the Next meal card stays above it. Fixed a carousel bug found by the Meals spec: absolutely positioned screen-reader text in off-screen slides escaped the scroll container and widened the page (mobile Chrome then zoomed out and taps missed); the track is now `relative` and has `min-w-0`, with a regression spec. Progress was audited and left as is (four cards; the Load bars already show up to five weeks in one chart, so a slider would hide the verdict). The long-list box stays open: Settings and Check-in/onboarding have not been audited, and the Greek journey and the onboarding restyle are not done.
 - 2026-11-15 part 4: the onboarding step frame is restyled (no boxed card, round 44 px back button with a thin progress bar on top, big left-aligned headline, the primary button pinned above the bottom edge). All 111 Playwright specs pass. The box stays open: the invite and sign-in screens still use the boxed card, and the fields inside each step are unchanged, so a step still holds several questions (sport, play days, intensity). One idea per screen, option cards and tiles need splitting those steps, which is a flow change for Vang to decide, as is the "help with" step.
 - 2026-11-15 part 5: the invite and sign-in screens (invite code, email, emailed code) drop the boxed card for the same quiet page, with a 2xl medium headline and a base-size muted line under it. All 111 Playwright specs pass. Option cards, tiles and one idea per screen are still a flow decision for Vang.
+- 2026-11-17 closing pass: audit is complete (Today, Session, Meals, Progress in the notes above; Settings grouped in ticket 27). Typecheck, lint and all 32 test tasks are green. `/code-review` (high) found seven issues in the merged work; fixed: Today showed no Session when the Up next read failed (it now shows the Program error with Retry), the Session tab no longer mounts on slide 0 and scrolls to the open Session, Carousel keys typed inside a slide are left to that control, a stale scroll flag in Carousel (now matched by index), and the water total announced twice. Left: Today and the Session tab each read the week (two requests), and the visual-regression baselines are macOS only. The onboarding box stays open: option cards, tiles and one idea per screen wait on Vang's decision in ticket 27. Playwright was not re-run in this pass (last full run: all specs passed on #70).

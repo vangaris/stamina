@@ -74,6 +74,12 @@ describe('Carousel', () => {
     expect(current(w)).toBe('1 of 4');
   });
 
+  it('leaves keys typed inside a slide to the control that has focus', async () => {
+    const w = mountCarousel(3, 0);
+    await w.get('[aria-roledescription="slide"] p').trigger('keydown', { key: 'ArrowRight' });
+    expect(current(w)).toBe('1 of 3');
+  });
+
   it('has no controls for a single slide', () => {
     const w = mountCarousel(1);
     expect(w.find('[aria-label="Next"]').exists()).toBe(false);

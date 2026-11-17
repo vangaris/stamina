@@ -30,7 +30,7 @@ const progress = computed(() =>
       data-testid="water-bar"
     />
     <div class="flex items-center gap-2">
-      <p role="status" aria-live="polite" class="flex-1 text-sm text-text-muted tabular-nums">
+      <p class="flex-1 text-sm text-text-muted tabular-nums">
         {{ progress }}
       </p>
       <Button
