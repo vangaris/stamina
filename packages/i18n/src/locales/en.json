@@ -116,6 +116,9 @@
       },
       "change": "Change my answers"
     },
+    "play": {
+      "title": "How you play"
+    },
     "sport": {
       "title": "Your sport",
       "sport": {

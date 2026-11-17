@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { CHIP_SELECTED_CLASSES, CHIP_UNSELECTED_CLASSES } from '../config.ts';
+import { CHIP_SELECTED_CLASSES, CHIP_SHAPE_CLASSES, CHIP_UNSELECTED_CLASSES } from '../config.ts';
 import { AriaRole } from '@stamina/a11y';
 import { ChipMode } from '../enums/chip-mode.ts';
+import { ChipShape } from '../enums/chip-shape.ts';
 import type { ChipProps } from '../types.ts';
 
 const props = withDefaults(defineProps<ChipProps>(), {
   selected: false,
   mode: ChipMode.Toggle,
   disabled: false,
+  shape: ChipShape.Pill,
 });
 
 const aria = computed(() =>
@@ -26,8 +28,8 @@ const aria = computed(() =>
     type="button"
     :disabled="disabled"
     v-bind="aria"
-    class="inline-flex min-h-tap min-w-tap items-center justify-center gap-1 rounded-pill border-2 px-4 text-sm font-medium transition-colors focus-ring disabled:cursor-not-allowed disabled:opacity-50"
-    :class="selected ? CHIP_SELECTED_CLASSES : CHIP_UNSELECTED_CLASSES"
+    class="inline-flex min-h-tap min-w-tap items-center gap-1 border-2 font-medium transition-colors focus-ring disabled:cursor-not-allowed disabled:opacity-50"
+    :class="[CHIP_SHAPE_CLASSES[shape], selected ? CHIP_SELECTED_CLASSES : CHIP_UNSELECTED_CLASSES]"
   >
     <!-- Selection is not shown by colour alone. -->
     <svg

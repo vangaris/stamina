@@ -10,6 +10,7 @@ import { OnboardingPhase } from '../enums/onboarding-phase.ts';
 import { OnboardingStep } from '../enums/onboarding-step.ts';
 import AboutStep from './AboutStep.vue';
 import GoalStep from './GoalStep.vue';
+import PlayStep from './PlayStep.vue';
 import SportStep from './SportStep.vue';
 import StopNotice from './StopNotice.vue';
 import WeekStep from './WeekStep.vue';
@@ -19,6 +20,7 @@ import WeekStep from './WeekStep.vue';
 const STEP_COMPONENTS: Record<OnboardingStep, Component> = {
   [OnboardingStep.About]: AboutStep,
   [OnboardingStep.Sport]: SportStep,
+  [OnboardingStep.Play]: PlayStep,
   [OnboardingStep.Goal]: GoalStep,
   [OnboardingStep.Week]: WeekStep,
 };

@@ -49,20 +49,15 @@ describe('validateStep: about you', () => {
   });
 });
 
-describe('validateStep: sport and when you play', () => {
-  it('asks for the sport, the days and the intensity', () => {
+describe('validateStep: sport', () => {
+  it('asks for the sport only', () => {
     expect(validateStep(OnboardingStep.Sport, blank, NOW)).toEqual({
       sport: OnboardingMessageKey.Sport,
-      playDays: OnboardingMessageKey.PlayDays,
-      playIntensity: OnboardingMessageKey.Intensity,
     });
   });
 
-  it('accepts a launch sport with days, or with "It varies"', () => {
+  it('accepts a launch sport', () => {
     expect(validateStep(OnboardingStep.Sport, validSport, NOW)).toEqual({});
-    expect(
-      validateStep(OnboardingStep.Sport, { ...validSport, playDays: [], playVaries: true }, NOW),
-    ).toEqual({});
   });
 
   it('wants a name for "Other…", and not just spaces', () => {
@@ -73,6 +68,22 @@ describe('validateStep: sport and when you play', () => {
     });
     expect(
       validateStep(OnboardingStep.Sport, { ...other, otherSportName: 'Surf-ski' }, NOW),
+    ).toEqual({});
+  });
+});
+
+describe('validateStep: how you play', () => {
+  it('asks for the days and the intensity', () => {
+    expect(validateStep(OnboardingStep.Play, blank, NOW)).toEqual({
+      playDays: OnboardingMessageKey.PlayDays,
+      playIntensity: OnboardingMessageKey.Intensity,
+    });
+  });
+
+  it('accepts days, or "It varies"', () => {
+    expect(validateStep(OnboardingStep.Play, validSport, NOW)).toEqual({});
+    expect(
+      validateStep(OnboardingStep.Play, { ...validSport, playDays: [], playVaries: true }, NOW),
     ).toEqual({});
   });
 });

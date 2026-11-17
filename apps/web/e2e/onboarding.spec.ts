@@ -148,7 +148,7 @@ test('the happy path: invite, sign-in, every screen, saved, consent; the invite 
   await startAndSignIn(page, code!, uniqueEmail(testInfo.title));
 
   // Screen 1: language and units are pre-filled from the phone (en-US: English, imperial) and editable.
-  await expect(page.getByText('Step 1 of 4')).toBeVisible();
+  await expect(page.getByText('Step 1 of 5')).toBeVisible();
   await expect(page.getByRole('radio', { name: 'English' })).toBeChecked();
   await expect(page.getByRole('radio', { name: /^Imperial/ })).toBeChecked();
   await page.getByRole('radio', { name: /^Metric/ }).click();
@@ -156,25 +156,34 @@ test('the happy path: invite, sign-in, every screen, saved, consent; the invite 
   await expectNoAccessibilityViolations(page);
   await answerAbout(page, { needs: 'Both', birthYear: ADULT_BIRTH_YEAR, country: 'GR' });
 
-  // Screen 2: sport, when you play, how long and how hard; hot conditions are announced.
-  await expect(page.getByText('Step 2 of 4')).toBeVisible();
+  // Screen 2: the sport, one question, as option cards.
+  await expect(page.getByText('Step 2 of 5')).toBeVisible();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.getByText('Choose your sport.')).toBeVisible();
+  await expectNoAccessibilityViolations(page);
+  await page.getByRole('radio', { name: 'Kitesurfing', exact: true }).click();
+  await page.getByRole('button', { name: 'Continue' }).click();
+
+  // Screen 3: when you play, how long and how hard; hot conditions are announced.
+  await expect(page.getByText('Step 3 of 5')).toBeVisible();
   await expect(
     page.getByText(
       'Hot conditions will be on by default for kitesurfing, windsurfing and beach volleyball.',
     ),
   ).toBeVisible();
   await page.getByRole('button', { name: 'Continue' }).click();
-  await expect(page.getByText('Choose your sport.')).toBeVisible();
   await expect(page.getByText('Choose the days you play, or “It varies”.')).toBeVisible();
   await expectNoAccessibilityViolations(page);
-  await answerSport(page);
+  await page.getByRole('checkbox', { name: 'Sat', exact: true }).click();
+  await page.getByRole('radio', { name: 'Hard', exact: true }).click();
+  await page.getByRole('button', { name: 'Continue' }).click();
 
-  // Screen 3: Goal.
+  // Screen 4: Goal.
   await expectNoAccessibilityViolations(page);
   await answerGoal(page, 'Get stronger', 'Continue');
 
-  // Screen 4: training week, validated before saving.
-  await expect(page.getByText('Step 4 of 4')).toBeVisible();
+  // Screen 5: training week, validated before saving.
+  await expect(page.getByText('Step 5 of 5')).toBeVisible();
   await page.getByRole('radio', { name: '45 min', exact: true }).click();
   await page.getByRole('checkbox', { name: 'Mon', exact: true }).click();
   await page.getByRole('button', { name: 'Finish' }).click();
@@ -236,9 +245,9 @@ test('food only skips the training week and saves after the Goal', async ({ page
     birthYear: ADULT_BIRTH_YEAR,
     country: 'PT',
   });
-  await expect(page.getByText('Step 2 of 3')).toBeVisible();
+  await expect(page.getByText('Step 2 of 4')).toBeVisible();
   await answerSport(page);
-  await expect(page.getByText('Step 3 of 3')).toBeVisible();
+  await expect(page.getByText('Step 4 of 4')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Continue' })).toHaveCount(0);
   await answerGoal(page, 'General fitness', 'Finish');
 
@@ -261,12 +270,12 @@ test('"Other…" asks for the sport name and "It varies" replaces the play days'
   await answerAbout(page, { needs: 'What to eat and drink', birthYear: '1985', country: 'DE' });
 
   await page.getByRole('radio', { name: 'Other…', exact: true }).click();
-  await page.getByRole('checkbox', { name: 'It varies' }).check();
-  await page.getByRole('radio', { name: 'Easy', exact: true }).click();
   await page.getByRole('button', { name: 'Continue' }).click();
   await expect(page.getByText('Tell us the name of your sport.')).toBeVisible();
 
   await page.getByLabel('Name of your sport').fill('Surf-ski');
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('radio', { name: 'Easy', exact: true }).click();
   await page.getByRole('checkbox', { name: 'Tue', exact: true }).click();
   await expect(page.getByRole('checkbox', { name: 'It varies' })).not.toBeChecked();
   await page.getByRole('checkbox', { name: 'It varies' }).check();

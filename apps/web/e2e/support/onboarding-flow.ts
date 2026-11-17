@@ -40,13 +40,15 @@ export async function answerAbout(
   await page.getByRole('button', { name: 'Continue' }).click();
 }
 
-/** Kitesurfing, hard: on Saturdays, or on days that vary (then no Activity is a planned one). */
+/** Kitesurfing, hard: on Saturdays, or on days that vary (then no Activity is a planned one). Two screens: the sport, then how they play. */
 export async function answerSport(
   page: Page,
   { playVaries = false }: { playVaries?: boolean } = {},
 ) {
   await expect(page.getByRole('heading', { name: 'Your sport' })).toBeVisible();
   await page.getByRole('radio', { name: 'Kitesurfing', exact: true }).click();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.getByRole('heading', { name: 'How you play' })).toBeVisible();
   await page.getByRole('checkbox', { name: playVaries ? 'It varies' : 'Sat', exact: true }).click();
   await page.getByRole('radio', { name: 'Hard', exact: true }).click();
   await page.getByRole('button', { name: 'Continue' }).click();

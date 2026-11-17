@@ -8,6 +8,7 @@ describe('stepsForNeeds', () => {
     expect(stepsForNeeds(Need.Food)).toEqual([
       OnboardingStep.About,
       OnboardingStep.Sport,
+      OnboardingStep.Play,
       OnboardingStep.Goal,
     ]);
   });

@@ -1,4 +1,5 @@
 import type { ChipMode } from './enums/chip-mode.ts';
+import type { ChipShape } from './enums/chip-shape.ts';
 
 export interface ChipProps {
   selected?: boolean;
@@ -8,4 +9,6 @@ export interface ChipProps {
    */
   mode?: ChipMode;
   disabled?: boolean;
+  /** A compact `pill` (default) or a full-width `card`. */
+  shape?: ChipShape;
 }
