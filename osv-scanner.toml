@@ -19,3 +19,12 @@ reason = "Dev/build tooling only (glob via build tools); no untrusted input; not
 id = "GHSA-g3hv-75wg-m249"
 ignoreUntil = 2026-12-01
 reason = "Dev tooling only (minimatch via nx, eslint, typescript-eslint); our own patterns; nothing shipped"
+
+# picomatch 4.0.7 (GHSA-fc5q-39xc-vjpf, ReDoS through single-branch repeated extglobs, published
+# 2026-10-19) has no fixed release. It is reached through nx, eslint, typescript-eslint, tinyglobby
+# and vue-router's build-time unplugin, matching OUR OWN patterns, never untrusted input, and is not
+# shipped in a bundle. Short expiry: bump once a fix is released.
+[[IgnoredVulns]]
+id = "GHSA-fc5q-39xc-vjpf"
+ignoreUntil = 2026-12-01
+reason = "Build/dev tooling only (picomatch via nx, eslint, tinyglobby, unplugin); our own patterns; nothing shipped"
