@@ -104,6 +104,7 @@ describe('toLogsCsv', () => {
             slotIndex: 1,
             status: MealLogStatus.Ate,
             templateId: 'mediterranean-lunch-2',
+            ingredientId: null,
             loggedAt: '2026-11-08T12:00:00.000Z',
           },
         ],

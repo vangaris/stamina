@@ -28,6 +28,14 @@ const isoDate = z.iso.date();
 const whole = z.number().int();
 const range = z.object({ min: whole.min(0), max: whole.min(0) });
 
+const dislikesSchema = z.array(z.string().trim().min(1).max(MAX_DISLIKE_LENGTH)).max(MAX_DISLIKES);
+
+/**
+ * `PUT /nutrition/dislikes`: the foods the person does not want, replacing the list from the
+ * Unlock Meals setup (the same limits). Health data: never logged.
+ */
+export const foodDislikesSchema = z.object({ dislikes: dislikesSchema });
+
 /**
  * The Unlock Meals setup: body stats for the energy formula, food preferences and meals per day.
  * `weightKg` is the weight the targets are based on (it follows later weigh-ins that differ by
@@ -41,7 +49,7 @@ export const nutritionSetupSchema = z.object({
   everydayActivity: z.enum(EverydayActivity),
   eatingPattern: z.enum(EatingPattern),
   allergens: z.array(z.enum(Allergen)).refine(isUnique, { message: 'allergens must be unique' }),
-  dislikes: z.array(z.string().trim().min(1).max(MAX_DISLIKE_LENGTH)).max(MAX_DISLIKES),
+  dislikes: dislikesSchema,
   mealsPerDay: whole.min(MIN_MEALS_PER_DAY).max(MAX_MEALS_PER_DAY),
   cookingEffort: z.enum(CookingEffort),
   bodyDirection: z.enum(BodyDirection).nullable(),

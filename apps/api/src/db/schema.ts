@@ -1063,6 +1063,8 @@ export const mealLog = pgTable(
     slotIndex: integer('slot_index').notNull(),
     status: text('status').$type<MealLogStatus>().notNull(),
     templateId: text('template_id'),
+    /** The one food eaten when the log is about an item, not the whole meal. */
+    ingredientId: text('ingredient_id'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [

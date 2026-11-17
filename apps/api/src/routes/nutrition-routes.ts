@@ -5,6 +5,7 @@ import {
   anotherIdeaResultSchema,
   anotherIdeaSchema,
   SaveNutritionSetupStatus,
+  foodDislikesSchema,
   nutritionSetupSchema,
   nutritionStateSchema,
   saveNutritionSetupResultSchema,
@@ -16,7 +17,13 @@ import type { AiGateway } from '../ai/index.ts';
 import { authenticate, requireUserId, type TokenVerifier } from '../auth/index.ts';
 import type { Db } from '../db/types.ts';
 import { ApiErrorCode } from '../enums/api-error-code.ts';
-import { anotherIdea, readNutritionWithIdeas, saveNutritionSetup } from '../nutrition/index.ts';
+import {
+  MealNutritionOffError,
+  anotherIdea,
+  readNutritionWithIdeas,
+  saveFoodDislikes,
+  saveNutritionSetup,
+} from '../nutrition/index.ts';
 import type { AppEnv } from '../request-log.ts';
 
 const querySchema = z.object({ date: z.iso.date() });
@@ -29,7 +36,9 @@ const querySchema = z.object({ date: z.iso.date() });
  * off or a body direction is sent without a body-composition Goal, `404` before a profile
  * exists) and `POST /nutrition/another-idea` (another idea for one slot: `200` with the slot, `422`
  * with why not (nutrition off, locked, or the slot has a meal logged), `400` for a slot the day
- * does not have or a date other than yesterday, today or tomorrow (UTC)). `GET` makes the day's
+ * does not have or a date other than yesterday, today or tomorrow (UTC)) and `PUT /nutrition/dislikes`
+ * (replaces the foods the person does not want: `200` with the stored list, `400` for a list that
+ * does not fit, `404` before the Unlock Meals setup, `422` with `nutrition_off`). `GET` makes the day's
  * AI meal ideas on the first open (and when the day type or the food setup changed) for those
  * three dates only, one generation however many opens are simultaneous; every answer is the
  * rules' templates wherever the AI is unavailable, capped, switched off or fails, or the date is
@@ -94,6 +103,23 @@ export function nutritionRoutes({
         ? HttpStatus.Ok
         : HttpStatus.UnprocessableEntity,
     );
+  });
+
+  routes.put(`/${NutritionSubpath.Dislikes}`, authenticate(auth), async (c) => {
+    const body = foodDislikesSchema.safeParse(await c.req.json().catch(() => undefined));
+    if (!body.success) {
+      return c.json({ error: ApiErrorCode.InvalidRequest }, HttpStatus.BadRequest);
+    }
+    try {
+      const saved = await saveFoodDislikes(db, requireUserId(c), body.data);
+      if (saved === null) return c.json({ error: ApiErrorCode.NotFound }, HttpStatus.NotFound);
+      return c.json(foodDislikesSchema.parse(saved));
+    } catch (error) {
+      if (error instanceof MealNutritionOffError) {
+        return c.json({ error: ApiErrorCode.NutritionOff }, HttpStatus.UnprocessableEntity);
+      }
+      throw error;
+    }
   });
 
   return routes;

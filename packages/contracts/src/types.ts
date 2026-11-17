@@ -100,6 +100,7 @@ import type {
 } from './progress-schema.ts';
 import type {
   nutritionMealSchema,
+  foodDislikesSchema,
   nutritionSetupSchema,
   nutritionStateSchema,
   saveNutritionSetupResultSchema,
@@ -219,6 +220,7 @@ export type Progress = z.infer<typeof progressSchema>;
 export type LogWeighIn = z.infer<typeof logWeighInSchema>;
 export type LogWeighInResult = z.infer<typeof logWeighInResultSchema>;
 export type ExportedWeighIn = z.infer<typeof exportedWeighInSchema>;
+export type FoodDislikes = z.infer<typeof foodDislikesSchema>;
 export type NutritionSetup = z.infer<typeof nutritionSetupSchema>;
 export type NutritionMeal = z.infer<typeof nutritionMealSchema>;
 export type NutritionState = z.infer<typeof nutritionStateSchema>;
