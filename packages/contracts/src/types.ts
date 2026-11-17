@@ -150,6 +150,8 @@ export type InviteCheckResponse = z.infer<typeof inviteCheckResponseSchema>;
 export type ExerciseImage = z.infer<typeof exerciseImageSchema>;
 export type Exercise = z.infer<typeof exerciseSchema>;
 export type ExerciseListResponse = z.infer<typeof exerciseListResponseSchema>;
+/** One exercise as a picker shows it: the id a dislike is stored by and its names. */
+export type ExerciseChoice = Pick<Exercise, 'id' | 'name'>;
 export type ExerciseQuery = z.infer<typeof exerciseQuerySchema>;
 export type SportProfile = z.infer<typeof sportProfileSchema>;
 export type SportSource = z.infer<typeof sportSourceSchema>;
@@ -302,6 +304,12 @@ export interface ApiClient {
   confirmDoctorSeen(confirm: ConfirmDoctorSeen): Promise<ConfirmDoctorSeenResult>;
   /** `422` (no referral, or pregnancy) is a `Rejected` result, not an error. */
   recordDoctorOk(): Promise<RecordDoctorOkResult>;
+  /** Every exercise of the library as a picker shows it, in the library's order. */
+  listExercises(): Promise<ExerciseChoice[]>;
+  /** The exercises the person does not want in their plan, sorted. */
+  getExerciseDislikes(): Promise<ExerciseDislikes>;
+  /** Replaces the list (an id not in the library is a `400` `ApiError`) and answers with the stored list. */
+  saveExerciseDislikes(dislikes: ExerciseDislikes): Promise<ExerciseDislikes>;
   /** The first week of the signed-in user's Program, or `null` before one is created. */
   getProgram(): Promise<ProgramWeek | null>;
   /** Creates the Program if there is none (a repeat returns the stored one); `422` is a `Rejected` result, not an error. */

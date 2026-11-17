@@ -226,6 +226,7 @@ export type {
   PushSubscriptionJson,
   ReminderSettings,
   ReminderState,
+  ExerciseChoice,
   ExerciseDislikes,
   ExportedStopFlag,
   LatestCheckinResponse,
