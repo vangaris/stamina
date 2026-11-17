@@ -22,4 +22,5 @@ export const HEALTH_DATA_PATHS: readonly ApiPath[] = [
   ApiPath.Nutrition,
   ApiPath.Water,
   ApiPath.MealLogs,
+  ApiPath.ExerciseDislikes,
 ];

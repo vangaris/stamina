@@ -438,6 +438,7 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
         waterLogs: nutrition.allWater(userId),
         mealLogs: nutrition.allMeals(userId),
         mealIdeaDays: [],
+        exerciseDislikes: [],
         consents: [...(consents.get(userId) ?? [])],
         sportRequests: sportRequests.has(userId) ? [sportRequests.get(userId)!] : [],
         adaptations: adaptations.all(userId),

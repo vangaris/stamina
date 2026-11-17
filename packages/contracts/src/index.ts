@@ -23,6 +23,7 @@ export {
   nutritionStateSchema,
   saveNutritionSetupResultSchema,
 } from './nutrition-schema.ts';
+export { exerciseDislikesSchema } from './exercise-dislikes-schema.ts';
 export { exportedWaterLogSchema, logWaterResultSchema, logWaterSchema } from './water-schema.ts';
 export { exportedMealLogSchema, logMealResultSchema, logMealSchema } from './meal-log-schema.ts';
 export {
@@ -224,6 +225,7 @@ export type {
   PushSubscriptionJson,
   ReminderSettings,
   ReminderState,
+  ExerciseDislikes,
   ExportedStopFlag,
   LatestCheckinResponse,
   ExportedWaterLog,
