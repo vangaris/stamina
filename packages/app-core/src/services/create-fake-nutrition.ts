@@ -286,6 +286,7 @@ export function createFakeNutrition() {
         slotIndex: entry.slotIndex,
         status: entry.status,
         templateId: entry.templateId ?? null,
+        ingredientId: entry.ingredientId ?? null,
         loggedAt: new Date().toISOString(),
       };
       mealLogs.set(userId, [...readMeals(userId), stored]);

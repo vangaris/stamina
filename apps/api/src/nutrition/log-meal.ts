@@ -53,6 +53,7 @@ export async function logMeal(
         slotIndex: entry.slotIndex,
         status: entry.status,
         templateId: entry.templateId ?? null,
+        ingredientId: entry.ingredientId ?? null,
       })
       .onConflictDoNothing()
       .returning();

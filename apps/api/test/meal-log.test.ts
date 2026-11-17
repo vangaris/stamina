@@ -6,7 +6,7 @@ import {
   FOOD_ID_MAX_LENGTH,
   type LogMeal,
 } from '@stamina/contracts';
-import { MAX_MEALS_PER_DAY, MealLogStatus, ScreeningQuestion, TEMPLATES } from '@stamina/domain';
+import { MAX_MEALS_PER_DAY, MealLogStatus, ScreeningQuestion, TEMPLATES, INGREDIENTS } from '@stamina/domain';
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mealLog, profile } from '../src/db/schema.ts';
@@ -37,6 +37,7 @@ const TODAY = '2026-11-12';
 const TOMORROW = '2026-11-13';
 const NOW = new Date(`${TODAY}T12:00:00.000Z`);
 const TEMPLATE_ID = TEMPLATES[0]!.id;
+const INGREDIENT_ID = INGREDIENTS[0]!.id;
 
 describe('The meal log', () => {
   let api: TestApi;
@@ -156,6 +157,36 @@ describe('The meal log', () => {
       templateId: TEMPLATE_ID,
     });
     expect(rows.find(({ id }) => id !== entry.id)?.templateId).toBeNull();
+  });
+
+  it('stores the one food the person ate, so "I ate the chicken" is not "I ate the meal"', async () => {
+    const user = await foodUser(api);
+    const entry = mealLogOf({ status: MealLogStatus.Ate, ingredientId: INGREDIENT_ID });
+    expect((await postMealLog(user, entry)).status).toBe(200);
+    await postMealLog(user, mealLogOf({ slotIndex: 1, status: MealLogStatus.Ate }));
+
+    const rows = await api.db.select().from(mealLog).where(eq(mealLog.userId, user.userId));
+
+    expect(rows.find(({ id }) => id === entry.id)?.ingredientId).toBe(INGREDIENT_ID);
+    expect(rows.find(({ id }) => id !== entry.id)?.ingredientId).toBeNull();
+    const exported = userExportSchema.parse(
+      await (await user.call(HttpMethod.Get, ApiPath.MeExport)).json(),
+    );
+    expect(exported.mealLogs.map(({ ingredientId }) => ingredientId).sort()).toEqual([
+      INGREDIENT_ID,
+      null,
+    ]);
+  });
+
+  it('turns away an empty or oversized ingredient id with 400', async () => {
+    const user = await foodUser(api);
+    for (const ingredientId of ['', 'x'.repeat(FOOD_ID_MAX_LENGTH + 1), 7]) {
+      const response = await user.call(HttpMethod.Post, ApiPath.MealLogs, {
+        ...mealLogOf(),
+        ingredientId,
+      });
+      expect(response.status).toBe(400);
+    }
   });
 
   it('takes a day no more than a day ahead, with 400 and nothing stored for a later one', async () => {
@@ -383,6 +414,7 @@ describe('The meal log', () => {
           slotIndex: 2,
           status: MealLogStatus.Ate,
           templateId: TEMPLATE_ID,
+          ingredientId: null,
           loggedAt: expect.any(String),
         },
         {
@@ -391,6 +423,7 @@ describe('The meal log', () => {
           slotIndex: 2,
           status: MealLogStatus.Other,
           templateId: null,
+          ingredientId: null,
           loggedAt: expect.any(String),
         },
       ]);

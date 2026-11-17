@@ -1,0 +1,1 @@
+ALTER TABLE "meal_log" ADD COLUMN "ingredient_id" text;

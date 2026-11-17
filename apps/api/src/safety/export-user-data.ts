@@ -213,6 +213,7 @@ export async function exportUserData(
       slotIndex: row.slotIndex,
       status: row.status,
       templateId: row.templateId,
+      ingredientId: row.ingredientId,
       loggedAt: row.createdAt.toISOString(),
     })),
     mealIdeaDays: mealIdeaDayRows.map((row) => ({

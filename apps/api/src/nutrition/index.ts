@@ -5,6 +5,7 @@ export { MealIdTakenError } from './meal-id-taken-error.ts';
 export { MealNutritionOffError } from './meal-nutrition-off-error.ts';
 export { readNutrition } from './read-nutrition.ts';
 export { readNutritionWithIdeas } from './read-nutrition-with-ideas.ts';
+export { saveFoodDislikes } from './save-food-dislikes.ts';
 export { saveNutritionSetup } from './save-nutrition-setup.ts';
 export { toNutritionSetup } from './to-nutrition-setup.ts';
 export { WaterIdTakenError } from './water-id-taken-error.ts';
