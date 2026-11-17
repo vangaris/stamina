@@ -2,6 +2,8 @@
 export enum SettingsEntry {
   Reminders = 'reminders',
   Install = 'install',
+  /** The foods the person does not want in their meals. */
+  Food = 'food',
   Safety = 'safety',
   Data = 'data',
   Invites = 'invites',

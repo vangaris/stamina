@@ -16,6 +16,7 @@ export const SETTINGS_GROUPS: readonly SettingsGroupConfig[] = [
     group: SettingsGroup.Daily,
     entries: [
       { entry: SettingsEntry.Reminders, to: RoutePath.SettingsReminders },
+      { entry: SettingsEntry.Food, to: RoutePath.SettingsFood },
       { entry: SettingsEntry.Install, to: RoutePath.InstallGuide },
     ],
   },

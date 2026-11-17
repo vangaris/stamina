@@ -165,6 +165,42 @@ test('Settings -> Safety shows the warning-signs card', async ({ page }, testInf
   await expectNoAccessibilityViolations(page);
 });
 
+test('Settings -> Foods I avoid is locked before Meals, then edits the list and keeps it', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(JOURNEY_TIMEOUT_MS);
+  await signUpToToday(page, testInfo.title);
+
+  await page.getByTestId('settings-link').click();
+  await page.getByTestId('settings-food-link').click();
+  await expect(page).toHaveURL(/\/settings\/food$/);
+  await expect(page.getByTestId('food-locked')).toContainText('Set up Meals first');
+
+  await openMeals(page);
+  await page.getByRole('radio', { name: 'Female', exact: true }).click();
+  await page.getByLabel('Height').fill('168');
+  await page.getByLabel('Weight').fill('62');
+  await page.getByRole('radio', { name: 'On my feet', exact: true }).click();
+  await page.getByTestId('unlock-dislike').fill('olives');
+  await page.getByTestId('unlock-dislike-add').click();
+  await page.getByTestId('unlock-save').click();
+  await expect(page.getByTestId('targets')).toBeVisible();
+
+  await page.goto('/settings/food');
+  await expect(page.getByTestId('unlock-dislikes')).toContainText('olives');
+  await expectNoAccessibilityViolations(page);
+  await page.getByTestId('unlock-dislike').fill('okra');
+  await page.getByTestId('unlock-dislike-add').click();
+  await page.getByRole('button', { name: 'Remove olives' }).click();
+  await page.getByTestId('food-save').click();
+  await expect(page.getByTestId('food-saved')).toBeVisible();
+
+  await page.reload();
+  const list = page.getByTestId('unlock-dislikes');
+  await expect(list).toContainText('okra');
+  await expect(list).not.toContainText('olives');
+});
+
 test('a person with Nutrition switched off sees the notice, no targets and no water', async ({
   page,
 }, testInfo) => {
