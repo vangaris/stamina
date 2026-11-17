@@ -1,0 +1,2 @@
+ALTER TABLE "llm_call" DROP CONSTRAINT "llm_call_purpose_valid";--> statement-breakpoint
+ALTER TABLE "llm_call" ADD CONSTRAINT "llm_call_purpose_valid" CHECK ("llm_call"."purpose" in ('session-picks', 'meal-idea', 'advice', 'sport-draft'));

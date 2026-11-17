@@ -59,7 +59,8 @@ Slice A modules and where tests cross them:
 ## To do (agent)
 
 - [x] **Design note:** modules, the `AdviceTopic` contract, the prompt and validators, the seam (fake AI provider in the API tests) and where the UI component sits (see Design above)
-- [ ] **Advice API:** `POST /advice` with the topic builder, the question screen for health words (safe reply), the never-advise filter on the answer, the cap and the Phase A unavailable answer; tested through the API seam, including the outgoing prompt
+- [x] **Advice API (slice A):** `POST /advice` (`apps/api/src/advice`, `test/advice.test.ts`), migration 0022 (`advice` purpose), contracts (`AdviceTopic`, `AdviceQuestion`, `ADVICE_QUESTIONS`), `docs/ai.md` "Advice". Follow-up inside this ticket: add Advice cases to the evaluation set (`apps/api/eval`).
+- [x] ~~**Advice API:** `POST /advice` with the topic builder, the question screen for health words (safe reply), the never-advise filter on the answer, the cap and the Phase A unavailable answer; tested through the API seam, including the outgoing prompt~~ done above
 - [ ] **Chat modal** as a UI-kit component in `packages/ui` (own package, dev-page demo, tests, 44 px target, focus trap, light and dark)
 - [ ] **Advice icon** on the whole plan, meal, meal item, Session, exercise and food, opening the modal with the selection written in it
 - [ ] **One Meals slider** opening on the next meal, with skeleton, error, Retry and a fast first open

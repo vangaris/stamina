@@ -9,6 +9,8 @@ export enum ApiPath {
   Invites = '/invites',
   /** The curated exercise library, filtered by the query string. */
   Exercises = '/exercises',
+  /** `POST` asks one ready-made question about one item of the plan; always `200` with text or why there is none. */
+  Advice = '/advice',
   /** The sports the signed-in user may see: approved ones, plus their own requests. */
   Sports = '/sports',
   /** What the signed-in user has consented to and their latest Screening. */
