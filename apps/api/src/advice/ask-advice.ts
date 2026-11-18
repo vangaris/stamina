@@ -15,8 +15,7 @@ const unavailable = (reason: AdviceUnavailableReason): AdviceResult => ({
  * Asks the model one ready-made question and answers with its text, or says why there is none;
  * it never throws for a provider or check failure. An answer is accepted only when it passes
  * `findAdviceProblem` (no never-advise term, no number, Greek letters for a Greek-language
- * person). A failed call or a refused answer is tried once more; after that the result is
- * `Failed`. No provider switched on (Phase A) is `NotAvailable`; the person's daily calls used or
+ * person). A failed call or a refused answer is `Failed` (one attempt only, to spare the shared daily calls). No provider switched on (Phase A) is `NotAvailable`; the person's daily calls used or
  * the month's budget spent is `Capped`. Every call that reached the provider is logged by the
  * gateway. The question and the answer are not stored.
  */

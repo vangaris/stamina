@@ -39,7 +39,9 @@ export const getNutritionDefinition = defineRequest<GetNutritionRequest, Service
       isOnline: () => services.network.isOnline(),
       load: () =>
         services.api.getNutrition(date, storedIdeasOnly ? { storedIdeasOnly } : undefined),
-      save: (fresh) => services.planCache.saveNutrition(date, fresh),
+      // The quick read holds templates where the full one holds the day's ideas: only the full read is kept for offline.
+      save: (fresh) =>
+        storedIdeasOnly ? Promise.resolve() : services.planCache.saveNutrition(date, fresh),
       cached: () => services.planCache.readNutrition(date),
     });
     const meals = mergeLocalMeals(nutrition, await services.mealLogs.list());

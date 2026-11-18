@@ -121,6 +121,8 @@ test('unlock Meals, see the targets, log water, and Today shows the meal slots a
   const logged = page.getByTestId('meal-day').locator('[data-status="ate"]');
   await expect(logged).toHaveCount(1);
   await expect(logged.getByTestId('meal-day-title')).toHaveText(dish);
+  // A screen reader hears what was logged (the sighted see the slide change).
+  await expect(page.getByTestId('meal-day-announcement')).toContainText(`Logged: Ate it, ${dish}.`);
   await expect(logged.getByRole('button', { name: `Ate it: ${dish}` })).toHaveAttribute(
     'aria-pressed',
     'true',

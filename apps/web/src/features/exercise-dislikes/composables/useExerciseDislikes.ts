@@ -15,6 +15,13 @@ import type { UseExerciseDislikesOptions } from '../types.ts';
 import { toggleExercise } from '../utils/toggle-exercise.ts';
 import { useExerciseChoices } from './useExerciseChoices.ts';
 
+const EDITABLE: readonly ExerciseDislikesStatus[] = [
+  ExerciseDislikesStatus.Ready,
+  ExerciseDislikesStatus.Saving,
+  ExerciseDislikesStatus.Saved,
+  ExerciseDislikesStatus.SaveFailed,
+];
+
 /**
  * The Exercises I avoid screen: the library to pick from, the person's saved list, ticking and
  * unticking, and saving the whole list. A dislike only shapes plans made after it (the engine
@@ -32,6 +39,8 @@ export function useExerciseDislikes(options: UseExerciseDislikesOptions) {
   const status = computed(() => phase.value ?? choices.status.value);
   const saving = computed(() => status.value === ExerciseDislikesStatus.Saving);
   const full = computed(() => selected.value.length >= MAX_EXERCISE_DISLIKES);
+  /** The list is shown and can be edited: ready, being saved, saved, or a save that failed. */
+  const editable = computed(() => EDITABLE.includes(status.value));
 
   function leaveIfSignedOut(error: unknown): boolean {
     if (!(error instanceof AppError && error.code === AppErrorCode.Unauthorized)) return false;
@@ -84,6 +93,7 @@ export function useExerciseDislikes(options: UseExerciseDislikesOptions) {
     full,
     messageKey,
     saving,
+    editable,
     load,
     toggle,
     save,

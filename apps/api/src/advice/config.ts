@@ -7,8 +7,11 @@ import { AdviceQuestion } from '@stamina/contracts';
  */
 export const ADVICE_PROMPT_VERSION = 'advice-v1';
 
-/** One call, plus one retry when the answer fails the check or the call fails. */
-export const ADVICE_MAX_ATTEMPTS = 2;
+/**
+ * One call, no retry: the person's daily AI calls are shared with meal ideas and Session picks,
+ * and a refused answer is cheap to ask again with "Ask another".
+ */
+export const ADVICE_MAX_ATTEMPTS = 1;
 
 /** Where the data starts in a prompt, after the fixed instructions (the same marker as the other prompts). */
 export const ADVICE_PROMPT_DATA_MARKER = '\n\nData:\n';

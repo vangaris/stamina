@@ -1,6 +1,6 @@
 import { AdviceTopicKind, type AdviceTopic } from '@stamina/contracts';
 import { getIngredient } from '@stamina/domain';
-import { inArray } from 'drizzle-orm';
+import { eq, inArray } from 'drizzle-orm';
 import { exercise } from '../db/schema.ts';
 import type { UserTx } from '../db/types.ts';
 import { readSession } from '../sessions/index.ts';
@@ -48,10 +48,7 @@ export async function describeAdviceTopic(
       };
     }
     case AdviceTopicKind.Exercise: {
-      const [row] = await tx
-        .select()
-        .from(exercise)
-        .where(inArray(exercise.id, [topic.exerciseId]));
+      const [row] = await tx.select().from(exercise).where(eq(exercise.id, topic.exerciseId));
       if (row === undefined) return null;
       const variantIds = [row.easierId, row.harderId].filter((id): id is string => id !== null);
       const variants =
