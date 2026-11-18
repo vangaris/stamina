@@ -1,6 +1,8 @@
 import {
   HttpStatus,
+  ExerciseSubpath,
   exerciseListResponseSchema,
+  exerciseNamesResponseSchema,
   exerciseQuerySchema,
   type ExerciseQuery,
 } from '@stamina/contracts';
@@ -40,6 +42,7 @@ function toFilter(query: ExerciseQuery): ExerciseFilter {
 }
 
 /**
+ * `GET /exercises/names`: the library as ids and names only, ordered by id, for a picker.
  * `GET /exercises`: the curated library, filtered by what the person has, where they train, the
  * Session slot and the body areas to keep out (see `exerciseQuerySchema`). The filter is the
  * domain's `selectExercises`: an exercise that loads an excluded area is never returned. The whole
@@ -66,6 +69,21 @@ export function exerciseRoutes({ db, auth }: { db: Db; auth: TokenVerifier }) {
     return c.json(
       exerciseListResponseSchema.parse({
         exercises: selectExercises(rows.map(toExercise), toFilter(query.data)),
+      }),
+    );
+  });
+
+  routes.get(`/${ExerciseSubpath.Names}`, authenticate(auth), async (c) => {
+    const rows = await withUser(db, requireUserId(c), (tx) =>
+      // Only the columns a picker shows; "C" collation keeps the order independent of the locale.
+      tx
+        .select({ id: exercise.id, nameEn: exercise.nameEn, nameEl: exercise.nameEl })
+        .from(exercise)
+        .orderBy(sql`${exercise.id} collate "C"`),
+    );
+    return c.json(
+      exerciseNamesResponseSchema.parse({
+        exercises: rows.map(({ id, nameEn, nameEl }) => ({ id, name: { en: nameEn, el: nameEl } })),
       }),
     );
   });

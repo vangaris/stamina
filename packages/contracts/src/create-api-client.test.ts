@@ -29,6 +29,18 @@ describe('createApiClient', () => {
     expect(requested).toEqual(['https://api.example/health']);
   });
 
+  it('lists exercises from the names-only route and keeps just ids and names', async () => {
+    const { fetchStub, requested } = stubFetch({
+      exercises: [{ id: 'push-up', name: { en: 'Push-up', el: null } }],
+    });
+    const client = createApiClient({ baseUrl: 'https://api.example', fetch: fetchStub });
+
+    expect(await client.listExercises()).toEqual([
+      { id: 'push-up', name: { en: 'Push-up', el: null } },
+    ]);
+    expect(requested).toEqual(['https://api.example/exercises/names']);
+  });
+
   it('treats a 503 with a degraded body as a result, not an error', async () => {
     const { fetchStub } = stubFetch(
       { status: HealthStatus.Degraded, database: DatabaseStatus.Down },

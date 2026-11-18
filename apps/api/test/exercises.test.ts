@@ -1,4 +1,11 @@
-import { ApiPath, exerciseListResponseSchema, type Exercise } from '@stamina/contracts';
+import {
+  ApiPath,
+  ExerciseSubpath,
+  exerciseListResponseSchema,
+  exerciseNamesResponseSchema,
+  exercisePath,
+  type Exercise,
+} from '@stamina/contracts';
 import { BodyArea, Equipment, ExerciseLocation, SessionSlot } from '@stamina/domain';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { exercise } from '../src/db/schema.ts';
@@ -66,6 +73,32 @@ describe('GET /exercises', () => {
         author: 'Fixture Author',
         licence: 'CC-BY-SA 4.0',
       });
+    });
+  });
+
+  describe('GET /exercises/names', () => {
+    const names = (withToken: string | null = token) =>
+      fetch(`${api.baseUrl}${exercisePath(ExerciseSubpath.Names)}`, {
+        headers: withToken === null ? {} : { [HttpHeader.Authorization]: `Bearer ${withToken}` },
+      });
+
+    it('answers 401 without a token and with a bad one', async () => {
+      expect((await names(null)).status).toBe(401);
+      expect((await names('not-a-jwt')).status).toBe(401);
+    });
+
+    it('answers every exercise as an id and its names only, in the same order as the full list', async () => {
+      const response = await names();
+      expect(response.status).toBe(200);
+      const body = await response.json();
+
+      expect(exerciseNamesResponseSchema.parse(body).exercises).toEqual(
+        library.map(({ id, name }) => ({ id, name })),
+      );
+      // Nothing else of an exercise travels: no instructions, tags or images.
+      for (const entry of (body as { exercises: object[] }).exercises) {
+        expect(Object.keys(entry).sort()).toEqual(['id', 'name']);
+      }
     });
   });
 
