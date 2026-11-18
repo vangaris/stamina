@@ -16,8 +16,12 @@ const headingId = useId();
     data-testid="dietitian-prompt"
   >
     <div class="flex flex-col gap-2">
-      <h2 :id="headingId" class="text-base font-semibold">{{ t('meals.rateCheck.promptTitle') }}</h2>
-      <p class="text-base text-text">{{ t('meals.rateCheck.prompt', { percent: RATE_CHECK_LOSS_PCT }) }}</p>
+      <h2 :id="headingId" class="text-base font-semibold">
+        {{ t('meals.rateCheck.promptTitle') }}
+      </h2>
+      <p class="text-base text-text">
+        {{ t('meals.rateCheck.prompt', { percent: RATE_CHECK_LOSS_PCT }) }}
+      </p>
     </div>
   </Card>
 </template>

@@ -72,6 +72,12 @@ describe('Sheet', () => {
     expect(heading.element.tagName).toBe('H2');
   });
 
+  it('draws the close icon on the close button', () => {
+    const wrapper = mountSheet({ closeLabel: 'Close' });
+
+    expect(wrapper.get('button[aria-label="Close"] svg').attributes('data-icon')).toBe('close');
+  });
+
   it('closes from the close button, which is named by closeLabel', async () => {
     const wrapper = mountSheet({ closeLabel: 'Κλείσιμο' });
     const close = wrapper.get('button[aria-label="Κλείσιμο"]');

@@ -3,16 +3,15 @@ import { UNGATED_ROUTES } from './config.ts';
 import { useMediator } from './mediator.ts';
 import { RouteName } from './enums/route-name.ts';
 import { RoutePath } from './enums/route-path.ts';
-import { IconName } from '@stamina/ui-icon';
 import { TabId } from './enums/tab-id.ts';
 import { createSafetyGuard } from './utils/create-safety-guard.ts';
 
 /** Labels are message keys (`nav.<id>`); the shell translates them. */
 export const tabs = [
-  { id: TabId.Today, path: RoutePath.Today, icon: IconName.Today },
-  { id: TabId.Session, path: RoutePath.Session, icon: IconName.Session },
-  { id: TabId.Meals, path: RoutePath.Meals, icon: IconName.Meals },
-  { id: TabId.Progress, path: RoutePath.Progress, icon: IconName.Progress },
+  { id: TabId.Today, path: RoutePath.Today },
+  { id: TabId.Session, path: RoutePath.Session },
+  { id: TabId.Meals, path: RoutePath.Meals },
+  { id: TabId.Progress, path: RoutePath.Progress },
 ] as const;
 
 const routes: RouteRecordRaw[] = [

@@ -28,7 +28,7 @@
     "vue-tsc": "^3.3.14"
   },
   "dependencies": {
-    "@stamina/ui-icon": "workspace:^",
-    "@stamina/a11y": "workspace:^"
+    "@stamina/a11y": "workspace:^",
+    "@stamina/ui-icon": "workspace:^"
   }
 }

@@ -3,6 +3,8 @@ import { IconName } from './enums/icon-name.ts';
 /** Every icon is drawn on this square grid. */
 export const ICON_VIEW_BOX = '0 0 24 24';
 export const ICON_STROKE_WIDTH = 2;
+/** The size class an icon has unless the caller passes another through `size`. */
+export const ICON_DEFAULT_SIZE_CLASS = 'size-6';
 
 /**
  * The strokes of each icon on a 24 x 24 grid: outline only, no fill, drawn with the current text

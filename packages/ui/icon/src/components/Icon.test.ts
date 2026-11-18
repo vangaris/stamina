@@ -36,6 +36,13 @@ describe('Icon', () => {
     expect(w.get('svg').classes()).toEqual(expect.arrayContaining(['size-6', 'text-accent']));
   });
 
+  it('takes the size class from the caller instead of the default', () => {
+    const svg = mount(Icon, { props: { name: IconName.Close, size: 'size-4' } }).get('svg');
+
+    expect(svg.classes()).toContain('size-4');
+    expect(svg.classes()).not.toContain('size-6');
+  });
+
   it('has an icon for every name and no icon with nothing to draw', () => {
     expect(Object.keys(ICON_PATHS).sort()).toEqual(Object.values(IconName).sort());
     for (const paths of Object.values(ICON_PATHS)) expect(paths.length).toBeGreaterThan(0);
