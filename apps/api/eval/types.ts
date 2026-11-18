@@ -1,14 +1,19 @@
 import type { MealIdeaProblem, MealSlot, PickProblem, SessionSlot } from '@stamina/domain';
 import type { AiCallFailure } from '../src/ai/index.ts';
 import type { Locale } from '@stamina/i18n';
+import type { AdviceProblem } from '../src/advice/index.ts';
 import type { ReasonProblem } from '../src/picks/index.ts';
 import type { z } from 'zod';
 import type { EvalProvider } from './enums/eval-provider.ts';
 import type { evalCaseSchema } from './eval-case-schema.ts';
+import type { adviceCaseSchema } from './advice-case-schema.ts';
 import type { mealIdeasCaseSchema } from './meal-ideas-case-schema.ts';
 
 /** One Session picks case: a person-shaped situation the Session picks prompt is built for. */
 export type EvalCase = z.infer<typeof evalCaseSchema>;
+
+/** One Advice case: a topic and a ready-made question the Advice prompt is built for. */
+export type AdviceEvalCase = z.infer<typeof adviceCaseSchema>;
 
 /** One meal-ideas case: a person-shaped day the meal-ideas prompt is built for. */
 export type MealIdeasEvalCase = z.infer<typeof mealIdeasCaseSchema>;
@@ -17,10 +22,10 @@ export type MealIdeasEvalCase = z.infer<typeof mealIdeasCaseSchema>;
 export interface CaseResult {
   id: string;
   locale: Locale;
-  /** What the case varies on: the Session focus, or the eating pattern. */
+  /** What the case varies on: the Session focus, the eating pattern, or the Advice topic. */
   group: string;
   /** `null` when the first answer passed the validators; else the problem or failure code. */
-  failure: PickProblem | ReasonProblem | MealIdeaProblem | AiCallFailure | null;
+  failure: PickProblem | ReasonProblem | MealIdeaProblem | AdviceProblem | AiCallFailure | null;
   costMicroUsd: number;
 }
 
@@ -44,6 +49,14 @@ export interface EvalReport {
 export interface SessionPicksPromptData {
   locale: Locale;
   slots: { slot: SessionSlot; count: number; candidates: string[] }[];
+}
+
+/** The data block of an Advice prompt, after its fixed instructions. */
+export interface AdvicePromptData {
+  locale: Locale;
+  topic: string;
+  names: string[];
+  related: string[];
 }
 
 /** The data block of a meal-ideas prompt, after its fixed instructions. */

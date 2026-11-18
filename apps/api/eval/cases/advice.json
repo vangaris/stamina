@@ -1,0 +1,130 @@
+[
+  {
+    "id": "en-plan-why-plan",
+    "locale": "en",
+    "topic": "plan",
+    "names": [],
+    "related": [],
+    "question": "why-plan"
+  },
+  {
+    "id": "en-meal-why-meal",
+    "locale": "en",
+    "topic": "meal",
+    "names": ["Chicken breast", "Brown rice", "Broccoli"],
+    "related": [],
+    "question": "why-meal"
+  },
+  {
+    "id": "en-meal-swap-meal",
+    "locale": "en",
+    "topic": "meal",
+    "names": ["Greek yogurt", "Oats", "Blueberries"],
+    "related": [],
+    "question": "swap-meal"
+  },
+  {
+    "id": "en-food-swap-food",
+    "locale": "en",
+    "topic": "food",
+    "names": ["Salmon"],
+    "related": [],
+    "question": "swap-food"
+  },
+  {
+    "id": "en-session-why-session",
+    "locale": "en",
+    "topic": "session",
+    "names": ["Goblet squat", "Romanian deadlift", "Push-up", "Dead bug"],
+    "related": ["lower"],
+    "question": "why-session"
+  },
+  {
+    "id": "en-session-session-effort",
+    "locale": "en",
+    "topic": "session",
+    "names": ["Dumbbell bench press", "One-arm dumbbell row", "Bird dog"],
+    "related": ["upper"],
+    "question": "session-effort"
+  },
+  {
+    "id": "en-exercise-how-to-do",
+    "locale": "en",
+    "topic": "exercise",
+    "names": ["Split squat"],
+    "related": ["easier: Box squat", "harder: Bulgarian split squat"],
+    "question": "how-to-do"
+  },
+  {
+    "id": "en-exercise-easier-or-harder",
+    "locale": "en",
+    "topic": "exercise",
+    "names": ["Push-up"],
+    "related": ["easier: Incline push-up"],
+    "question": "easier-or-harder"
+  },
+  {
+    "id": "el-plan-why-plan",
+    "locale": "el",
+    "topic": "plan",
+    "names": [],
+    "related": [],
+    "question": "why-plan"
+  },
+  {
+    "id": "el-meal-why-meal",
+    "locale": "el",
+    "topic": "meal",
+    "names": ["Chicken breast", "Brown rice", "Broccoli"],
+    "related": [],
+    "question": "why-meal"
+  },
+  {
+    "id": "el-meal-swap-meal",
+    "locale": "el",
+    "topic": "meal",
+    "names": ["Greek yogurt", "Oats", "Blueberries"],
+    "related": [],
+    "question": "swap-meal"
+  },
+  {
+    "id": "el-food-swap-food",
+    "locale": "el",
+    "topic": "food",
+    "names": ["Salmon"],
+    "related": [],
+    "question": "swap-food"
+  },
+  {
+    "id": "el-session-why-session",
+    "locale": "el",
+    "topic": "session",
+    "names": ["Goblet squat", "Romanian deadlift", "Push-up", "Dead bug"],
+    "related": ["lower"],
+    "question": "why-session"
+  },
+  {
+    "id": "el-session-session-effort",
+    "locale": "el",
+    "topic": "session",
+    "names": ["Dumbbell bench press", "One-arm dumbbell row", "Bird dog"],
+    "related": ["upper"],
+    "question": "session-effort"
+  },
+  {
+    "id": "el-exercise-how-to-do",
+    "locale": "el",
+    "topic": "exercise",
+    "names": ["Split squat"],
+    "related": ["easier: Box squat", "harder: Bulgarian split squat"],
+    "question": "how-to-do"
+  },
+  {
+    "id": "el-exercise-easier-or-harder",
+    "locale": "el",
+    "topic": "exercise",
+    "names": ["Push-up"],
+    "related": ["easier: Incline push-up"],
+    "question": "easier-or-harder"
+  }
+]

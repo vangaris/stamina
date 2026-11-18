@@ -1,6 +1,6 @@
 name: Prompt evaluation
 
-# Runs the evaluation sets (Session picks and meal ideas) when a prompt, its schema, its validators
+# Runs the evaluation sets (Session picks, meal ideas and Advice) when a prompt, its schema, its validators
 # or the sets themselves change, and reports the
 # validator pass rate in the job summary. CI sets no `AI_PROVIDER` (and holds no AI secret), so the
 # offline harness answers: the job checks the harness only and cannot fail on quality. Measure a
@@ -16,6 +16,10 @@ on:
       - apps/api/src/meals/meal-ideas-answer-schema.ts
       - apps/api/src/meals/config.ts
       - apps/api/src/meals/generate-meal-ideas.ts
+      - apps/api/src/advice/build-advice-prompt.ts
+      - apps/api/src/advice/advice-answer-schema.ts
+      - apps/api/src/advice/find-advice-problem.ts
+      - apps/api/src/advice/config.ts
       - packages/domain/src/utils/validate-meal-idea.ts
       - packages/domain/src/utils/allowed-ingredients.ts
       - packages/domain/src/utils/avoid-terms.ts
