@@ -31,6 +31,7 @@
     "@stamina/safe-log": "workspace:^",
     "@stamina/tokens": "workspace:^",
     "@stamina/ui-bottom-nav": "workspace:^",
+    "@stamina/ui-advice-sheet": "workspace:^",
     "@stamina/ui-button": "workspace:^",
     "@stamina/ui-card": "workspace:^",
     "@stamina/ui-carousel": "workspace:^",

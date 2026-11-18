@@ -61,13 +61,13 @@ Slice A modules and where tests cross them:
 - [x] **Design note:** modules, the `AdviceTopic` contract, the prompt and validators, the seam (fake AI provider in the API tests) and where the UI component sits (see Design above)
 - [x] **Advice API (slice A):** `POST /advice` (`apps/api/src/advice`, `test/advice.test.ts`), migration 0022 (`advice` purpose), contracts (`AdviceTopic`, `AdviceQuestion`, `ADVICE_QUESTIONS`), `docs/ai.md` "Advice". Follow-up inside this ticket: add Advice cases to the evaluation set (`apps/api/eval`).
 - [x] ~~**Advice API:** `POST /advice` with the topic builder, the question screen for health words (safe reply), the never-advise filter on the answer, the cap and the Phase A unavailable answer; tested through the API seam, including the outgoing prompt~~ done above
-- [ ] **Chat modal** as a UI-kit component in `packages/ui` (own package, dev-page demo, tests, 44 px target, focus trap, light and dark)
-- [ ] **Advice icon** on the whole plan, meal, meal item, Session, exercise and food, opening the modal with the selection written in it
+- [x] **Chat modal** as a UI-kit component: `packages/ui/advice-sheet` (`AdviceSheet` on `Sheet`, status `Idle | Loading | Answered | Unavailable`, dev-page demo, jsdom tests, axe in each state; focus trap and theme come from `Sheet`)
+- [x] **Advice icon** (slice B): `features/advice` (`AdviceButton`, `useAdvice`, app-core `advise`, client `advise`) on the whole plan (Meals header and Session tab header), a meal slide, a Session slide and the exercise in Focus mode; the sheet opens with the selection written in it. The meal item (food) topic is supported by the API but has no place on screen until the item sliders of slice C.
 - [ ] **One Meals slider** opening on the next meal, with skeleton, error, Retry and a fast first open
 - [ ] **One Gym slider** opening on the next Session, with the same states
 - [ ] **Remove the "Up next" card** on Today and update the tests that name it
 - [ ] **EN and EL strings**, no truncation in Greek at 375 x 667; axe passes in light and dark
-- [ ] **Playwright journey:** open advice on a meal and on an exercise, see the selection in the modal, get an answer (fake provider), get the safe reply for a pain question
+- [ ] **Playwright journey:** done for the plan and a meal in `meals.spec.ts` (selection shown, "not available right now" in the Phase A stack, ask another, close). Still to add: an exercise, and an answer with a fake provider (needs a stack with `AI_PROVIDER` set). The pain-question safe reply no longer applies: no free text can be typed.
 - [ ] **`/code-review`** run and its findings fixed
 
 ## Decisions for Vang

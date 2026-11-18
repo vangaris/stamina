@@ -312,6 +312,8 @@ export interface ApiClient {
   confirmDoctorSeen(confirm: ConfirmDoctorSeen): Promise<ConfirmDoctorSeenResult>;
   /** `422` (no referral, or pregnancy) is a `Rejected` result, not an error. */
   recordDoctorOk(): Promise<RecordDoctorOkResult>;
+  /** One ready-made question about one item of the plan; always an answer: text, or why there is none. */
+  advise(request: AdviceRequest): Promise<AdviceResult>;
   /** Every exercise of the library as a picker shows it, in the library's order. */
   listExercises(): Promise<ExerciseChoice[]>;
   /** The exercises the person does not want in their plan, sorted. */

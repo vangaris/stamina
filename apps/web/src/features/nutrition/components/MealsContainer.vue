@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { NutritionStatus } from '@stamina/contracts';
+import { AdviceTopicKind, NutritionStatus } from '@stamina/contracts';
 import { Button, ButtonVariant } from '@stamina/ui-button';
 import { Card } from '@stamina/ui-card';
 import { computed, onMounted } from 'vue';
@@ -7,6 +7,7 @@ import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import type { RoutePath } from '../../../enums/route-path.ts';
 import { i18n } from '../../../i18n.ts';
+import { AdviceButton } from '../../advice/index.ts';
 import { RedsCard } from '../../safety/index.ts';
 import { useNutrition } from '../composables/useNutrition.ts';
 import { useUnlockMeals } from '../composables/useUnlockMeals.ts';
@@ -49,7 +50,10 @@ onMounted(() => {
 
 <template>
   <section class="flex flex-col gap-4">
-    <h1 class="text-xl font-semibold">{{ t('nav.meals') }}</h1>
+    <div class="flex items-center justify-between gap-2">
+      <h1 class="text-xl font-semibold">{{ t('nav.meals') }}</h1>
+      <AdviceButton :topic="{ kind: AdviceTopicKind.Plan }" :label="t('advice.topic.plan')" />
+    </div>
     <p
       v-if="status === NutritionLoadStatus.Loading"
       role="status"

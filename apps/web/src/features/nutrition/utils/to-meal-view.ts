@@ -1,3 +1,4 @@
+import { MAX_ADVICE_MEAL_INGREDIENTS } from '@stamina/contracts';
 import { describePortion, getIngredient, getTemplate, IdeaSource } from '@stamina/domain';
 import type { Locale } from '@stamina/i18n';
 import type { MealView, ReadyNutrition } from '../types.ts';
@@ -30,6 +31,7 @@ export function toMealView(
       note: undefined,
       suggestedByAi: false,
       portions: [],
+      ingredientIds: [],
       macros: undefined,
     };
   }
@@ -42,6 +44,10 @@ export function toMealView(
       const ingredient = getIngredient(ingredientId);
       return ingredient ? [describePortion(ingredient, grams, locale).line] : [];
     }),
+    ingredientIds: idea.portions
+      .map(({ ingredientId }) => ingredientId)
+      .filter((id) => getIngredient(id) !== undefined)
+      .slice(0, MAX_ADVICE_MEAL_INGREDIENTS),
     macros: {
       kcal: idea.kcal,
       proteinG: idea.proteinG,

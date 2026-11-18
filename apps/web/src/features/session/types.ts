@@ -84,6 +84,8 @@ export interface TargetView {
 
 /** Everything Focus mode shows for the exercise on screen. */
 export interface FocusModel {
+  /** The library id of the exercise on screen (the variant, after a swap). */
+  exerciseId: string;
   slot: SessionSlot;
   /** 1-based, "2 of 9". */
   position: number;

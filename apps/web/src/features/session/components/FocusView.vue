@@ -4,8 +4,10 @@ import { ChipGroup } from '@stamina/ui-chip-group';
 import { SetDots } from '@stamina/ui-set-dots';
 import { Stepper } from '@stamina/ui-stepper';
 import { MAX_LOGGED_REPS, MAX_WEIGHT_KG } from '@stamina/domain';
+import { AdviceTopicKind } from '@stamina/contracts';
 import { computed, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { AdviceButton } from '../../advice/index.ts';
 import { pickedOne, toOptions } from '../../onboarding/index.ts';
 import { MIN_REPS, MIN_WEIGHT_KG, SET_RPE_VALUES, WEIGHT_STEP_KG } from '../config.ts';
 import type { FocusViewEmits, FocusViewProps } from '../types.ts';
@@ -39,7 +41,13 @@ const rpeOptions = toOptions(SET_RPE_VALUES, String);
           })
         }}
       </p>
-      <h1 :id="titleId" class="text-2xl font-semibold">{{ focus.name }}</h1>
+      <div class="flex items-start justify-between gap-2">
+        <h1 :id="titleId" class="min-w-0 text-2xl font-semibold">{{ focus.name }}</h1>
+        <AdviceButton
+          :topic="{ kind: AdviceTopicKind.Exercise, exerciseId: focus.exerciseId }"
+          :label="focus.name"
+        />
+      </div>
       <p v-if="focus.swapped" class="text-sm text-text-muted">{{ t('session.focus.swapped') }}</p>
     </header>
 

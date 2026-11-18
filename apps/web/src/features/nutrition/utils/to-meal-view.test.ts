@@ -26,6 +26,15 @@ describe('toMealView', () => {
     expect(view.macros).toEqual({ kcal: 450, proteinG: 28, carbsG: 52, fatG: 14 });
   });
 
+  it('lists the ingredients of the dish that an Advice question can name, none without an idea', () => {
+    const view = toMealView(meal({}), 0, Locale.En);
+
+    expect(view.ingredientIds).toEqual(
+      template.ingredients.map(({ ingredientId }) => ingredientId),
+    );
+    expect(toMealView(meal({ idea: null }), 0, Locale.En).ingredientIds).toEqual([]);
+  });
+
   it('carries the logged status', () => {
     expect(toMealView(meal({ status: MealLogStatus.Ate }), 0, Locale.En).status).toBe(
       MealLogStatus.Ate,

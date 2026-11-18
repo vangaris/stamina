@@ -19,6 +19,7 @@ export function buildFocusModel({
   const planComplete = view.doneSets >= exercise.sets;
   const showSteppers = !planComplete || addingSet;
   return {
+    exerciseId: view.exerciseId,
     slot: exercise.slot,
     position: position + 1,
     total: views.length,

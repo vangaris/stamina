@@ -1,4 +1,5 @@
 import {
+  AdviceStatus,
   ApiError,
   DatabaseStatus,
   DoctorOkRejection,
@@ -40,6 +41,7 @@ import {
   summariseProgress,
 } from '@stamina/domain';
 import {
+  FAKE_ADVICE_TEXT,
   FAKE_AUTH,
   FAKE_EXERCISE_LIBRARY,
   FAKE_INVITE,
@@ -475,6 +477,10 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
       weighIns.forget(userId);
       nutrition.forget(userId);
       exerciseDislikes.delete(userId);
+    },
+    advise: async (request) => {
+      await requireUserId();
+      return { status: AdviceStatus.Ok, text: `${FAKE_ADVICE_TEXT} (${request.question})` };
     },
     listExercises: async () => [...FAKE_EXERCISE_LIBRARY],
     getExerciseDislikes: async () => ({
