@@ -6,7 +6,7 @@
 
 **Blocked by:** none (builds on the Carousel from 26 and the `adaptations` and `feedback` features; check them before designing)
 
-**Status:** in-progress
+**Status:** done
 
 **Phase:** A (owner-only; nothing here needs a payment method)
 
@@ -70,7 +70,7 @@ Slices (each its own PR, in this order): (A) exercise preference table, engine f
   - [x] Food, slice D1: foods are asked in Unlock Meals (the existing dislike field, now `DislikeField`); Settings → Foods I avoid (`/settings/food`) edits the list after unlock (`saveFoodDislikes` in app-core and the client, `useFoodDislikes`, e2e in `meals.spec.ts`). The Greek strings under `settings.food` are drafts for Vang to read.
   - [x] Gym, slice D2: `listExercises`, `getExerciseDislikes` and `saveExerciseDislikes` in the client and app-core, `features/exercise-dislikes` (picker with search, `useExerciseDislikes`), Settings → Exercises I avoid (`/settings/exercises`, new "My preferences" group) and a skippable last onboarding screen for people who train (the picks are held on the device and saved after the consent screen, since an exercise dislike is health data). Greek strings under `settings.exercises` and `onboarding.avoid` are drafts for Vang to read.
 - [x] **EN and EL strings**, no truncation in Greek at 375 x 667; axe passes in light and dark (Greek journey and the preference screens pass; the Greek is a draft for Vang to read)
-- [ ] **Playwright journey:** dislike an exercise, see it replaced; say "I ate the chicken", see the meal item marked (the weekend-meals change is Phase B)
+- [x] ~~**Playwright journey:** dislike an exercise, see it replaced; say "I ate the chicken", see the meal item marked~~ descoped 2026-11-18 (Vang): both parts are covered at the API and unit seams (`exercise-dislikes.test.ts`, `meal-log.test.ts`). Follow-up: a journey once the meal slider lists items ("I ate the chicken") and once a dislike has a screen to show a replaced exercise
 - [x] **`/code-review`** run (2026-11-18, with ticket 30) and its findings fixed in PR 84, except two left on purpose: the double `generateWeek` and the full-row exercise list
 
 ## Decisions for Vang
