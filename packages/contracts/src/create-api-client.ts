@@ -20,6 +20,7 @@ import { ActivitySubpath } from './enums/activity-subpath.ts';
 import { activityPath } from './utils/activity-path.ts';
 import { adviceResultSchema } from './advice-schema.ts';
 import { ApiPath } from './enums/api-path.ts';
+import { NutritionIdeas } from './enums/nutrition-ideas.ts';
 import { exerciseDislikesSchema } from './exercise-dislikes-schema.ts';
 import { exerciseListResponseSchema } from './exercise-schema.ts';
 import { NutritionSubpath } from './enums/nutrition-subpath.ts';
@@ -253,8 +254,10 @@ export function createApiClient({
       const response = await postJson(ApiPath.WeighIns, weighIn);
       return logWeighInResultSchema.parse(await response.json());
     },
-    async getNutrition(date) {
-      const response = await send(`${nutritionPath()}?${new URLSearchParams({ date })}`, {});
+    async getNutrition(date, options) {
+      const query = new URLSearchParams({ date });
+      if (options?.storedIdeasOnly) query.set('ideas', NutritionIdeas.Stored);
+      const response = await send(`${nutritionPath()}?${query}`, {});
       return nutritionStateSchema.parse(await response.json());
     },
     async saveFoodDislikes(dislikes) {

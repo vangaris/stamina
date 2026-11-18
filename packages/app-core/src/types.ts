@@ -668,6 +668,8 @@ export interface GetNutritionRequest extends Request<NutritionState> {
   readonly type: RequestType.GetNutrition;
   /** The person's calendar day, `YYYY-MM-DD`. */
   readonly date: string;
+  /** Ask for what is stored (or the templates) at once, with no AI call; the screen then asks again for the ideas. */
+  readonly storedIdeasOnly?: boolean | undefined;
 }
 
 export interface SaveFoodDislikesRequest extends Request<FoodDislikes> {

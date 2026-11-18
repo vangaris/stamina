@@ -759,8 +759,7 @@
     "errors": {
       "failed": "We could not load your day. Check your connection and try again.",
       "retry": "Try again"
-    },
-    "upNext": "Up next"
+    }
   },
   "progress": {
     "loading": "Loading your progress…",
@@ -961,12 +960,6 @@
       }
     },
     "meal": {
-      "next": {
-        "title": "Next meal",
-        "allLogged": "All meals logged for today. Nice work.",
-        "announced": "Logged: {status}, {meal}. Next: {next}.",
-        "announcedAllLogged": "Logged: {status}, {meal}. All meals are logged for today."
-      },
       "day": {
         "title": "Your meals today",
         "carousel": "Meals today",

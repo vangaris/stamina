@@ -1,6 +1,7 @@
 import {
   AnotherIdeaStatus,
   HttpStatus,
+  NutritionIdeas,
   NutritionSubpath,
   anotherIdeaResultSchema,
   anotherIdeaSchema,
@@ -26,10 +27,10 @@ import {
 } from '../nutrition/index.ts';
 import type { AppEnv } from '../request-log.ts';
 
-const querySchema = z.object({ date: z.iso.date() });
+const querySchema = z.object({ date: z.iso.date(), ideas: z.enum(NutritionIdeas).optional() });
 
 /**
- * Meals: `GET /nutrition?date=YYYY-MM-DD` (what Meals shows for the person's calendar day:
+ * Meals: `GET /nutrition?date=YYYY-MM-DD[&ideas=stored]` (what Meals shows for the person's calendar day:
  * `locked`, `off` or `ready` with the day's targets and water so far; a day more than
  * `MAX_ACTIVITY_FUTURE_DAYS` ahead of today (UTC) is a `400`) and `PUT /nutrition/setup` (the
  * Unlock Meals setup: `200` `Saved` with Meals for today, `422` `Rejected` when Nutrition is
@@ -40,7 +41,9 @@ const querySchema = z.object({ date: z.iso.date() });
  * (replaces the foods the person does not want: `200` with the stored list, `400` for a list that
  * does not fit, `404` before the Unlock Meals setup, `422` with `nutrition_off`). `GET` makes the day's
  * AI meal ideas on the first open (and when the day type or the food setup changed) for those
- * three dates only, one generation however many opens are simultaneous; every answer is the
+ * three dates only, one generation however many opens are simultaneous (`ideas=stored` makes no
+ * generation and no AI call and answers at once with what is stored or the templates, so the app
+ * can show Meals first and ask for the ideas after); every answer is the
  * rules' templates wherever the AI is unavailable, capped, switched off or fails, or the date is
  * any other. Bodies and answers are health data: never logged, and an invalid request is never
  * echoed.
@@ -64,7 +67,9 @@ export function nutritionRoutes({
     if (!query.success || daysBetween(today, query.data.date) > MAX_ACTIVITY_FUTURE_DAYS) {
       return c.json({ error: ApiErrorCode.InvalidRequest }, HttpStatus.BadRequest);
     }
-    const state = await readNutritionWithIdeas(db, ai, requireUserId(c), query.data.date, now);
+    const state = await readNutritionWithIdeas(db, ai, requireUserId(c), query.data.date, now, {
+      generate: query.data.ideas !== NutritionIdeas.Stored,
+    });
     return c.json(nutritionStateSchema.parse(state));
   });
 

@@ -64,7 +64,8 @@ describe('useUnlockMeals', () => {
       expect(setup.setups).toHaveLength(1);
       expect(setup.setups[0]).toMatchObject({ sex: EnergySex.Male, heightCm: 180, weightKg: 78 });
       expect(setup.onSaved).toHaveBeenCalledTimes(1);
-      expect(setup.dates).toEqual(['2026-11-07']);
+      // The quick read, then the read that asks for the ideas.
+      expect(setup.dates).toEqual(['2026-11-07', '2026-11-07']);
       expect(setup.nutrition.nutrition.value?.status).toBe(NutritionStatus.Ready);
       expect(setup.flow.status.value).toBe(UnlockStatus.Idle);
     });

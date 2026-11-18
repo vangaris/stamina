@@ -339,7 +339,8 @@ export interface ApiClient {
   /** Stores one weigh-in (kilograms). A weight outside the accepted range or a day too far ahead or too far back is an `ApiError` 400. */
   logWeighIn(weighIn: LogWeighIn): Promise<LogWeighInResult>;
   /** What Meals shows for the person's calendar day (`YYYY-MM-DD`): locked, off, or the day's targets with water so far. A day too far ahead is an `ApiError` 400. */
-  getNutrition(date: string): Promise<NutritionState>;
+  /** `storedIdeasOnly` asks for what is stored (or the rules' templates) at once, with no AI call. */
+  getNutrition(date: string, options?: { storedIdeasOnly?: boolean }): Promise<NutritionState>;
   /** Saves the Unlock Meals setup; `422` (Nutrition off, or a body direction without a body-composition Goal) is a `Rejected` result, not an error. */
   saveNutritionSetup(setup: NutritionSetup): Promise<SaveNutritionSetupResult>;
   /** Replaces the foods the person does not want, after the Unlock Meals setup (`404` before it and `422` while Nutrition is off are an `ApiError`). */

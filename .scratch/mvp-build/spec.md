@@ -233,7 +233,7 @@ Stamina is a mobile-first web app (PWA) and an AI coach that plans my training, 
 **Core screens** (from the core-screens prototype, branch `prototype/core-screens`):
 - **Today**: timeline, inline suggestion cards, one-question Check-in, ＋ I played.
 - **Session**: focus mode, full-screen rest timer, table overview, Stop button.
-- **Meals**: next-meal card, targets, water, day list.
+- **Meals**: one slider of the day's meals that opens on the next meal (dish, portions, macros, one-tap answers), targets, water. (Ticket 30 removed the separate next-meal card.)
 - **Progress**: Sessions done, Load bars vs average, verdict.
 - **Navigation**: labelled bottom tabs.
 

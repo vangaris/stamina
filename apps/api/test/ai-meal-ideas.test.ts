@@ -3,6 +3,7 @@ import {
   AnotherIdeaStatus,
   ApiPath,
   HttpMethod,
+  NutritionIdeas,
   NutritionStatus,
   nutritionStateSchema,
   userExportSchema,
@@ -226,6 +227,53 @@ describe('AI meal ideas', () => {
     }
     return result.meal;
   };
+
+  describe('a read that does not wait for the model (ideas=stored)', () => {
+    const readStored = async (user: FixtureUser) => {
+      const response = await user.call(
+        HttpMethod.Get,
+        `${ApiPath.Nutrition}?date=${DATE}&ideas=${NutritionIdeas.Stored}`,
+      );
+      expect(response.status).toBe(200);
+      const state = nutritionStateSchema.parse(await response.json());
+      if (state.status !== NutritionStatus.Ready) throw new Error(`nutrition is ${state.status}`);
+      return state.meals;
+    };
+
+    it('serves the templates at once with no model call and stores no day, then the full read makes the ideas', async () => {
+      const user = await foodUser(api);
+
+      const { value: quick, requests: asked } = await withModel(api, good, () => readStored(user));
+
+      expect(asked).toEqual([]);
+      expect(quick.every(({ idea }) => idea?.source === IdeaSource.Template)).toBe(true);
+      expect(await rowOf(api, user)).toBeUndefined();
+      expect(await callsOf(api, user)).toEqual([]);
+
+      const { value: full, requests: made } = await withModel(api, good, () => meals(user));
+      expect(made).toHaveLength(1);
+      expect(full.every(({ idea }) => idea?.source === IdeaSource.Ai)).toBe(true);
+    });
+
+    it('serves the stored ideas once the day has them, still with no model call', async () => {
+      const user = await foodUser(api);
+      const { value: full } = await withModel(api, good, () => meals(user));
+
+      const { value: quick, requests: asked } = await withModel(api, good, () => readStored(user));
+
+      expect(asked).toEqual([]);
+      expect(quick).toEqual(full);
+    });
+
+    it('turns away a value other than stored with 400', async () => {
+      const user = await foodUser(api);
+      const response = await user.call(
+        HttpMethod.Get,
+        `${ApiPath.Nutrition}?date=${DATE}&ideas=everything`,
+      );
+      expect(response.status).toBe(400);
+    });
+  });
 
   describe('when the model answers well', () => {
     let user: FixtureUser;

@@ -45,6 +45,7 @@ function askAnother(meal: MealView, index: number) {
           <MealDaySlide
             v-if="meals[index]"
             :meal="meals[index]"
+            :locale="locale"
             :another-busy="anotherBusy"
             @log="(mealIndex, status) => emit('log', mealIndex, status)"
             @another="(mealIndex) => askAnother(meals[index]!, mealIndex)"

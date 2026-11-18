@@ -187,6 +187,9 @@ importers:
       '@stamina/ui-sheet':
         specifier: workspace:^
         version: link:../../packages/ui/sheet
+      '@stamina/ui-skeleton':
+        specifier: workspace:^
+        version: link:../../packages/ui/skeleton
       '@stamina/ui-stepper':
         specifier: workspace:^
         version: link:../../packages/ui/stepper
@@ -641,6 +644,24 @@ importers:
       '@stamina/a11y':
         specifier: workspace:^
         version: link:../../util/a11y
+    devDependencies:
+      '@stamina/ui-test':
+        specifier: workspace:^
+        version: link:../../util/ui-test
+      '@vue/test-utils':
+        specifier: ^2.5.1
+        version: 2.5.1(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.45)(vue@3.5.45(typescript@6.0.3))
+      vitest:
+        specifier: ^5.1.0
+        version: 5.1.0(@types/node@22.20.5)(jsdom@31.0.0)(vite@8.3.7(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.0))
+      vue:
+        specifier: ^3.5.45
+        version: 3.5.45(typescript@6.0.3)
+      vue-tsc:
+        specifier: ^3.3.14
+        version: 3.3.14(typescript@6.0.3)
+
+  packages/ui/skeleton:
     devDependencies:
       '@stamina/ui-test':
         specifier: workspace:^

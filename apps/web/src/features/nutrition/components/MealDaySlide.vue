@@ -4,13 +4,15 @@ import { useI18n } from 'vue-i18n';
 import { AdviceButton } from '../../advice/index.ts';
 import { MealScope } from '../enums/meal-scope.ts';
 import type { MealDaySlideEmits, MealDaySlideProps } from '../types.ts';
+import { formatNumber } from '../utils/format-number.ts';
 import AnotherIdeaButton from './AnotherIdeaButton.vue';
 import MealButtons from './MealButtons.vue';
 
-defineProps<MealDaySlideProps>();
+const props = defineProps<MealDaySlideProps>();
 const emit = defineEmits<MealDaySlideEmits>();
 
 const { t } = useI18n();
+const n = (value: number) => formatNumber(value, props.locale);
 </script>
 
 <template>
@@ -41,6 +43,27 @@ const { t } = useI18n();
       {{ t('meals.meal.suggestedByAi') }}
     </p>
     <p v-if="meal.note" class="text-sm text-text" data-testid="meal-day-note">{{ meal.note }}</p>
+    <ul
+      v-if="meal.portions.length > 0"
+      class="flex flex-col gap-1 text-base text-text"
+      data-testid="meal-day-portions"
+    >
+      <li v-for="line in meal.portions" :key="line">{{ line }}</li>
+    </ul>
+    <p
+      v-if="meal.macros"
+      class="text-sm text-text-muted tabular-nums"
+      data-testid="meal-day-macros"
+    >
+      {{
+        t('meals.meal.macros', {
+          kcal: n(meal.macros.kcal),
+          protein: n(meal.macros.proteinG),
+          carbs: n(meal.macros.carbsG),
+          fat: n(meal.macros.fatG),
+        })
+      }}
+    </p>
     <p v-if="meal.status" class="text-sm text-text-muted" data-testid="meal-day-status">
       {{ t('meals.meal.logged', { status: t(`meals.meal.status.${meal.status}`) }) }}
     </p>

@@ -37,7 +37,9 @@ export function useFoodDislikes(options: UseFoodDislikesOptions) {
   async function load() {
     status.value = FoodDislikesStatus.Loading;
     try {
-      const state = await mediator.send(getNutrition(toLocalDate(now())));
+      const state = await mediator.send(
+        getNutrition(toLocalDate(now()), { storedIdeasOnly: true }),
+      );
       if (state.status === NutritionStatus.Locked) status.value = FoodDislikesStatus.Locked;
       else if (state.status === NutritionStatus.Off) status.value = FoodDislikesStatus.Off;
       else {

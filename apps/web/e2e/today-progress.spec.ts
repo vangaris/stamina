@@ -27,7 +27,7 @@ async function moveSessionToToday(sessionId: string) {
   }
 }
 
-test('Today shows the Session as the Up next card with Start, the wind-down closes the day, and "I played" stays in reach', async ({
+test('Today lists the Session in its timeline with Start, the wind-down closes the day, and "I played" stays in reach', async ({
   page,
 }, testInfo) => {
   test.setTimeout(JOURNEY_TIMEOUT_MS);
@@ -44,13 +44,12 @@ test('Today shows the Session as the Up next card with Start, the wind-down clos
   await expect(page.getByTestId('today-date')).toBeVisible();
   await expect(page.getByTestId('today-load-this-week')).toContainText(/Load \d+/);
 
-  // The Session is the "Up next" card on top, with its Start button and in view without
-  // scrolling; the timeline no longer repeats it and the wind-down closes the day.
-  const next = page.getByTestId('next-session');
-  await expect(next).toBeInViewport();
-  await expect(next.getByTestId('session-slide-open')).toHaveText('Start Session');
+  // The Session is in the timeline with its Start button (there is no separate "Up next" card:
+  // the Session tab is the one slider that opens on the next Session); the wind-down closes the day.
+  await expect(page.getByTestId('next-session')).toHaveCount(0);
   const entries = page.getByTestId('timeline-entry');
-  await expect(entries.filter({ has: page.getByTestId('session-start') })).toHaveCount(0);
+  const session = entries.filter({ has: page.getByTestId('session-start') });
+  await expect(session).toHaveCount(1);
   await expect(entries.last()).toHaveAttribute('data-kind', 'wind-down');
   await expect(entries.last()).toContainText(WIND_DOWN_TIME);
   await expectNoAccessibilityViolations(page);
@@ -64,7 +63,7 @@ test('Today shows the Session as the Up next card with Start, the wind-down clos
   await expect(played).toBeInViewport();
 
   // Start opens the Session.
-  await next.getByTestId('session-slide-open').click();
+  await session.getByTestId('session-start').click();
   await expect(page).toHaveURL(/\/session\/[0-9a-f-]{36}$/);
 });
 

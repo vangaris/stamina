@@ -11,7 +11,6 @@ import { PlayedContainer } from '../../activity/index.ts';
 import { AdaptationContainer } from '../../adaptation/index.ts';
 import { CheckinContainer } from '../../checkin/index.ts';
 import { UnlockMealsCard, useNutrition } from '../../nutrition/index.ts';
-import { NextSessionContainer } from '../../program/index.ts';
 import { ReminderPromptContainer } from '../../reminders/index.ts';
 import { RestNoticeContainer } from '../../stop-flag/index.ts';
 import { Week4PromptContainer } from '../../week4-prompt/index.ts';
@@ -19,7 +18,6 @@ import { useAskAboutReminder } from '../composables/useAskAboutReminder.ts';
 import { useToday } from '../composables/useToday.ts';
 import { TodayStatus } from '../enums/today-status.ts';
 import { toTimelineExtras } from '../utils/to-timeline-extras.ts';
-import { withoutSessions } from '../utils/without-sessions.ts';
 import TodayHeader from './TodayHeader.vue';
 import TodayTimeline from './TodayTimeline.vue';
 import TodayWaterBar from './TodayWaterBar.vue';
@@ -67,7 +65,6 @@ onMounted(() => {
     <div class="flex flex-col gap-4">
       <AdaptationContainer :refresh-key="suggestionsKey" />
       <RestNoticeContainer />
-      <NextSessionContainer />
       <TodayWaterBar
         v-if="nutrition?.status === NutritionStatus.Ready"
         :ml="nutrition.water.ml"
@@ -93,7 +90,7 @@ onMounted(() => {
         </Button>
       </div>
       <UnlockMealsCard v-if="nutrition?.status === NutritionStatus.Locked" />
-      <TodayTimeline :entries="withoutSessions(entries)" :locale="locale" />
+      <TodayTimeline :entries="entries" :locale="locale" />
     </template>
     <RouterLink
       :to="RoutePath.Settings"
