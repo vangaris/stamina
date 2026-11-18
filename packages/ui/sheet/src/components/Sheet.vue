@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Icon, IconName } from '@stamina/ui-icon';
 import { useId, useTemplateRef } from 'vue';
 import { useModalDialog } from '../composables/useModalDialog.ts';
 import type { SheetProps } from '../types.ts';
@@ -58,17 +59,7 @@ function onScrim() {
           class="inline-flex size-tap shrink-0 items-center justify-center rounded-md text-text hover:bg-surface-sunken focus-ring"
           @click="open = false"
         >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            class="size-6"
-          >
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
+          <Icon :name="IconName.Close" />
         </button>
       </div>
       <div ref="scroller" class="min-h-0 flex-1 overflow-y-auto px-4 py-2 overscroll-contain">
