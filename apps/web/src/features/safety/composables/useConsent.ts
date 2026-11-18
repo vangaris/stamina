@@ -3,6 +3,7 @@ import { ConsentPurpose } from '@stamina/domain';
 import type { Locale } from '@stamina/i18n';
 import { ref } from 'vue';
 import { i18n } from '../../../i18n.ts';
+import { createPendingPicksStore, flushPendingPicks } from '../../exercise-dislikes/index.ts';
 import { RoutePath } from '../../../enums/route-path.ts';
 import { toMessageKey } from '../../../utils/to-message-key.ts';
 import { CONSENT_ERROR_FIELDS, CONSENT_PURPOSES, CONSENT_REQUIRED_KEYS } from '../config.ts';
@@ -20,6 +21,7 @@ const SAVE_ERROR_KEYS = { [AppErrorCode.Offline]: SafetyMessageKey.ConsentOfflin
 export function useConsent(options: UseConsentOptions) {
   const locale: () => Locale = options.locale ?? (() => i18n.global.locale.value);
   const route = useSafetyRoute(SafetyStatus.ConsentNeeded, options);
+  const pendingPicks = options.pendingPicks ?? createPendingPicksStore(sessionStorage);
 
   const accepted = ref<Record<ConsentPurpose, boolean>>({
     [ConsentPurpose.Disclaimer]: false,
@@ -51,6 +53,8 @@ export function useConsent(options: UseConsentOptions) {
       for (const purpose of CONSENT_PURPOSES) {
         await route.mediator.send(grantConsent({ purpose, locale: locale() }));
       }
+      // The health-data consent exists now: the exercises picked in onboarding can be saved.
+      await flushPendingPicks(route.mediator, pendingPicks);
       options.onNavigate(RoutePath.Screening);
     } catch (error) {
       if (error instanceof AppError && error.code === AppErrorCode.Unauthorized) {

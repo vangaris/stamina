@@ -4,7 +4,6 @@ import {
   getProfile,
   getSession,
   ProfileStatus,
-  saveExerciseDislikes,
   saveProfile,
   SessionStatus,
 } from '@stamina/app-core';
@@ -25,6 +24,7 @@ import type {
   StopReason,
   UseOnboardingOptions,
 } from '../types.ts';
+import { createPendingPicksStore } from '../../exercise-dislikes/index.ts';
 import { applyDraftUpdate } from '../utils/apply-draft-update.ts';
 import { createDraft } from '../utils/create-draft.ts';
 import { localEligibility } from '../utils/local-eligibility.ts';
@@ -42,6 +42,7 @@ import { validateStep } from '../utils/validate-step.ts';
  */
 export function useOnboarding(options: UseOnboardingOptions) {
   const mediator = options.mediator ?? useMediator();
+  const pendingPicks = options.pendingPicks ?? createPendingPicksStore(sessionStorage);
   const currentYear = options.currentYear ?? new Date().getUTCFullYear();
   const languages = options.languages ?? navigator.languages;
   const applyLocale =
@@ -113,18 +114,14 @@ export function useOnboarding(options: UseOnboardingOptions) {
   }
 
   /**
-   * The exercises the person ticked on the skippable Avoid screen, saved once the profile is. A
-   * failure here never blocks the end of onboarding: the list is editable in Settings, and the
-   * person has not lost anything else. Nothing is sent for food-only people or an empty list.
+   * The exercises the person ticked on the skippable Avoid screen, held on this device once the
+   * profile is saved. They are not sent yet: an exercise dislike is health data, so it is saved
+   * after the consent screen (`flushPendingPicks`). Nothing is held for food-only people or an
+   * empty list, and anything held earlier is dropped.
    */
-  async function saveAvoidedExercises() {
+  function holdAvoidedExercises() {
     const exerciseIds = draft.value.avoidExerciseIds;
-    if (draft.value.needs === Need.Food || exerciseIds.length === 0) return;
-    try {
-      await mediator.send(saveExerciseDislikes({ exerciseIds }));
-    } catch {
-      // Editable later in Settings → Exercises I avoid.
-    }
+    pendingPicks.save(draft.value.needs === Need.Food ? [] : exerciseIds);
   }
 
   async function submit() {
@@ -138,7 +135,7 @@ export function useOnboarding(options: UseOnboardingOptions) {
     try {
       const result = await mediator.send(saveProfile(answers));
       if (result.status === SaveProfileStatus.Saved) {
-        await saveAvoidedExercises();
+        holdAvoidedExercises();
         return options.onExit(OnboardingExit.Finished);
       }
       if (result.reason === ProfileRejection.InviteInvalid) {

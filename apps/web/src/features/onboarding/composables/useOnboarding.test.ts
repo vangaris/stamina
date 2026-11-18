@@ -11,6 +11,7 @@ import { ProfileRejection, SaveProfileStatus, SportKind, type ApiClient } from '
 import { Goal, Intensity, LaunchSport, Need, Weekday } from '@stamina/domain';
 import { Locale } from '@stamina/i18n';
 import { describe, expect, it, vi } from 'vitest';
+import type { PendingPicksStore } from '../../exercise-dislikes/index.ts';
 import { OnboardingExit } from '../enums/onboarding-exit.ts';
 import { OnboardingMessageKey } from '../enums/onboarding-message-key.ts';
 import { OnboardingPhase } from '../enums/onboarding-phase.ts';
@@ -22,18 +23,31 @@ const NOW = 2026;
 const EMAIL = 'ada@example.com';
 const FAKE_CODE = '424242';
 
+/** A store the tests can look into, standing in for `sessionStorage`. */
+function memoryPendingPicks() {
+  let held: string[] = [];
+  const store: PendingPicksStore = {
+    read: () => held,
+    save: (ids) => void (held = [...ids]),
+    clear: () => void (held = []),
+  };
+  return { store, held: () => held };
+}
+
 /** The real mediator over the in-memory services, signed in and holding a valid invite by default. */
 async function setup({
   signedIn = true,
   invite = true,
   api,
   languages = ['en-GB'],
+  pendingPicks,
 }: {
   signedIn?: boolean;
   invite?: boolean;
   /** Replaces some API calls; receives the fake API of the same services, to delegate to. */
   api?: (base: ApiClient) => Partial<ApiClient>;
   languages?: string[];
+  pendingPicks?: PendingPicksStore;
 } = {}) {
   const services: Services = createServices({ mode: ServicesMode.Test });
   if (api) services.api = { ...services.api, ...api(services.api) };
@@ -48,7 +62,14 @@ async function setup({
   });
   const onExit = vi.fn();
   const applyLocale = vi.fn();
-  const flow = useOnboarding({ onExit, mediator, currentYear: NOW, languages, applyLocale });
+  const flow = useOnboarding({
+    onExit,
+    mediator,
+    currentYear: NOW,
+    languages,
+    applyLocale,
+    pendingPicks: pendingPicks ?? memoryPendingPicks().store,
+  });
   return { flow, onExit, applyLocale, services };
 }
 
@@ -262,31 +283,28 @@ describe('useOnboarding: the screens', () => {
   });
 
   describe('the exercises to skip', () => {
-    it('is skippable: nothing picked saves the profile and sends no list', async () => {
-      const saved: unknown[] = [];
-      const { flow, onExit } = await setup({
-        api: () => ({
-          saveExerciseDislikes: async (list) => {
-            saved.push(list);
-            return list;
-          },
-        }),
-      });
+    const heldStore = memoryPendingPicks;
+
+    it('is skippable: nothing picked holds nothing', async () => {
+      const { store, held } = heldStore();
+      const { flow, onExit } = await setup({ pendingPicks: store });
       await reachLastScreen(flow);
 
       await flow.next();
 
       expect(onExit).toHaveBeenCalledWith(OnboardingExit.Finished);
-      expect(saved).toEqual([]);
+      expect(held()).toEqual([]);
     });
 
-    it('saves what was picked once the profile is saved', async () => {
-      const saved: unknown[] = [];
+    it('holds what was picked for the consent screen and sends nothing to the server yet', async () => {
+      const { store, held } = heldStore();
+      const sent: unknown[] = [];
       const { flow, onExit } = await setup({
-        api: (base) => ({
+        pendingPicks: store,
+        api: () => ({
           saveExerciseDislikes: async (list) => {
-            saved.push(list);
-            return base.saveExerciseDislikes(list);
+            sent.push(list);
+            return list;
           },
         }),
       });
@@ -295,42 +313,20 @@ describe('useOnboarding: the screens', () => {
 
       await flow.next();
 
-      expect(saved).toEqual([{ exerciseIds: ['fake-push-up'] }]);
+      expect(held()).toEqual(['fake-push-up']);
+      expect(sent).toEqual([]);
       expect(onExit).toHaveBeenCalledWith(OnboardingExit.Finished);
     });
 
-    it('still finishes when the list cannot be saved, since Settings edits it later', async () => {
-      const { flow, onExit } = await setup({
-        api: () => ({
-          saveExerciseDislikes: async () => {
-            throw new Error('down');
-          },
-        }),
-      });
-      await reachLastScreen(flow);
-      flow.update({ field: 'avoidExerciseIds', value: ['fake-push-up'] });
-
-      await flow.next();
-
-      expect(onExit).toHaveBeenCalledWith(OnboardingExit.Finished);
-    });
-
-    it('sends no list for food only, which never sees the screen', async () => {
-      const saved: unknown[] = [];
-      const { flow } = await setup({
-        api: () => ({
-          saveExerciseDislikes: async (list) => {
-            saved.push(list);
-            return list;
-          },
-        }),
-      });
+    it('holds nothing for food only, which never sees the screen', async () => {
+      const { store, held } = heldStore();
+      const { flow } = await setup({ pendingPicks: store });
       await reachLastScreen(flow, Need.Food);
       flow.update({ field: 'avoidExerciseIds', value: ['fake-push-up'] });
 
       await flow.next();
 
-      expect(saved).toEqual([]);
+      expect(held()).toEqual([]);
     });
   });
 

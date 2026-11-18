@@ -31,3 +31,18 @@ export interface UseExerciseChoicesOptions {
 }
 
 export type UseExerciseDislikesOptions = UseExerciseChoicesOptions;
+
+/** The part of `Storage` the pending picks use; `sessionStorage` in the app. */
+export type PendingPicksStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+
+/**
+ * The exercises picked in onboarding, kept on this device until the person has given the
+ * health-data consent: an exercise dislike is health data, so nothing is sent before then.
+ */
+export interface PendingPicksStore {
+  /** The ids held; none when nothing is held or the stored value is not a list of ids. */
+  read(): string[];
+  /** Holds these ids, replacing any held; an empty list holds nothing. */
+  save(exerciseIds: readonly string[]): void;
+  clear(): void;
+}

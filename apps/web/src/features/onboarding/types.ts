@@ -2,6 +2,7 @@ import type { Mediator } from '@stamina/app-core';
 import type { ProfileRejection, SportKind } from '@stamina/contracts';
 import type { Goal, Intensity, LaunchSport, Need, Units, Weekday } from '@stamina/domain';
 import type { Locale } from '@stamina/i18n';
+import type { PendingPicksStore } from '../exercise-dislikes/index.ts';
 import type { OnboardingExit } from './enums/onboarding-exit.ts';
 import type { OnboardingMessageKey } from './enums/onboarding-message-key.ts';
 import type { StartMessageKey } from './enums/start-message-key.ts';
@@ -57,6 +58,8 @@ export interface UseOnboardingOptions {
   onExit: (exit: OnboardingExit) => void;
   /** Defaults to the app mediator. */
   mediator?: Mediator;
+  /** Where the exercises to skip wait for the consent screen. Defaults to one over `sessionStorage`. */
+  pendingPicks?: PendingPicksStore;
   /** The year "now" falls in (age is year-based). Defaults to the current year. */
   currentYear?: number;
   /** The device's preferred languages; pre-fill locale and units. Defaults to `navigator.languages`. */
