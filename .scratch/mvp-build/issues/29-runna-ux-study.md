@@ -4,7 +4,7 @@
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 **Phase:** A (owner-only; nothing here needs a payment method). Do **not** start Runna's free trial: it asks for a payment method. Use only public pages, store listings and help pages, plus screenshots Vang supplies.
 
