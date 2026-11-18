@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ADVICE_QUESTIONS, type AdviceQuestion } from '@stamina/contracts';
 import { AdviceSheet } from '@stamina/ui-advice-sheet';
+import { Icon, IconName } from '@stamina/ui-icon';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
@@ -48,19 +49,7 @@ watch(open, (isOpen) => {
     data-testid="advice-button"
     @click="show"
   >
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      class="size-6"
-    >
-      <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z" />
-      <path d="M12 16v.01M9.8 9.6a2.3 2.3 0 0 1 4.4.9c0 1.5-2.2 1.9-2.2 3" />
-    </svg>
+    <Icon :name="IconName.Advice" />
   </button>
   <AdviceSheet
     v-if="built"

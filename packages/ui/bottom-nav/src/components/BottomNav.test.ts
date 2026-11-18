@@ -1,3 +1,4 @@
+import { IconName } from '@stamina/ui-icon';
 import { expectNoA11yViolations } from '@stamina/ui-test';
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
@@ -26,6 +27,36 @@ describe('BottomNav', () => {
     wrapper.findAll('a')[2]!.element.dispatchEvent(click);
     expect(wrapper.emitted('select')).toEqual([['meals']]);
     expect(click.defaultPrevented).toBe(true);
+  });
+
+  it('draws an outline icon above the label of a tab that has one, and nothing for one that has not', () => {
+    const wrapper = mount(BottomNav, {
+      props: {
+        items: [
+          { id: 'today', label: 'Today', href: '/today', icon: IconName.Today },
+          { id: 'meals', label: 'Meals', href: '/meals' },
+        ],
+        activeId: 'today',
+        label: 'Main',
+      },
+    });
+
+    const [first, second] = wrapper.findAll('a');
+    expect(first!.get('svg').attributes('data-icon')).toBe(IconName.Today);
+    expect(second!.find('svg').exists()).toBe(false);
+  });
+
+  it("keeps the label as the tab's name: the icon is hidden from assistive technology", () => {
+    const wrapper = mount(BottomNav, {
+      props: {
+        items: [{ id: 'today', label: 'Today', href: '/today', icon: IconName.Today }],
+        activeId: 'today',
+        label: 'Main',
+      },
+    });
+
+    expect(wrapper.get('a').get('svg').attributes('aria-hidden')).toBe('true');
+    expect(wrapper.get('a').text()).toBe('Today');
   });
 
   it('has no axe violations', async () => {

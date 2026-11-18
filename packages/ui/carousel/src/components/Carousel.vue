@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Key } from '@stamina/a11y';
+import { Icon, IconName } from '@stamina/ui-icon';
 import { onMounted, useTemplateRef, watch } from 'vue';
 import { PROGRAMMATIC_SCROLL_MS, REDUCED_MOTION_QUERY, SLIDE_WIDTH_PERCENT } from '../config.ts';
 import type { CarouselProps } from '../types.ts';
@@ -118,7 +119,7 @@ onMounted(() => scrollTo(model.value, false));
         :disabled="model <= 0"
         @click="go(model - 1)"
       >
-        <span aria-hidden="true">‹</span>
+        <Icon :name="IconName.Previous" class="mx-auto" />
       </button>
       <div class="flex items-center">
         <button
@@ -144,7 +145,7 @@ onMounted(() => scrollTo(model.value, false));
         :disabled="model >= count - 1"
         @click="go(model + 1)"
       >
-        <span aria-hidden="true">›</span>
+        <Icon :name="IconName.Next" class="mx-auto" />
       </button>
     </div>
   </section>

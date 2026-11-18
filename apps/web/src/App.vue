@@ -12,7 +12,7 @@ const route = useRoute();
 const router = useRouter();
 
 const items = computed(() =>
-  tabs.map(({ id, path }) => ({ id, label: t(`nav.${id}`), href: path })),
+  tabs.map(({ id, path, icon }) => ({ id, label: t(`nav.${id}`), href: path, icon })),
 );
 // People who are signed out or still setting up have no tabs to go to yet.
 const showTabs = computed(() => !ROUTES_WITHOUT_TABS.some((name) => name === route.name));

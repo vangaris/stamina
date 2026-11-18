@@ -4,7 +4,7 @@
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 **Phase:** A (owner-only; nothing here needs a payment method)
 
@@ -27,18 +27,26 @@ The Runna study (`docs/design/runna-ux-study.md`, ticket 29) found that Runna's 
 - Colour is never the only signal: the active tab keeps its text and its current mark.
 - No new dependency and nothing that needs a payment method.
 
+## Design (2026-11-18)
+
+- **`packages/ui/icon`**: `Icon` takes one prop, `name: IconName` (a string enum: today, session, meals, progress, advice, close, previous, next). The strokes live in `config.ts` as `ICON_PATHS: Record<IconName, readonly string[]>`, so an icon cannot be added to the enum without being drawn. Every icon is a 24 x 24 outline, stroke 2, round caps and joins, `currentColor`, `size-6` by default (the parent can add classes). The svg is `aria-hidden` and not focusable: the control around an icon carries the accessible name.
+- **`BottomNav`** gets `icon?: IconName` on each item and draws it above the label; no icon looks as before. The label stays.
+- The app shell takes the icon of each tab from `tabs` in `router.ts` (not `config.ts`, which the Vite config also imports and cannot pull in a workspace UI package).
+- **Replaced inline marks:** the Advice button, the Sheet close cross and the Carousel previous and next arrows (text chevrons before). Other component-internal marks (checkbox tick, select chevron and so on) are not part of this ticket.
+- Tests: every name draws its own strokes, the outline attributes, decoration-only a11y, BottomNav with and without icons; the dev page shows the set and the tab bar.
+
 ## To do (agent)
 
-- [ ] **Design note:** the `Icon` interface (name enum, size and label props), the four tab glyphs, where the existing inline SVGs move to it
-- [ ] **`packages/ui/icon`** with its own package, demo and jsdom tests (renders the right path per name, hides itself from assistive technology, uses `currentColor`)
-- [ ] **`BottomNav` icons** (optional icon per item), tests, the four tabs wired in the app shell
-- [ ] **Replace the inline icons** of the Advice button, the Sheet close and the Carousel arrows with `Icon`, unchanged to look at
-- [ ] **UI kit e2e** (axe, 44 px, both themes) and the visual baselines (macOS and, from the CI artifact, Linux) refreshed
+- [x] **Design note:** the `Icon` interface (name enum, size and label props), the four tab glyphs, where the existing inline SVGs move to it
+- [x] **`packages/ui/icon`** with its own package, demo and jsdom tests (renders the right path per name, hides itself from assistive technology, uses `currentColor`)
+- [x] **`BottomNav` icons** (optional icon per item), tests, the four tabs wired in the app shell
+- [x] **Replace the inline icons** of the Advice button, the Sheet close and the Carousel arrows with `Icon`, unchanged to look at
+- [~] **UI kit e2e** (axe, 44 px, both themes) and the visual baselines (macOS and, from the CI artifact, Linux) refreshed
 - [ ] **`/code-review`** run and its findings fixed
 
 ## Decisions for Vang
 
-- [ ] **Icon style:** confirm outline, 24 px, stroke 2, round caps and joins (as the existing inline icons)? Recommended yes.
+- [x] **Icon style:** confirmed by Vang 2026-11-18: outline, 24 px, stroke 2, round caps and joins (as the existing inline icons)? Recommended yes.
 
 ## Notes
 
