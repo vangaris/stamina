@@ -19,6 +19,8 @@ export { AnotherIdeaStatus } from './enums/another-idea-status.ts';
 export { anotherIdeaResultSchema, anotherIdeaSchema } from './another-idea-schema.ts';
 export { NutritionIdeas } from './enums/nutrition-ideas.ts';
 export { NutritionStatus } from './enums/nutrition-status.ts';
+export { ExerciseSubpath } from './enums/exercise-subpath.ts';
+export { exercisePath } from './utils/exercise-path.ts';
 export { NutritionSubpath } from './enums/nutrition-subpath.ts';
 export { nutritionPath } from './utils/nutrition-path.ts';
 export { SaveNutritionSetupRejection } from './enums/save-nutrition-setup-rejection.ts';
@@ -154,7 +156,9 @@ export { ScreeningRejection } from './enums/screening-rejection.ts';
 export { SportKind } from './enums/sport-kind.ts';
 export {
   exerciseImageSchema,
+  exerciseChoiceSchema,
   exerciseListResponseSchema,
+  exerciseNamesResponseSchema,
   exerciseQuerySchema,
   exerciseSchema,
 } from './exercise-schema.ts';

@@ -56,6 +56,7 @@ import type {
 import type { catalogSportSchema, sportListResponseSchema } from './catalog-sport-schema.ts';
 import type {
   exerciseImageSchema,
+  exerciseChoiceSchema,
   exerciseListResponseSchema,
   exerciseQuerySchema,
   exerciseSchema,
@@ -159,7 +160,7 @@ export type ExerciseImage = z.infer<typeof exerciseImageSchema>;
 export type Exercise = z.infer<typeof exerciseSchema>;
 export type ExerciseListResponse = z.infer<typeof exerciseListResponseSchema>;
 /** One exercise as a picker shows it: the id a dislike is stored by and its names. */
-export type ExerciseChoice = Pick<Exercise, 'id' | 'name'>;
+export type ExerciseChoice = z.infer<typeof exerciseChoiceSchema>;
 export type ExerciseQuery = z.infer<typeof exerciseQuerySchema>;
 export type SportProfile = z.infer<typeof sportProfileSchema>;
 export type SportSource = z.infer<typeof sportSourceSchema>;

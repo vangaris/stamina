@@ -22,7 +22,9 @@ import { adviceResultSchema } from './advice-schema.ts';
 import { ApiPath } from './enums/api-path.ts';
 import { NutritionIdeas } from './enums/nutrition-ideas.ts';
 import { exerciseDislikesSchema } from './exercise-dislikes-schema.ts';
-import { exerciseListResponseSchema } from './exercise-schema.ts';
+import { exerciseNamesResponseSchema } from './exercise-schema.ts';
+import { ExerciseSubpath } from './enums/exercise-subpath.ts';
+import { exercisePath } from './utils/exercise-path.ts';
 import { NutritionSubpath } from './enums/nutrition-subpath.ts';
 import { HttpHeaderName } from './enums/http-header-name.ts';
 import { HttpMethod } from './enums/http-method.ts';
@@ -203,10 +205,8 @@ export function createApiClient({
       return adviceResultSchema.parse(await response.json());
     },
     async listExercises() {
-      const response = await send(ApiPath.Exercises, {});
-      return exerciseListResponseSchema
-        .parse(await response.json())
-        .exercises.map(({ id, name }) => ({ id, name }));
+      const response = await send(exercisePath(ExerciseSubpath.Names), {});
+      return exerciseNamesResponseSchema.parse(await response.json()).exercises;
     },
     async getExerciseDislikes() {
       const response = await send(ApiPath.ExerciseDislikes, {});

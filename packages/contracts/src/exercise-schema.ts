@@ -62,6 +62,12 @@ export const exerciseSchema = z.object({
 
 export const exerciseListResponseSchema = z.object({ exercises: z.array(exerciseSchema) });
 
+/** What a picker needs of an exercise: its id and names, nothing else. */
+export const exerciseChoiceSchema = exerciseSchema.pick({ id: true, name: true });
+
+/** `GET /exercises/names`: the whole library as ids and names, ordered by id. */
+export const exerciseNamesResponseSchema = z.object({ exercises: z.array(exerciseChoiceSchema) });
+
 /**
  * `GET /exercises?equipment=dumbbell,barbell&locations=home&slots=main-strength&excludeAreas=knee`.
  * Each parameter is a comma-separated list and may be given once. An absent parameter does not
