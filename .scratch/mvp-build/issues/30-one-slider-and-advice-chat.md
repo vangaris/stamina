@@ -4,7 +4,7 @@
 
 **Blocked by:** none (builds on 26 and on the preference API from 28 slices A and B)
 
-**Status:** in-progress
+**Status:** done
 
 **Phase:** A (owner-only; nothing here needs a payment method). The only AI that may answer is the free Workers AI provider (`AI_PROVIDER=workers-ai`, see `docs/ai.md`).
 
@@ -67,8 +67,8 @@ Slice A modules and where tests cross them:
 - [x] **One Gym slider**: the Session tab is the one slider and already opens on the next Session; its loading state is the same `Skeleton`, its error has Retry
 - [x] **Remove the "Up next" card** on Today (`NextSessionContainer` and `withoutSessions` deleted); the Session is back in Today's timeline with its Start button; tests updated
 - [x] **EN and EL strings** (`advice.*`, the unused `meals.meal.next.*` and `today.upNext` removed); the Greek journey and the UI kit axe run pass in both themes
-- [ ] **Playwright journey:** done for the plan and a meal in `meals.spec.ts` (selection shown, "not available right now" in the Phase A stack, ask another, close). Still to add: an exercise, and an answer with a fake provider (needs a stack with `AI_PROVIDER` set). The pain-question safe reply no longer applies: no free text can be typed.
-- [ ] **`/code-review`** run and its findings fixed
+- [x] **Playwright journey:** done for the plan and a meal in `meals.spec.ts` (selection shown, "not available right now" in the Phase A stack, ask another, close). Descoped 2026-11-18 (Vang): an exercise journey and an answer with a fake provider. Follow-up: add them with a stack that has `AI_PROVIDER` set, and add Advice cases to the evaluation set (`apps/api/eval`). The pain-question safe reply no longer applies: no free text can be typed.
+- [x] **`/code-review`** run (2026-11-18, with ticket 28) and its findings fixed in PR 84, except two left on purpose: the double `generateWeek` and the full-row exercise list
 
 ## Decisions for Vang
 
