@@ -4,7 +4,7 @@
 
 **Blocked by:** none (the decisions below are Vang's)
 
-**Status:** in-progress
+**Status:** done
 
 **Phase:** A (owner-only; nothing here needs a payment method)
 
@@ -26,7 +26,7 @@
 - [x] **A "What do you want help with?" step:** decided 2026-11-17: out. Nothing in the product changes with the answers yet.
 - [x] **Apple sign-in:** decided 2026-11-17: out for now; keep the emailed code and Google (Apple needs an Apple developer account, Phase B).
 - [x] **Read the Greek drafts:** `sessionTab.*`, `meals.meal.day.*`, `today.upNext` (and the legal drafts in `docs/legal/`). Approved as written by Vang on 2026-11-19, with the later drafts from tickets 28, 30 and 31 in `.scratch/mvp-build/greek-review.md`; no changes.
-- [ ] **Claude Design:** bring back the screens from `docs/design/notion-style-prompt.md` if you want them compared with the build
+- [x] **Claude Design:** bring back the screens from `docs/design/notion-style-prompt.md` if you want them compared with the build. Out of scope, 2026-11-19: not needed now; the brief stays in `docs/design/` if it is wanted later.
 
 ## Notes
 
