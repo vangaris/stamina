@@ -13,12 +13,7 @@ onMounted(load);
 </script>
 
 <template>
-  <Card
-    v-if="visible"
-    :as="CardElement.Section"
-    :labelled-by="headingId"
-    data-testid="rest-notice"
-  >
+  <Card v-if="visible" :as="CardElement.Section" :labelled-by="headingId" data-testid="rest-notice">
     <div class="flex flex-col gap-1">
       <h2 :id="headingId" class="text-lg font-semibold">
         {{ t(`stopFlag.outcome.${StopOutcomeKind.Rest}.title`) }}

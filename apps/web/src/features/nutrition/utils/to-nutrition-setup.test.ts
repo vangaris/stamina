@@ -49,7 +49,10 @@ describe('toNutritionSetup', () => {
   });
 
   it('sends no body direction when it is not asked, even if one was picked before', () => {
-    const result = toNutritionSetup({ ...filled(), bodyDirection: BodyDirection.GainMuscle }, false);
+    const result = toNutritionSetup(
+      { ...filled(), bodyDirection: BodyDirection.GainMuscle },
+      false,
+    );
     expect(result).toMatchObject({ setup: { bodyDirection: null } });
   });
 });

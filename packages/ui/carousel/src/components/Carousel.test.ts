@@ -27,6 +27,16 @@ function mountCarousel(count = 3, modelValue = 0) {
 const current = (w: VueWrapper) => w.get('[aria-current="true"]').attributes('aria-label');
 
 describe('Carousel', () => {
+  it('draws a previous and a next icon on the arrow buttons', () => {
+    const w = mountCarousel();
+    const arrows = w.findAll('button[aria-label="Previous"], button[aria-label="Next"]');
+
+    expect(arrows.map((button) => button.get('svg').attributes('data-icon'))).toEqual([
+      'previous',
+      'next',
+    ]);
+  });
+
   it('is a labelled carousel region with one named slide per index', () => {
     const w = mountCarousel();
     const region = w.get('[role="region"]');

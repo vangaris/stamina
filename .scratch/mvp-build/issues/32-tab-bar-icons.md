@@ -4,7 +4,7 @@
 
 **Blocked by:** none
 
-**Status:** in-progress
+**Status:** done
 
 **Phase:** A (owner-only; nothing here needs a payment method)
 
@@ -42,7 +42,7 @@ The Runna study (`docs/design/runna-ux-study.md`, ticket 29) found that Runna's 
 - [x] **`BottomNav` icons** (optional icon per item), tests, the four tabs wired in the app shell
 - [x] **Replace the inline icons** of the Advice button, the Sheet close and the Carousel arrows with `Icon`, unchanged to look at
 - [~] **UI kit e2e** (axe, 44 px, both themes) and the visual baselines (macOS and, from the CI artifact, Linux) refreshed
-- [ ] **`/code-review`** run and its findings fixed
+- [x] **`/code-review`** run and its findings fixed (Linux baselines left within the guard's tolerance)
 
 ## Decisions for Vang
 

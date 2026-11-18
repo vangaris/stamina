@@ -6,13 +6,14 @@ import { RouterView, useRoute, useRouter } from 'vue-router';
 import { ROUTES_WITHOUT_TABS } from './config.ts';
 import { FeedbackContainer } from './features/feedback/index.ts';
 import { tabs } from './router.ts';
+import { TAB_ICONS } from './tab-icons.ts';
 
 const { t } = useI18n();
 const route = useRoute();
 const router = useRouter();
 
 const items = computed(() =>
-  tabs.map(({ id, path, icon }) => ({ id, label: t(`nav.${id}`), href: path, icon })),
+  tabs.map(({ id, path }) => ({ id, label: t(`nav.${id}`), href: path, icon: TAB_ICONS[id] })),
 );
 // People who are signed out or still setting up have no tabs to go to yet.
 const showTabs = computed(() => !ROUTES_WITHOUT_TABS.some((name) => name === route.name));

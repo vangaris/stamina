@@ -53,7 +53,11 @@ const macros = computed(() => [
       <p v-if="targets.floorApplied" class="text-sm text-text-muted" data-testid="targets-floor">
         {{ t('meals.targets.floor', { kcal: n(targets.restingKcal) }) }}
       </p>
-      <p v-if="nutrition.rateCheck.deficitHalved" class="text-sm text-text" data-testid="rate-halved">
+      <p
+        v-if="nutrition.rateCheck.deficitHalved"
+        class="text-sm text-text"
+        data-testid="rate-halved"
+      >
         {{ t('meals.rateCheck.halved', { percent: RATE_CHECK_LOSS_PCT }) }}
       </p>
     </div>
