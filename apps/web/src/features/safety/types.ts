@@ -3,6 +3,7 @@ import type { BodyArea, ScreeningQuestion } from '@stamina/domain';
 import type { Locale } from '@stamina/i18n';
 import type { SavedScreening } from '@stamina/contracts';
 import type { RoutePath } from '../../enums/route-path.ts';
+import type { PendingPicksStore } from '../exercise-dislikes/index.ts';
 import type { DataRightsMessageKey } from './enums/data-rights-message-key.ts';
 import type { SafetyMessageKey } from './enums/safety-message-key.ts';
 import type { SafetyPhase } from './enums/safety-phase.ts';
@@ -19,6 +20,8 @@ export interface SafetyRouteOptions {
 export interface UseConsentOptions extends SafetyRouteOptions {
   /** The language of the texts the person is reading. Defaults to the app's language. */
   locale?: () => Locale;
+  /** Where exercises picked in onboarding wait for this consent. Defaults to one over `sessionStorage`. */
+  pendingPicks?: PendingPicksStore;
 }
 
 export interface UseScreeningOptions extends SafetyRouteOptions {

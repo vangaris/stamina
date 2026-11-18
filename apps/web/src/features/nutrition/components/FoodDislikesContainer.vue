@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Button, ButtonType, ButtonVariant } from '@stamina/ui-button';
 import { Card, CardElement } from '@stamina/ui-card';
-import { computed, onMounted, useId } from 'vue';
+import { onMounted, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { RouterLink, useRouter } from 'vue-router';
 import { RoutePath } from '../../../enums/route-path.ts';
@@ -13,14 +13,7 @@ const { t } = useI18n();
 const router = useRouter();
 const headingId = useId();
 const flow = useFoodDislikes({ onNavigate: (path) => void router.replace(path) });
-const { status, dislikes, text, messageKey, saving } = flow;
-const editable = computed(
-  () =>
-    status.value === FoodDislikesStatus.Ready ||
-    status.value === FoodDislikesStatus.Saving ||
-    status.value === FoodDislikesStatus.Saved ||
-    status.value === FoodDislikesStatus.SaveFailed,
-);
+const { status, dislikes, text, messageKey, saving, editable } = flow;
 
 onMounted(flow.load);
 </script>

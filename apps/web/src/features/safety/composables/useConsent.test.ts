@@ -3,6 +3,7 @@ import { ApiError } from '@stamina/contracts';
 import { ConsentPurpose } from '@stamina/domain';
 import { Locale } from '@stamina/i18n';
 import { describe, expect, it, vi } from 'vitest';
+import type { PendingPicksStore } from '../../exercise-dislikes/index.ts';
 import { RoutePath } from '../../../enums/route-path.ts';
 import { SafetyMessageKey } from '../enums/safety-message-key.ts';
 import { SafetyPhase } from '../enums/safety-phase.ts';
@@ -14,11 +15,23 @@ import {
 } from '../testing/setup-safety.ts';
 import { useConsent } from './useConsent.ts';
 
+/** A store the test can look into, standing in for `sessionStorage`. */
+function pendingStore(initial: string[] = []): PendingPicksStore & { held: () => string[] } {
+  let held = initial;
+  return {
+    read: () => held,
+    save: (ids) => void (held = [...ids]),
+    clear: () => void (held = []),
+    held: () => held,
+  };
+}
+
 async function setup(options: SetupSafetyOptions = {}, locale = Locale.En) {
   const { mediator, services } = await setupSafety(options);
   const onNavigate = vi.fn();
-  const flow = useConsent({ onNavigate, mediator, locale: () => locale });
-  return { flow, onNavigate, services };
+  const pendingPicks = pendingStore();
+  const flow = useConsent({ onNavigate, mediator, locale: () => locale, pendingPicks });
+  return { flow, onNavigate, services, pendingPicks };
 }
 
 const tickBoth = (flow: Awaited<ReturnType<typeof setup>>['flow']) => {
@@ -27,6 +40,43 @@ const tickBoth = (flow: Awaited<ReturnType<typeof setup>>['flow']) => {
 };
 
 describe('useConsent', () => {
+  it('saves the exercises picked in onboarding once both consents are given, and forgets them', async () => {
+    const { flow, onNavigate, services, pendingPicks } = await setup();
+    pendingPicks.save(['fake-push-up']);
+    await flow.load();
+    tickBoth(flow);
+
+    await flow.submit();
+
+    expect(onNavigate).toHaveBeenCalledWith(RoutePath.Screening);
+    expect(await services.api.getExerciseDislikes()).toEqual({ exerciseIds: ['fake-push-up'] });
+    expect(pendingPicks.held()).toEqual([]);
+  });
+
+  it('keeps the picks held and still moves on when they cannot be saved yet', async () => {
+    const { flow, onNavigate, services, pendingPicks } = await setup();
+    pendingPicks.save(['not-in-the-library']);
+    await flow.load();
+    tickBoth(flow);
+
+    await flow.submit();
+
+    expect(onNavigate).toHaveBeenCalledWith(RoutePath.Screening);
+    expect(await services.api.getExerciseDislikes()).toEqual({ exerciseIds: [] });
+    expect(pendingPicks.held()).toEqual(['not-in-the-library']);
+  });
+
+  it('saves nothing before both consents are ticked', async () => {
+    const { flow, services, pendingPicks } = await setup();
+    pendingPicks.save(['fake-push-up']);
+    await flow.load();
+
+    await flow.submit();
+
+    expect(await services.api.getExerciseDislikes()).toEqual({ exerciseIds: [] });
+    expect(pendingPicks.held()).toEqual(['fake-push-up']);
+  });
+
   it('shows the screen to someone who still has to consent, with both boxes unticked', async () => {
     const { flow, onNavigate } = await setup();
 

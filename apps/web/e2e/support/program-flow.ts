@@ -26,7 +26,10 @@ const ALL_WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 export async function signUpToReveal(
   page: Page,
   testTitle: string,
-  { flexibleWeek = false }: { flexibleWeek?: boolean } = {},
+  {
+    flexibleWeek = false,
+    avoidFirstExercise = false,
+  }: { flexibleWeek?: boolean; avoidFirstExercise?: boolean } = {},
 ) {
   const [code] = await createInvites();
   await startAndSignIn(page, code!, uniqueEmail(testTitle));
@@ -48,6 +51,9 @@ export async function signUpToReveal(
   await page.getByRole('button', { name: 'Continue' }).click();
   // The exercises to skip are optional: nothing picked.
   await expect(page.getByText('Step 6 of 6')).toBeVisible();
+  if (avoidFirstExercise) {
+    await page.getByTestId('exercise-list').getByRole('checkbox').first().click();
+  }
   await page.getByRole('button', { name: 'Finish' }).click();
   await expect(page).toHaveURL(/\/consent$/);
 

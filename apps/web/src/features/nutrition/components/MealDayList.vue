@@ -4,6 +4,7 @@ import { Carousel } from '@stamina/ui-carousel';
 import { ref, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAnotherIdeaAnnouncement } from '../composables/useAnotherIdeaAnnouncement.ts';
+import { useMealLogAnnouncement } from '../composables/useMealLogAnnouncement.ts';
 import type { MealDayListEmits, MealDayListProps, MealView } from '../types.ts';
 import MealDaySlide from './MealDaySlide.vue';
 
@@ -18,6 +19,13 @@ const position = ref(props.startIndex);
 const another = useAnotherIdeaAnnouncement(
   () => props.anotherDone,
   (index) => props.meals.find((meal) => meal.index === index),
+  (text) => {
+    announcement.value = text;
+  },
+);
+
+useMealLogAnnouncement(
+  () => props.meals,
   (text) => {
     announcement.value = text;
   },

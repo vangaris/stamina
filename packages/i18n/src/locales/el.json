@@ -965,7 +965,9 @@
         "carousel": "Γεύματα σήμερα",
         "previous": "Προηγούμενο γεύμα",
         "next": "Επόμενο γεύμα",
-        "slide": "Γεύμα {position} από {total}"
+        "slide": "Γεύμα {position} από {total}",
+        "announced": "Καταγράφηκε: {status}, {meal}.",
+        "announcedAllLogged": "Καταγράφηκε: {status}, {meal}. Όλα τα γεύματα της ημέρας έχουν καταγραφεί."
       },
       "slotAt": "{slot}, {time}",
       "status": {

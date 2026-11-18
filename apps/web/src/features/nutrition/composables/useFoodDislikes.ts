@@ -12,6 +12,13 @@ import type { UseFoodDislikesOptions } from '../types.ts';
 import { addDislike } from '../utils/add-dislike.ts';
 import { DISLIKE_INPUT_ID, focusById } from '../utils/focus-unlock-field.ts';
 
+const EDITABLE: readonly FoodDislikesStatus[] = [
+  FoodDislikesStatus.Ready,
+  FoodDislikesStatus.Saving,
+  FoodDislikesStatus.Saved,
+  FoodDislikesStatus.SaveFailed,
+];
+
 /**
  * The Foods I avoid screen after Meals is unlocked: reads the list the Unlock Meals setup holds,
  * lets the person add and remove foods, and saves the whole list. Before the setup it says Meals
@@ -27,6 +34,8 @@ export function useFoodDislikes(options: UseFoodDislikesOptions) {
   const text = ref('');
   const messageKey = ref<FoodDislikesMessageKey | undefined>();
   const saving = computed(() => status.value === FoodDislikesStatus.Saving);
+  /** The list is shown and can be edited: ready, being saved, saved, or a save that failed. */
+  const editable = computed(() => EDITABLE.includes(status.value));
 
   function leaveIfSignedOut(error: unknown): boolean {
     if (!(error instanceof AppError && error.code === AppErrorCode.Unauthorized)) return false;
@@ -96,5 +105,5 @@ export function useFoodDislikes(options: UseFoodDislikesOptions) {
     }
   }
 
-  return { status, dislikes, text, messageKey, saving, load, add, remove, save };
+  return { status, dislikes, text, messageKey, saving, editable, load, add, remove, save };
 }

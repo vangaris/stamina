@@ -193,10 +193,9 @@ describe('Advice', () => {
       ['a number', 'Do 3 sets of 10 and rest well.', AdviceProblem.Number],
     ];
     it.each(refusals)(
-      'refuses %s, tries once more, and then says it has none',
+      'refuses %s, makes no second call, and says it has none',
       async (_name, text, problem) => {
         const user = await padelPlayer();
-        api.ai.queue(answer(text));
         api.ai.queue(answer(text));
 
         const { body } = await ask(user, planRequest);
@@ -208,27 +207,27 @@ describe('Advice', () => {
         const calls = await callsOf(user);
         expect(calls.map(({ outcome, detail }) => [outcome, detail])).toEqual([
           [LlmOutcome.Rejected, problem],
-          [LlmOutcome.Rejected, problem],
         ]);
       },
     );
 
-    it('uses the second answer when the first is refused and the second passes', async () => {
+    it('spends one call per question: a refused answer is not retried, the next question is a new call', async () => {
       const user = await padelPlayer();
       api.ai.queue(answer('Take creatine before you train.'));
       api.ai.queue(answer());
 
-      const { body } = await ask(user, planRequest);
+      const refused = await ask(user, planRequest);
+      const asked = await ask(user, planRequest);
 
-      expect(body).toEqual({ status: AdviceStatus.Ok, text: ANSWER });
+      expect(refused.body).toMatchObject({ status: AdviceStatus.Unavailable });
+      expect(asked.body).toEqual({ status: AdviceStatus.Ok, text: ANSWER });
+      expect(await callsOf(user)).toHaveLength(2);
     });
 
-    it('says it has none when the provider fails twice, and for an answer over the length limit', async () => {
+    it('says it has none when the provider fails, and for an answer over the length limit', async () => {
       const user = await padelPlayer();
       api.ai.queueFailure();
-      api.ai.queueFailure();
       const failed = await ask(user, planRequest);
-      api.ai.queue(answer('x'.repeat(ADVICE_ANSWER_MAX_LENGTH + 1)));
       api.ai.queue(answer('x'.repeat(ADVICE_ANSWER_MAX_LENGTH + 1)));
       const tooLong = await ask(user, planRequest);
 
@@ -242,7 +241,6 @@ describe('Advice', () => {
 
     it('asks a Greek-language person for Greek, and refuses an English answer', async () => {
       const user = await padelPlayer({ submission: { ...padelPersona(), locale: Locale.El } });
-      api.ai.queue(answer());
       api.ai.queue(answer());
       const refused = await ask(user, planRequest);
       api.ai.queue(answer('Σταθερή δουλειά γύρω από το άθλημά σου.'));

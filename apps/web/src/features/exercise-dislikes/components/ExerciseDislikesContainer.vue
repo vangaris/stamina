@@ -4,7 +4,7 @@ import { Locale } from '@stamina/i18n';
 import { Button, ButtonType, ButtonVariant } from '@stamina/ui-button';
 import { Card, CardElement } from '@stamina/ui-card';
 import { TextField, TextFieldType } from '@stamina/ui-text-field';
-import { computed, onMounted, useId } from 'vue';
+import { onMounted, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { RouterLink, useRouter } from 'vue-router';
 import { RoutePath } from '../../../enums/route-path.ts';
@@ -20,14 +20,7 @@ const flow = useExerciseDislikes({
   onNavigate: (path) => void router.replace(path),
   locale: () => (locale.value === Locale.El ? Locale.El : Locale.En),
 });
-const { status, visible, query, selected, full, messageKey, saving } = flow;
-const editable = computed(
-  () =>
-    status.value === ExerciseDislikesStatus.Ready ||
-    status.value === ExerciseDislikesStatus.Saving ||
-    status.value === ExerciseDislikesStatus.Saved ||
-    status.value === ExerciseDislikesStatus.SaveFailed,
-);
+const { status, visible, query, selected, full, messageKey, saving, editable } = flow;
 
 onMounted(flow.load);
 </script>

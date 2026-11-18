@@ -26,6 +26,7 @@ import { AnotherIdeaMessageKey } from '../enums/another-idea-message-key.ts';
 import { WaterMessageKey } from '../enums/water-message-key.ts';
 import type { UseNutritionOptions } from '../types.ts';
 import { minuteOfDay } from '../utils/minute-of-day.ts';
+import { needsIdeaRead } from '../utils/needs-idea-read.ts';
 
 /**
  * The day's nutrition, as the server worked it out: whether Meals is locked, off or ready, and
@@ -85,7 +86,7 @@ export function useNutrition(options: UseNutritionOptions) {
         nutrition.value = state;
       }
       status.value = NutritionLoadStatus.Ready;
-      if (first && state.status === NutritionStatus.Ready) void fillIdeas(date);
+      if (first && needsIdeaRead(state)) void fillIdeas(date);
     } catch (error) {
       if (leaveIfSignedOut(error)) return;
       if (nutrition.value) return;

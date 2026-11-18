@@ -61,3 +61,17 @@ test('Settings -> Exercises I avoid saves a pick and keeps it after a reload', a
   await page.getByTestId('exercise-search').fill(name);
   await expect(page.getByTestId('exercise-list').getByRole('checkbox').first()).toBeChecked();
 });
+
+test('Exercises picked in onboarding are saved once the person has consented', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(JOURNEY_TIMEOUT_MS);
+  // Onboarding holds the pick on the device; the consent screen is where it is saved.
+  await signUpToReveal(page, testInfo.title, { avoidFirstExercise: true });
+  await page.getByTestId('reveal-continue').click();
+  await page.getByTestId('settings-link').click();
+  await page.getByTestId('settings-exercises-link').click();
+
+  await expect(page.getByTestId('exercise-list')).toBeVisible();
+  await expect(page.getByTestId('exercises-count')).toContainText('1 of 30 picked');
+});

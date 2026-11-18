@@ -7,9 +7,11 @@ import { RouterLink, useRouter } from 'vue-router';
 import { useApiHealth } from '../../../composables/useApiHealth.ts';
 import { RoutePath } from '../../../enums/route-path.ts';
 import { i18n } from '../../../i18n.ts';
+import { useMediator } from '../../../mediator.ts';
 import { PlayedContainer } from '../../activity/index.ts';
 import { AdaptationContainer } from '../../adaptation/index.ts';
 import { CheckinContainer } from '../../checkin/index.ts';
+import { createPendingPicksStore, flushPendingPicks } from '../../exercise-dislikes/index.ts';
 import { UnlockMealsCard, useNutrition } from '../../nutrition/index.ts';
 import { ReminderPromptContainer } from '../../reminders/index.ts';
 import { RestNoticeContainer } from '../../stop-flag/index.ts';
@@ -26,6 +28,7 @@ const { t } = useI18n();
 const { locale } = i18n.global;
 const router = useRouter();
 const { state } = useApiHealth();
+const mediator = useMediator();
 const onNavigate = (path: RoutePath) => void router.replace(path);
 const nutritionFlow = useNutrition({ onNavigate });
 const { nutrition } = nutritionFlow;
@@ -54,6 +57,8 @@ const reminderQuestion = useAskAboutReminder();
 const apiStatus = computed(() => t(`status.${state.value.kind}`));
 
 onMounted(() => {
+  // Exercises picked in onboarding that could not be saved at the consent screen get another try.
+  void flushPendingPicks(mediator, createPendingPicksStore(sessionStorage));
   void today.load();
   void nutritionFlow.load();
 });
