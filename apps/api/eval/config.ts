@@ -14,9 +14,12 @@ export const MEAL_IDEAS_CASES_FILE = fileURLToPath(
   new URL('./cases/meal-ideas.json', import.meta.url),
 );
 
-/** The headings of the two reports. */
+export const ADVICE_CASES_FILE = fileURLToPath(new URL('./cases/advice.json', import.meta.url));
+
+/** The headings of the reports. */
 export const SESSION_PICKS_REPORT_TITLE = 'Session picks evaluation';
 export const MEAL_IDEAS_REPORT_TITLE = 'Meal ideas evaluation';
+export const ADVICE_REPORT_TITLE = 'Advice evaluation';
 
 /** The model name shown in a report for the offline harness provider. */
 export const HARNESS_MODEL = 'harness-first-candidates';
@@ -40,6 +43,13 @@ export const HARNESS_MAX_UNITS = 20;
 export const HARNESS_MEAL_TEXT: Record<Locale, { title: string; note: string }> = {
   [Locale.En]: { title: 'Simple plate', note: 'Put it together and enjoy.' },
   [Locale.El]: { title: 'Απλό πιάτο', note: 'Συνδύασέ τα και απόλαυσε.' },
+};
+
+/** The offline harness's fixed, neutral Advice answer per language: no number, no advice term. */
+export const HARNESS_ADVICE_TEXT: Record<Locale, string> = {
+  [Locale.En]: 'It keeps things simple and steady, so you can enjoy it and recover well.',
+  [Locale.El]:
+    'Κρατά τα πράγματα απλά και σταθερά, ώστε να το απολαμβάνεις και να ανακάμπτεις καλά.',
 };
 
 export const MICRO_USD_PER_USD = 1_000_000;

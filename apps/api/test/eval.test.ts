@@ -1,14 +1,19 @@
 import { readFileSync } from 'node:fs';
+import { AdviceQuestion, AdviceTopicKind } from '@stamina/contracts';
 import { MealIdeaProblem, PickProblem } from '@stamina/domain';
 import { describe, expect, it } from 'vitest';
 import { AiCallError, AiCallFailure, type AiProvider } from '../src/ai/index.ts';
 import { EXERCISE_DATA_DIR, loadExerciseLibrary } from '../src/exercises/node.ts';
+import { ADVICE_PROMPT_VERSION, AdviceProblem } from '../src/advice/index.ts';
 import {
+  ADVICE_CASES_FILE,
+  ADVICE_REPORT_TITLE,
   MEAL_IDEAS_CASES_FILE,
   MEAL_IDEAS_REPORT_TITLE,
   SESSION_PICKS_CASES_FILE,
   SESSION_PICKS_REPORT_TITLE,
 } from '../eval/config.ts';
+import { adviceCasesSchema } from '../eval/advice-case-schema.ts';
 import { evalCasesSchema } from '../eval/eval-case-schema.ts';
 import { EvalProvider } from '../eval/enums/eval-provider.ts';
 import { formatReport } from '../eval/format-report.ts';
@@ -16,6 +21,7 @@ import { harnessProvider } from '../eval/harness-provider.ts';
 import { meetsThreshold } from '../eval/meets-threshold.ts';
 import { passRate } from '../eval/pass-rate.ts';
 import { mealIdeasCasesSchema } from '../eval/meal-ideas-case-schema.ts';
+import { runAdviceEval } from '../eval/run-advice-eval.ts';
 import { runMealIdeasEval } from '../eval/run-meal-ideas-eval.ts';
 import { runSessionPicksEval } from '../eval/run-session-picks-eval.ts';
 import { ReasonProblem } from '../src/picks/index.ts';
@@ -234,5 +240,77 @@ describe('the meal ideas evaluation set', () => {
       report.results.every(({ failure, costMicroUsd }) => failure === 'http' && costMicroUsd === 7),
     ).toBe(true);
     expect(meetsThreshold(report)).toBe(false);
+  });
+});
+
+describe('the Advice evaluation set', () => {
+  const adviceCases = adviceCasesSchema.parse(JSON.parse(readFileSync(ADVICE_CASES_FILE, 'utf8')));
+  const run = (provider: AiProvider) => runAdviceEval(adviceCases, provider);
+
+  it('has English and Greek cases that cover every topic kind and every question', () => {
+    expect(new Set(adviceCases.map(({ locale }) => locale))).toEqual(new Set(['en', 'el']));
+    expect(new Set(adviceCases.map(({ topic }) => topic))).toEqual(
+      new Set(Object.values(AdviceTopicKind)),
+    );
+    expect(new Set(adviceCases.map(({ question }) => question))).toEqual(
+      new Set(Object.values(AdviceQuestion)),
+    );
+  });
+
+  it('passes every case for the offline harness, which says it measures no model', async () => {
+    const report: EvalReport = {
+      provider: EvalProvider.Harness,
+      measuresModel: false,
+      ...(await run(harnessProvider)),
+    };
+
+    expect(report.results).toHaveLength(adviceCases.length);
+    expect(passRate(report.results)).toBe(1);
+    expect(report.promptVersion).toBe(ADVICE_PROMPT_VERSION);
+    expect(formatReport(report, ADVICE_REPORT_TITLE)).toContain('says nothing about a model');
+  });
+
+  it('counts a never-advise term, a number and an English answer for a Greek person as failures', async () => {
+    const answering = (text: string): AiProvider => ({
+      available: true,
+      async generateObject(request) {
+        const { object, ...rest } = await harnessProvider.generateObject(request);
+        return { ...rest, object: { ...(object as object), answer: text } as never };
+      },
+    });
+
+    const supplement = await run(answering('Take creatine before you train.'));
+    const number = await run(answering('Do 3 sets and rest well.'));
+    const english = await run(answering('Keep it simple and steady.'));
+
+    expect(supplement.results.every(({ failure }) => failure === AdviceProblem.NeverAdvise)).toBe(
+      true,
+    );
+    expect(number.results.every(({ failure }) => failure === AdviceProblem.Number)).toBe(true);
+    const greek = english.results.filter(({ locale }) => locale === 'el');
+    expect(greek.every(({ failure }) => failure === AdviceProblem.NotInLocale)).toBe(true);
+    expect(
+      english.results
+        .filter(({ locale }) => locale === 'en')
+        .every(({ failure }) => failure === null),
+    ).toBe(true);
+  });
+
+  it('counts a failed call as a failure with its cause and cost', async () => {
+    const failing: AiProvider = {
+      available: true,
+      async generateObject() {
+        throw new AiCallError(AiCallFailure.Http, 'test-model', {
+          inputTokens: 1,
+          outputTokens: 0,
+          costMicroUsd: 7,
+        });
+      },
+    };
+
+    const { results } = await run(failing);
+
+    expect(results.every(({ failure }) => failure === AiCallFailure.Http)).toBe(true);
+    expect(results.every(({ costMicroUsd }) => costMicroUsd === 7)).toBe(true);
   });
 });
