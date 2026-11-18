@@ -25,13 +25,15 @@ Vang's request (2026-11-17): follow step by step how the UX of Runna is built (f
 
 ## To do (agent)
 
-- [ ] **Collect the in-app flow without a trial:** from store listing screenshots, Runna's public help pages and screenshots Vang sends; list each screen in order (sign-up, quiz questions, plan preview, paywall, home, workout, progress) with what one screen asks or shows
-- [ ] **Flow map:** one diagram of Runna's flow (acquisition, onboarding, plan, daily use, paywall) next to Stamina's current flow (invite, sign-in, onboarding, reveal, Today); mark the gaps
-- [ ] **Screen-by-screen notes:** for each screen the single question it asks, the control used (cards, slider, stepper, tiles), the primary action, and how progress is shown; compare with the matching Stamina screen
-- [ ] **Icon and control inventory:** the icon set style (outline, filled, size), the tab bar icons and labels, the slider and stepper patterns, the cards; map each to what exists in `packages/ui` and name what is missing (an icon set is a decision, see below)
-- [ ] **Business-flow comparison:** value-before-sign-up, trial, pricing display, social proof, coach credibility; for each, what fits Stamina's invite-only beta and Phase A (no payment method) and what is Phase B
-- [ ] **Adopt / adapt / skip table:** for every finding one of adopt, adapt, skip, with a one-line reason, and a follow-up ticket for each "adopt" (numbered after 29)
-- [ ] **Write it up** in `docs/design/runna-ux-study.md` and link it from the ticket; no Runna images or text copied (describe, do not reproduce); EN and EL copy rules and the wellness-wording rule apply to anything adopted
+- [~] **Collect the in-app flow without a trial:** from store listing screenshots, Runna's public help pages and screenshots Vang sends; list each screen in order (sign-up, quiz questions, plan preview, paywall, home, workout, progress) with what one screen asks or shows
+- [x] **Flow map:** one diagram of Runna's flow (acquisition, onboarding, plan, daily use, paywall) next to Stamina's current flow (invite, sign-in, onboarding, reveal, Today); mark the gaps
+- [~] **Screen-by-screen notes:** for each screen the single question it asks, the control used (cards, slider, stepper, tiles), the primary action, and how progress is shown; compare with the matching Stamina screen
+- [~] **Icon and control inventory:** the icon set style (outline, filled, size), the tab bar icons and labels, the slider and stepper patterns, the cards; map each to what exists in `packages/ui` and name what is missing (an icon set is a decision, see below)
+- [x] **Business-flow comparison:** value-before-sign-up, trial, pricing display, social proof, coach credibility; for each, what fits Stamina's invite-only beta and Phase A (no payment method) and what is Phase B
+- [x] **Adopt / adapt / skip table:** for every finding one of adopt, adapt, skip, with a one-line reason, and a follow-up ticket for each "adopt" (numbered after 29)
+- [x] **Write it up** in `docs/design/runna-ux-study.md` and link it from the ticket; no Runna images or text copied (describe, do not reproduce); EN and EL copy rules and the wellness-wording rule apply to anything adopted
+
+**Progress (2026-11-18):** the study is written in `docs/design/runna-ux-study.md`. Ticked boxes are done; `[~]` boxes are done as far as public sources allow (the in-app screens, tab bar, icons, sliders and steppers need Vang's screenshots). One "adopt" follow-up exists: ticket 31, "How your plan is built".
 
 ## Decisions for Vang
 
