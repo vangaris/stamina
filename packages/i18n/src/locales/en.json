@@ -1129,6 +1129,34 @@
     "done": "Done",
     "skip": "Skip for now"
   },
+  "advice": {
+    "button": "Ask for advice about {topic}",
+    "title": "Ask for advice",
+    "close": "Close",
+    "about": "About",
+    "questionsLabel": "Ask one of these",
+    "loading": "Thinking…",
+    "askAnother": "Ask another",
+    "topic": {
+      "plan": "This week's meals and training"
+    },
+    "questions": {
+      "why-plan": "Why is my plan built this way?",
+      "why-meal": "Why this meal?",
+      "swap-meal": "What could I swap?",
+      "swap-food": "What could I swap this for?",
+      "why-session": "What is this Session for?",
+      "session-effort": "How should it feel?",
+      "how-to-do": "How do I do it well?",
+      "easier-or-harder": "When would I pick an easier or harder one?"
+    },
+    "unavailable": {
+      "notAvailable": "Advice is not available right now. Your plan is still here and works without it.",
+      "capped": "You've used today's advice. Try again tomorrow.",
+      "failed": "We couldn't come up with a good answer. Try another question.",
+      "offline": "You're offline. Connect and try again."
+    }
+  },
   "settings": {
     "link": "Settings",
     "title": "Settings",

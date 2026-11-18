@@ -178,6 +178,9 @@ export const CSV_FORMULA_STARTS: readonly string[] = ['=', '+', '-', '@', '\t', 
 /** Put before a text cell that starts like a formula, so a spreadsheet shows it as text. */
 export const CSV_FORMULA_ESCAPE = "'";
 
+/** What the fake API answers to an Advice question (the question's id is added). */
+export const FAKE_ADVICE_TEXT = 'A short, plain answer.';
+
 /** The exercises the fake library offers a picker: the ones the fake plan draws from. */
 export const FAKE_EXERCISE_LIBRARY: readonly {
   id: string;

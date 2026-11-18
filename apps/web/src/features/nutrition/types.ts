@@ -125,6 +125,8 @@ export interface MealView {
   suggestedByAi: boolean;
   /** Ingredient lines, "2 tablespoons olive oil (20 g)"; empty without an idea. */
   portions: readonly string[];
+  /** The ingredients of the idea this version knows, up to what an Advice question takes; empty without an idea. */
+  ingredientIds: readonly string[];
   macros: { kcal: number; proteinG: number; carbsG: number; fatG: number } | undefined;
   status: MealLogStatus | null;
 }

@@ -18,6 +18,7 @@ import { checkinPath } from './utils/checkin-path.ts';
 import { stopFlagPath } from './utils/stop-flag-path.ts';
 import { ActivitySubpath } from './enums/activity-subpath.ts';
 import { activityPath } from './utils/activity-path.ts';
+import { adviceResultSchema } from './advice-schema.ts';
 import { ApiPath } from './enums/api-path.ts';
 import { exerciseDislikesSchema } from './exercise-dislikes-schema.ts';
 import { exerciseListResponseSchema } from './exercise-schema.ts';
@@ -195,6 +196,10 @@ export function createApiClient({
     async recordDoctorOk() {
       const response = await postEmpty(ApiPath.DoctorOk, [HttpStatus.UnprocessableEntity]);
       return recordDoctorOkResultSchema.parse(await response.json());
+    },
+    async advise(request) {
+      const response = await postJson(ApiPath.Advice, request);
+      return adviceResultSchema.parse(await response.json());
     },
     async listExercises() {
       const response = await send(ApiPath.Exercises, {});

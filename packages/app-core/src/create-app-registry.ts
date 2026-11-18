@@ -26,6 +26,7 @@ import { logMealDefinition } from './handlers/log-meal.ts';
 import { logWaterDefinition } from './handlers/log-water.ts';
 import { logWeighInDefinition } from './handlers/log-weigh-in.ts';
 import { anotherIdeaDefinition } from './handlers/another-idea.ts';
+import { adviseDefinition } from './handlers/advise.ts';
 import { getExerciseDislikesDefinition } from './handlers/get-exercise-dislikes.ts';
 import { listExercisesDefinition } from './handlers/list-exercises.ts';
 import { saveExerciseDislikesDefinition } from './handlers/save-exercise-dislikes.ts';
@@ -72,6 +73,7 @@ export function createAppRegistry(): RequestRegistry<Services, Stores> {
     [RequestType.ExportData]: exportDataDefinition,
     [RequestType.DeleteAccount]: deleteAccountDefinition,
     [RequestType.GetProgram]: getProgramDefinition,
+    [RequestType.Advise]: adviseDefinition,
     [RequestType.ListExercises]: listExercisesDefinition,
     [RequestType.GetExerciseDislikes]: getExerciseDislikesDefinition,
     [RequestType.SaveExerciseDislikes]: saveExerciseDislikesDefinition,

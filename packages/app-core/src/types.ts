@@ -44,6 +44,8 @@ import type {
   SavedScreening,
   SaveNutritionSetupResult,
   FoodDislikes,
+  AdviceRequest,
+  AdviceResult,
   ExerciseChoice,
   ExerciseDislikes,
   SaveProfileResult,
@@ -693,6 +695,11 @@ export interface AnotherIdeaRequest extends Request<AnotherIdeaResult> {
 export interface LogMealRequest extends Request<LogMealResult | Queued> {
   readonly type: RequestType.LogMeal;
   readonly meal: LogMealBody;
+}
+
+export interface AdviseRequest extends Request<AdviceResult> {
+  readonly type: RequestType.Advise;
+  readonly advice: AdviceRequest;
 }
 
 export interface ListExercisesRequest extends Request<ExerciseChoice[]> {

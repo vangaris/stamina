@@ -16,6 +16,7 @@ export enum RequestType {
   ExportData = 'ExportData',
   DeleteAccount = 'DeleteAccount',
   GetProgram = 'GetProgram',
+  Advise = 'Advise',
   ListExercises = 'ListExercises',
   GetExerciseDislikes = 'GetExerciseDislikes',
   SaveExerciseDislikes = 'SaveExerciseDislikes',

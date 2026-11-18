@@ -201,6 +201,49 @@ test('Settings -> Foods I avoid is locked before Meals, then edits the list and 
   await expect(list).not.toContainText('olives');
 });
 
+test('Advice: ask about the plan and about a meal, and be told plainly when there is no answer', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(JOURNEY_TIMEOUT_MS);
+  await signUpToToday(page, testInfo.title);
+  await openMeals(page);
+  await page.getByRole('radio', { name: 'Female', exact: true }).click();
+  await page.getByLabel('Height').fill('168');
+  await page.getByLabel('Weight').fill('62');
+  await page.getByRole('radio', { name: 'On my feet', exact: true }).click();
+  await page.getByTestId('unlock-save').click();
+  await expect(page.getByTestId('targets')).toBeVisible();
+
+  // The whole plan, from the page header.
+  await page.getByRole('button', { name: /Ask for advice about This week/ }).click();
+  const sheet = page.getByRole('dialog', { name: 'Ask for advice' });
+  await expect(sheet).toBeVisible();
+  await expect(sheet.getByTestId('advice-topic')).toContainText("This week's meals and training");
+  await expect(sheet.getByTestId('advice-questions').getByRole('button')).toHaveCount(1);
+  await expectNoAccessibilityViolations(page);
+  await sheet.getByTestId('advice-question-why-plan').click();
+  // No AI is switched on in this stack (Phase A): the answer says so, and the plan is untouched.
+  await expect(sheet.getByTestId('advice-unavailable')).toContainText('not available right now');
+  await sheet.getByTestId('advice-ask-another').click();
+  await expect(sheet.getByTestId('advice-questions')).toBeVisible();
+  await sheet.getByRole('button', { name: 'Close' }).click();
+  await expect(sheet).toBeHidden();
+
+  // One meal, from its slide: the selection names the meal.
+  const slide = page.getByTestId('meal-day-0');
+  const title = (await slide.getByTestId('meal-day-title').textContent())?.trim() ?? '';
+  await slide.getByTestId('advice-button').click();
+  await expect(
+    page.getByRole('dialog', { name: 'Ask for advice' }).getByTestId('advice-topic'),
+  ).toContainText(title);
+  await expect(
+    page
+      .getByRole('dialog', { name: 'Ask for advice' })
+      .getByTestId('advice-questions')
+      .getByRole('button'),
+  ).toHaveCount(2);
+});
+
 test('a person with Nutrition switched off sees the notice, no targets and no water', async ({
   page,
 }, testInfo) => {
