@@ -6,7 +6,7 @@
 
 **Blocked by:** none
 
-**Status:** in-progress
+**Status:** done
 
 **Phase:** A (owner-only; nothing here needs a payment method)
 
@@ -50,11 +50,11 @@ The words "diagnose" and "treat" are not used (the never-advise terms), even in 
 - [x] **Design note:** the sections and the sentence each makes true, checked against the rules in `docs/mvp-plan.md` and `docs/ai.md`
 - [x] **Screen and Settings entry** (`features/settings`), with a container, one composable if it needs state, and the strings in `packages/i18n`
 - [x] **Tests:** the Settings list test, a component test for the sections, a Playwright journey Settings → How your plan is built in EN and in Greek, axe in both themes
-- [ ] **`/code-review`** run and its findings fixed
+- [x] **`/code-review`** run (2026-11-18) and its findings fixed: the Meals and "Who decides what" copy now says the AI suggests foods and portions inside the rules' limits, the Greek intro is rewritten, the page is no longer behind the safety guard, the section order is explicit, and a unit test checks EN and EL copy for every section
 
 ## Decisions for Vang
 
-- [ ] **Wording:** read and approve the EN and EL copy before merge (the sign-off note).
+- [x] **Wording:** approved by Vang in chat (2026-11-18); the copy changed after the code review (meals and who decides what) and needs the same approval on that PR
 
 ## Notes
 

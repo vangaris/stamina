@@ -1226,7 +1226,7 @@
         },
         "decides": {
           "title": "Who decides what",
-          "body": "Fixed rules set every number: sets, repetitions, how hard it should feel and when each Session happens. The AI only chooses which exercise fills a slot, and only from a list the rules have already narrowed. It never sets a number and never changes your Program on its own."
+          "body": "Fixed rules set every number in your training: sets, repetitions, how hard it should feel and when each Session happens. In training the AI only chooses which exercise fills a slot, from a list the rules have already narrowed. It never changes your Program on its own."
         },
         "organised": {
           "title": "How it is organised",
@@ -1238,7 +1238,7 @@
         },
         "meals": {
           "title": "Meals",
-          "body": "Your answers when you unlock Meals set your daily targets. Meal ideas are made from foods that fit what you told us, and the amounts are worked out by rules, not by the AI."
+          "body": "Your answers when you unlock Meals set your daily targets. The rules check every meal idea against those targets and against what you told us you avoid. The AI only suggests the foods and the portions, and only inside those limits."
         },
         "advice": {
           "title": "Asking for advice",

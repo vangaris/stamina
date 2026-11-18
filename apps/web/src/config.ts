@@ -41,6 +41,8 @@ export const UNGATED_ROUTES: readonly RouteName[] = [
   RouteName.Referred,
   RouteName.Paused,
   RouteName.SettingsData,
+  // Static words about how the Program is built: no health data, and it explains the Referred and Paused states too.
+  RouteName.SettingsHow,
   RouteName.DevUi,
 ];
 

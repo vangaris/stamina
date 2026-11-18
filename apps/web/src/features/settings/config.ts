@@ -12,7 +12,15 @@ export const EMERGENCY_NUMBERS = {
 } as const;
 
 /** The sections of "How your Program is built", in the order they are read. */
-export const HOW_SECTIONS: readonly HowSection[] = Object.values(HowSection);
+export const HOW_SECTIONS: readonly HowSection[] = [
+  HowSection.Starts,
+  HowSection.Decides,
+  HowSection.Organised,
+  HowSection.Adapts,
+  HowSection.Meals,
+  HowSection.Advice,
+  HowSection.Safety,
+];
 
 /** The Settings list: three short groups, so each task is one tap and none needs scrolling at phone size. */
 export const SETTINGS_GROUPS: readonly SettingsGroupConfig[] = [
