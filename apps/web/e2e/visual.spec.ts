@@ -34,9 +34,13 @@ const changing = (page: Page) => [
 
 /**
  * A layout guard: the four tabs at phone width in light and dark, compared with the stored
- * screenshots, so a layout change is seen before it merges. The baselines are Chromium on macOS;
- * after a deliberate change, refresh them with `pnpm --filter @stamina/web exec playwright test
- * e2e/visual.spec.ts --project=phone --update-snapshots` and review the images in the diff.
+ * screenshots, so a layout change is seen before it merges. Baselines are per platform: `*-darwin.png`
+ * from Chromium on macOS (refresh with `pnpm --filter @stamina/web exec playwright test
+ * e2e/visual.spec.ts --project=phone --update-snapshots`), and `*-linux.png` from the CI job
+ * "Journeys in Chromium" (the Linux fonts differ, so they are never made on a Mac). After a
+ * deliberate layout change CI fails the Linux comparison: download the `playwright-report-journeys`
+ * artifact of that run, copy the `*-actual.png` files under its `test-results` folder over the Linux baselines as
+ * `<name>-phone-linux.png`, and review the images in the diff.
  */
 test('the four tabs keep their layout at phone width, in light and dark', async ({
   page,

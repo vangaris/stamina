@@ -78,7 +78,7 @@ A package gets one `type:` and one `scope:` tag. UI components go in `packages/u
 
 Workflows are in `.github/workflows/`.
 
-- **`ci.yml`**: `nx affected` lint, typecheck, test, build; the UI kit Playwright job (`e2e:ui`, contrast, tap size, focus, reduced motion, sheet focus trap); Gitleaks (pinned binary, full history); OSV-Scanner on `pnpm-lock.yaml`.
+- **`ci.yml`**: `nx affected` lint, typecheck, test, build; the phone journeys and the Sentry check in Chromium on Linux against a local stack, with the visual guard for the four tabs (Linux baselines `*-phone-linux.png`, refreshed from the failed run's artifact); the UI kit Playwright job (`e2e:ui`, contrast, tap size, focus, reduced motion, sheet focus trap); Gitleaks (pinned binary, full history); OSV-Scanner on `pnpm-lock.yaml`.
 - **`prompt-eval.yml`**: runs the AI evaluation set when a prompt, its schema or the set changes and reports the validator pass rate in the job summary ([ai.md](ai.md)).
 - **`pr-title.yml`**: the PR title must be a Conventional Commit (the squash commit message is the title), e.g. `feat: 02 Release, infrastructure and ops pipeline`.
 - **`preview.yml`**: per PR, a Neon branch (migrated) + that branch's own Neon Auth (its origin trusted, its `base_url` read) + a Cloudflare Worker `stamina-api-pr-<N>` (`scripts/workers-deploy.mjs preview`) with that branch's `DATABASE_URL` (secret), the preview `SCREENING_ENCRYPTION_KEY` (secret, from `SCREENING_ENCRYPTION_KEY_PREVIEW`) and `NEON_AUTH_BASE_URL` (var) + a Cloudflare Pages alias `pr-<N>` whose `/auth/*` proxy points at that branch's Neon Auth, then `e2e` against it. Closing the PR deletes the Worker and the Neon branch (the branch also expires after 14 days). PRs that only touch docs, tickets or templates skip it.
