@@ -72,6 +72,33 @@ jobs:
           path: apps/web/playwright-report
           retention-days: 7
 
+  journeys:
+    name: Journeys in Chromium
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @stamina/web exec playwright install --with-deps chromium
+      # The phone journeys and the Sentry check against a local stack (embedded Postgres, the API,
+      # a fake auth server and a production web build), including the visual guard for the four
+      # tabs. The UI kit has its own job. Screenshots are per platform: the Linux ones were made
+      # by this job (`*-phone-linux.png`), the macOS ones on a Mac (`*-phone-darwin.png`).
+      - run: pnpm --filter @stamina/web e2e --project=phone --project=sentry
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report-journeys
+          path: |
+            apps/web/playwright-report
+            apps/web/test-results
+          retention-days: 7
+
   gitleaks:
     name: Gitleaks
     runs-on: ubuntu-latest
