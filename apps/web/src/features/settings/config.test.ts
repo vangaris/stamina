@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { SETTINGS_GROUPS } from './config.ts';
+import { HOW_SECTIONS, SETTINGS_GROUPS } from './config.ts';
+import { HowSection } from './enums/how-section.ts';
 import { SettingsEntry } from './enums/settings-entry.ts';
 
 describe('SETTINGS_GROUPS', () => {
@@ -13,5 +14,10 @@ describe('SETTINGS_GROUPS', () => {
       expect(entries.length).toBeGreaterThan(0);
       expect(entries.length).toBeLessThanOrEqual(3);
     }
+  });
+
+  it('reads every section of How your Program is built once, in order', () => {
+    expect(HOW_SECTIONS).toEqual(Object.values(HowSection));
+    expect(new Set(HOW_SECTIONS).size).toBe(HOW_SECTIONS.length);
   });
 });

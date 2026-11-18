@@ -9,6 +9,7 @@ export enum RouteName {
   SettingsReminders = 'settings-reminders',
   SettingsFood = 'settings-food',
   SettingsExercises = 'settings-exercises',
+  SettingsHow = 'settings-how',
   SettingsInvites = 'settings-invites',
   SettingsData = 'settings-data',
   SignIn = 'sign-in',
