@@ -9,4 +9,6 @@ export enum SettingsEntry {
   Safety = 'safety',
   Data = 'data',
   Invites = 'invites',
+  /** A plain explanation of how the Program is built and adapted. */
+  How = 'how',
 }

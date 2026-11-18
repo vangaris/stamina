@@ -62,6 +62,7 @@ test('a whole journey in Greek: sign-up, onboarding, reveal, Today, Check-in, Pr
     ['/settings/reminders', 'reminders.title', 'reminders.intro'],
     ['/settings/safety', 'settings.safety.title', 'settings.safety.intro'],
     ['/settings/data', 'settings.data.title', 'settings.data.intro'],
+    ['/settings/how', 'settings.how.title', 'settings.how.intro'],
   ] as const) {
     await page.goto(path);
     await checkGreekScreen(page, headingKey, [headingKey, introKey]);

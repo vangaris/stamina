@@ -13,6 +13,8 @@ export enum RoutePath {
   SettingsFood = '/settings/food',
   /** The exercises the person does not want in their plan. */
   SettingsExercises = '/settings/exercises',
+  /** How the Program is built and adapted, in plain words. */
+  SettingsHow = '/settings/how',
   /** The person's own invite codes. */
   SettingsInvites = '/settings/invites',
   /** Export, withdraw health-data consent, delete everything. Open to anyone signed in, consent or not. */

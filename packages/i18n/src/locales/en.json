@@ -1159,6 +1159,7 @@
       "daily": "Every day",
       "preferences": "My preferences",
       "privacy": "Safety and privacy",
+      "about": "About Stamina",
       "beta": "Beta"
     },
     "install": {
@@ -1212,6 +1213,41 @@
       "errors": {
         "offline": "You're offline. Connect and try again.",
         "failed": "We couldn't save your list. Try again."
+      }
+    },
+    "how": {
+      "link": "How your Program is built",
+      "title": "How your Program is built",
+      "intro": "A short, plain guide to what Stamina starts from, who decides what, and how it changes as you train.",
+      "sections": {
+        "starts": {
+          "title": "What it starts from",
+          "body": "Your sport and the days you play, your Goal, your training week and anything you chose to skip. For each sport it also uses a description of what that sport asks of the body, which is approved before anyone sees it."
+        },
+        "decides": {
+          "title": "Who decides what",
+          "body": "Fixed rules set every number: sets, repetitions, how hard it should feel and when each Session happens. The AI only chooses which exercise fills a slot, and only from a list the rules have already narrowed. It never sets a number and never changes your Program on its own."
+        },
+        "organised": {
+          "title": "How it is organised",
+          "body": "Training is organised in Blocks. Each Block has one focus, builds up over a few weeks and ends with an easier Deload week, so you can recover."
+        },
+        "adapts": {
+          "title": "How it adapts",
+          "body": "When you play, log a Session or send a Check-in, Stamina may suggest a change. You accept or decline every suggestion. A good day never makes the next Session harder, and missed Sessions are never piled up."
+        },
+        "meals": {
+          "title": "Meals",
+          "body": "Your answers when you unlock Meals set your daily targets. Meal ideas are made from foods that fit what you told us, and the amounts are worked out by rules, not by the AI."
+        },
+        "advice": {
+          "title": "Asking for advice",
+          "body": "The advice button explains one item in words. It never changes your Program."
+        },
+        "safety": {
+          "title": "Safety first",
+          "body": "Stamina is a wellness tool. It is not medical advice and it does not replace a doctor. Your health questions decide what is left out. If something hurts or feels wrong, press Stop or tell us in your Check-in, and talk to a doctor."
+        }
       }
     },
     "reminders": {

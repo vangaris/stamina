@@ -7,7 +7,7 @@ test.skip(!!process.env.PLAYWRIGHT_BASE_URL, 'needs the local stack with the see
 
 const JOURNEY_TIMEOUT_MS = 120_000;
 // The Home Screen guide is listed only on iOS, and these journeys run on an Android phone.
-const ENTRIES = ['reminders', 'food', 'exercises', 'safety', 'data', 'invites'];
+const ENTRIES = ['reminders', 'food', 'exercises', 'safety', 'data', 'how', 'invites'];
 
 test('Settings groups its screens, every one is in view at phone size and one tap away', async ({
   page,
@@ -22,6 +22,7 @@ test('Settings groups its screens, every one is in view at phone size and one ta
     'Every day',
     'My preferences',
     'Safety and privacy',
+    'About Stamina',
     'Beta',
   ]);
   for (const entry of ENTRIES) {
@@ -74,4 +75,30 @@ test('Exercises picked in onboarding are saved once the person has consented', a
 
   await expect(page.getByTestId('exercise-list')).toBeVisible();
   await expect(page.getByTestId('exercises-count')).toContainText('1 of 30 picked');
+});
+
+test('Settings -> How your Program is built explains it in plain words, in seven short sections', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(JOURNEY_TIMEOUT_MS);
+  await signUpToReveal(page, testInfo.title);
+  await page.getByTestId('reveal-continue').click();
+  await page.getByTestId('settings-link').click();
+  await page.getByTestId('settings-how-link').click();
+  await expect(page).toHaveURL(/\/settings\/how$/);
+
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'How your Program is built' }),
+  ).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText([
+    'What it starts from',
+    'Who decides what',
+    'How it is organised',
+    'How it adapts',
+    'Meals',
+    'Asking for advice',
+    'Safety first',
+  ]);
+  await expect(page.getByTestId('how-decides')).toContainText('Fixed rules set every number');
+  await expectNoAccessibilityViolations(page);
 });

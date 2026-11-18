@@ -1,4 +1,5 @@
 export { default as SettingsContainer } from './components/SettingsContainer.vue';
+export { default as HowItWorksContainer } from './components/HowItWorksContainer.vue';
 export { default as SettingsSafetyContainer } from './components/SettingsSafetyContainer.vue';
 export { default as SettingsDataContainer } from './components/SettingsDataContainer.vue';
 export { useYourData } from './composables/useYourData.ts';

@@ -1,5 +1,6 @@
 import { EMERGENCY_NUMBER } from '@stamina/domain';
 import { RoutePath } from '../../enums/route-path.ts';
+import { HowSection } from './enums/how-section.ts';
 import { SettingsEntry } from './enums/settings-entry.ts';
 import { SettingsGroup } from './enums/settings-group.ts';
 import type { SettingsGroupConfig } from './types.ts';
@@ -9,6 +10,9 @@ export const EMERGENCY_NUMBERS = {
   eu: EMERGENCY_NUMBER,
   greeceAmbulance: '166',
 } as const;
+
+/** The sections of "How your Program is built", in the order they are read. */
+export const HOW_SECTIONS: readonly HowSection[] = Object.values(HowSection);
 
 /** The Settings list: three short groups, so each task is one tap and none needs scrolling at phone size. */
 export const SETTINGS_GROUPS: readonly SettingsGroupConfig[] = [
@@ -32,6 +36,10 @@ export const SETTINGS_GROUPS: readonly SettingsGroupConfig[] = [
       { entry: SettingsEntry.Safety, to: RoutePath.SettingsSafety },
       { entry: SettingsEntry.Data, to: RoutePath.SettingsData },
     ],
+  },
+  {
+    group: SettingsGroup.About,
+    entries: [{ entry: SettingsEntry.How, to: RoutePath.SettingsHow }],
   },
   {
     group: SettingsGroup.Beta,

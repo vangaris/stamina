@@ -4,5 +4,7 @@ export enum SettingsGroup {
   /** What the person likes and does not: foods and exercises to avoid. */
   Preferences = 'preferences',
   Privacy = 'privacy',
+  /** What Stamina is and how it works. */
+  About = 'about',
   Beta = 'beta',
 }
