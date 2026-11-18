@@ -39,7 +39,7 @@ const changing = (page: Page) => [
  * e2e/visual.spec.ts --project=phone --update-snapshots`), and `*-linux.png` from the CI job
  * "Journeys in Chromium" (the Linux fonts differ, so they are never made on a Mac). After a
  * deliberate layout change CI fails the Linux comparison: download the `playwright-report-journeys`
- * artifact of that run, copy its `test-results/**/*-actual.png` over the Linux baselines as
+ * artifact of that run, copy the `*-actual.png` files under its `test-results` folder over the Linux baselines as
  * `<name>-phone-linux.png`, and review the images in the diff.
  */
 test('the four tabs keep their layout at phone width, in light and dark', async ({
