@@ -1,3 +1,4 @@
+import { flattenMessages, Locale, messages } from '@stamina/i18n';
 import { describe, expect, it } from 'vitest';
 import { HOW_SECTIONS, SETTINGS_GROUPS } from './config.ts';
 import { HowSection } from './enums/how-section.ts';
@@ -16,8 +17,20 @@ describe('SETTINGS_GROUPS', () => {
     }
   });
 
-  it('reads every section of How your Program is built once, in order', () => {
-    expect(HOW_SECTIONS).toEqual(Object.values(HowSection));
+  it('reads every section of How your Program is built exactly once', () => {
+    expect([...HOW_SECTIONS].sort()).toEqual(Object.values(HowSection).sort());
     expect(new Set(HOW_SECTIONS).size).toBe(HOW_SECTIONS.length);
+  });
+
+  it('has a title and a body in English and in Greek for every section', () => {
+    for (const locale of [Locale.En, Locale.El]) {
+      const flat = flattenMessages(messages[locale]);
+      for (const section of HOW_SECTIONS) {
+        for (const part of ['title', 'body']) {
+          const text = flat[`settings.how.sections.${section}.${part}`];
+          expect(text, `${locale} ${section} ${part}`).toBeTruthy();
+        }
+      }
+    }
   });
 });

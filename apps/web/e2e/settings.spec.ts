@@ -100,5 +100,7 @@ test('Settings -> How your Program is built explains it in plain words, in seven
     'Safety first',
   ]);
   await expect(page.getByTestId('how-decides')).toContainText('Fixed rules set every number');
+  // The AI's part in meals is stated as it is: it suggests foods and portions inside the rules' limits.
+  await expect(page.getByTestId('how-meals')).toContainText('only inside those limits');
   await expectNoAccessibilityViolations(page);
 });
