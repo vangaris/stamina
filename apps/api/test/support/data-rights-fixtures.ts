@@ -25,7 +25,13 @@ import {
   setupOf,
   waterOf,
 } from './nutrition-fixtures.ts';
-import { PROGRAM_NOW, approveSport, padelPersona, programUser } from './program-fixtures.ts';
+import {
+  PROGRAM_NOW,
+  approveSport,
+  libraryById,
+  padelPersona,
+  programUser,
+} from './program-fixtures.ts';
 import { postWeighIn } from './progress-fixtures.ts';
 import { reminderSettingsOf, saveReminders } from './reminder-fixtures.ts';
 import type { FixtureUser, TestApi } from './safety-fixtures.ts';
@@ -143,6 +149,13 @@ export async function seedEveryUserTable(
     new Date(addDays(SAT, -(WEEK4_PROMPT_FIRST_DAY - 1)) + 'T12:00:00.000Z'),
   );
   if ((await postWeek4(user, week4Of())).status !== 200) throw new Error('week-4 answer failed');
+
+  // A Library exercise they do not want, saved last so no Program above is planned around it.
+  const library = [...(await libraryById(user)).keys()];
+  const disliked = await user.call(HttpMethod.Put, ApiPath.ExerciseDislikes, {
+    exerciseIds: [library[0]],
+  });
+  if (disliked.status !== 200) throw new Error(`exercise dislike failed: ${disliked.status}`);
   return user;
 }
 
