@@ -2,6 +2,7 @@
 import { AdviceTopicKind, NutritionStatus } from '@stamina/contracts';
 import { Button, ButtonVariant } from '@stamina/ui-button';
 import { Card } from '@stamina/ui-card';
+import { Skeleton } from '@stamina/ui-skeleton';
 import { computed, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
@@ -17,7 +18,6 @@ import { toMealView } from '../utils/to-meal-view.ts';
 import DietitianPromptCard from './DietitianPromptCard.vue';
 import HydrationCard from './HydrationCard.vue';
 import MealDayList from './MealDayList.vue';
-import NextMealCard from './NextMealCard.vue';
 import TargetsCard from './TargetsCard.vue';
 import UnlockMealsForm from './UnlockMealsForm.vue';
 
@@ -54,13 +54,9 @@ onMounted(() => {
       <h1 class="text-xl font-semibold">{{ t('nav.meals') }}</h1>
       <AdviceButton :topic="{ kind: AdviceTopicKind.Plan }" :label="t('advice.topic.plan')" />
     </div>
-    <p
-      v-if="status === NutritionLoadStatus.Loading"
-      role="status"
-      class="text-base text-text-muted"
-    >
-      {{ t('meals.loading') }}
-    </p>
+    <Card v-if="status === NutritionLoadStatus.Loading" data-testid="meals-loading">
+      <Skeleton :label="t('meals.loading')" :lines="5" />
+    </Card>
     <Card v-else-if="status === NutritionLoadStatus.Failed" data-testid="meals-failed">
       <div class="flex flex-col gap-3">
         <p role="alert" class="text-base text-text">{{ messageKey ? t(messageKey) : '' }}</p>
@@ -85,9 +81,10 @@ onMounted(() => {
         <p class="text-base text-text">{{ t('screening.outcome.nutritionOff') }}</p>
       </Card>
       <template v-else>
-        <NextMealCard
-          :meal="nextMeal"
+        <MealDayList
+          :meals="meals"
           :locale="locale"
+          :start-index="nextMeal?.index ?? 0"
           :another-busy="anotherBusy"
           :another-done="anotherDone"
           @log="flow.addMeal"
@@ -111,14 +108,6 @@ onMounted(() => {
           :locale="locale"
           :failed-key="waterMessageKey"
           @log="flow.addWater"
-        />
-        <MealDayList
-          :meals="meals"
-          :start-index="nextMeal?.index ?? 0"
-          :another-busy="anotherBusy"
-          :another-done="anotherDone"
-          @log="flow.addMeal"
-          @another="flow.anotherIdea"
         />
         <RedsCard />
         <p class="text-sm text-text-muted" data-testid="meals-guidance">

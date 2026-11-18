@@ -10,7 +10,8 @@ interface Clipped {
  * Fails when text is cut off or pushed outside the phone screen: the page scrolls sideways, or an
  * element that hides its overflow (clip, ellipsis, line clamp) holds more than it shows. Greek runs
  * about 20 percent longer than English, so this is where a layout that only just fits breaks.
- * Scrollers that are meant to scroll (`data-scroller`, the carousel track) are left out.
+ * Scrollers that are meant to scroll (`data-scroller`, the carousel track) and text for screen
+ * readers only (`sr-only`) are left out.
  */
 export async function expectNoTruncation(page: Page) {
   const clipped = await page.evaluate((): Clipped[] => {
@@ -23,6 +24,8 @@ export async function expectNoTruncation(page: Page) {
     }
     for (const el of document.body.querySelectorAll('*')) {
       if (el.closest('[data-scroller], [aria-roledescription="carousel"]')) continue;
+      // Text for screen readers is hidden on purpose (clipped to one pixel), never cut off.
+      if (el.matches('.sr-only')) continue;
       const style = getComputedStyle(el);
       if (style.display === 'none' || style.visibility === 'hidden') continue;
       const hidesX = ['hidden', 'clip'].includes(style.overflowX) || style.textOverflow === 'ellipsis';

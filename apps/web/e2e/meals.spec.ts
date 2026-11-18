@@ -16,6 +16,17 @@ const JOURNEY_TIMEOUT_MS = 120_000;
 /** The default meals per day is three: breakfast, lunch and dinner. */
 const DEFAULT_MEAL_SLOTS = 3;
 
+/**
+ * The meal slide in view. The day opens on the next meal, so this is the "next" meal: the
+ * carousel's current dot ("Meal 2 of 3") says which slide it is.
+ */
+async function currentMealSlide(page: Page) {
+  const dot = page.getByTestId('meal-day').locator('button[aria-current="true"]');
+  const label = (await dot.getAttribute('aria-label')) ?? '';
+  const position = Number(/(\d+) of/.exec(label)?.[1]);
+  return page.getByTestId(`meal-day-${position - 1}`);
+}
+
 async function openMeals(page: Page) {
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Meals' }).click();
   await expect(page).toHaveURL(/\/meals$/);
@@ -65,17 +76,19 @@ test('unlock Meals, see the targets, log water, and Today shows the meal slots a
   await expect(page.getByTestId('meals-guidance')).toContainText('ask a dietitian');
   await expect(page.getByTestId('meals-water-progress')).toContainText('0 of');
 
-  // The next meal leads: a dish with its portions and macros, and three one-tap answers.
-  const nextMeal = page.getByTestId('next-meal');
+  // One slider of the day's meals opens on the next meal: a dish with its portions and macros,
+  // and three one-tap answers.
+  const nextMeal = await currentMealSlide(page);
   await expect(nextMeal).toBeVisible();
-  await expect(page.getByTestId('next-meal-title')).not.toBeEmpty();
-  await expect(page.getByTestId('next-meal-portions').getByRole('listitem').first()).toContainText(
-    /\d+ g|\(\d+ g\)/,
-  );
-  await expect(page.getByTestId('next-meal-macros')).toContainText('kcal');
+  await expect(nextMeal.getByTestId('meal-day-title')).not.toBeEmpty();
+  await expect(
+    nextMeal.getByTestId('meal-day-portions').getByRole('listitem').first(),
+  ).toContainText(/\d+ g|\(\d+ g\)/);
+  await expect(nextMeal.getByTestId('meal-day-macros')).toContainText('kcal');
   await expect(nextMeal.getByRole('button', { name: /^Ate it: / })).toBeVisible();
   await expect(nextMeal.getByRole('button', { name: /^Something else: / })).toBeVisible();
   await expect(nextMeal.getByRole('button', { name: /^Skipped: / })).toBeVisible();
+  await expect(page.getByTestId('next-meal')).toHaveCount(0);
   await expect(page.getByTestId('meal-day').locator('[aria-roledescription="slide"]')).toHaveCount(
     DEFAULT_MEAL_SLOTS,
   );
@@ -83,15 +96,14 @@ test('unlock Meals, see the targets, log water, and Today shows the meal slots a
 
   // Phase A has no AI provider: no idea is labelled as AI. Another idea swaps the dish for a
   // different template and Today shows the new title.
-  await expect(page.getByTestId('next-meal-ai-label')).toHaveCount(0);
   await expect(page.getByTestId('meal-day-ai-label')).toHaveCount(0);
-  const first = (await page.getByTestId('next-meal-title').innerText()).trim();
+  const first = (await nextMeal.getByTestId('meal-day-title').innerText()).trim();
   await nextMeal.getByRole('button', { name: `Another idea for ${first}` }).click();
-  await expect(page.getByTestId('next-meal-title')).not.toHaveText(first);
+  await expect(nextMeal.getByTestId('meal-day-title')).not.toHaveText(first);
   await expect(page.getByTestId('another-idea-error')).toHaveCount(0);
-  await expect(page.getByTestId('next-meal-ai-label')).toHaveCount(0);
-  const swapped = (await page.getByTestId('next-meal-title').innerText()).trim();
-  await expect(page.getByTestId('next-meal-announcement')).toContainText(swapped);
+  await expect(page.getByTestId('meal-day-ai-label')).toHaveCount(0);
+  const swapped = (await nextMeal.getByTestId('meal-day-title').innerText()).trim();
+  await expect(page.getByTestId('meal-day-announcement')).toContainText(swapped);
   await expect(page.getByTestId('meal-day-title').filter({ hasText: swapped })).toHaveCount(1);
   await expect(page.getByTestId('meal-day').locator('[aria-roledescription="slide"]')).toHaveCount(
     DEFAULT_MEAL_SLOTS,
@@ -101,10 +113,10 @@ test('unlock Meals, see the targets, log water, and Today shows the meal slots a
   await expect(page).toHaveURL(/\/today$/);
   await expect(page.locator('[data-kind="meal-slot"]').filter({ hasText: swapped })).toHaveCount(1);
   await openMeals(page);
-  await expect(page.getByTestId('next-meal-title')).toHaveText(swapped);
+  await expect((await currentMealSlide(page)).getByTestId('meal-day-title')).toHaveText(swapped);
 
-  // One tap on Ate it: the day list marks it and the card moves on to another meal.
-  const dish = (await page.getByTestId('next-meal-title').innerText()).trim();
+  // One tap on Ate it: the slide marks it and stays where it is (the position is kept).
+  const dish = swapped;
   await nextMeal.getByRole('button', { name: `Ate it: ${dish}` }).click();
   const logged = page.getByTestId('meal-day').locator('[data-status="ate"]');
   await expect(logged).toHaveCount(1);
@@ -113,9 +125,8 @@ test('unlock Meals, see the targets, log water, and Today shows the meal slots a
     'aria-pressed',
     'true',
   );
-  await expect(page.getByTestId('next-meal-title')).not.toHaveText(dish);
 
-  // The day list changes a status with one tap on a different button.
+  // The slide changes a status with one tap on a different button.
   await logged.getByRole('button', { name: `Skipped: ${dish}` }).click();
   await expect(page.getByTestId('meal-day').locator('[data-status="skipped"]')).toHaveCount(1);
   await expect(page.getByTestId('meal-day').locator('[data-status="ate"]')).toHaveCount(0);

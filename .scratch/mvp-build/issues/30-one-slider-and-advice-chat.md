@@ -63,10 +63,10 @@ Slice A modules and where tests cross them:
 - [x] ~~**Advice API:** `POST /advice` with the topic builder, the question screen for health words (safe reply), the never-advise filter on the answer, the cap and the Phase A unavailable answer; tested through the API seam, including the outgoing prompt~~ done above
 - [x] **Chat modal** as a UI-kit component: `packages/ui/advice-sheet` (`AdviceSheet` on `Sheet`, status `Idle | Loading | Answered | Unavailable`, dev-page demo, jsdom tests, axe in each state; focus trap and theme come from `Sheet`)
 - [x] **Advice icon** (slice B): `features/advice` (`AdviceButton`, `useAdvice`, app-core `advise`, client `advise`) on the whole plan (Meals header and Session tab header), a meal slide, a Session slide and the exercise in Focus mode; the sheet opens with the selection written in it. The meal item (food) topic is supported by the API but has no place on screen until the item sliders of slice C.
-- [ ] **One Meals slider** opening on the next meal, with skeleton, error, Retry and a fast first open
-- [ ] **One Gym slider** opening on the next Session, with the same states
-- [ ] **Remove the "Up next" card** on Today and update the tests that name it
-- [ ] **EN and EL strings**, no truncation in Greek at 375 x 667; axe passes in light and dark
+- [x] **One Meals slider** (slice C): the "next meal" card is gone; the day's slider (`MealDayList`) is first on the page, opens on the next meal and each slide now carries the dish with its portions and macros; `Skeleton` (`packages/ui/skeleton`) while loading, the existing error with Retry; the first read asks `GET /nutrition?ideas=stored` (no AI call, answers at once with the stored ideas or the templates) and a second read brings the AI ideas in, so Meals never waits on the model
+- [x] **One Gym slider**: the Session tab is the one slider and already opens on the next Session; its loading state is the same `Skeleton`, its error has Retry
+- [x] **Remove the "Up next" card** on Today (`NextSessionContainer` and `withoutSessions` deleted); the Session is back in Today's timeline with its Start button; tests updated
+- [x] **EN and EL strings** (`advice.*`, the unused `meals.meal.next.*` and `today.upNext` removed); the Greek journey and the UI kit axe run pass in both themes
 - [ ] **Playwright journey:** done for the plan and a meal in `meals.spec.ts` (selection shown, "not available right now" in the Phase A stack, ask another, close). Still to add: an exercise, and an answer with a fake provider (needs a stack with `AI_PROVIDER` set). The pain-question safe reply no longer applies: no free text can be typed.
 - [ ] **`/code-review`** run and its findings fixed
 

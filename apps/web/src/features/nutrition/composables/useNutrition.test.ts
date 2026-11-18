@@ -1,5 +1,5 @@
 import { AppError, AppErrorCode, RequestType } from '@stamina/app-core';
-import { AnotherIdeaRejection, NutritionStatus } from '@stamina/contracts';
+import { AnotherIdeaRejection, NutritionStatus, type NutritionState } from '@stamina/contracts';
 import { MealLogStatus, TEMPLATES, WaterAmount } from '@stamina/domain';
 import { describe, expect, it } from 'vitest';
 import { RoutePath } from '../../../enums/route-path.ts';
@@ -21,7 +21,53 @@ describe('useNutrition', () => {
       await setup.flow.load();
 
       expect(setup.flow.status.value).toBe(NutritionLoadStatus.Ready);
-      expect(setup.dates).toEqual(['2026-11-07']);
+      // The quick read, then the read that asks for the ideas, both for the person's own day.
+      expect(setup.dates).toEqual(['2026-11-07', '2026-11-07']);
+      expect(setup.flow.nutrition.value?.status).toBe(NutritionStatus.Ready);
+    });
+
+    it('shows the day from the quick read at once, then swaps in the ideas the full read brings', async () => {
+      const setup = setupNutrition();
+      const quick = makeReadyNutrition();
+      const full = makeReadyNutrition({
+        meals: quick.meals.map((meal, index) =>
+          index === 0 ? { ...meal, idea: makeAiIdea() } : meal,
+        ),
+      });
+      let release!: (state: NutritionState) => void;
+      setup.state.nutritionAnswers = [quick, new Promise<NutritionState>((r) => (release = r))];
+
+      await setup.flow.load();
+      expect(setup.storedOnly).toEqual([true, false]);
+      expect(setup.flow.status.value).toBe(NutritionLoadStatus.Ready);
+      const shown = setup.flow.nutrition.value;
+      expect(shown?.status === NutritionStatus.Ready && shown.meals[0]?.idea?.source).not.toBe(
+        'ai',
+      );
+
+      release(full);
+      await new Promise((resolve) => setTimeout(resolve));
+      const filled = setup.flow.nutrition.value;
+      expect(filled?.status === NutritionStatus.Ready && filled.meals[0]?.idea?.source).toBe('ai');
+    });
+
+    it('asks only once for a screen that is locked or off', async () => {
+      const setup = setupNutrition();
+
+      await setup.flow.load();
+
+      expect(setup.storedOnly).toEqual([true]);
+    });
+
+    it('keeps the templates on screen when the full read fails', async () => {
+      const setup = setupNutrition();
+      setup.state.nutrition = makeReadyNutrition();
+      setup.state.nutritionAnswers = [makeReadyNutrition(), new Error('boom')];
+
+      await setup.flow.load();
+      await new Promise((resolve) => setTimeout(resolve));
+
+      expect(setup.flow.status.value).toBe(NutritionLoadStatus.Ready);
       expect(setup.flow.nutrition.value?.status).toBe(NutritionStatus.Ready);
     });
 
@@ -77,6 +123,7 @@ describe('useNutrition', () => {
       const day = setup.flow.nutrition.value;
       expect(day?.status === NutritionStatus.Ready && day.water.ml).toBe(250);
       expect(setup.requests.map((request) => request.type)).toEqual([
+        RequestType.GetNutrition,
         RequestType.GetNutrition,
         RequestType.LogWater,
         RequestType.GetNutrition,
@@ -147,6 +194,7 @@ describe('useNutrition', () => {
       const day = setup.flow.nutrition.value;
       expect(day?.status === NutritionStatus.Ready && day.meals[0]?.status).toBe(MealLogStatus.Ate);
       expect(setup.requests.map((request) => request.type)).toEqual([
+        RequestType.GetNutrition,
         RequestType.GetNutrition,
         RequestType.LogMeal,
         RequestType.GetNutrition,
@@ -226,6 +274,7 @@ describe('useNutrition', () => {
 
       expect(setup.anotherRequests).toEqual([{ date: '2026-11-07', slotIndex: 0 }]);
       expect(setup.requests.map((request) => request.type)).toEqual([
+        RequestType.GetNutrition,
         RequestType.GetNutrition,
         RequestType.AnotherIdea,
         RequestType.GetNutrition,

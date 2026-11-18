@@ -152,23 +152,10 @@ export interface AnotherIdeaButtonEmits {
   (event: 'another', index: number): void;
 }
 
-export interface NextMealCardProps {
-  /** The meal to eat next, or undefined when every meal is logged. */
-  meal: MealView | undefined;
-  locale: Locale;
-  /** True while another idea is being fetched for a slot. */
-  anotherBusy: boolean;
-  /** Changes each time another idea lands, to announce it even when the dish is the same. */
-  anotherDone: number;
-}
-
-export interface NextMealCardEmits {
-  (event: 'log', index: number, status: MealLogStatus): void;
-  (event: 'another', index: number): void;
-}
-
 export interface MealDayListProps {
   meals: readonly MealView[];
+  /** The person's language, for the numbers on a slide. */
+  locale: Locale;
   /** Position of the meal to show first (the next meal); 0 when every meal is logged. */
   startIndex: number;
   /** True while another idea is being fetched for a slot. */
@@ -179,6 +166,8 @@ export interface MealDayListProps {
 
 export interface MealDaySlideProps {
   meal: MealView;
+  /** The person's language, for the numbers on the slide. */
+  locale: Locale;
   /** True while another idea is being fetched for a slot. */
   anotherBusy: boolean;
 }

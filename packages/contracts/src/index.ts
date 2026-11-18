@@ -17,6 +17,7 @@ export { ADVICE_ANSWER_MAX_LENGTH, MAX_ADVICE_MEAL_INGREDIENTS } from './config.
 export { AnotherIdeaRejection } from './enums/another-idea-rejection.ts';
 export { AnotherIdeaStatus } from './enums/another-idea-status.ts';
 export { anotherIdeaResultSchema, anotherIdeaSchema } from './another-idea-schema.ts';
+export { NutritionIdeas } from './enums/nutrition-ideas.ts';
 export { NutritionStatus } from './enums/nutrition-status.ts';
 export { NutritionSubpath } from './enums/nutrition-subpath.ts';
 export { nutritionPath } from './utils/nutrition-path.ts';

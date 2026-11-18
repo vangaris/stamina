@@ -59,20 +59,61 @@ export function useNutrition(options: UseNutritionOptions) {
     return true;
   }
 
-  /** Reads the day. Once something is shown, a read that fails leaves it as it is. */
+  /** Counts the reads started; a result older than one already shown is not shown. */
+  let latestRead = 0;
+  let shownRead = 0;
+
+  /**
+   * Reads the day. A read with no ready day on screen (the first open, or just after Meals was
+   * unlocked) asks for what the server has at once (stored ideas or the templates), so Meals never
+   * waits on the AI; once that is shown, a second read asks for
+   * the day's ideas and swaps them in when they land. Once something is shown, a read that fails
+   * leaves it as it is.
+   */
   async function load() {
     messageKey.value = undefined;
     minute.value = minuteOfDay(now());
     if (!nutrition.value) status.value = NutritionLoadStatus.Loading;
+    // Nothing ready is on screen yet (a first open, or Meals was locked and has just been set up).
+    const first = nutrition.value?.status !== NutritionStatus.Ready;
+    const date = toLocalDate(now());
+    const mine = (latestRead += 1);
     try {
-      nutrition.value = await mediator.send(getNutrition(toLocalDate(now())));
+      const state = await mediator.send(getNutrition(date, first ? { storedIdeasOnly: true } : {}));
+      if (mine > shownRead) {
+        shownRead = mine;
+        nutrition.value = state;
+      }
       status.value = NutritionLoadStatus.Ready;
+      if (first && state.status === NutritionStatus.Ready) void fillIdeas(date);
     } catch (error) {
       if (leaveIfSignedOut(error)) return;
       if (nutrition.value) return;
       messageKey.value = toMessageKey(error, LOAD_ERROR_KEYS, NutritionMessageKey.Failed);
       status.value = NutritionLoadStatus.Failed;
     }
+  }
+
+  /**
+   * The second read of a first open: asks for the day's ideas (the server makes them when they
+   * are due) and shows them. A failure leaves the templates on screen. If a newer read was
+   * shown while this one waited (a meal was logged), this answer is dropped and the day is read
+   * once more, so the ideas it made still arrive.
+   */
+  async function fillIdeas(date: string) {
+    const mine = (latestRead += 1);
+    try {
+      const state = await mediator.send(getNutrition(date));
+      if (mine > shownRead) {
+        shownRead = mine;
+        nutrition.value = state;
+        return;
+      }
+    } catch (error) {
+      leaveIfSignedOut(error);
+      return;
+    }
+    await load();
   }
 
   /** Adds a quick-log amount to today's water, shown at once and read again from the server. */

@@ -41,6 +41,8 @@ export function createMockMediator() {
   const state = {
     nutrition: LOCKED as NutritionState,
     nutritionError: undefined as Error | undefined,
+    /** Answers to the next reads, in order (a promise is one the test releases itself); then `nutrition` again. */
+    nutritionAnswers: [] as (NutritionState | Error | Promise<NutritionState>)[],
     profile: { status: ProfileStatus.Present, profile: makeSavedProfile() } as ProfileState,
     /** Undefined: saving answers with the day ready for what was sent. */
     saveOutcome: undefined as SaveNutritionSetupResult | Error | undefined,
@@ -53,6 +55,8 @@ export function createMockMediator() {
   };
   const requests: Request[] = [];
   const dates: string[] = [];
+  /** Per read, whether it asked for stored ideas only (the quick first read of a screen). */
+  const storedOnly: boolean[] = [];
   const setups: NutritionSetup[] = [];
   const waterLogs: LogWater[] = [];
   const mealLogs: LogMeal[] = [];
@@ -63,7 +67,13 @@ export function createMockMediator() {
     switch (request.type) {
       case RequestType.GetNutrition:
         dates.push((request as GetNutritionRequest).date);
+        storedOnly.push((request as GetNutritionRequest).storedIdeasOnly === true);
         if (state.nutritionError) throw state.nutritionError;
+        if (state.nutritionAnswers.length > 0) {
+          const next = state.nutritionAnswers.shift()!;
+          if (next instanceof Error) throw next;
+          return next;
+        }
         return state.nutrition;
       case RequestType.GetProfile:
         return state.profile;
@@ -153,6 +163,7 @@ export function createMockMediator() {
     state,
     requests,
     dates,
+    storedOnly,
     setups,
     waterLogs,
     mealLogs,
