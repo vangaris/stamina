@@ -39,7 +39,7 @@ Vang's request (2026-11-17): follow step by step how the UX of Runna is built (f
 
 - [x] **Screenshots:** received 2026-11-18 (eight; the long questionnaire and the paywall were not among them). Asked: can you send screenshots of Runna's onboarding quiz and plan screens (from your own phone or the store pages)? Without them the in-app part of the study stays a gap
 - [ ] **Value before sign-up:** do we want a small public calculator or taster on the invite page (Runna's race-time estimate is the model)? It needs a decision on what Stamina can show without a Profile and without health data. Recommended: not now; if wanted later, a sample week from sport and days a week with nothing stored (study section 5)
-- [ ] **Icon set:** is a consistent icon set in scope (today the kit uses text and a few inline marks)? If yes, which style. Recommended: outline, 24 px, stroke 2, round caps (ticket 32)
+- [x] **Icon set:** is a consistent icon set in scope (today the kit uses text and a few inline marks)? If yes, which style. Recommended: outline, 24 px, stroke 2, round caps (ticket 32). Decided 2026-11-18: outline; built and merged in ticket 32.
 
 ## Notes
 
