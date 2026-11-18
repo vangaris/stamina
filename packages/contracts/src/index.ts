@@ -7,6 +7,13 @@ export {
   consentWithdrawalSchema,
 } from './consent-schema.ts';
 export { ApiPath } from './enums/api-path.ts';
+export { AdviceQuestion } from './enums/advice-question.ts';
+export { AdviceStatus } from './enums/advice-status.ts';
+export { AdviceTopicKind } from './enums/advice-topic-kind.ts';
+export { AdviceUnavailableReason } from './enums/advice-unavailable-reason.ts';
+export { adviceRequestSchema, adviceResultSchema, adviceTopicSchema } from './advice-schema.ts';
+export { ADVICE_QUESTIONS } from './utils/advice-questions.ts';
+export { ADVICE_ANSWER_MAX_LENGTH, MAX_ADVICE_MEAL_INGREDIENTS } from './config.ts';
 export { AnotherIdeaRejection } from './enums/another-idea-rejection.ts';
 export { AnotherIdeaStatus } from './enums/another-idea-status.ts';
 export { anotherIdeaResultSchema, anotherIdeaSchema } from './another-idea-schema.ts';
@@ -226,6 +233,9 @@ export type {
   PushSubscriptionJson,
   ReminderSettings,
   ReminderState,
+  AdviceRequest,
+  AdviceResult,
+  AdviceTopic,
   ExerciseChoice,
   ExerciseDislikes,
   ExportedStopFlag,

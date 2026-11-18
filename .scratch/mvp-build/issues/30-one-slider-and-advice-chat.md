@@ -4,7 +4,7 @@
 
 **Blocked by:** none (builds on 26 and on the preference API from 28 slices A and B)
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 **Phase:** A (owner-only; nothing here needs a payment method). The only AI that may answer is the free Workers AI provider (`AI_PROVIDER=workers-ai`, see `docs/ai.md`).
 
@@ -38,10 +38,29 @@ Vang's request (2026-11-17): Meals and the program need one slider that opens on
 2. Where does the selection come from: a typed `AdviceTopic` (`plan | meal | meal-item | session | exercise | food`, with the item's ID), so the server builds the context from IDs and the client never sends free text about the plan.
 3. Endpoint: `POST /advice` with `{ topic, question, locale }`, consent-gated like the other health-data paths; answers `200` text, `422` with why not (unavailable, capped, safe-reply).
 
+## Decisions (Vang, 2026-11-18)
+
+- **Chat shape:** one question, one answer, then "Ask another". No thread, no history.
+- **Questions:** ready-made per topic only (no free text reaches the AI). Pain, injury or supplement wording therefore cannot be typed here; the modal points to the Check-in and Stop for anything like that.
+- **Stored:** no. The question and the answer are not kept: no table, no export entry, nothing to delete.
+
+## Design (2026-11-18, from reading the AI gateway, the meal and picks prompts and `llm_call`)
+
+Slices, each its own PR: **A** the Advice API (below); **B** the chat modal in `packages/ui`, the app-core request and the Advice icon on each item; **C** the one Meals slider and the one Gym slider, and removing the "Up next" card.
+
+Slice A modules and where tests cross them:
+
+1. **Contracts.** `AdviceTopic` (a discriminated union by `kind`): `plan` (no id), `meal` (`ingredientIds`, 1 to 10 ids the slide shows), `food` (`ingredientId`), `session` (`sessionId`), `exercise` (`exerciseId`). `AdviceQuestion` is a closed enum and `ADVICE_QUESTIONS` maps each topic kind to the questions it offers (plan: why this plan; meal: why this meal, what can I swap; food: what can I swap; session: why this Session, how hard should it feel; exercise: how do I do it, an easier or harder one). The request is `{ topic, question }`; the answer is `{ status: ok, text }` or `{ status: unavailable, reason }` (`not-available`, `capped`, `failed`), never an error status, so the modal always has something to say. A question that the topic kind does not offer is a `400`.
+2. **Topic describer (api).** `describeAdviceTopic(db, userId, topic)` turns IDs into names the model may see (ingredient names, the exercise name, a Session's focus and its exercise names; own Session only, under RLS) or `null` for an unknown id (`400`). Nothing about the person goes in: no Screening, Check-in, weight, age, sex, allergen or dislike label. Tested through the API seam.
+3. **Advice (api).** `askAdvice(gateway, userId, input)`: fixed instructions plus one JSON data block (locale, topic name and details, the question's fixed intent sentence), one `AiPurpose.Advice` call, one retry while within the cap. The check refuses an answer with a never-advise term (`findNeverAdviseTerm`), a digit (rules own every number), more than `ADVICE_ANSWER_MAX_LENGTH` characters, or no Greek letter for a Greek-language person. A refused or failed answer, an unavailable provider (Phase A) and a capped person all come back as `unavailable`; the person's daily AI calls and the kill switch are the gateway's. Tested with the fake AI provider, including an inspection of the outgoing prompt like `test/ai-picks.test.ts`.
+4. **Route and consent.** `POST /advice` under `HEALTH_DATA_PATHS` (consent-gated, listed in the consent sweep). Bodies are never logged or echoed.
+5. **Migration 0022.** `llm_call.purpose` gains `advice` in `llm_call_purpose_valid`: **Vang's sign-off note in the PR**, as are the prompt, the validators and the copy.
+
 ## To do (agent)
 
-- [ ] **Design note:** modules, the `AdviceTopic` contract, the prompt and validators, the seam (fake AI provider in the API tests) and where the UI component sits
-- [ ] **Advice API:** `POST /advice` with the topic builder, the question screen for health words (safe reply), the never-advise filter on the answer, the cap and the Phase A unavailable answer; tested through the API seam, including the outgoing prompt
+- [x] **Design note:** modules, the `AdviceTopic` contract, the prompt and validators, the seam (fake AI provider in the API tests) and where the UI component sits (see Design above)
+- [x] **Advice API (slice A):** `POST /advice` (`apps/api/src/advice`, `test/advice.test.ts`), migration 0022 (`advice` purpose), contracts (`AdviceTopic`, `AdviceQuestion`, `ADVICE_QUESTIONS`), `docs/ai.md` "Advice". Follow-up inside this ticket: add Advice cases to the evaluation set (`apps/api/eval`).
+- [x] ~~**Advice API:** `POST /advice` with the topic builder, the question screen for health words (safe reply), the never-advise filter on the answer, the cap and the Phase A unavailable answer; tested through the API seam, including the outgoing prompt~~ done above
 - [ ] **Chat modal** as a UI-kit component in `packages/ui` (own package, dev-page demo, tests, 44 px target, focus trap, light and dark)
 - [ ] **Advice icon** on the whole plan, meal, meal item, Session, exercise and food, opening the modal with the selection written in it
 - [ ] **One Meals slider** opening on the next meal, with skeleton, error, Retry and a fast first open
@@ -53,9 +72,9 @@ Vang's request (2026-11-17): Meals and the program need one slider that opens on
 
 ## Decisions for Vang
 
-- [ ] **Chat shape:** one question and one answer (recommended) or a thread with history?
-- [ ] **Free-text questions:** allowed (with the checks above) or only ready-made questions per topic ("Why this meal?", "What can I swap?")? Ready-made questions are safer and cost fewer Neurons.
-- [ ] **Keep the question:** stored for the person's own record, or not stored at all (recommended)?
+- [x] **Chat shape:** one question and one answer.
+- [x] **Free-text questions:** ready-made questions per topic only.
+- [x] **Keep the question:** not stored.
 
 ## Notes
 

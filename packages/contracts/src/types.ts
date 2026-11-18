@@ -18,6 +18,11 @@ import type {
   invitesResponseSchema,
   issuedInviteSchema,
 } from './invites-schema.ts';
+import type {
+  adviceRequestSchema,
+  adviceResultSchema,
+  adviceTopicSchema,
+} from './advice-schema.ts';
 import type { exerciseDislikesSchema } from './exercise-dislikes-schema.ts';
 import type {
   exportedReminderSchema,
@@ -147,6 +152,9 @@ export type SavedProfile = z.infer<typeof savedProfileSchema>;
 export type SaveProfileResult = z.infer<typeof saveProfileResultSchema>;
 export type GetProfileResponse = z.infer<typeof getProfileResponseSchema>;
 export type InviteCheckResponse = z.infer<typeof inviteCheckResponseSchema>;
+export type AdviceRequest = z.infer<typeof adviceRequestSchema>;
+export type AdviceResult = z.infer<typeof adviceResultSchema>;
+export type AdviceTopic = z.infer<typeof adviceTopicSchema>;
 export type ExerciseImage = z.infer<typeof exerciseImageSchema>;
 export type Exercise = z.infer<typeof exerciseSchema>;
 export type ExerciseListResponse = z.infer<typeof exerciseListResponseSchema>;
