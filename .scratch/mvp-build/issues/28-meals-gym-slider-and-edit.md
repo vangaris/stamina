@@ -60,7 +60,7 @@ Slices (each its own PR, in this order): (A) exercise preference table, engine f
 ## To do (agent)
 
 - [x] **Design note:** modules, interface and seams (API over HTTP for the preference and edit endpoints, `app-core` mediator for the container-composable flow); decide where preferences live (profile or a new `food_preference` / `exercise_preference` table) and what `feedback` and `adaptations` already cover
-- [ ] **Preferences API:** save, read and delete liked and disliked ingredients and exercises, and "I ate this" per item; domain rules filter the pools; test through the API seam
+- [x] **Preferences API:** save, read and delete liked and disliked ingredients and exercises, and "I ate this" per item; domain rules filter the pools; test through the API seam
   - [x] Slice A (exercises): `GET`/`PUT /exercise-dislikes`, `exercise_dislike` table (migration 0020), `libraryWithoutDislikes` in the engine inputs, export and consent gate, `apps/api/test/exercise-dislikes.test.ts`. Liked exercises are not stored: nothing reads them yet.
   - [x] Slice B (food dislikes after unlock, "I ate this" per item): `PUT /nutrition/dislikes` (profile dislikes only, `apps/api/test/food-dislikes.test.ts`) and `ingredientId` on `POST /meal-logs` (`meal_log.ingredient_id`, migration 0021, export), tests in `meal-log.test.ts`. Meals reads need no change: the inputs hash already regenerates unlogged slots.
 - [x] ~~**Meals slider** (meals, then items) with skeleton, error and Retry; opens on the next meal; position kept after an edit~~ moved to 30
@@ -69,9 +69,9 @@ Slices (each its own PR, in this order): (A) exercise preference table, engine f
 - [x] **Onboarding steps** for food and gym preferences (skippable) and the same lists editable in Settings
   - [x] Food, slice D1: foods are asked in Unlock Meals (the existing dislike field, now `DislikeField`); Settings → Foods I avoid (`/settings/food`) edits the list after unlock (`saveFoodDislikes` in app-core and the client, `useFoodDislikes`, e2e in `meals.spec.ts`). The Greek strings under `settings.food` are drafts for Vang to read.
   - [x] Gym, slice D2: `listExercises`, `getExerciseDislikes` and `saveExerciseDislikes` in the client and app-core, `features/exercise-dislikes` (picker with search, `useExerciseDislikes`), Settings → Exercises I avoid (`/settings/exercises`, new "My preferences" group) and a skippable last onboarding screen for people who train (the picks are held on the device and saved after the consent screen, since an exercise dislike is health data). Greek strings under `settings.exercises` and `onboarding.avoid` are drafts for Vang to read.
-- [ ] **EN and EL strings**, no truncation in Greek at 375 x 667; axe passes in light and dark
+- [x] **EN and EL strings**, no truncation in Greek at 375 x 667; axe passes in light and dark (Greek journey and the preference screens pass; the Greek is a draft for Vang to read)
 - [ ] **Playwright journey:** dislike an exercise, see it replaced; say "I ate the chicken", see the meal item marked (the weekend-meals change is Phase B)
-- [ ] **`/code-review`** run and its findings fixed
+- [x] **`/code-review`** run (2026-11-18, with ticket 30) and its findings fixed in PR 84, except two left on purpose: the double `generateWeek` and the full-row exercise list
 
 ## Decisions for Vang
 
