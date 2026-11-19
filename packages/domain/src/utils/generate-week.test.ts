@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { MAX_RIR } from '../config.ts';
+import { Emphasis } from '../enums/emphasis.ts';
 import { TrainingMode } from '../enums/training-mode.ts';
 import { PADEL_GENERATION, WEEK_START } from '../testing/adaptation-fixtures.ts';
 import { generateWeek } from './generate-week.ts';
