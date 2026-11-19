@@ -20,7 +20,7 @@ const { t } = useI18n();
 const { locale } = i18n.global;
 const router = useRouter();
 const flow = useCalendar({ onNavigate: (path) => void router.replace(path) });
-const { view, anchor, today, status, messageKey, cells, dayCell, range } = flow;
+const { view, anchor, status, messageKey, cells, dayCell, range } = flow;
 
 const heading = computed(() =>
   formatRangeLabel(view.value, anchor.value, range.value, locale.value),
@@ -93,14 +93,14 @@ onMounted(flow.load);
             <DayView
               v-if="id === CalendarView.Day && dayCell"
               :cell="dayCell"
-              :today="today"
+              :today="flow.today()"
               :locale="locale"
               @open-session="openSession"
             />
             <WeekView
               v-else-if="id === CalendarView.Week"
               :cells="cells"
-              :today="today"
+              :today="flow.today()"
               :locale="locale"
               @open="flow.openDay"
             />
@@ -108,7 +108,7 @@ onMounted(flow.load);
               v-else-if="id === CalendarView.Month"
               :cells="cells"
               :anchor="anchor"
-              :today="today"
+              :today="flow.today()"
               :locale="locale"
               @open="flow.openDay"
             />

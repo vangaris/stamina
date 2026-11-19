@@ -27,10 +27,22 @@ describe('useCalendar', () => {
 
     expect(flow.view.value).toBe(CalendarView.Week);
     expect(flow.anchor.value).toBe(TODAY);
-    expect(flow.today.value).toBe(TODAY);
+    expect(flow.today()).toBe(TODAY);
     expect(asked()).toEqual([[RequestType.GetCalendar, '2026-11-09', '2026-11-15']]);
     expect(flow.status.value).toBe(CalendarStatus.Ready);
     expect(flow.cells.value).toHaveLength(7);
+  });
+
+  it('reads today again each time, so a screen left open past midnight moves on', async () => {
+    const mock = createMockMediator();
+    let clock = LOCAL_NOW;
+    const flow = useCalendar({ onNavigate: vi.fn(), mediator: mock.mediator, now: () => clock });
+    expect(flow.today()).toBe(TODAY);
+
+    clock = new Date(2026, 10, 13, 0, 5);
+    expect(flow.today()).toBe('2026-11-13');
+    await flow.goToday();
+    expect(flow.anchor.value).toBe('2026-11-13');
   });
 
   it('shows what the server answers for each day', async () => {

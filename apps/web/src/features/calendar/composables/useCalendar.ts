@@ -30,7 +30,8 @@ export function useCalendar(options: UseCalendarOptions) {
   const cells = shallowRef<readonly CalendarCell[]>([]);
   let latestAsk = 0;
 
-  const today = computed(() => toLocalDate(now()));
+  /** The person's own today, read each time it is asked: the screen can stay open past midnight. */
+  const today = () => toLocalDate(now());
   const range = computed(() => calendarRange(view.value, anchor.value));
   const dayCell = computed(() => cells.value.find(({ date }) => date === anchor.value));
 
@@ -64,7 +65,7 @@ export function useCalendar(options: UseCalendarOptions) {
     return load();
   };
   const goToday = () => {
-    anchor.value = today.value;
+    anchor.value = today();
     return load();
   };
   /** Opens one day, from a day of the Week or Month view. */

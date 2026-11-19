@@ -4,7 +4,7 @@
 
 **Blocked by:** 35: Calendar read model and route
 
-**Status:** in-progress
+**Status:** done
 
 **Phase:** A (owner-only; nothing here needs a payment method)
 
@@ -31,7 +31,7 @@ See the design section above. It is the single source for the files to create or
 - [x] Month shows dots only
 - [x] A Playwright journey opens each view in EN and EL
 - [ ] Greek copy has Vang's sign-off
-- [ ] **`/code-review`** run and its findings fixed
+- [x] **`/code-review`** run and its findings fixed
 
 ## Notes
 
