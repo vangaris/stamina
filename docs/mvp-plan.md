@@ -426,4 +426,6 @@ Backlog: `.scratch/post-mvp-increments/issues/` (23 tickets).
 | **3** | Food logging · video demos · custom Sessions · event prep · sport-specific Session programming · weather feed · adaptive energy targets · personalised guidance cards |
 | **4** | Social · coach and team accounts · wearables · AI chat · progress extras · camera form check · more languages |
 
+**Calendar epic (added 2026-11-20).** Weekly re-plan and event prep moved out of this backlog into the build: tickets 33 to 46 in `.scratch/mvp-build/issues/`, designed in `docs/designs/calendar-first-program.md`. The spec's "Calendar epic" section lists the decisions it reverses.
+
 **Next step:** `/to-spec` turns this plan into a build spec, then `/to-tickets` turns it into GitHub issues on the board (§10).

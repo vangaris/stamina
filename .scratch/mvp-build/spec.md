@@ -201,7 +201,7 @@ Stamina is a mobile-first web app (PWA) and an AI coach that plans my training, 
 | Load increase | +2.5 kg upper / +5 kg lower when all sets reach the top of the range at or below target; −5 % after 2 sets at ≥ target + 2 |
 | Weekly placement | no heavy Session for a body area inside the recovery window before a hard Activity; no Session on a hard-Activity day; ≥ 1 free day; heavy upper and lower on different days |
 | Volume flex | weekly Load within +10 % of the average in build weeks |
-| Adaptation triggers | unplanned hard Activity → move ±1 day, else swap to recovery, else −1 set per exercise; Check-in with 2 of 3 answers ≤ 2 → lighter version; soreness ≤ 2 in a targeted area → swap those exercises; Load > 1.3 × average for 2 weeks, or 3 poor Check-ins in 5 days, or 2 Sessions at target + 2 → suggest early Deload, re-ask after 3 days; never increase load |
+| Adaptation triggers | unplanned hard Activity → move ±1 day, else swap to recovery, else −1 set per exercise; Check-in with 2 of 3 answers ≤ 2 → lighter version; soreness ≤ 2 in a targeted area → swap those exercises; Load > 1.3 × average for 2 weeks, or 3 poor Check-ins in 5 days, or 2 Sessions at target + 2 → suggest early Deload, re-ask after 3 days; never increase load (the Calendar epic allows one exception: event preparation may add load within a cap, see "Calendar epic") |
 | Missed Sessions | skip; ≥ 2 missed in a week → repeat the week; ≥ 2 weeks off → restart at week 1 with RIR + 1 |
 | Energy | Mifflin-St Jeor (midpoint −78 for "prefer not to say") × non-exercise factor 1.4 / 1.5 / 1.7, plus (MET − 1) × kg × h per Session or Activity |
 | Goal adjustment | fat loss −400 kcal (never on hard-Activity days); muscle gain +250 kcal; floor = resting energy; > 1 %/week loss for 2 weeks → deficit halved |
@@ -279,14 +279,35 @@ Rule for Phase A work: never add a dependency or a service that needs a card. If
 - **Outside the seams**: the 50-prompt EN/EL evaluation set (≥ 98 % validator pass rate) gates any prompt change. It tests AI output quality, not product behaviour.
 - **Prior art**: none in the codebase (greenfield). The two HTML prototypes on `prototype/*` branches are behavioural references for the journeys.
 
+## Calendar epic (tickets 33 to 45)
+
+Design: `docs/designs/calendar-first-program.md`. The Calendar becomes the main view (Day, Week and Month); adding an Event or a bad Check-in leads to Options the user accepts, with Undo. Recorded 2026-11-20.
+
+**Reversals of earlier decisions**
+- Whole-Program changes were Phase B (ticket 28): the epic's last ticket (44) reshapes stored weeks toward a tournament.
+- No free text to the AI (ticket 30): a typed idea is matched by a deterministic EN and EL matcher to a closed Option the user confirms. The raw text is a private note and the AI never sees it.
+- Event prep and the weekly re-plan were out of the MVP (post-MVP 14 and 15): event prep, with a taper, moves in (ticket 44); the weekly re-plan is the multi-week generator plus the Calendar.
+- "Never increase load": event preparation may add or reshape load within a fixed cap set by Vang and a physio. Stop flags, Limited mode, Screening and Nutrition-off veto it, and nothing is added until the user accepts.
+
+**Decisions**
+- An Event is a planned Activity with a calendar identity. Cancelling adds a row in `activity_cancel` (insert-only). Load and Adaptations skip a cancelled Activity.
+- The multi-week generator stores the next 4 weeks of Sessions, rules-only; AI picks run when a week becomes the current week. The current week is the week containing today.
+- A Check-in Correction is a new row for the same date; the newest row per date counts; export and delete keep every row.
+- Undo is a new compensating Session revision from insert-only Change set tables; it is refused once a Session in the set has logged sets or the undo window has passed.
+- Cancelling a started Session records nothing.
+- Automatic triggers (PoorCheckin, and a single sleep or energy value at or below 2) raise only an optional suggestion; only adding an Event starts the Change questions. Prompts open in a bottom sheet.
+- A Training style is separate from Sport Profile; Likes weight selection and never override dislikes or safety. Olympic lifts ship with the styles, after physio review.
+- The Session slider is removed and Today becomes the Calendar's Day view.
+- Beta users are a separate Phase B ticket with no dependency.
+
 ## Out of Scope
 
 - Everything in `.scratch/post-mvp-increments/issues/`:
   - payments and subscriptions (until the charging gate passes);
-  - weekly re-plan; Check-in trends and Adaptation history screens; pre-Session reminders; sport review-queue screen;
+  - Check-in trends and Adaptation history screens; pre-Session reminders; sport review-queue screen;
   - landing page; brand theme;
   - React Native apps and Apple Health / Health Connect;
-  - food logging and food database; video demos; custom Sessions; event prep; sport-specific Session programming;
+  - food logging and food database; video demos; custom Sessions; sport-specific Session programming;
   - weather feed; adaptive energy targets; personalised guidance cards;
   - social; coach and team accounts; wearables; AI chat; progress extras; camera form check;
   - locales beyond EN/EL.

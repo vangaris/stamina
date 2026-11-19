@@ -33,7 +33,7 @@ _Avoid_: Sport module, sport template, sport program
 ### Feedback
 
 **Check-in**:
-A user's daily readiness report: sleep, soreness and perceived exertion.
+A user's daily readiness report: sleep, soreness and energy, each scored 1 to 5.
 _Avoid_: Survey, daily log, readiness score
 
 **Log**:
@@ -75,3 +75,45 @@ _Avoid_: Adjustment, regeneration, update
 **Deload**:
 A planned short period of reduced training load inside a Block, scheduled or suggested as an Adaptation.
 _Avoid_: Recovery week, rest week
+
+### Calendar and changes
+
+**Calendar**:
+The main view of a Program, in Day, Week and Month form, showing each day's Session, Activities and meals.
+_Avoid_: Planner, agenda, schedule
+
+**Event**:
+An Activity the user plans ahead on the Calendar, such as a padel match, a competition or a tournament; it is an Activity with a date, not a separate record, and cancelling one adds a cancel record.
+_Avoid_: Appointment, fixture, game
+
+**Scope**:
+How far a change reaches: the day, the week or the Program. The user may narrow a Scope and never widen it beyond what the rules allow.
+_Avoid_: Range, horizon, extent
+
+**Option**:
+One rule-made choice shown as a button in a change; the AI may phrase an Option and never invents one or its numbers.
+_Avoid_: Suggestion, alternative, recommendation
+
+**Change questions**:
+The few short questions Stamina asks after the user adds an Event, before it shows Options.
+_Avoid_: Check, interview, wizard, quiz
+
+**Change set**:
+The record of one accepted Adaptation: its trigger, Scope, rules and the Session revisions and cancel records it caused.
+_Avoid_: Changelog, batch, transaction
+
+**Undo**:
+A new Session revision, with cancel records for the Activities in the same Change set, that reverses it; it never deletes anything and is refused once a Session in the set has logged sets.
+_Avoid_: Revert, rollback, delete
+
+**Correction**:
+A new Check-in for a date that already has one; the newest Check-in for the date counts and the older ones are kept.
+_Avoid_: Edit, overwrite, amend
+
+**Like**:
+A food, exercise or piece of equipment the user prefers; it adds a soft weight and never overrides a dislike or a safety rule.
+_Avoid_: Favorite, pin, preference
+
+**Training style**:
+How the user likes to train (simple gym, CrossFit, calisthenics, weightlifting or Hyrox); it tags and weights exercises and is separate from a Sport Profile.
+_Avoid_: Sport, method, program type

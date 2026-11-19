@@ -33,17 +33,14 @@ Four documents change and nothing else. The glossary gets new terms under "The p
 
 ## To do (agent)
 
-- [ ] **Glossary:** the new terms and the Check-in wording fix
-- [ ] **Spec:** the four reversals and the epic's decisions recorded
-- [ ] **Tickets 34 to 45** created from the design, with blockers and acceptance boxes
-- [ ] **Phase B beta ticket** created, no dependency
-- [ ] **`docs/mvp-plan.md`** links the design
-- [ ] **`scripts/tickets.sh`** lists 33 to 45 with correct blockers
-
-## Decisions for Vang
-
-- [ ] **Ticket numbering:** tickets 34 to 45 follow build order with plain numbers (the board script reads only two-digit numbers). Confirm.
+- [x] **Glossary:** the new terms and the Check-in wording fix
+- [x] **Spec:** the four reversals and the epic's decisions recorded
+- [x] **Tickets 34 to 45** created from the design, with blockers and acceptance boxes
+- [x] **Phase B beta ticket** (46) created, no dependency
+- [x] **`docs/mvp-plan.md`** links the design
+- [x] **`scripts/tickets.sh`** lists 33 to 45 with correct blockers
 
 ## Notes
 
+- Ticket numbering was my call: tickets 34 to 45 follow build order with plain two-digit numbers, because the board script reads only those (the design's first draft used 35a to 35d). Vang can renumber; the design and the tickets would need the same edit. Ticket 46 is the Phase B beta ticket.
 - Created 2026-11-20 from the design in `docs/designs/calendar-first-program.md`.

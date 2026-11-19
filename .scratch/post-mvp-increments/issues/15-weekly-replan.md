@@ -16,3 +16,7 @@ Cut in the MVP capacity check (−3 h): the MVP only suggests Adaptations after 
 ## Depends on
 
 Training generation model; Generation engine.
+
+## Comments
+
+- Covered by the Calendar epic on 2026-11-20: the multi-week generator (ticket 34) and the Calendar (tickets 35 to 37). See the spec's "Calendar epic".

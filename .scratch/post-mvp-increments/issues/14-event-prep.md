@@ -16,3 +16,7 @@ The MVP plans in a steady weekly rhythm; date-driven periodization adds Block lo
 ## Depends on
 
 Training generation model.
+
+## Comments
+
+- Moved into the Calendar epic on 2026-11-20 (ticket 44 in `.scratch/mvp-build/issues/`). Event prep may add load within a cap; see the spec's "Calendar epic".
