@@ -279,7 +279,7 @@ Rule for Phase A work: never add a dependency or a service that needs a card. If
 - **Outside the seams**: the 50-prompt EN/EL evaluation set (≥ 98 % validator pass rate) gates any prompt change. It tests AI output quality, not product behaviour.
 - **Prior art**: none in the codebase (greenfield). The two HTML prototypes on `prototype/*` branches are behavioural references for the journeys.
 
-## Calendar epic (tickets 33 to 45)
+## Calendar epic (tickets 33 to 46)
 
 Design: `docs/designs/calendar-first-program.md`. The Calendar becomes the main view (Day, Week and Month); adding an Event or a bad Check-in leads to Options the user accepts, with Undo. Recorded 2026-11-20.
 
