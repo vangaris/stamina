@@ -200,9 +200,9 @@ New enum values are add-only. Zod unions tolerate unknown kinds in responses cac
 
 ## Detailed Implementation Plan
 
-The epic is split into tickets 33 to 42, with ticket 35 split into 35a to 35d. Paths follow the repo's folder shape (`components/`, `composables/`, `utils/`, `enums/`, `types.ts`, `config.ts`, `index.ts`). Each exported function is its own file with a test next to it. A closed set of values is a string enum in `enums/`. Every string exists in EN and EL. Migrations continue from `0022_llm_call_advice_purpose.sql`. Every migration needs Vang's sign-off. Migration file names are proposals, because Drizzle also writes `meta/_journal.json` and snapshots. New file names are proposals too. Existing files named under Modify were checked to exist.
+The epic is split into tickets 33 to 45, numbered in build order. Paths follow the repo's folder shape (`components/`, `composables/`, `utils/`, `enums/`, `types.ts`, `config.ts`, `index.ts`). Each exported function is its own file with a test next to it. A closed set of values is a string enum in `enums/`. Every string exists in EN and EL. Migrations continue from `0022_llm_call_advice_purpose.sql`. Every migration needs Vang's sign-off. Migration file names are proposals, because Drizzle also writes `meta/_journal.json` and snapshots. New file names are proposals too. Existing files named under Modify were checked to exist.
 
-**Build order:** 33, 34, 35a, 35b, 35c, 37, 38, 36, 39, 40, 41, 42. Ticket 35d (redesign by tokens) can run any time after 35c. Each ticket below has a "Blocked by" line for `scripts/tickets.sh` and its acceptance boxes. Each ticket that adds a request also adds its fake service for the dev web app (patterned on `create-fake-adaptations.ts`, `create-fake-checkins.ts` and `build-fake-program.ts`), the wiring in `packages/app-core/src/create-services.ts` and `create-app-mediator.ts`, and its API fixtures in `apps/api/test/support/`. Every new route adds an `ApiPath` entry in `packages/contracts/src/enums/api-path.ts`, `app.ts` wiring and a `RouteLabel` (see `docs/observability.md`), and every new table hangs off `app_user` so `safety/delete-user.ts` cascades to it and `safety/export-user-data.ts` exports it. Health-bearing routes are added to `HEALTH_DATA_PATHS` in `apps/api/src/safety/config.ts`, which `apps/api/test/consent-withdrawal.test.ts` iterates.
+**Build order:** 33 to 44 in number order. Ticket 45 (redesign by tokens) can run any time after 37. Tickets carry plain two-digit numbers because `scripts/tickets.sh` reads only those. Each ticket below has a "Blocked by" line for `scripts/tickets.sh` and its acceptance boxes. Each ticket that adds a request also adds its fake service for the dev web app (patterned on `create-fake-adaptations.ts`, `create-fake-checkins.ts` and `build-fake-program.ts`), the wiring in `packages/app-core/src/create-services.ts` and `create-app-mediator.ts`, and its API fixtures in `apps/api/test/support/`. Every new route adds an `ApiPath` entry in `packages/contracts/src/enums/api-path.ts`, `app.ts` wiring and a `RouteLabel` (see `docs/observability.md`), and every new table hangs off `app_user` so `safety/delete-user.ts` cascades to it and `safety/export-user-data.ts` exports it. Health-bearing routes are added to `HEALTH_DATA_PATHS` in `apps/api/src/safety/config.ts`, which `apps/api/test/consent-withdrawal.test.ts` iterates.
 
 ### Ticket 33: Decisions and glossary (docs only)
 
@@ -210,7 +210,7 @@ The epic is split into tickets 33 to 42, with ticket 35 split into 35a to 35d. P
 *   **Acceptance**:
     *   [ ] `GLOSSARY.md` defines Calendar, Event, Scope, Option, Like, Training style, Change set, Undo, Correction and the question step's name.
     *   [ ] The spec records every reversal.
-    *   [ ] Tickets 34 to 42 exist with these boxes.
+    *   [ ] Tickets 34 to 45 exist with these boxes.
 
 #### 1. `GLOSSARY.md` (Modify)
 
@@ -222,7 +222,7 @@ The epic is split into tickets 33 to 42, with ticket 35 split into 35a to 35d. P
 
 #### 3. `.scratch/mvp-build/issues/33-decisions-and-glossary.md` and the other ticket files (Create)
 
-*   **Proposed Changes**: One file each, named `33-...` to `42-...`, with `35a` to `35d` as separate files, in the tracker format of `docs/agents/issue-tracker.md`. The beta-users ticket is separate, marked Phase B, with no dependency.
+*   **Proposed Changes**: One file each, named `33-...` to `45-...`, in the tracker format of `docs/agents/issue-tracker.md`. The beta-users ticket is separate, marked Phase B, with no dependency.
 
 #### 4. `docs/mvp-plan.md` (Modify)
 
@@ -230,7 +230,7 @@ The epic is split into tickets 33 to 42, with ticket 35 split into 35a to 35d. P
 
 ### Ticket 34: Multi-week generator
 
-*   **Blocked by**: 33. Edits `generate-week.ts` before ticket 41 does.
+*   **Blocked by**: 33. Edits `generate-week.ts` before ticket 43 does.
 *   **Acceptance**:
     *   [ ] A new Program stores 4 weeks of Sessions, rules-only.
     *   [ ] Running the generator twice creates no duplicates.
@@ -273,7 +273,7 @@ No migration is expected: the existing unique keys `block_program_position` and 
 
 *   **Proposed Changes**: `read-current-week.ts` selects by date. Check `adaptations/accept-adaptation.ts` (stale-basis), `read-adaptation-context.ts` (`weekStartsOn`, `weekInBlock`), `read-adaptation-sessions.ts`, `create-program.ts`, `read-program-history.ts`, `safety/export-user-data.ts`, `routes/program-routes.ts`, `packages/contracts/src/program-schema.ts`, `user-export-schema.ts`, and the app-core `get-program` handler with its cache key. Each is either Modified or recorded in the ticket as "unchanged, verified". The `session.revision` and `supersedes_id` chain works per Session, so it needs no change across weeks.
 
-### Ticket 35a: Calendar read model and route
+### Ticket 35: Calendar read model and route
 
 *   **Blocked by**: 34.
 *   **Acceptance**:
@@ -304,9 +304,9 @@ Cell shape: date, day type, Session summary (id, focus, minutes, status) or none
 
 *   **Proposed Changes**: Add the route label and the allowlisted fields.
 
-### Ticket 35b: Calendar UI (Day, Week, Month)
+### Ticket 36: Calendar UI (Day, Week, Month)
 
-*   **Blocked by**: 35a.
+*   **Blocked by**: 35.
 *   **Acceptance**:
     *   [ ] Day, Week and Month render from the read model.
     *   [ ] Month shows dots only.
@@ -328,9 +328,9 @@ Cell shape: date, day type, Session summary (id, focus, minutes, status) or none
 
 *   **Proposed Changes**: Journey: open Day, Week and Month in EN and EL.
 
-### Ticket 35c: Remove the Session slider and merge Today
+### Ticket 37: Remove the Session slider and merge Today
 
-*   **Blocked by**: 35b.
+*   **Blocked by**: 36.
 *   **Acceptance**:
     *   [ ] `/session` and the Session tab are gone and `/today` redirects to the Day view.
     *   [ ] `SessionDetail` (`/session/:id`) still works.
@@ -346,7 +346,7 @@ Cell shape: date, day type, Session summary (id, focus, minutes, status) or none
 
 #### 3. E2E and baselines: `apps/web/e2e/session-tab.spec.ts` (Delete), `today-progress.spec.ts` and `greek-journey.spec.ts` (Modify, `/session` becomes the calendar), `visual.spec.ts` (Modify, replace the `/session` shot), the 8 `session-*` snapshots (Delete), new calendar snapshots (Create). `ui-kit-carousel.spec.ts` stays untouched.
 
-### Ticket 37: Change set, undo and Check-in correction
+### Ticket 38: Change set, undo and Check-in correction
 
 *   **Blocked by**: 33.
 *   **Acceptance**:
@@ -370,7 +370,7 @@ Cell shape: date, day type, Session summary (id, focus, minutes, status) or none
 
 #### 4. `apps/api/src/change-sets/` (`undo-change-set.ts`, `read-change-sets.ts`, `types.ts`, `index.ts`, tests) and `routes/change-set-routes.ts` (Create)
 
-*   **Proposed Changes**: Undo inserts the compensating revision and any cancel rows (Ticket 36) in one transaction, last in first out.
+*   **Proposed Changes**: Undo inserts the compensating revision and any cancel rows (Ticket 40) in one transaction, last in first out.
 
 #### 5. `apps/api/src/checkins/latest-checkin-per-date.ts` and `.test.ts` (Create); `read-adaptation-context.ts`, `reminders/has-checkin-on.ts`, `invites/is-active-person.ts` (Modify); `checkins/read-latest-checkin.ts` (verified: already orders by `date desc, submitted_at desc`); `safety/export-user-data.ts` (verified: keeps every row)
 
@@ -384,9 +384,9 @@ Cell shape: date, day type, Session summary (id, focus, minutes, status) or none
 
 *   **Proposed Changes**: Undo button on the change card, correction action on the Check-in. Both queue offline and replay safely by id.
 
-### Ticket 38: Question step, scope and optional suggestions
+### Ticket 39: Question step, scope and optional suggestions
 
-*   **Blocked by**: 37.
+*   **Blocked by**: 38.
 *   **Acceptance**:
     *   [ ] An event starts a bottom-sheet question flow that ends in an accept, with the first question being the scope.
     *   [ ] A low Check-in value shows an optional card, at most once per day per rule. PoorCheckin replaces the single-value card on the same day.
@@ -394,7 +394,7 @@ Cell shape: date, day type, Session summary (id, focus, minutes, status) or none
     *   [ ] The flow works with `AI_PROVIDER` unset.
     *   [ ] API-seam tests cover a padel event, a low sleep value and a typed idea.
 
-First question: "How far should this change reach?" with options "Today only" and "This week" (the Program option arrives in ticket 42). First intents for the matcher: move this Session to a named weekday, make today lighter, keep as planned. EN and EL weekday names and phrases are config data.
+First question: "How far should this change reach?" with options "Today only" and "This week" (the Program option arrives in ticket 44). First intents for the matcher: move this Session to a named weekday, make today lighter, keep as planned. EN and EL weekday names and phrases are config data.
 
 #### 1. `apps/api/drizzle/0024_change_flow.sql` and `schema.ts` (Create / Modify)
 
@@ -420,13 +420,13 @@ First question: "How far should this change reach?" with options "Today only" an
 
 *   **Proposed Changes**: Questions, options, reasons and the safe reply, in wellness wording only. Needs Vang's sign-off.
 
-### Ticket 36: Events
+### Ticket 40: Events
 
-*   **Blocked by**: 35a, 38.
+*   **Blocked by**: 35, 39.
 *   **Acceptance**:
     *   [ ] A user can add a padel game, a competition or a tournament as a planned Activity, including one more than a day ahead.
     *   [ ] Cancelling adds a cancel row, and Load and Adaptations skip a cancelled Activity.
-    *   [ ] Adding an event opens the ticket 38 flow.
+    *   [ ] Adding an event opens the ticket 39 flow.
     *   [ ] Playing an event writes the played Activity through the existing path.
 
 Mapping: padel becomes the Padel sport at hard intensity; a competition or tournament becomes a hard Activity; "other" asks for the sport.
@@ -449,14 +449,14 @@ Mapping: padel becomes the Padel sport at hard intensity; a competition or tourn
 
 #### 5. `packages/contracts/src/activity-schema.ts` (Modify), `packages/app-core/src/handlers/cancel-activity.ts` (Create), `request-type.ts`, `create-app-registry.ts` (Modify), `apps/web/src/features/calendar-event/` (Create)
 
-*   **Proposed Changes**: Add and cancel requests, queued offline and replay-safe. The add-event bottom sheet opens the ticket 38 flow.
+*   **Proposed Changes**: Add and cancel requests, queued offline and replay-safe. The add-event bottom sheet opens the ticket 39 flow.
 
-### Ticket 39: Advice topics for day, week and event
+### Ticket 41: Advice topics for day, week and event
 
-*   **Blocked by**: 38.
+*   **Blocked by**: 39.
 *   **Acceptance**:
     *   [ ] A day, week and event can each open the Advice chat with that item as context.
-    *   [ ] The answer can carry option buttons that enter the ticket 38 flow.
+    *   [ ] The answer can carry option buttons that enter the ticket 39 flow.
     *   [ ] A test shows no health value reaches the AI prompt.
 
 #### 1. `packages/contracts/src/enums/advice-topic-kind.ts`, `enums/advice-question.ts`, `advice-schema.ts` (Modify)
@@ -471,7 +471,7 @@ Mapping: padel becomes the Padel sport at hard intensity; a competition or tourn
 
 *   **Proposed Changes**: Entry points and option buttons.
 
-### Ticket 40: Likes
+### Ticket 42: Likes
 
 *   **Blocked by**: 33.
 *   **Acceptance**:
@@ -491,9 +491,9 @@ Mapping: padel becomes the Padel sport at hard intensity; a competition or tourn
 
 *   **Proposed Changes**: Set and read likes end to end, including the nutrition side.
 
-### Ticket 41: Training styles and Olympic lifts
+### Ticket 43: Training styles and Olympic lifts
 
-*   **Blocked by**: 40, 34 (edits `generate-week.ts` after 34).
+*   **Blocked by**: 42, 34 (edits `generate-week.ts` after 34).
 *   **Acceptance**:
     *   [ ] A user can choose a style in onboarding and Settings.
     *   [ ] A weightlifting Program includes snatch and clean and jerk when Screening and Limited mode allow them.
@@ -527,9 +527,9 @@ Style values: simple gym, CrossFit, calisthenics, weightlifting, Hyrox. Lead-in 
 
 *   **Proposed Changes**: Choose and edit a style.
 
-### Ticket 42: Whole-Program reshape and event preparation (last)
+### Ticket 44: Whole-Program reshape and event preparation (last)
 
-*   **Blocked by**: 34, 37, 38, 36.
+*   **Blocked by**: 34, 38, 39, 40.
 *   **Needs Vang's sign-off and physio review**, and the load cap value.
 *   **Acceptance**:
     *   [ ] With a tournament on the calendar, the user can reshape stored weeks toward its date, sees a diff, and accepts or declines.
@@ -548,9 +548,9 @@ Style values: simple gym, CrossFit, calisthenics, weightlifting, Hyrox. Lead-in 
 
 *   **Proposed Changes**: Add the "Program" scope and a diff preview.
 
-### Ticket 35d: Redesign by tokens
+### Ticket 45: Redesign by tokens
 
-*   **Blocked by**: 35c.
+*   **Blocked by**: 37.
 *   **Acceptance**:
     *   [ ] The new tokens apply to Today and Week, then Month.
     *   [ ] Approved Greek copy and safety wording are unchanged.
@@ -567,7 +567,7 @@ Style values: simple gym, CrossFit, calisthenics, weightlifting, Hyrox. Lead-in 
 *   **Static Analysis & Linting**: `pnpm lint` and `pnpm format:check`. Nx tags keep package boundaries.
 *   **API seam tests** (real Hono app and Postgres, fake AI provider, flows with `AI_PROVIDER` unset): fixtures for a tournament, a padel event, a poor Check-in, a sleep correction, an undo, Nutrition-off and a stop-flag-paused user. Domain rules are tested through the API.
 *   **app-core**: mediator tests with mock services for each new request.
-*   **E2E**: one journey per ticket where it applies: calendar views (35b), add padel and accept (36 and 38), undo and correct sleep (37), reshape (42), each in EN and EL.
+*   **E2E**: one journey per ticket where it applies: calendar views (36), add padel and accept (39 and 40), undo and correct sleep (38), reshape (44), each in EN and EL.
 *   **Safety**: Vang's explicit sign-off note in every PR for migrations, copy, AI prompts and validators, the health-wording detector, tournament and event-prep rules, Olympic lifts, and Limited-mode and stop-flag vetoes.
 *   **Test Coverage Requirement**: Every new exported function has a test, and every acceptance box in its ticket is ticked before the ticket is marked done.
 
