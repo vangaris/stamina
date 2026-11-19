@@ -7,6 +7,7 @@ import { TabId } from './enums/tab-id.ts';
  */
 export const TAB_ICONS: Readonly<Record<TabId, IconName>> = {
   [TabId.Today]: IconName.Today,
+  [TabId.Calendar]: IconName.Calendar,
   [TabId.Session]: IconName.Session,
   [TabId.Meals]: IconName.Meals,
   [TabId.Progress]: IconName.Progress,

@@ -1,5 +1,6 @@
 export enum RouteName {
   Today = 'today',
+  Calendar = 'calendar',
   Session = 'session',
   SessionDetail = 'session-detail',
   Meals = 'meals',

@@ -1,6 +1,8 @@
 export enum RoutePath {
   Root = '/',
   Today = '/today',
+  /** Day, Week and Month views of the Program, from `GET /calendar`. */
+  Calendar = '/calendar',
   Session = '/session',
   /** One Session by its id; the id is the `sessionId` param. */
   SessionDetail = '/session/:sessionId',
