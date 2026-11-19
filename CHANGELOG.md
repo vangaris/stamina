@@ -1,5 +1,36 @@
 # Changelog
 
+## [1.7.0](https://github.com/vangaris/stamina/compare/v1.6.0...v1.7.0) (2026-11-18)
+
+
+### Features
+
+* 26 sport step as option cards and a separate How you play step (part 6) ([#74](https://github.com/vangaris/stamina/issues/74)) ([95fa364](https://github.com/vangaris/stamina/commit/95fa36464a96e974d73bc2fd9f571e814adf463f))
+* 27 design polish (part 1) ([#70](https://github.com/vangaris/stamina/issues/70)) ([e32bc58](https://github.com/vangaris/stamina/commit/e32bc58a27d12b8fb7311b04e99d6316a419cb87))
+* 28 exercise dislikes (slice A): table, engine filter and API ([#75](https://github.com/vangaris/stamina/issues/75)) ([095db56](https://github.com/vangaris/stamina/commit/095db561396a0db200fbc2d7a18c48915cf26056))
+* 28 exercises I avoid: Settings screen and skippable onboarding step (slice D2) ([#79](https://github.com/vangaris/stamina/issues/79)) ([aea28c6](https://github.com/vangaris/stamina/commit/aea28c6a2f0f6defa4530c772664935be11305f8))
+* 28 food dislikes after unlock and I ate this per item (slice B) ([#76](https://github.com/vangaris/stamina/issues/76)) ([692dc63](https://github.com/vangaris/stamina/commit/692dc63a878ff17ebab55734672a7de0ef632a30))
+* 28 Settings foods I avoid (slice D1) ([#78](https://github.com/vangaris/stamina/issues/78)) ([7e9cd6e](https://github.com/vangaris/stamina/commit/7e9cd6e78c54aafabd75d23efc00ec0479f5768d))
+* 30 Advice API: one ready-made question about one item of the plan (slice A) ([#80](https://github.com/vangaris/stamina/issues/80)) ([83c7928](https://github.com/vangaris/stamina/commit/83c792849d176d76a666a7389f2b172d6f9a5946))
+* 30 Advice cases in the evaluation set ([#89](https://github.com/vangaris/stamina/issues/89)) ([5316b60](https://github.com/vangaris/stamina/commit/5316b6059c6cfb61c60b7b38890215a3685a55a1))
+* 30 Advice sheet and Advice buttons on the plan, meals, Sessions and exercises (slice B) ([#81](https://github.com/vangaris/stamina/issues/81)) ([abecc11](https://github.com/vangaris/stamina/commit/abecc11fe2cb411c55e7a5a6e252693b2f321754))
+* 30 one slider opening on next, a skeleton, and a first open that skips the AI wait (slice C) ([#83](https://github.com/vangaris/stamina/issues/83)) ([8fbb358](https://github.com/vangaris/stamina/commit/8fbb3580b3389013e67da1b72c8b641075d9c064))
+* 31 How your Program is built: a plain explainer in Settings ([#87](https://github.com/vangaris/stamina/issues/87)) ([b002737](https://github.com/vangaris/stamina/commit/b002737bc6fbccbc50c67d5cfca55198c2e2d771))
+* 32 outline icons above the tab labels, and an Icon package ([#93](https://github.com/vangaris/stamina/issues/93)) ([09e7532](https://github.com/vangaris/stamina/commit/09e75320635eb0fcc5572ed3481fe48f29cd8e67))
+
+
+### Bug Fixes
+
+* 26 code-review fixes for the UX pass ([#73](https://github.com/vangaris/stamina/issues/73)) ([d3fd83e](https://github.com/vangaris/stamina/commit/d3fd83ec8e62af1e54a87265566f04edfe341db4))
+* 28 30 code-review fixes: consent, announcements, one Advice attempt ([#84](https://github.com/vangaris/stamina/issues/84)) ([1e83aa6](https://github.com/vangaris/stamina/commit/1e83aa6bc215cc57cda5b4c6c7445416f90cda30))
+* 31 code-review fixes: accurate meals copy, Greek intro, ungated page ([#88](https://github.com/vangaris/stamina/issues/88)) ([c6552e5](https://github.com/vangaris/stamina/commit/c6552e5a59e47431593849044b96c112a6388b8c))
+* 32 review findings: icon size prop, tab icons out of the router ([#94](https://github.com/vangaris/stamina/issues/94)) ([27d7aa9](https://github.com/vangaris/stamina/commit/27d7aa9e16147545fae886b56d4b01d511280997))
+
+
+### Performance Improvements
+
+* names-only exercise list for the pickers ([#90](https://github.com/vangaris/stamina/issues/90)) ([2e185ff](https://github.com/vangaris/stamina/commit/2e185ff486392f58ebece4797f3fb8d747cefc0b))
+
 ## [1.6.0](https://github.com/vangaris/stamina/compare/v1.5.0...v1.6.0) (2026-11-15)
 
 
