@@ -34,7 +34,7 @@ See the design section above. It is the single source for the files to create or
 - [x] A later Block hides the weeks of an earlier Block that start on or after it (a repeated week or restarted Block); regenerating unstarted weeks after a profile, Screening or stop-flag change moved to ticket 47
 - [x] Started and past weeks are never changed
 - [x] Every caller of the current week is Modified or recorded as unchanged and verified
-- [x] **`/code-review`** run and its findings fixed (one finding skipped: top-up runs inside the finish transaction, so a bug in it would roll the finish back; kept so the finish and the top-up stay one unit, to revisit if top-up ever fails in practice)
+- [x] **`/code-review`** run and its findings fixed (the top-up runs after the finish commits, in its own transaction, so it can never undo a finish)
 
 ## Notes
 
