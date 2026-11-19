@@ -28,5 +28,8 @@ export async function releaseMealIdeaClaim(
       .returning({ userId: mealIdeaDay.userId });
     if (deleted.length > 0) return;
   }
-  await tx.update(mealIdeaDay).set({ claimedAt: null, updatedAt: sql`now()` }).where(own);
+  await tx
+    .update(mealIdeaDay)
+    .set({ claimedAt: null, updatedAt: sql`now()` })
+    .where(own);
 }

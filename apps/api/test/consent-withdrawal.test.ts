@@ -40,6 +40,7 @@ const GATED_REQUESTS: readonly { method: HttpMethod; path: string }[] = [
   { method: HttpMethod.Post, path: ApiPath.StopFlags },
   { method: HttpMethod.Post, path: `${ApiPath.StopFlags}/confirm` },
   { method: HttpMethod.Get, path: ApiPath.Program },
+  { method: HttpMethod.Get, path: `${ApiPath.Calendar}?from=2026-11-09&to=2026-11-15` },
   { method: HttpMethod.Post, path: ApiPath.Program },
   { method: HttpMethod.Get, path: `${ApiPath.Sessions}/${crypto.randomUUID()}` },
   { method: HttpMethod.Post, path: `${ApiPath.Sessions}/${crypto.randomUUID()}/sets` },

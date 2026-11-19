@@ -88,6 +88,7 @@ import type {
   weekLoadSchema,
   weeklyLoadSchema,
 } from './activity-schema.ts';
+import type { Calendar } from './calendar-schema.ts';
 import type {
   acceptAdaptationResultSchema,
   acceptAdaptationSchema,
@@ -335,6 +336,8 @@ export interface ApiClient {
   logActivity(activity: LogActivity): Promise<LogActivityResult>;
   /** The week that holds today: its Load, the average of the weeks before, and its Activities. */
   getWeekLoad(): Promise<WeekLoad>;
+  /** One cell per day from `from` to `to` (`YYYY-MM-DD`, both included, at most 42 days); a longer range is an `ApiError` 400. */
+  getCalendar(from: string, to: string): Promise<Calendar>;
   /** The week that holds today against the person's usual: Sessions, Activities, the Load bars, the verdict and whether a weigh-in is due. */
   getProgress(): Promise<Progress>;
   /** Stores one weigh-in (kilograms). A weight outside the accepted range or a day too far ahead or too far back is an `ApiError` 400. */

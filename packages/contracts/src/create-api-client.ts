@@ -7,6 +7,7 @@ import { AdaptationSubpath } from './enums/adaptation-subpath.ts';
 import { adaptationPath } from './utils/adaptation-path.ts';
 import { ApiError } from './api-error.ts';
 import { logActivityResultSchema, weekLoadSchema } from './activity-schema.ts';
+import { calendarSchema } from './calendar-schema.ts';
 import { latestCheckinResponseSchema, submitCheckinResultSchema } from './checkin-schema.ts';
 import { CheckinSubpath } from './enums/checkin-subpath.ts';
 import { StopFlagSubpath } from './enums/stop-flag-subpath.ts';
@@ -245,6 +246,10 @@ export function createApiClient({
     async getWeekLoad() {
       const response = await send(activityPath(ActivitySubpath.Week), {});
       return weekLoadSchema.parse(await response.json());
+    },
+    async getCalendar(from, to) {
+      const response = await send(`${ApiPath.Calendar}?${new URLSearchParams({ from, to })}`, {});
+      return calendarSchema.parse(await response.json());
     },
     async getProgress() {
       const response = await send(ApiPath.Progress, {});

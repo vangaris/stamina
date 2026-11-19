@@ -39,6 +39,8 @@ export enum ApiPath {
   Activities = '/activities',
   /** Adaptation suggestions: `GET /adaptations` lists the pending ones; `POST /adaptations/{id}/accept` and `/decline` decide one. */
   Adaptations = '/adaptations',
+  /** The Calendar: `GET /calendar?from=&to=` reads one cell per day, at most 42 days. */
+  Calendar = '/calendar',
   /** How the week is going: `GET /progress` reads Sessions, Activities, the Load bars, the verdict and the weigh-in state. */
   Progress = '/progress',
   /** The optional weekly weigh-in: `POST /weigh-ins` stores one (kilograms). */

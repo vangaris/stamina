@@ -191,6 +191,8 @@ export {
   programSessionSchema,
   programWeekSchema,
 } from './program-schema.ts';
+export { calendarCellSchema, calendarQuerySchema, calendarSchema } from './calendar-schema.ts';
+export type { Calendar, CalendarCell } from './calendar-schema.ts';
 export { recordDoctorOkResultSchema } from './record-doctor-ok-result-schema.ts';
 export { safetyStateSchema } from './safety-state-schema.ts';
 export { saveProfileResultSchema } from './save-profile-result-schema.ts';

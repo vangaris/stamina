@@ -3,7 +3,13 @@ import type { ShownMealIdea } from './types.ts';
 
 /** A title compared without case, accents or spacing differences. */
 const titleKey = (title: string): string =>
-  title.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().split(/\s+/).filter(Boolean).join(' ');
+  title
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+    .join(' ');
 
 /**
  * Whether `idea` is the meal `shown` already: the same set of ingredients (whatever the amounts)
