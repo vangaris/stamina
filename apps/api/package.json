@@ -26,14 +26,14 @@
   },
   "dependencies": {
     "@hono/node-server": "^2.1.8",
-    "@neondatabase/serverless": "^1.2.0",
-    "@sentry/core": "^11.12.0",
+    "@neondatabase/serverless": "^1.2.1",
+    "@sentry/core": "^11.13.0",
     "@stamina/contracts": "workspace:^",
     "@stamina/domain": "workspace:^",
     "@stamina/i18n": "workspace:^",
     "@stamina/safe-log": "workspace:^",
     "drizzle-orm": "^0.45.4",
-    "hono": "^4.13.18",
+    "hono": "^4.13.19",
     "jose": "^6.2.17",
     "pg": "^8.23.1",
     "zod": "^4.6.7"
