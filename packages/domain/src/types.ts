@@ -28,6 +28,7 @@ import type { PrescriptionUnit } from './enums/prescription-unit.ts';
 import type { ReferralKind } from './enums/referral-kind.ts';
 import type { SeasonKind } from './enums/season-kind.ts';
 import type { SessionFocus } from './enums/session-focus.ts';
+import type { SessionStatus } from './enums/session-status.ts';
 import type { SessionSlot } from './enums/session-slot.ts';
 import type { ScreeningQuestion } from './enums/screening-question.ts';
 import type { ScreeningStatus } from './enums/screening-status.ts';
@@ -880,4 +881,49 @@ export interface ReminderDueInput {
   time: string;
   /** The local day a reminder was last sent for, `YYYY-MM-DD`; null when none was. */
   lastSentOn: string | null;
+}
+
+/** A stored Session as the Calendar needs it: the one current Session of a day. */
+export interface CalendarSessionFact {
+  id: string;
+  date: string;
+  focus: SessionFocus;
+  minutes: number;
+  status: SessionStatus;
+}
+
+/** A stored Activity, logged or planned, as the Calendar needs it. */
+export interface CalendarActivityFact {
+  id: string;
+  date: string;
+  planned: boolean;
+  intensity: Intensity;
+}
+
+/** What `buildCalendarCells` reads: the days from `from` to `to` (inclusive, `YYYY-MM-DD`) and what is stored for them. */
+export interface BuildCalendarCellsInput {
+  from: string;
+  to: string;
+  /** Current Sessions only; when a day has two, the first in this order is shown. */
+  sessions: readonly CalendarSessionFact[];
+  activities: readonly CalendarActivityFact[];
+  /** The latest Check-in of each day that has one. */
+  checkins: readonly CheckinFact[];
+}
+
+/** One Activity on a Calendar day. */
+export interface CalendarCellActivity {
+  id: string;
+  planned: boolean;
+  intensity: Intensity;
+}
+
+/** One day of the Calendar. */
+export interface CalendarCell {
+  date: string;
+  dayType: DayType;
+  session: Omit<CalendarSessionFact, 'date'> | null;
+  activities: CalendarCellActivity[];
+  /** `isPoorCheckin` holds for that day's Check-in; false when there is none. */
+  poorCheckin: boolean;
 }

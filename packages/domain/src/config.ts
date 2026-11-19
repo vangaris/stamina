@@ -585,6 +585,8 @@ export const ACTIVITY_RPE_BY_INTENSITY: Readonly<Record<Intensity, number>> = {
 };
 /** An Activity may be logged for a day this many days ahead of the server's UTC date (a device clock or time zone ahead). */
 export const MAX_ACTIVITY_FUTURE_DAYS = 1;
+/** Most days one Calendar read may ask for (six weeks, enough for a Month view). */
+export const CALENDAR_MAX_DAYS = 42;
 /** A weigh-in may be dated at most this many days before the server's UTC date (a late entry; keeps years like 0000 out). */
 export const MAX_WEIGH_IN_PAST_DAYS = 366;
 /** How many weeks before this one the average Load covers. */

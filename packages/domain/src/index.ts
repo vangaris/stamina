@@ -9,6 +9,7 @@ export {
   DELOAD_POOR_CHECKIN_DAYS,
   DELOAD_POOR_CHECKINS,
   DELOAD_SET_FACTOR,
+  CALENDAR_MAX_DAYS,
   DELOAD_WEEK_IN_BLOCK,
   TOP_UP_BELOW_WEEKS,
   WEEKS_AHEAD,
@@ -229,6 +230,11 @@ export type {
   ExerciseFilter,
   ExerciseTags,
   GenerateWeekInput,
+  BuildCalendarCellsInput,
+  CalendarActivityFact,
+  CalendarCell,
+  CalendarCellActivity,
+  CalendarSessionFact,
   GeneratedBlockWeek,
   GeneratedWeek,
   GenerateWeeksAheadInput,
@@ -299,6 +305,8 @@ export { validateTrainingWeek } from './utils/validate-training-week.ts';
 export { generateWeek } from './utils/generate-week.ts';
 export { generateWeeksAhead } from './utils/generate-weeks-ahead.ts';
 export { currentWeekStart } from './utils/current-week-start.ts';
+export { buildCalendarCells } from './utils/build-calendar-cells.ts';
+export { dayTypeFrom } from './utils/day-type-from.ts';
 export { proposeAdaptations } from './utils/propose-adaptations.ts';
 export { applyAdaptation } from './utils/apply-adaptation.ts';
 export { reviseAvoidingAreas } from './utils/revise-avoiding-areas.ts';

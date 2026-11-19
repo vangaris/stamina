@@ -25,14 +25,12 @@ import { BodyDirection } from '../enums/body-direction.ts';
 import { DayType } from '../enums/day-type.ts';
 import { TrainingKind } from '../enums/training-kind.ts';
 import type { DayTargets, DayTargetsInput, TrainingBlock } from '../types.ts';
+import { dayTypeFrom } from './day-type-from.ts';
 import { restingEnergy } from './resting-energy.ts';
 
 function dayTypeOf(trainings: readonly TrainingBlock[]): DayType {
   const activities = trainings.filter((t) => t.kind === TrainingKind.Activity);
-  if (activities.some((t) => t.hard)) return DayType.HardActivity;
-  if (activities.length > 0) return DayType.Activity;
-  if (trainings.length > 0) return DayType.Session;
-  return DayType.Rest;
+  return dayTypeFrom({ activities, hasSession: trainings.length > activities.length });
 }
 
 /** Energy, macros, and drinks for one day, from the person's setup and that day's training. */

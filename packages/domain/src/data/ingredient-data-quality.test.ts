@@ -55,7 +55,12 @@ const ALLERGEN_RULES: AllergenRule[] = [
       /\b(milk|butter|buttermilk|cheese|yoghurt|yogurt|cream|whey|kefir|feta|halloumi|mozzarella|parmesan|ricotta|mizithra|manouri|kefalotyri|graviera|ghee|custard|casein|paneer|mascarpone|skyr|labneh)\b/i,
     except: PLANT_MILK_QUALIFIER,
   },
-  { label: 'eggs', allergen: Allergen.Eggs, match: /\b(eggs?|mayonnaise|mayo)\b/i, except: /egg-free/i },
+  {
+    label: 'eggs',
+    allergen: Allergen.Eggs,
+    match: /\b(eggs?|mayonnaise|mayo)\b/i,
+    except: /egg-free/i,
+  },
   {
     label: 'fish',
     allergen: Allergen.Fish,
@@ -78,11 +83,16 @@ const ALLERGEN_RULES: AllergenRule[] = [
   {
     label: 'tree nuts',
     allergen: Allergen.TreeNuts,
-    match: /\b(almonds?|walnuts?|hazelnuts?|cashews?|pistachios?|pecans?|brazil nuts?|macadamias?|praline|marzipan)\b/i,
+    match:
+      /\b(almonds?|walnuts?|hazelnuts?|cashews?|pistachios?|pecans?|brazil nuts?|macadamias?|praline|marzipan)\b/i,
   },
   { label: 'peanuts', allergen: Allergen.Peanuts, match: /\b(peanuts?|groundnuts?)\b/i },
   { label: 'sesame', allergen: Allergen.Sesame, match: /\b(sesame|tahini|tahin|halva|halvas)\b/i },
-  { label: 'soybeans', allergen: Allergen.Soybeans, match: /\b(soy|soya|soybeans?|tofu|tempeh|edamame|miso)\b/i },
+  {
+    label: 'soybeans',
+    allergen: Allergen.Soybeans,
+    match: /\b(soy|soya|soybeans?|tofu|tempeh|edamame|miso)\b/i,
+  },
   { label: 'mustard', allergen: Allergen.Mustard, match: /\bmustard\b/i },
   { label: 'celery', allergen: Allergen.Celery, match: /\b(celery|celeriac)\b/i },
   { label: 'lupin', allergen: Allergen.Lupin, match: /\blupin(s|i)?\b/i },
@@ -95,11 +105,13 @@ const ALLERGEN_RULES: AllergenRule[] = [
 
 const MEAT_WORDS =
   /\b(chicken|turkey|beef|pork|lamb|veal|ham|bacon|sausages?|duck|rabbit|liver|kebab|gyros|souvlaki|prosciutto|salami|mortadella|steak|venison)\b/i;
-const MEAT_EXCEPT = /lamb's lettuce|beef tomato|beefsteak tomato|vegan|plant-based|plant based|tuna|salmon|swordfish|fish/i;
+const MEAT_EXCEPT =
+  /lamb's lettuce|beef tomato|beefsteak tomato|vegan|plant-based|plant based|tuna|salmon|swordfish|fish/i;
 const SEAFOOD_WORDS =
   /\b(fish|salmon|tuna|cod|sardines?|anchov(y|ies)|mackerel|trout|bass|bream|herring|haddock|hake|shrimps?|prawns?|squid|octopus|mussels?|oysters?|clams?|crabs?|lobsters?|calamari|cuttlefish|scallops?|taramas?|taramosalata|caviar|roe)\b/i;
 const SEAFOOD_EXCEPT = /oyster mushroom|crab apple|fish-free/i;
-const DAIRY_WORDS = /\b(cheese|yoghurt|yogurt|butter|buttermilk|milk|cream|kefir|feta|halloumi|ghee)\b/i;
+const DAIRY_WORDS =
+  /\b(cheese|yoghurt|yogurt|butter|buttermilk|milk|cream|kefir|feta|halloumi|ghee)\b/i;
 
 function isUnique(values: string[]): boolean {
   return new Set(values).size === values.length;
@@ -126,11 +138,21 @@ describe('ingredient data quality', () => {
     const english = ingredient.names?.en ?? '';
 
     it('has exactly the contract fields', () => {
-      expect(Object.keys(ingredient).sort()).toEqual(
-        ['allergens', 'id', 'names', 'origin', 'per100g', 'units'],
-      );
+      expect(Object.keys(ingredient).sort()).toEqual([
+        'allergens',
+        'id',
+        'names',
+        'origin',
+        'per100g',
+        'units',
+      ]);
       expect(Object.keys(ingredient.names).sort()).toEqual(['el', 'en']);
-      expect(Object.keys(ingredient.per100g).sort()).toEqual(['carbsG', 'fatG', 'kcal', 'proteinG']);
+      expect(Object.keys(ingredient.per100g).sort()).toEqual([
+        'carbsG',
+        'fatG',
+        'kcal',
+        'proteinG',
+      ]);
     });
 
     it('has a valid origin and allergen list', () => {
@@ -209,7 +231,13 @@ describe('ingredient data quality', () => {
 
     it('never tags a plant origin with an animal allergen', () => {
       if (ingredient.origin === Origin.Plant) {
-        for (const allergen of [Allergen.Milk, Allergen.Eggs, Allergen.Fish, Allergen.Crustaceans, Allergen.Molluscs]) {
+        for (const allergen of [
+          Allergen.Milk,
+          Allergen.Eggs,
+          Allergen.Fish,
+          Allergen.Crustaceans,
+          Allergen.Molluscs,
+        ]) {
           expect(ingredient.allergens).not.toContain(allergen);
         }
       }
