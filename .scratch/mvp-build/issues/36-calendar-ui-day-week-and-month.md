@@ -4,7 +4,7 @@
 
 **Blocked by:** 35: Calendar read model and route
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 **Phase:** A (owner-only; nothing here needs a payment method)
 
