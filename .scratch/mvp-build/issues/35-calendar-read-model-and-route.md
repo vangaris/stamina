@@ -4,7 +4,7 @@
 
 **Blocked by:** 34: Multi-week generator
 
-**Status:** in-progress
+**Status:** done
 
 **Phase:** A (owner-only; nothing here needs a payment method)
 
@@ -32,7 +32,7 @@ See the design section above. It is the single source for the files to create or
 - [x] No health values reach logs
 - [x] The route has a stable RouteLabel and its allowlisted fields are in `docs/observability.md`
 - [x] `GetCalendar` works offline for the current week only
-- [ ] **`/code-review`** run and its findings fixed
+- [x] **`/code-review`** run and its findings fixed (the UTC-day finding is skipped: the app counts days in UTC everywhere today, a local-day rule would be its own change)
 
 ## Notes
 
