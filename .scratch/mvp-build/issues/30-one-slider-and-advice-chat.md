@@ -79,3 +79,7 @@ Slice A modules and where tests cross them:
 ## Notes
 
 - Created 2026-11-17 from Vang's request in chat. It replaces ticket 28's edit icon, edit sheet and "Change the whole plan" boxes; 28 keeps the preference API (slices A and B, done), the onboarding and Settings preference steps, and the dislike and "I ate this" actions as plain buttons.
+
+## Comments
+
+- Partly reversed on 2026-11-20 by the Calendar epic (tickets 33 to 46): see the spec's "Calendar epic" for what changed (typed ideas map to confirmed Options; the Session slider is removed in ticket 37).

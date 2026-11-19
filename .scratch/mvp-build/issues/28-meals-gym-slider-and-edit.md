@@ -83,3 +83,7 @@ Slices (each its own PR, in this order): (A) exercise preference table, engine f
 
 - Created 2026-11-17 from Vang's request in chat. The first version of this file only said "meals as a slider"; the follow-up message widened it to Gym, onboarding and edit.
 - Numbering: after 27; the order of the work (sliders, preferences API, edit sheet, onboarding) is for the Design step to settle.
+
+## Comments
+
+- Partly reversed on 2026-11-20 by the Calendar epic (tickets 33 to 46): see the spec's "Calendar epic" for what changed (whole-Program change moves into ticket 44).
