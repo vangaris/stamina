@@ -1,8 +1,7 @@
 import type { ProgramWeek } from '@stamina/contracts';
 import type { UserTx } from '../db/types.ts';
-import { readStoredWeeks } from './read-stored-weeks.ts';
 import { toProgramWeeks } from './read-program-weeks.ts';
-import { currentWeekStart } from '@stamina/domain';
+import { findCurrentWeek, readStoredWeeks } from './read-stored-weeks.ts';
 
 /**
  * The user's current week (the stored week that holds `today`, `YYYY-MM-DD` in UTC; the earliest
@@ -17,13 +16,8 @@ export async function readProgram(
   userId: string,
   today: string,
 ): Promise<ProgramWeek | null> {
-  const weeks = await readStoredWeeks(tx, userId);
-  const start = currentWeekStart(
-    weeks.map((week) => week.startsOn),
-    today,
-  );
-  if (start === null) return null;
-  const current = weeks.filter((week) => week.startsOn === start).at(-1)!;
+  const current = findCurrentWeek(await readStoredWeeks(tx, userId), today);
+  if (current === null) return null;
   const [week] = await toProgramWeeks(tx, userId, [current]);
   return week ?? null;
 }

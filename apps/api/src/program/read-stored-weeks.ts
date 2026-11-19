@@ -1,4 +1,4 @@
-import { DAYS_IN_WEEK, addDays } from '@stamina/domain';
+import { DAYS_IN_WEEK, addDays, currentWeekStart } from '@stamina/domain';
 import { and, asc, eq, notExists } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import { block, program, session } from '../db/schema.ts';
@@ -65,4 +65,20 @@ export async function readStoredWeeks(tx: UserTx, userId: string): Promise<Store
   return visible.sort(
     (a, b) => a.startsOn.localeCompare(b.startsOn) || a.block.position - b.block.position,
   );
+}
+
+/**
+ * The stored week that holds `today` (else the next to start, else the last), as `currentWeekStart`
+ * says; when two Blocks hold a week from the same day the later Block's wins. `null` when no week
+ * is stored. The one place that decides which week is current.
+ */
+export function findCurrentWeek(
+  weeks: readonly StoredWeekRef[],
+  today: string,
+): StoredWeekRef | null {
+  const start = currentWeekStart(
+    weeks.map((week) => week.startsOn),
+    today,
+  );
+  return start === null ? null : weeks.filter((week) => week.startsOn === start).at(-1)!;
 }

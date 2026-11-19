@@ -159,6 +159,16 @@ describe('Program weeks ahead', () => {
     ).toEqual([]);
   });
 
+  it('stores no weeks that are already over after a long lapse', async () => {
+    const user = await player();
+    const before = await rowsOf(user);
+
+    clock = dayAfter(1 + 100);
+    expect(await topUp(user)).toBe(0);
+    expect(await rowsOf(user)).toEqual(before);
+    clock = PROGRAM_NOW;
+  });
+
   it('makes nothing before the Program exists', async () => {
     clock = PROGRAM_NOW;
     const user = await programUser(api, { submission: padelPersona() });

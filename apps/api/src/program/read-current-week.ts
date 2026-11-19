@@ -1,6 +1,5 @@
-import { currentWeekStart } from '@stamina/domain';
 import type { UserTx } from '../db/types.ts';
-import { readStoredWeeks } from './read-stored-weeks.ts';
+import { findCurrentWeek, readStoredWeeks } from './read-stored-weeks.ts';
 import type { BlockRow, SessionRow } from './types.ts';
 
 /**
@@ -16,12 +15,6 @@ export async function readCurrentWeek(
   userId: string,
   today: string,
 ): Promise<{ block: BlockRow; sessions: SessionRow[] } | null> {
-  const weeks = await readStoredWeeks(tx, userId);
-  const start = currentWeekStart(
-    weeks.map((week) => week.startsOn),
-    today,
-  );
-  if (start === null) return null;
-  const found = weeks.filter((week) => week.startsOn === start).at(-1)!;
-  return { block: found.block, sessions: found.sessions };
+  const found = findCurrentWeek(await readStoredWeeks(tx, userId), today);
+  return found === null ? null : { block: found.block, sessions: found.sessions };
 }

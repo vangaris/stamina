@@ -26,19 +26,24 @@ import { readStoredWeeks } from './read-stored-weeks.ts';
  * Block and day is left alone, and a second call with enough weeks stored does nothing. Returns
  * how many weeks it made; zero before the Program exists, when the engine cannot run for the
  * person now (no consent, Referred, a pause) or when the library cannot fill the next week (the
- * next call tries again). Never edits a stored week. The caller holds `lockUser`.
+ * next call tries again), or when the next week is already over (a lapse). Never edits a stored
+ * week. The caller holds `lockUser`.
  */
 export async function generateAhead(tx: UserTx, userId: string, now: Date): Promise<number> {
   const weeks = await readStoredWeeks(tx, userId);
   const last = weeks.at(-1);
   if (last === undefined) return 0;
+  const today = now.toISOString().slice(0, 10);
   const current = currentWeekStart(
     weeks.map((week) => week.startsOn),
-    now.toISOString().slice(0, 10),
+    today,
   )!;
-  const stored = new Set(weeks.map((week) => week.startsOn)).size;
   const after = new Set(weeks.map((week) => week.startsOn).filter((start) => start > current)).size;
-  if (after >= TOP_UP_BELOW_WEEKS || stored === 0) return 0;
+  if (after >= TOP_UP_BELOW_WEEKS) return 0;
+  // A lapse (the next week is already over) is the RestartBlock Adaptation's to handle, not a
+  // reason to store weeks nobody will train.
+  const nextStartsOn = addDays(last.startsOn, DAYS_IN_WEEK);
+  if (addDays(nextStartsOn, DAYS_IN_WEEK - 1) < today) return 0;
 
   const inputs = await readProgramInputs(tx, userId, now);
   if (inputs.status === ProgramInputsStatus.Refused) return 0;
@@ -49,7 +54,7 @@ export async function generateAhead(tx: UserTx, userId: string, now: Date): Prom
   const made = generateWeeksAhead({
     ...inputs.input,
     weekInBlock,
-    startsOn: addDays(last.startsOn, DAYS_IN_WEEK),
+    startsOn: nextStartsOn,
     weeks: WEEKS_AHEAD - 1 - after,
     ...(continuesBlock ? { emphasis: last.block.emphasis } : {}),
   });
