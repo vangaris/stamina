@@ -8,7 +8,7 @@ import { readThroughCache } from '../utils/read-through-cache.ts';
 export const getProgram = (): GetProgram => ({ type: RequestType.GetProgram });
 
 /**
- * The first week of the person's Program, or null before one is created. The last week fetched is
+ * The current week of the person's Program (the stored week that holds today), or null before one is created. The last week fetched is
  * cached so it opens without signal; `Always` because the handler copes with being offline itself
  * (`AppErrorCode.Offline` only when no week was ever fetched). Never logged.
  */

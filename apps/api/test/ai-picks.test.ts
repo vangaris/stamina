@@ -14,7 +14,7 @@ import {
   ScreeningQuestion,
   SessionSlot,
 } from '@stamina/domain';
-import { eq } from 'drizzle-orm';
+import { and, eq, inArray } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
   AiPurpose,
@@ -124,8 +124,13 @@ describe('AI exercise picks', () => {
       .from(llmCall)
       .where(eq(llmCall.userPseudonym, await pseudonymizeUser(TEST_ENCRYPTION_KEY, user.userId)))
       .orderBy(llmCall.at);
+  /** The reveal week's Sessions: the later weeks are stored by rules only, with no AI fields. */
   const sessionsOf = (user: FixtureUser) =>
-    api.db.select().from(session).where(eq(session.userId, user.userId)).orderBy(session.date);
+    api.db
+      .select()
+      .from(session)
+      .where(and(eq(session.userId, user.userId), eq(session.weekInBlock, 1)))
+      .orderBy(session.date);
   /** Runs `generate` with the fake answering by `answer`, and returns the prompts it was sent. */
   const generateWith = async (
     user: FixtureUser,
@@ -184,7 +189,12 @@ describe('AI exercise picks', () => {
       const reasons = await api.db
         .select({ reason: sessionExercise.pickReason })
         .from(sessionExercise)
-        .where(eq(sessionExercise.userId, user.userId));
+        .where(
+          inArray(
+            sessionExercise.sessionId,
+            rows.map(({ id }) => id),
+          ),
+        );
       expect(reasons.length).toBe(idsOf(week).flat().length);
       expect(reasons.every(({ reason }) => reason?.startsWith('Fits the'))).toBe(true);
     });
@@ -304,7 +314,12 @@ describe('AI exercise picks', () => {
       const reasons = await api.db
         .select({ reason: sessionExercise.pickReason })
         .from(sessionExercise)
-        .where(eq(sessionExercise.userId, user.userId));
+        .where(
+          inArray(
+            sessionExercise.sessionId,
+            rows.map(({ id }) => id),
+          ),
+        );
       expect(reasons.length).toBeGreaterThan(0);
       expect(reasons.every(({ reason }) => reason?.startsWith('Ταιριάζει στη θέση'))).toBe(true);
     });
@@ -509,7 +524,7 @@ describe('AI exercise picks', () => {
         await own.db
           .select()
           .from(session)
-          .where(eq(session.userId, user.userId))
+          .where(and(eq(session.userId, user.userId), eq(session.weekInBlock, 1)))
           .orderBy(session.date)
       ).map((row) => row.model);
 

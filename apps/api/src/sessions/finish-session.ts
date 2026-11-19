@@ -5,6 +5,7 @@ import { sessionLog } from '../db/schema.ts';
 import type { Db } from '../db/types.ts';
 import { withUser } from '../db/with-user.ts';
 import { refreshAdaptations } from '../adaptations/index.ts';
+import { generateAhead } from '../program/index.ts';
 import { RecordIdTakenError } from './record-id-taken-error.ts';
 import { readSessionPlan } from './read-session-plan.ts';
 import { resolveCurrentSessionId } from './resolve-current-session-id.ts';
@@ -18,7 +19,8 @@ import { toFinishedSession } from './to-finished-session.ts';
  * another) changes nothing and returns the stored one with `recorded: false`. Runs under
  * `lockUser`, so two devices finishing at once store one record. A new finish runs the Adaptation
  * rules at `now` in the same transaction (`refreshAdaptations`), so two hard Sessions in a row can
- * raise a Deload at once.
+ * raise a Deload at once. It then tops up the stored weeks (`generateAhead`), so the Program
+ * stays four weeks deep as weeks pass.
  */
 export async function finishSession(
   db: Db,
@@ -51,6 +53,7 @@ export async function finishSession(
       .returning();
     if (stored !== undefined) {
       await refreshAdaptations(tx, userId, now);
+      await generateAhead(tx, userId, now);
       return { status: RecordStatus.Saved, recorded: true, finished: toFinishedSession(stored) };
     }
 

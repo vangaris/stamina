@@ -81,3 +81,7 @@ export const programWeekSchema = z.object({
 
 /** `GET /program` and `POST /program`: the week, or null while there is no Program yet. */
 export const programResponseSchema = z.object({ program: programWeekSchema.nullable() });
+
+/** `POST /program/top-up`: how many weeks were stored (zero when enough are, or none can be made). */
+export const topUpProgramResponseSchema = z.object({ weeksMade: z.number().int().min(0) });
+export type TopUpProgramResponse = z.infer<typeof topUpProgramResponseSchema>;

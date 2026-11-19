@@ -112,7 +112,7 @@ export function createApp({
   }
 
   app.route(ApiPath.Me, meRoutes({ db, auth, now }));
-  app.route(ApiPath.MeExport, exportRoutes({ db, auth, cipher }));
+  app.route(ApiPath.MeExport, exportRoutes({ db, auth, cipher, now }));
   app.route(ApiPath.Profile, profileRoutes({ db, auth }));
   app.route(ApiPath.Program, programRoutes({ db, ai, auth, now }));
   app.route(ApiPath.Sessions, sessionRoutes({ db, auth, now }));

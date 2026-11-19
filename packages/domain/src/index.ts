@@ -298,6 +298,7 @@ export { resolveTrainingMode } from './utils/resolve-training-mode.ts';
 export { validateTrainingWeek } from './utils/validate-training-week.ts';
 export { generateWeek } from './utils/generate-week.ts';
 export { generateWeeksAhead } from './utils/generate-weeks-ahead.ts';
+export { currentWeekStart } from './utils/current-week-start.ts';
 export { proposeAdaptations } from './utils/propose-adaptations.ts';
 export { applyAdaptation } from './utils/apply-adaptation.ts';
 export { reviseAvoidingAreas } from './utils/revise-avoiding-areas.ts';

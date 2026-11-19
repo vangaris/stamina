@@ -340,7 +340,9 @@ describe('Deciding on Adaptations', () => {
         expect(result).toMatchObject({ reason: AdaptationRejection.Stale });
       }
       expect(await decisionRows(user)).toEqual([]);
-      expect(await sessionRowsOf(api, user.userId)).toHaveLength(3);
+      expect(
+        (await sessionRowsOf(api, user.userId)).filter(({ weekInBlock }) => weekInBlock === 1),
+      ).toHaveLength(3);
     });
 
     it('is stale after the suggestion’s last day', async () => {
