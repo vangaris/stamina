@@ -386,6 +386,11 @@ export interface GenerateWeekInput extends PlayPattern {
    * restarted Block asks for `RESTART_RIR_STEP`.
    */
   rirBoost?: number;
+  /**
+   * The Emphasis of the Block this week belongs to; absent means the rules choose it from the goal,
+   * sport and the month of `startsOn`. A week that is not the first of its Block carries its Block's.
+   */
+  emphasis?: Emphasis;
 }
 
 /** One exercise of a generated Session with its prescription, in the order it is done. */
@@ -405,6 +410,17 @@ export interface GeneratedWeek {
   weekInBlock: number;
   limited: boolean;
   sessions: GeneratedSession[];
+}
+
+/** `GenerateWeekInput` for the first week to make, plus how many consecutive weeks to make; no picks (rules only). */
+export interface GenerateWeeksAheadInput extends Omit<GenerateWeekInput, 'picks'> {
+  weeks: number;
+}
+
+/** A generated week and how many Blocks after the first week's Block it belongs to (0 = the same Block). */
+export interface GeneratedBlockWeek {
+  blockOffset: number;
+  week: GeneratedWeek;
 }
 
 /** One set as logged: what the person lifted and how hard it felt. */

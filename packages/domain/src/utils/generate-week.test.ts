@@ -42,3 +42,19 @@ describe('generateWeek rirBoost', () => {
     }
   });
 });
+
+describe('generateWeek emphasis', () => {
+  it('uses the Block`s Emphasis when given and chooses one otherwise', () => {
+    const chosen = week(2);
+    const other =
+      chosen.emphasis === Emphasis.Strength ? Emphasis.StrengthEndurance : Emphasis.Strength;
+    const forced = generateWeek({
+      ...PADEL_GENERATION,
+      weekInBlock: 2,
+      startsOn: WEEK_START,
+      emphasis: other,
+    })!;
+    expect(forced.emphasis).toBe(other);
+    expect(chosen.emphasis).not.toBe(other);
+  });
+});
