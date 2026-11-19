@@ -1,5 +1,6 @@
 import type {
   Adaptation,
+  Calendar,
   Checkin,
   NutritionState,
   ProgramWeek,
@@ -16,6 +17,7 @@ export function createMemoryPlanCache(): PlanCache & Clearable {
   let program: ProgramWeek | undefined;
   let cleared: SavedScreening | undefined;
   let weekLoad: WeekLoad | undefined;
+  let calendar: Calendar | undefined;
   let progress: Progress | undefined;
   let nutrition: { date: string; state: NutritionState } | undefined;
   let stop: StopState | undefined;
@@ -50,6 +52,12 @@ export function createMemoryPlanCache(): PlanCache & Clearable {
     },
     async readWeekLoad() {
       return weekLoad && structuredClone(weekLoad);
+    },
+    async saveCalendar(fresh) {
+      calendar = structuredClone(fresh);
+    },
+    async readCalendar() {
+      return calendar && structuredClone(calendar);
     },
     async saveProgress(fresh) {
       progress = structuredClone(fresh);

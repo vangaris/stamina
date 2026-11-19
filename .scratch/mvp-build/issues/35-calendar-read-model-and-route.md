@@ -27,13 +27,18 @@ See the design section above. It is the single source for the files to create or
 
 ## To do (agent)
 
-- [ ] `GET /calendar?from&to` returns one cell per day
-- [ ] A range over 42 days returns a 400 with its own error code
-- [ ] No health values reach logs
-- [ ] The route has a stable RouteLabel and its allowlisted fields are in `docs/observability.md`
-- [ ] `GetCalendar` works offline for the current week only
+- [x] `GET /calendar?from&to` returns one cell per day
+- [x] A range over 42 days returns a 400 with its own error code
+- [x] No health values reach logs
+- [x] The route has a stable RouteLabel and its allowlisted fields are in `docs/observability.md`
+- [x] `GetCalendar` works offline for the current week only
 - [ ] **`/code-review`** run and its findings fixed
 
 ## Notes
 
 - Created 2026-11-20 by ticket 33 from the design in `docs/designs/calendar-first-program.md`.
+
+- Built 2026-11-20. Domain: `buildCalendarCells`, `dayTypeFrom` (shared with `dayTargets`), `CALENDAR_MAX_DAYS`. API: `readCalendar`, `GET /calendar` (consent-gated, `ApiErrorCode.CalendarRangeTooLarge`). Contracts: `calendarSchema`, `ApiPath.Calendar`, `ApiClient.getCalendar`. App-core: `GetCalendar`, `keepCalendarDays`, `serveCalendarRange`, plan-cache `saveCalendar`/`readCalendar` (same key-value table, no version bump), and the fake API's `getCalendar`.
+- Deviations from the design: the cell has no separate meal-day summary (the meals use the same day type, so `dayType` is it) and no `cancelled` or sport `kind` on activities (cancel arrives with Events, ticket 40). "The route has a stable RouteLabel" is the route pattern `/calendar`, which the request log already records (`RouteLabel` only holds `unmatched`). Offline keeps seven days from today, not the program week, since Program weeks start on any weekday.
+- Not in the cells yet: recurring play days that were never logged (not stored).
+- `test/activity.test.ts` "plans nothing before the Program starts" still fails on `main`; unrelated.
