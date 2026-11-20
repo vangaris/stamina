@@ -6,7 +6,13 @@ import {
   FOOD_ID_MAX_LENGTH,
   type LogMeal,
 } from '@stamina/contracts';
-import { MAX_MEALS_PER_DAY, MealLogStatus, ScreeningQuestion, TEMPLATES, INGREDIENTS } from '@stamina/domain';
+import {
+  MAX_MEALS_PER_DAY,
+  MealLogStatus,
+  ScreeningQuestion,
+  TEMPLATES,
+  INGREDIENTS,
+} from '@stamina/domain';
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mealLog, profile } from '../src/db/schema.ts';

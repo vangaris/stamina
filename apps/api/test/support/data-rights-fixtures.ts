@@ -174,6 +174,10 @@ export async function seedEveryUserTable(
     exerciseIds: [library[0]],
   });
   if (disliked.status !== 200) throw new Error(`exercise dislike failed: ${disliked.status}`);
+  const liked = await user.call(HttpMethod.Put, ApiPath.ExerciseLikes, {
+    exerciseIds: [library[1]],
+  });
+  if (liked.status !== 200) throw new Error(`exercise like failed: ${liked.status}`);
   return user;
 }
 

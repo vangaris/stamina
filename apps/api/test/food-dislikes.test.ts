@@ -14,11 +14,7 @@ import { ApiErrorCode } from '../src/enums/api-error-code.ts';
 import { EXERCISE_DATA_DIR } from '../src/exercises/node.ts';
 import { foodUser, getNutrition, getReady, setupOf } from './support/nutrition-fixtures.ts';
 import { programUser } from './support/program-fixtures.ts';
-import {
-  screeningSubmission,
-  type FixtureUser,
-  type TestApi,
-} from './support/safety-fixtures.ts';
+import { screeningSubmission, type FixtureUser, type TestApi } from './support/safety-fixtures.ts';
 import { createScratchDatabase, type ScratchDatabase } from './support/scratch-database.ts';
 import { startTestApi } from './support/test-api.ts';
 import { ApiPath } from '@stamina/contracts';

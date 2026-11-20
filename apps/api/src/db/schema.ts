@@ -1343,6 +1343,45 @@ export const exerciseDislike = pgTable(
 ).enableRLS();
 
 /**
+ * The exercises a person likes (one row per person and exercise). The engine ranks a liked exercise
+ * ahead of otherwise equal candidates when it picks and swaps; a like never admits an exercise the
+ * equipment, safety or dislike filters dropped. A like and a dislike of one exercise never both
+ * stand: saving one removes the other. The app role reads, adds and removes its own rows; deleting
+ * the exercise or the person removes them. Health-adjacent: never logged, returned only to the
+ * person and in the export.
+ */
+export const exerciseLike = pgTable(
+  'exercise_like',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => appUser.id, { onDelete: 'cascade' }),
+    exerciseId: text('exercise_id')
+      .notNull()
+      .references(() => exercise.id, { onDelete: 'cascade' }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.userId, table.exerciseId] }),
+    pgPolicy('exercise_like_owner_select', {
+      for: 'select',
+      to: APP_ROLE,
+      using: sql`user_id = app_user_id()::uuid`,
+    }),
+    pgPolicy('exercise_like_owner_insert', {
+      for: 'insert',
+      to: APP_ROLE,
+      withCheck: sql`user_id = app_user_id()::uuid`,
+    }),
+    pgPolicy('exercise_like_owner_delete', {
+      for: 'delete',
+      to: APP_ROLE,
+      using: sql`user_id = app_user_id()::uuid`,
+    }),
+  ],
+).enableRLS();
+
+/**
  * One Adaptation: a suggestion the rules raised, stored once and never rewritten. `rule_id` and
  * `trigger_key` name the facts it was raised on (an Activity id, a Check-in id, a week's first day),
  * so the same facts raise it once; `ask` counts a declined Deload asked again. `change`, `params`
