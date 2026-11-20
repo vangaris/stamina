@@ -16,7 +16,7 @@ This is the flow ticket 39 was first written with, split out because it is a des
 
 ## Scope
 
-The design's ticket 39 section lists the pieces: `change_proposal` and `change_note` (migration `0025`), `negotiateScope`, `reconcileAfterAccept`, `matchTypedIdea`, `detectHealthWording` and their closed data (scope values, question ids, option kinds, EN and EL keyword sets), `refreshAdaptations` taking an optional event trigger, the `change-flow` API and routes, the app-core requests and the `change-flow` web feature with its strings. The single-answer rules are done in ticket 39.
+The design's ticket 39 section lists the pieces: `change_proposal` and `change_note` (the next free migration number; `0025` went to ticket 42), `negotiateScope`, `reconcileAfterAccept`, `matchTypedIdea`, `detectHealthWording` and their closed data (scope values, question ids, option kinds, EN and EL keyword sets), `refreshAdaptations` taking an optional event trigger, the `change-flow` API and routes, the app-core requests and the `change-flow` web feature with its strings. The single-answer rules are done in ticket 39.
 
 ## Rules that apply
 

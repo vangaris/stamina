@@ -491,9 +491,11 @@ Mapping: padel becomes the Padel sport at hard intensity; a competition or tourn
     *   [ ] Likes weight selection, dislikes still hard-filter, and safety still wins.
     *   [ ] Likes appear in export and are removed on delete.
 
-#### 1. `apps/api/drizzle/0026_likes.sql` and `schema.ts` (Create / Modify)
+> **Scope decision (ticket 42, 2026-11-20).** Ticket 42 ships exercise likes end to end. Food likes and preferred equipment move to ticket 50: foods need the nutrition setup and meal-idea weighting, and equipment has no effect while the engine's equipment is the fixed `DEFAULT_EQUIPMENT`. Likes are a soft tie-breaker in the picker's rank key (after the sport preference), not a numeric `LIKE_WEIGHT`: the rules still own every number and the order stays deterministic. A like and a dislike of one exercise never both stand (saving one removes the other). Migration `0025_exercise_like.sql`; the migrations of later tickets take the next free number.
 
-*   **Proposed Changes**: Profile columns `liked_foods` and `preferred_equipment` beside `dislikes`, with the same validity checks as `profile_dislikes_valid`, and a table `exercise_like` beside `exercise_dislike`. Needs Vang's sign-off.
+#### 1. `apps/api/drizzle/0025_exercise_like.sql` and `schema.ts` (Create / Modify)
+
+*   **Proposed Changes**: A table `exercise_like` beside `exercise_dislike` (forced owner RLS, grants `SELECT, INSERT, DELETE`). Needs Vang's sign-off. Profile columns `liked_foods` and `preferred_equipment` move to ticket 50.
 
 #### 2. `packages/domain/src/config.ts` (Modify), `utils/weight-by-likes.ts` and `.test.ts` (Create), `utils/build-pick-spec.ts`, `library-without-dislikes.ts`, `generate-week.ts`, `GenerateWeekInput` in `types.ts` (Modify)
 
