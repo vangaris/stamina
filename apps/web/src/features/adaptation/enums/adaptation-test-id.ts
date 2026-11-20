@@ -3,4 +3,6 @@ export enum AdaptationTestId {
   Accept = 'adaptation-accept',
   Decline = 'adaptation-decline',
   Notice = 'adaptation-notice',
+  Changed = 'adaptation-changed',
+  Undo = 'adaptation-undo',
 }

@@ -1,5 +1,14 @@
+import { ChangeSetRejection } from '@stamina/contracts';
 import { AdaptationChangeKind, AdaptationRule } from '@stamina/domain';
 import { RoutePath } from '../../enums/route-path.ts';
+import { AdaptationMessageKey } from './enums/adaptation-message-key.ts';
+
+/** What a refused Undo says: the message for its reason. */
+export const UNDO_REFUSAL_KEYS: Readonly<Record<ChangeSetRejection, AdaptationMessageKey>> = {
+  [ChangeSetRejection.SessionStarted]: AdaptationMessageKey.UndoSessionStarted,
+  [ChangeSetRejection.Changed]: AdaptationMessageKey.UndoChanged,
+  [ChangeSetRejection.WindowPassed]: AdaptationMessageKey.UndoWindowPassed,
+};
 
 /** The message that words each kind of change. */
 export const CHANGE_MESSAGE_KEYS: Record<AdaptationChangeKind, string> = {

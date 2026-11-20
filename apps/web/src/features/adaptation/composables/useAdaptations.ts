@@ -6,11 +6,12 @@ import {
   getAdaptations,
   getProgram,
   isQueued,
+  undoChangeSet,
 } from '@stamina/app-core';
 import { AdaptationRejection, RecordStatus, type Adaptation } from '@stamina/contracts';
 import { computed, ref, shallowRef } from 'vue';
 import { useMediator } from '../../../mediator.ts';
-import { ROUTE_WHEN_SIGNED_OUT } from '../config.ts';
+import { ROUTE_WHEN_SIGNED_OUT, UNDO_REFUSAL_KEYS } from '../config.ts';
 import { AdaptationCardState } from '../enums/adaptation-card-state.ts';
 import { AdaptationLoadStatus } from '../enums/adaptation-load-status.ts';
 import { AdaptationMessageKey } from '../enums/adaptation-message-key.ts';
@@ -33,6 +34,9 @@ export function useAdaptations(options: UseAdaptationsOptions) {
   const states = ref<Record<string, AdaptationCardState>>({});
   /** Why the list changed under the person, or why a decision did not go through. */
   const noticeKey = ref<AdaptationMessageKey | undefined>();
+  /** The Change set the last accept made, while it can be undone from here. */
+  const lastChangeId = ref<string | undefined>();
+  const undoing = ref(false);
 
   const cards = computed(() =>
     adaptations.value.map((adaptation) =>
@@ -106,6 +110,9 @@ export function useAdaptations(options: UseAdaptationsOptions) {
       if (result.status === RecordStatus.Rejected && result.reason === AdaptationRejection.Stale) {
         noticeKey.value = AdaptationMessageKey.Stale;
       }
+      if (result.status === RecordStatus.Saved && result.recorded) {
+        lastChangeId.value = result.changeSetId ?? undefined;
+      }
       await refresh();
     });
   }
@@ -121,5 +128,30 @@ export function useAdaptations(options: UseAdaptationsOptions) {
     });
   }
 
-  return { status, cards, noticeKey, load, accept, decline };
+  /** Undoes the change the last accept made: the plan comes back as it was, or the notice says why not. */
+  async function undo() {
+    const changeSetId = lastChangeId.value;
+    if (changeSetId === undefined || undoing.value) return;
+    undoing.value = true;
+    noticeKey.value = undefined;
+    try {
+      const result = await mediator.send(undoChangeSet(changeSetId));
+      if (result.status === RecordStatus.Saved) {
+        lastChangeId.value = undefined;
+        noticeKey.value = AdaptationMessageKey.Undone;
+      } else {
+        // A refusal is final for this change: nothing more to offer.
+        lastChangeId.value = undefined;
+        noticeKey.value = UNDO_REFUSAL_KEYS[result.reason];
+      }
+      await refresh();
+    } catch (error) {
+      if (signedOut(error)) return;
+      noticeKey.value = AdaptationMessageKey.Failed;
+    } finally {
+      undoing.value = false;
+    }
+  }
+
+  return { status, cards, noticeKey, lastChangeId, undoing, load, accept, decline, undo };
 }

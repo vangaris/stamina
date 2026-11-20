@@ -29,6 +29,14 @@ const headingId = useId();
           </dd>
         </div>
       </dl>
+      <Button
+        v-if="canCorrect"
+        :variant="ButtonVariant.Secondary"
+        data-testid="checkin-correct"
+        @click="emit('correct')"
+      >
+        {{ t('checkin.correct.button') }}
+      </Button>
     </div>
     <template #footer>
       <p v-if="unusualDone" class="text-base text-text" data-testid="unusual-done">

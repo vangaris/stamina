@@ -4,7 +4,7 @@ import { RoutePath } from '../../../enums/route-path.ts';
 import { CheckinMessageKey } from '../enums/checkin-message-key.ts';
 import { CheckinQuestionKey } from '../enums/checkin-question-key.ts';
 import { CheckinStatus } from '../enums/checkin-status.ts';
-import { makeCheckin, QUEUED } from '../testing/create-mock-mediator.ts';
+import { makeCheckin, NO_CHECKIN_TO_CORRECT, QUEUED } from '../testing/create-mock-mediator.ts';
 import { setupCheckin } from '../testing/setup-checkin.ts';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -300,5 +300,86 @@ describe('anything unusual', () => {
 
     expect(flow.unusualOpen.value).toBe(false);
     expect(flow.unusualDone.value).toBe(true);
+  });
+});
+
+describe("changing today's answers", () => {
+  async function withTodaysCheckin() {
+    const setup = setupCheckin();
+    setup.state.latest = makeCheckin({ date: '2026-11-06', sleep: 5, soreness: 1, energy: 2 });
+    await setup.flow.load();
+    return setup;
+  }
+
+  it("offers it only once today's Check-in is on the server", async () => {
+    const found = await withTodaysCheckin();
+    expect(found.flow.canCorrect.value).toBe(true);
+
+    const fresh = await loaded();
+    expect(fresh.flow.canCorrect.value).toBe(false);
+
+    const queued = await loaded();
+    queued.state.submitOutcome = QUEUED;
+    await answerAll(queued.flow);
+    expect(queued.flow.status.value).toBe(CheckinStatus.Queued);
+    expect(queued.flow.canCorrect.value).toBe(false);
+  });
+
+  it("asks the three questions again from today's answers and sends a Correction, not a new Check-in", async () => {
+    const { flow, checkins, corrections } = await withTodaysCheckin();
+
+    flow.startCorrection();
+    expect(flow.asking.value).toBe(true);
+    expect(flow.correcting.value).toBe(true);
+    expect(flow.selected.value).toBe(5);
+    await answerAll(flow, [3, 3, 3]);
+
+    expect(checkins).toEqual([]);
+    expect(corrections).toHaveLength(1);
+    expect(corrections[0]).toMatchObject({ date: '2026-11-06', sleep: 3, soreness: 3, energy: 3 });
+    expect(corrections[0]!.id).toMatch(UUID);
+    expect(flow.sent.value).toEqual({ sleep: 3, soreness: 3, energy: 3 });
+    expect(flow.status.value).toBe(CheckinStatus.Saved);
+    expect(flow.correcting.value).toBe(false);
+  });
+
+  it('leaves the answers as they were, with a note, when the Correction is refused', async () => {
+    const setup = await withTodaysCheckin();
+    setup.state.correctOutcome = NO_CHECKIN_TO_CORRECT;
+
+    setup.flow.startCorrection();
+    await answerAll(setup.flow, [1, 1, 1]);
+
+    expect(setup.flow.sent.value).toEqual({ sleep: 5, soreness: 1, energy: 2 });
+    expect(setup.flow.status.value).toBe(CheckinStatus.Answered);
+    expect(setup.flow.messageKey.value).toBe(CheckinMessageKey.CorrectionRefused);
+  });
+
+  it('keeps the answers for a retry when sending fails', async () => {
+    const setup = await withTodaysCheckin();
+    setup.state.correctOutcome = new Error('network down');
+
+    setup.flow.startCorrection();
+    await answerAll(setup.flow, [3, 3, 3]);
+    expect(setup.flow.status.value).toBe(CheckinStatus.Failed);
+
+    setup.state.correctOutcome = undefined;
+    await setup.flow.retry();
+    expect(setup.flow.status.value).toBe(CheckinStatus.Saved);
+    expect(setup.corrections).toHaveLength(2);
+    expect(setup.corrections[1]!.id).toBe(setup.corrections[0]!.id);
+  });
+
+  it('goes back from the first question to leave the Check-in as it was', async () => {
+    const { flow, corrections } = await withTodaysCheckin();
+
+    flow.startCorrection();
+    expect(flow.canGoBack.value).toBe(true);
+    flow.back();
+
+    expect(flow.status.value).toBe(CheckinStatus.Answered);
+    expect(flow.correcting.value).toBe(false);
+    expect(flow.sent.value).toEqual({ sleep: 5, soreness: 1, energy: 2 });
+    expect(corrections).toEqual([]);
   });
 });

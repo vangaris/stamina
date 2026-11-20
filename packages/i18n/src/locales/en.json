@@ -684,6 +684,10 @@
     },
     "error": {
       "failed": "We could not save that. Please try again."
+    },
+    "correct": {
+      "button": "Change my answers",
+      "refused": "Your answers weren't changed. A Check-in can only be changed for a day that has one, up to a week back."
     }
   },
   "activity": {
@@ -762,6 +766,14 @@
       "deload-effort": "Your last {sessions} Sessions felt {margin} or more above the planned effort.",
       "repeat-week": "You missed {missed, plural, one {# Session} other {# Sessions}} in week {weekInBlock}.",
       "restart-block": "It has been {daysOff} days since your last Session."
+    },
+    "changed": "Your plan was changed.",
+    "undo": "Undo",
+    "undone": "Your plan is back as it was.",
+    "undoRefused": {
+      "sessionStarted": "This change can't be undone: you've already started a Session in it.",
+      "changed": "This change can't be undone: your plan was changed again since.",
+      "windowPassed": "This change can't be undone any more: too much time has passed."
     }
   },
   "today": {

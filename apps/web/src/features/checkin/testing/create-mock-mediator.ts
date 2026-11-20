@@ -4,10 +4,13 @@ import {
   type Mediator,
   type Queued,
   type Request,
+  type CorrectCheckinRequest,
   type SubmitCheckinRequest,
 } from '@stamina/app-core';
 import {
+  CorrectCheckinRejection,
   RecordStatus,
+  type CorrectCheckinResult,
   type Checkin,
   type SubmitCheckin,
   type SubmitCheckinResult,
@@ -17,6 +20,11 @@ import {
 export type MockSubmitOutcome = SubmitCheckinResult | Queued | Error;
 
 export { QUEUED_RESULT as QUEUED };
+
+export const NO_CHECKIN_TO_CORRECT: CorrectCheckinResult = {
+  status: RecordStatus.Rejected,
+  reason: CorrectCheckinRejection.NoCheckin,
+};
 
 export function savedResult(checkin: SubmitCheckin): SubmitCheckinResult {
   return {
@@ -46,11 +54,14 @@ export function createMockMediator() {
     latestError: undefined as Error | undefined,
     /** Undefined: answer with a saved result for what was sent. */
     submitOutcome: undefined as MockSubmitOutcome | undefined,
+    /** Undefined: answer with a saved result for what was sent. */
+    correctOutcome: undefined as CorrectCheckinResult | Error | undefined,
     /** While set, a `SubmitCheckin` waits for it before it is answered: a slow network. */
     gate: undefined as Promise<void> | undefined,
   };
   const requests: Request[] = [];
   const checkins: SubmitCheckin[] = [];
+  const corrections: SubmitCheckin[] = [];
 
   async function answer(request: Request): Promise<unknown> {
     switch (request.type) {
@@ -64,6 +75,12 @@ export function createMockMediator() {
         if (state.submitOutcome instanceof Error) throw state.submitOutcome;
         return state.submitOutcome ?? savedResult(checkin);
       }
+      case RequestType.CorrectCheckin: {
+        const { checkin } = request as CorrectCheckinRequest;
+        corrections.push(checkin);
+        if (state.correctOutcome instanceof Error) throw state.correctOutcome;
+        return state.correctOutcome ?? savedResult(checkin);
+      }
       default:
         throw new Error(`unexpected request ${request.type}`);
     }
@@ -76,5 +93,5 @@ export function createMockMediator() {
     },
   } as Mediator;
 
-  return { mediator, state, requests, checkins };
+  return { mediator, state, requests, checkins, corrections };
 }

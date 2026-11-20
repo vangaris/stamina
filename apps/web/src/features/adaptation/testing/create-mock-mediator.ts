@@ -6,10 +6,13 @@ import {
   type Mediator,
   type Queued,
   type Request,
+  type UndoChangeSetRequest,
 } from '@stamina/app-core';
 import {
   AdaptationRejection,
+  ChangeSetRejection,
   RecordStatus,
+  type UndoChangeSetResult,
   type AcceptAdaptationResult,
   type Adaptation,
   type DeclineAdaptationResult,
@@ -17,6 +20,29 @@ import {
 import { AdaptationStatus } from '@stamina/domain';
 
 export { QUEUED_RESULT as QUEUED };
+
+/** The id of the Change set a mock accept makes. */
+export const CHANGE_SET_ID = '30000000-0000-4000-8000-000000000001';
+
+export const UNDONE: UndoChangeSetResult = {
+  status: RecordStatus.Saved,
+  recorded: true,
+  changeSet: {
+    id: CHANGE_SET_ID,
+    trigger: 'poor-checkin' as never,
+    scope: 'day' as never,
+    createdAt: '2026-11-05T10:00:00.000Z',
+    undoableUntil: '2026-11-07T10:00:00.000Z',
+    undone: true,
+  },
+  program: null,
+};
+
+export const refusedUndo = (reason: ChangeSetRejection): UndoChangeSetResult => ({
+  status: RecordStatus.Rejected,
+  reason,
+  program: null,
+});
 
 /** What the mock answers to the next accept: a result, or an error to reject with. */
 export type MockAcceptOutcome = AcceptAdaptationResult | Queued | Error;
@@ -50,10 +76,13 @@ export function createMockMediator() {
     /** Undefined: answer `Saved`. */
     acceptOutcome: undefined as MockAcceptOutcome | undefined,
     declineOutcome: undefined as MockDeclineOutcome | undefined,
+    /** Undefined: answer `UNDONE`. */
+    undoOutcome: undefined as UndoChangeSetResult | Error | undefined,
   };
   const requests: Request[] = [];
   const accepted: Adaptation[] = [];
   const declined: string[] = [];
+  const undone: string[] = [];
 
   function drop(id: string) {
     state.adaptations = state.adaptations.filter((adaptation) => adaptation.id !== id);
@@ -79,6 +108,7 @@ export function createMockMediator() {
             recorded: true,
             adaptation: decided(adaptation, AdaptationStatus.Accepted),
             program: null,
+            changeSetId: CHANGE_SET_ID,
           } as unknown as AcceptAdaptationResult)
         );
       }
@@ -96,6 +126,11 @@ export function createMockMediator() {
           adaptation: decided(adaptation, AdaptationStatus.Declined),
         } satisfies DeclineAdaptationResult;
       }
+      case RequestType.UndoChangeSet: {
+        undone.push((request as UndoChangeSetRequest).changeSetId);
+        if (state.undoOutcome instanceof Error) throw state.undoOutcome;
+        return state.undoOutcome ?? UNDONE;
+      }
       default:
         throw new Error(`unexpected request ${request.type}`);
     }
@@ -108,5 +143,5 @@ export function createMockMediator() {
     },
   } as Mediator;
 
-  return { mediator, state, requests, accepted, declined };
+  return { mediator, state, requests, accepted, declined, undone };
 }
