@@ -2,7 +2,7 @@
 
 **What to build:** The user adds, cancels and plays an Event (padel, competition, tournament) as a planned Activity.
 
-**Blocked by:** 35: Calendar read model and route, 39: Change questions, Scope and optional suggestions
+**Blocked by:** 35: Calendar read model and route, 49: Change questions flow
 
 **Status:** ready-for-agent
 
@@ -29,7 +29,7 @@ See the design section above. It is the single source for the files to create or
 
 - [ ] A user can add a padel match, a competition or a tournament as a planned Activity, including one more than a day ahead
 - [ ] Cancelling adds a cancel row, and Load and Adaptations skip a cancelled Activity
-- [ ] Adding an Event opens the ticket 39 flow
+- [ ] Adding an Event opens the ticket 49 flow
 - [ ] Playing an Event writes the played Activity through the existing path
 - [ ] **`/code-review`** run and its findings fixed
 

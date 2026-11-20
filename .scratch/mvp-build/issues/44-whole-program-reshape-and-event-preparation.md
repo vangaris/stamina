@@ -2,7 +2,7 @@
 
 **What to build:** With a tournament on the Calendar, the Program is reshaped toward its date, shown as a diff, and accepted or declined.
 
-**Blocked by:** 34: Multi-week generator, 38: Change set, undo and Check-in correction, 39: Change questions, Scope and optional suggestions, 40: Events as planned Activities
+**Blocked by:** 34: Multi-week generator, 38: Change set, undo and Check-in correction, 49: Change questions flow, 40: Events as planned Activities
 
 **Status:** ready-for-agent
 

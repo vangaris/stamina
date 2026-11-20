@@ -27,6 +27,8 @@ export const REASON_MESSAGE_KEYS: Record<AdaptationRule, string> = {
   [AdaptationRule.UnplannedActivity]: 'adaptation.reason.unplanned-activity',
   [AdaptationRule.PoorCheckin]: 'adaptation.reason.poor-checkin',
   [AdaptationRule.SoreArea]: 'adaptation.reason.sore-area',
+  [AdaptationRule.LowSleep]: 'adaptation.reason.low-sleep',
+  [AdaptationRule.LowEnergy]: 'adaptation.reason.low-energy',
   [AdaptationRule.DeloadLoad]: 'adaptation.reason.deload-load',
   [AdaptationRule.DeloadCheckins]: 'adaptation.reason.deload-checkins',
   [AdaptationRule.DeloadEffort]: 'adaptation.reason.deload-effort',

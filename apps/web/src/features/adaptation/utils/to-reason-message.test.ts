@@ -9,6 +9,8 @@ const PARAMS: Record<AdaptationRule, string[]> = {
   [AdaptationRule.UnplannedActivity]: ['load', 'minutes', 'hours', 'windowHours'],
   [AdaptationRule.PoorCheckin]: ['sleep', 'soreness', 'energy'],
   [AdaptationRule.SoreArea]: ['soreness'],
+  [AdaptationRule.LowSleep]: ['sleep'],
+  [AdaptationRule.LowEnergy]: ['energy'],
   [AdaptationRule.DeloadLoad]: ['load', 'previousLoad', 'average', 'percent'],
   [AdaptationRule.DeloadCheckins]: ['count', 'days'],
   [AdaptationRule.DeloadEffort]: ['sessions', 'margin'],
