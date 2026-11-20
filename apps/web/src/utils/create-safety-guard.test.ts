@@ -45,9 +45,10 @@ async function consentAndScreen(services: Services, yes: ScreeningQuestion[]) {
 }
 
 describe('the safety guard', () => {
-  it('gates every route that is not on the ungated list: the four tabs, a Session, Settings and the Program screens', () => {
+  it('gates every route that is not on the ungated list: the tabs, a Session, Settings and the Program screens', () => {
     expect(GATED_ROUTES).toEqual([
       RouteName.Today,
+      RouteName.Calendar,
       RouteName.Session,
       RouteName.SessionDetail,
       RouteName.Meals,

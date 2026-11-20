@@ -9,6 +9,7 @@ import { createSafetyGuard } from './utils/create-safety-guard.ts';
 /** Labels are message keys (`nav.<id>`); the shell translates them. */
 export const tabs = [
   { id: TabId.Today, path: RoutePath.Today },
+  { id: TabId.Calendar, path: RoutePath.Calendar },
   { id: TabId.Session, path: RoutePath.Session },
   { id: TabId.Meals, path: RoutePath.Meals },
   { id: TabId.Progress, path: RoutePath.Progress },
@@ -20,6 +21,11 @@ const routes: RouteRecordRaw[] = [
     path: RoutePath.Today,
     name: RouteName.Today,
     component: () => import('./pages/TodayPage.vue'),
+  },
+  {
+    path: RoutePath.Calendar,
+    name: RouteName.Calendar,
+    component: () => import('./pages/CalendarPage.vue'),
   },
   {
     path: RoutePath.Session,

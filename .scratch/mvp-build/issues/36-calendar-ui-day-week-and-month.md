@@ -4,7 +4,7 @@
 
 **Blocked by:** 35: Calendar read model and route
 
-**Status:** ready-for-agent
+**Status:** done
 
 **Phase:** A (owner-only; nothing here needs a payment method)
 
@@ -27,12 +27,18 @@ See the design section above. It is the single source for the files to create or
 
 ## To do (agent)
 
-- [ ] Day, Week and Month render from the read model
-- [ ] Month shows dots only
-- [ ] A Playwright journey opens each view in EN and EL
+- [x] Day, Week and Month render from the read model
+- [x] Month shows dots only
+- [x] A Playwright journey opens each view in EN and EL
 - [ ] Greek copy has Vang's sign-off
-- [ ] **`/code-review`** run and its findings fixed
+- [x] **`/code-review`** run and its findings fixed
 
 ## Notes
 
 - Created 2026-11-20 by ticket 33 from the design in `docs/designs/calendar-first-program.md`.
+
+- Built 2026-11-20. Feature `apps/web/src/features/calendar` (`useCalendar`, `calendarRange`, `shiftCalendarAnchor`, `weekStartOf`, `monthBounds`, `toCellDots`, `formatCalendarDate`, `formatRangeLabel`; `CalendarContainer`, `DayView`, `WeekView`, `MonthView`, `DayCell`, `CalendarDotMark`), `CalendarPage`, route `/calendar`, tab `calendar` and `IconName.Calendar`. Strings `nav.calendar` and `calendar.*` in EN and EL (reusing `program.focus.*`, `meals.dayType.*`, `onboarding.weekdays.*` and the intensity labels). The safety-guard test lists `RouteName.Calendar` (gated by default).
+- Deviation from the design: the Day and Week views render the read model's cells; they do not wrap `TodayContainer` and `WeekContainer`. Those hold meals, the Check-in and the Load, which the read model does not carry; ticket 37 decides how Today merges into the Day view.
+- Greek copy needs Vang's sign-off (the `calendar.*` and `nav.calendar` values in `el.json`).
+- Found while testing: a dimmed day (opacity) fails the colour-contrast check; the muted text colour does not.
+- Phone e2e suite on this branch: 70 passed, 2 failed; the two failures (`activity.spec.ts` "I played" and `today-progress.spec.ts` Progress) fail the same way on a clean `main`, so they are not caused by the Calendar epic.

@@ -3,8 +3,50 @@
     "label": "Main",
     "today": "Today",
     "session": "Session",
+    "calendar": "Calendar",
     "meals": "Meals",
     "progress": "Progress"
+  },
+  "calendar": {
+    "viewLabel": "Calendar view",
+    "view": {
+      "day": "Day",
+      "week": "Week",
+      "month": "Month"
+    },
+    "previous": "Previous",
+    "next": "Next",
+    "today": "Today",
+    "loading": "Loading your calendar…",
+    "retry": "Try again",
+    "errors": {
+      "offline": "You're offline, and this part of your calendar isn't saved on your device.",
+      "failed": "We couldn't load your calendar. Try again."
+    },
+    "empty": "Nothing planned. A rest day.",
+    "lowCheckin": "Your Check-in was low this day.",
+    "cell": {
+      "label": "{day}: {what}"
+    },
+    "dot": {
+      "session": "Session",
+      "activity": "Activity",
+      "hard-activity": "Hard Activity",
+      "low-checkin": "Low Check-in",
+      "rest": "Rest day"
+    },
+    "activities": "{count, plural, one {# Activity} other {# Activities}}",
+    "session": {
+      "open": "Open Session",
+      "status": {
+        "planned": "Planned",
+        "completed": "Done"
+      }
+    },
+    "activity": {
+      "planned": "Planned Activity",
+      "logged": "Logged Activity"
+    }
   },
   "status": {
     "server": "Server: {state}",

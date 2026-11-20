@@ -1,0 +1,61 @@
+<script setup lang="ts">
+import { Button, ButtonVariant } from '@stamina/ui-button';
+import { Card } from '@stamina/ui-card';
+import { useI18n } from 'vue-i18n';
+import type { DayViewProps } from '../types.ts';
+
+defineProps<DayViewProps>();
+defineEmits<{ openSession: [sessionId: string] }>();
+
+const { t } = useI18n();
+</script>
+
+<template>
+  <div class="flex flex-col gap-3" data-testid="calendar-day">
+    <p class="text-sm text-text-muted">
+      {{ t(`meals.dayType.${cell.dayType}`) }}
+      <template v-if="cell.date === today"> · {{ t('calendar.today') }}</template>
+    </p>
+    <Card v-if="cell.session" data-testid="calendar-day-session">
+      <div class="flex flex-col gap-3">
+        <div class="flex flex-col">
+          <span class="text-base font-semibold">
+            {{ t(`program.focus.${cell.session.focus}`) }}
+          </span>
+          <span class="text-sm text-text-muted">
+            {{ t('program.session.minutes', { minutes: cell.session.minutes }) }}
+            ·
+            {{ t(`calendar.session.status.${cell.session.status}`) }}
+          </span>
+        </div>
+        <Button :variant="ButtonVariant.Secondary" @click="$emit('openSession', cell.session.id)">
+          {{ t('calendar.session.open') }}
+        </Button>
+      </div>
+    </Card>
+    <Card
+      v-for="activity in cell.activities"
+      :key="activity.id"
+      data-testid="calendar-day-activity"
+    >
+      <div class="flex flex-col">
+        <span class="text-base font-semibold">
+          {{ t(activity.planned ? 'calendar.activity.planned' : 'calendar.activity.logged') }}
+        </span>
+        <span class="text-sm text-text-muted">
+          {{ t(`onboarding.sport.intensity.options.${activity.intensity}`) }}
+        </span>
+      </div>
+    </Card>
+    <p v-if="cell.poorCheckin" class="text-sm text-text" data-testid="calendar-day-checkin">
+      {{ t('calendar.lowCheckin') }}
+    </p>
+    <p
+      v-if="!cell.session && cell.activities.length === 0"
+      class="text-sm text-text-muted"
+      data-testid="calendar-day-empty"
+    >
+      {{ t('calendar.empty') }}
+    </p>
+  </div>
+</template>

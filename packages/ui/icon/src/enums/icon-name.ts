@@ -2,6 +2,8 @@
 export enum IconName {
   /** A sun: the Today tab. */
   Today = 'today',
+  /** A calendar page: the Calendar tab. */
+  Calendar = 'calendar',
   /** A dumbbell: the Session tab. */
   Session = 'session',
   /** A bowl: the Meals tab. */
