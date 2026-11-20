@@ -1,5 +1,5 @@
 import { ChangeSetRejection, RecordStatus, type UndoChangeSetResult } from '@stamina/contracts';
-import { RULES_VERSION, SessionStatus, UNDO_WINDOW_HOURS, invertAdaptation } from '@stamina/domain';
+import { SessionStatus, UNDO_WINDOW_HOURS, invertAdaptation } from '@stamina/domain';
 import { and, asc, eq, inArray } from 'drizzle-orm';
 import { lockUser } from '../db/lock-user.ts';
 import {
@@ -162,7 +162,7 @@ async function restoreSessions(
         beta: before.beta,
         revision: step.revision,
         supersedesId: step.replaces,
-        rulesVersion: before.rulesVersion ?? RULES_VERSION,
+        rulesVersion: before.rulesVersion,
         model: before.model,
         promptVersion: before.promptVersion,
         inputsHash: before.inputsHash,

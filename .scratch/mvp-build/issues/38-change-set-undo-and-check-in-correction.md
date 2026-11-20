@@ -4,7 +4,7 @@
 
 **Blocked by:** 33: Calendar epic: decisions, glossary and tickets
 
-**Status:** in-progress
+**Status:** done
 
 **Phase:** A (owner-only; nothing here needs a payment method)
 
@@ -32,7 +32,7 @@ See the design section above. It is the single source for the files to create or
 - [x] Undo is refused, with its own error code, when a Session in the set has logged sets, was finished, was changed by a newer Change set, or is past the undo window
 - [x] A Correction adds a Check-in row and supersedes proposals built on the old value
 - [x] Export and delete keep every Check-in row
-- [ ] **`/code-review`** run and its findings fixed
+- [x] **`/code-review`** run and its findings fixed (one nit skipped: only the latest accepted change shows Undo on Today; the API still allows undoing earlier ones, last in first out)
 
 ## Notes
 
