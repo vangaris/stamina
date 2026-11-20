@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_RIR, MIN_STYLE_POOL } from '../config.ts';
+import { MAX_RIR, MIN_STYLE_POOL, OLYMPIC_LIFT_IDS } from '../config.ts';
 import { Emphasis } from '../enums/emphasis.ts';
+import { MovementPattern } from '../enums/movement-pattern.ts';
 import { SessionSlot } from '../enums/session-slot.ts';
 import { TrainingMode } from '../enums/training-mode.ts';
 import { TrainingStyle } from '../enums/training-style.ts';
@@ -146,4 +147,41 @@ describe('generateWeek training style', () => {
   function plain() {
     return week(1);
   }
+});
+
+describe('generateWeek Olympic lifts', () => {
+  const lift = {
+    id: OLYMPIC_LIFT_IDS[0]!,
+    movementPattern: MovementPattern.Hinge,
+    rirSuitable: false,
+    equipment: [],
+    locations: PADEL_GENERATION.library[0]!.locations,
+    slots: [SessionSlot.MainStrength],
+    highLoadAreas: [],
+    styles: [TrainingStyle.Weightlifting],
+  };
+  const library = [
+    ...PADEL_GENERATION.library.filter(
+      (e) =>
+        !e.slots.includes(SessionSlot.MainStrength) || e.movementPattern !== MovementPattern.Hinge,
+    ),
+    lift,
+  ];
+  const ids = (limited: boolean) =>
+    generateWeek({
+      ...PADEL_GENERATION,
+      library,
+      mode: limited ? TrainingMode.Limited : TrainingMode.Full,
+      weekInBlock: 1,
+      startsOn: WEEK_START,
+      trainingStyle: TrainingStyle.Weightlifting,
+    })!.sessions.flatMap((s) => s.exercises.map((e) => e.exerciseId));
+
+  it('plans a lift in a lower Session of a weightlifting Program', () => {
+    expect(ids(false)).toContain(lift.id);
+  });
+
+  it('never plans one in Limited mode', () => {
+    expect(ids(true)).not.toContain(lift.id);
+  });
 });

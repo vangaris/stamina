@@ -183,6 +183,13 @@
       "when": 1795182677238,
       "tag": "0025_exercise_like",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1795193695631,
+      "tag": "0026_exercise_styles",
+      "breakpoints": true
     }
   ]
 }

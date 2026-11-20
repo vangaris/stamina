@@ -17,6 +17,7 @@ export function toExerciseRow(exercise: Exercise): ExerciseRowInsert {
     movementPattern: exercise.movementPattern,
     highLoadAreas: exercise.highLoadAreas,
     slots: exercise.slots,
+    styles: exercise.styles,
     rirSuitable: exercise.rirSuitable,
     easierId: null,
     harderId: null,

@@ -50,6 +50,8 @@ export {
   MAX_EXERCISE_DISLIKES,
   MAX_EXERCISE_LIKES,
   MIN_STYLE_POOL,
+  OLYMPIC_LIFT_IDS,
+  OLYMPIC_LIFTS_REVIEWED,
   STYLE_EQUIPMENT,
   PORTION_UNIT_STEP,
   MAX_HEIGHT_CM,
@@ -372,3 +374,4 @@ export { mealIdeas } from './utils/meal-ideas.ts';
 export { TrainingStyle } from './enums/training-style.ts';
 export { equipmentForStyle } from './utils/equipment-for-style.ts';
 export { stylePool } from './utils/style-pool.ts';
+export { libraryForOlympicLifts } from './utils/library-for-olympic-lifts.ts';

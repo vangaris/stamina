@@ -405,6 +405,25 @@ export const STYLE_EQUIPMENT: Readonly<Record<TrainingStyle, readonly Equipment[
   [TrainingStyle.Hyrox]: [Equipment.Kettlebell, Equipment.MedicineBall],
 };
 
+/**
+ * The Olympic lifts and their lead-ins: high technique and injury risk, so Limited mode never gets
+ * them and they stay out of every Program until a physio has reviewed them (`OLYMPIC_LIFTS_REVIEWED`).
+ */
+export const OLYMPIC_LIFT_IDS: readonly string[] = [
+  'hang-power-clean',
+  'clean-and-jerk',
+  'hang-power-snatch',
+  'snatch',
+  'push-press',
+  'overhead-squat',
+];
+
+/**
+ * Whether a physio has reviewed the Olympic lifts. Off until the ticket 43 box is ticked; flipping
+ * it is the only change needed to let them into weightlifting and CrossFit Programs.
+ */
+export const OLYMPIC_LIFTS_REVIEWED = false;
+
 /** What a person is assumed to have until they say otherwise: bodyweight and dumbbells. */
 export const DEFAULT_EQUIPMENT: readonly Equipment[] = [Equipment.Dumbbell];
 /** An exercise image must be served by wger itself, unmodified. */
