@@ -229,6 +229,8 @@ export interface PickExercisesInput {
   sport: SportDemands | null;
   /** Exercises already planned in earlier Sessions of this week. */
   usedInWeek: ReadonlySet<string>;
+  /** Exercise ids the person likes; a soft tie-breaker after the sport preference, never a filter. */
+  likedIds?: ReadonlySet<string>;
 }
 
 /** What `planFocuses` needs: the library and the person's limits, and how many Sessions. */
@@ -373,6 +375,8 @@ export interface GenerateWeekInput extends PlayPattern {
   excludedAreas: readonly BodyArea[];
   equipment: readonly Equipment[];
   library: readonly PlannableExercise[];
+  /** Exercise ids the person likes: preferred among otherwise equal candidates. Absent means none. */
+  likedExerciseIds?: readonly string[];
   /** 1 to 4. */
   weekInBlock: number;
   /** The first day of the week, `YYYY-MM-DD` UTC. */

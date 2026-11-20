@@ -59,3 +59,43 @@ describe('generateWeek emphasis', () => {
     expect(chosen.emphasis).not.toBe(other);
   });
 });
+
+describe('generateWeek likes', () => {
+  const plain = week(1);
+  const planned = new Set(plain.sessions.flatMap((s) => s.exercises.map((e) => e.exerciseId)));
+  const unplanned = PADEL_GENERATION.library.find((exercise) => !planned.has(exercise.id))!;
+
+  it('is the same week with no likes and with an empty list', () => {
+    expect(
+      generateWeek({
+        ...PADEL_GENERATION,
+        weekInBlock: 1,
+        startsOn: WEEK_START,
+        likedExerciseIds: [],
+      }),
+    ).toEqual(plain);
+  });
+
+  it('prefers a liked exercise among otherwise equal candidates', () => {
+    const liked = generateWeek({
+      ...PADEL_GENERATION,
+      weekInBlock: 1,
+      startsOn: WEEK_START,
+      likedExerciseIds: [unplanned.id],
+    })!;
+    const ids = liked.sessions.flatMap((s) => s.exercises.map((e) => e.exerciseId));
+    expect(ids).toContain(unplanned.id);
+  });
+
+  it('never plans a liked exercise the library does not hold', () => {
+    const liked = generateWeek({
+      ...PADEL_GENERATION,
+      library: PADEL_GENERATION.library.filter((exercise) => exercise.id !== unplanned.id),
+      weekInBlock: 1,
+      startsOn: WEEK_START,
+      likedExerciseIds: [unplanned.id],
+    })!;
+    const ids = liked.sessions.flatMap((s) => s.exercises.map((e) => e.exerciseId));
+    expect(ids).not.toContain(unplanned.id);
+  });
+});
