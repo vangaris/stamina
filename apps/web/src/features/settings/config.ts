@@ -36,6 +36,7 @@ export const SETTINGS_GROUPS: readonly SettingsGroupConfig[] = [
     entries: [
       { entry: SettingsEntry.Food, to: RoutePath.SettingsFood },
       { entry: SettingsEntry.Exercises, to: RoutePath.SettingsExercises },
+      { entry: SettingsEntry.Likes, to: RoutePath.SettingsLikes },
     ],
   },
   {

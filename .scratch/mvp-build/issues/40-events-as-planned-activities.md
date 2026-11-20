@@ -23,7 +23,7 @@ See the design section above. It is the single source for the files to create or
 - Rules own the numbers; the AI only phrases or picks Option IDs. Health data stays out of logs, error reports, analytics and AI prompts.
 - Every string exists in EN and EL, in wellness wording.
 - Nothing here needs a payment method; the flow works with `AI_PROVIDER` unset.
-- Migration 0025 needs Vang's sign-off.
+- The migration takes the next free number (0026 or later; 0025 went to ticket 42) and needs Vang's sign-off.
 
 ## To do (agent)
 

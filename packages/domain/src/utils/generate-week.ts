@@ -62,9 +62,11 @@ export function generateWeek(input: GenerateWeekInput): GeneratedWeek | null {
 
   const exercisesById = new Map(input.library.map((exercise) => [exercise.id, exercise]));
   const usedInWeek = new Set<string>();
+  const likedIds = new Set(input.likedExerciseIds);
   const sessions: GeneratedSession[] = [];
   for (const [index, slot] of placed.entries()) {
     const pickInput: PickExercisesInput = {
+      likedIds,
       library: input.library,
       equipment: input.equipment,
       excludedAreas: input.excludedAreas,

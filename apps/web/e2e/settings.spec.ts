@@ -63,6 +63,33 @@ test('Settings -> Exercises I avoid saves a pick and keeps it after a reload', a
   await expect(page.getByTestId('exercise-list').getByRole('checkbox').first()).toBeChecked();
 });
 
+test('Settings -> Exercises I like saves a pick and keeps it after a reload', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(JOURNEY_TIMEOUT_MS);
+  await signUpToReveal(page, testInfo.title);
+  await page.getByTestId('reveal-continue').click();
+  await page.getByTestId('settings-link').click();
+  await page.getByTestId('settings-likes-link').click();
+  await expect(page).toHaveURL(/\/settings\/likes$/);
+
+  await expect(page.getByTestId('exercise-list')).toBeVisible();
+  await expect(page.getByTestId('exercises-count')).toContainText('0 of 30 picked');
+  await expectNoAccessibilityViolations(page);
+
+  await page.getByTestId('exercise-search').fill('squat');
+  const first = page.getByTestId('exercise-list').getByRole('checkbox').first();
+  const name = await first.evaluate((box) => box.closest('label')?.textContent?.trim() ?? '');
+  await first.click();
+  await page.getByTestId('exercises-save').click();
+  await expect(page.getByTestId('exercises-saved')).toBeVisible();
+
+  await page.reload();
+  await expect(page.getByTestId('exercises-count')).toContainText('1 of 30 picked');
+  await page.getByTestId('exercise-search').fill(name);
+  await expect(page.getByTestId('exercise-list').getByRole('checkbox').first()).toBeChecked();
+});
+
 test('Exercises picked in onboarding are saved once the person has consented', async ({
   page,
 }, testInfo) => {

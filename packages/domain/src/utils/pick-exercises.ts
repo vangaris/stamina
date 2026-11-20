@@ -23,6 +23,8 @@ import { slotsOf } from './slots-of.ts';
  *   upper: push, pull, overhead) in that order, then more from any pattern of the focus.
  * - Sport support prefers the movement patterns the sport's key movements map to; accessories
  *   prefer exercises that load the sport's high-load areas.
+ * - Among otherwise equal candidates an exercise the person likes comes first (`likedIds`); a like
+ *   never admits an exercise the filters dropped.
  * - An exercise already planned earlier in the week is passed over while another candidate
  *   remains; one exercise appears at most once in a Session.
  * - A Recovery Session's accessories take core and mobility exercises first and any other
@@ -32,7 +34,7 @@ import { slotsOf } from './slots-of.ts';
  *   that slot would have had go to accessories-core so the Session length is still filled.
  */
 export function pickExercises(input: PickExercisesInput): PickedExercise[] | null {
-  const { focus, limited, minutes, sport, usedInWeek } = input;
+  const { focus, likedIds, limited, minutes, sport, usedInWeek } = input;
   if (SLOT_COUNTS_BY_MINUTES[minutes] === undefined) return null;
 
   const supportPatterns = new Set<MovementPattern>(
@@ -68,6 +70,7 @@ export function pickExercises(input: PickExercisesInput): PickedExercise[] | nul
             isFallback(exercise) ? 1 : 0,
             usedInWeek.has(exercise.id) ? 1 : 0,
             prefers(exercise) ? 0 : 1,
+            likedIds?.has(exercise.id) ? 0 : 1,
             chosen.some((c) => c.movementPattern === exercise.movementPattern) ? 1 : 0,
           ],
         }))

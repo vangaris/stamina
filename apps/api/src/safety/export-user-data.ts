@@ -29,6 +29,7 @@ import { toExportedFeedback } from '../feedback/index.ts';
 import { readIssuedInvites } from '../invites/read-issued-invites.ts';
 import { readProgram, readProgramHistory } from '../program/index.ts';
 import { readExerciseDislikeIds } from '../exercise-dislikes/index.ts';
+import { readExerciseLikeIds } from '../exercise-likes/index.ts';
 import { toExportedReminder } from '../reminders/index.ts';
 import { toFinishedSession } from '../sessions/index.ts';
 import { toNutritionSetup } from '../nutrition/index.ts';
@@ -65,6 +66,7 @@ export async function exportUserData(
     mealIdeaDayRows,
     reminderRow,
     exerciseDislikeIds,
+    exerciseLikeIds,
     feedbackRows,
     issuedInvites,
   } = await withUser(db, userId, async (tx) => ({
@@ -130,6 +132,7 @@ export async function exportUserData(
       .orderBy(asc(mealIdeaDay.date)),
     reminderRow: (await tx.select().from(reminder).where(eq(reminder.userId, userId)))[0],
     exerciseDislikeIds: await readExerciseDislikeIds(tx, userId),
+    exerciseLikeIds: await readExerciseLikeIds(tx, userId),
     feedbackRows: await tx
       .select()
       .from(feedback)
@@ -233,6 +236,7 @@ export async function exportUserData(
     })),
     reminder: toExportedReminder(reminderRow),
     exerciseDislikes: exerciseDislikeIds,
+    exerciseLikes: exerciseLikeIds,
     feedback: feedbackRows.map(toExportedFeedback),
     invitesIssued: issuedInvites,
     sportRequests: sportRequestRows.map((row) => ({

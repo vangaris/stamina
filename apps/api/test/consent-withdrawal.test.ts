@@ -64,6 +64,8 @@ const GATED_REQUESTS: readonly { method: HttpMethod; path: string }[] = [
   { method: HttpMethod.Post, path: ApiPath.MealLogs },
   { method: HttpMethod.Get, path: ApiPath.ExerciseDislikes },
   { method: HttpMethod.Put, path: ApiPath.ExerciseDislikes },
+  { method: HttpMethod.Get, path: ApiPath.ExerciseLikes },
+  { method: HttpMethod.Put, path: ApiPath.ExerciseLikes },
   { method: HttpMethod.Post, path: ApiPath.Advice },
 ];
 

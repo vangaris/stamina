@@ -11,6 +11,7 @@ import {
 import { eq, sql } from 'drizzle-orm';
 import { exercise, profile } from '../db/schema.ts';
 import { readExerciseDislikeIds } from '../exercise-dislikes/index.ts';
+import { readExerciseLikeIds } from '../exercise-likes/index.ts';
 import type { UserTx } from '../db/types.ts';
 import { toExercise } from '../exercises/to-exercise.ts';
 import { toSavedProfile } from '../profile/to-saved-profile.ts';
@@ -84,6 +85,7 @@ export async function readProgramInputs(
     input: {
       ...input,
       library: libraryWithoutDislikes(input, library, await readExerciseDislikeIds(tx, userId)),
+      likedExerciseIds: await readExerciseLikeIds(tx, userId),
     },
   };
 }

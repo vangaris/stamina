@@ -23,7 +23,9 @@ describe('the Greek messages', () => {
     const offenders = Object.entries(flattenMessages(messages[Locale.El]))
       .map(([key, value]) => ({
         key,
-        words: (value.match(CAPITAL_AFTER_LOWERCASE) ?? []).filter((word) => !(word in PROPER_NAMES)),
+        words: (value.match(CAPITAL_AFTER_LOWERCASE) ?? []).filter(
+          (word) => !(word in PROPER_NAMES),
+        ),
       }))
       .filter(({ words }) => words.length > 0)
       .map(({ key, words }) => `${key}: ${words.join(', ')}`);

@@ -171,6 +171,7 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
   const reminders = createFakeReminders();
   /** The exercises each user does not want, sorted. */
   const exerciseDislikes = new Map<string, string[]>();
+  const exerciseLikes = new Map<string, string[]>();
   const stopFlags = createFakeStopFlags();
 
   const activityLog = createFakeActivityLog();
@@ -456,6 +457,7 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
         mealLogs: nutrition.allMeals(userId),
         mealIdeaDays: [],
         exerciseDislikes: exerciseDislikes.get(userId) ?? [],
+        exerciseLikes: exerciseLikes.get(userId) ?? [],
         consents: [...(consents.get(userId) ?? [])],
         sportRequests: sportRequests.has(userId) ? [sportRequests.get(userId)!] : [],
         adaptations: adaptations.all(userId),
@@ -486,6 +488,7 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
       weighIns.forget(userId);
       nutrition.forget(userId);
       exerciseDislikes.delete(userId);
+      exerciseLikes.delete(userId);
     },
     advise: async (request) => {
       await requireUserId();
@@ -500,6 +503,24 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
       const known = new Set(FAKE_EXERCISE_LIBRARY.map(({ id }) => id));
       if (exerciseIds.some((id) => !known.has(id))) throw new ApiError(HttpStatus.BadRequest);
       exerciseDislikes.set(userId, [...exerciseIds].sort());
+      exerciseLikes.set(
+        userId,
+        (exerciseLikes.get(userId) ?? []).filter((id) => !exerciseIds.includes(id)),
+      );
+      return { exerciseIds: [...exerciseIds].sort() };
+    },
+    getExerciseLikes: async () => ({
+      exerciseIds: [...(exerciseLikes.get(await requireUserId()) ?? [])].sort(),
+    }),
+    saveExerciseLikes: async ({ exerciseIds }) => {
+      const userId = await requireUserId();
+      const known = new Set(FAKE_EXERCISE_LIBRARY.map(({ id }) => id));
+      if (exerciseIds.some((id) => !known.has(id))) throw new ApiError(HttpStatus.BadRequest);
+      exerciseLikes.set(userId, [...exerciseIds].sort());
+      exerciseDislikes.set(
+        userId,
+        (exerciseDislikes.get(userId) ?? []).filter((id) => !exerciseIds.includes(id)),
+      );
       return { exerciseIds: [...exerciseIds].sort() };
     },
     getProgram: async () => readProgram(await requireUserId()),
