@@ -4,7 +4,7 @@
 
 **Blocked by:** 33: Calendar epic: decisions, glossary and tickets
 
-**Status:** in-progress
+**Status:** done
 
 **Phase:** A (owner-only; nothing here needs a payment method)
 
@@ -30,7 +30,7 @@ See the design section above. It is the single source for the files to create or
 - [x] A user can like and unlike exercises and sees them in Settings
 - [x] Likes rank exercises first among equal candidates; dislikes still hard-filter and safety still wins
 - [x] Likes appear in export and are removed on delete
-- [ ] **`/code-review`** run and its findings fixed
+- [x] **`/code-review`** run and its findings fixed
 
 ## Notes
 
