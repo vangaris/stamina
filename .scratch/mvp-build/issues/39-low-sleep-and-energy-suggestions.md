@@ -4,7 +4,7 @@
 
 **Blocked by:** 38: Change set, undo and Check-in correction
 
-**Status:** in-progress
+**Status:** done
 
 **Phase:** A (owner-only; nothing here needs a payment method)
 
@@ -31,7 +31,7 @@ See the design section above. It is the single source for the files to create or
 - [x] A single low sleep or energy answer lightens the Session the same way a poor Check-in does, never harder
 - [x] A Correction raises a new suggestion from the corrected answers, and one built on a replaced Check-in stops standing
 - [x] API-seam tests cover a low sleep value and a low energy value
-- [ ] **`/code-review`** run and its findings fixed
+- [x] **`/code-review`** run and its findings fixed
 
 ## Notes
 

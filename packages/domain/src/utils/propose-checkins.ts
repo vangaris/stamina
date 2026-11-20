@@ -1,7 +1,12 @@
 import { ADAPTATION_LOOKBACK_DAYS, SORE_AREA_SORENESS } from '../config.ts';
 import { AdaptationChangeKind } from '../enums/adaptation-change-kind.ts';
 import { AdaptationRule } from '../enums/adaptation-rule.ts';
-import type { AdaptationContext, AdaptationProposal } from '../types.ts';
+import type {
+  AdaptationChange,
+  AdaptationContext,
+  AdaptationProposal,
+  AdaptationSession,
+} from '../types.ts';
 import { compareText } from './compare-text.ts';
 import { daysBetween } from './days-between.ts';
 import { heavySessions } from './heavy-sessions.ts';
@@ -12,6 +17,19 @@ import { lowCheckinRule } from './low-checkin-rule.ts';
 import { recoveryExercises } from './recovery-exercises.ts';
 import { swapSessionExercises } from './swap-session-exercises.ts';
 import { targetedAreas } from './targeted-areas.ts';
+
+/** Lighten the Session, else make it a Recovery Session, else nothing: what a poor or a low answer asks for. */
+function lightenOrRecovery(
+  context: AdaptationContext,
+  session: AdaptationSession,
+): AdaptationChange | null {
+  if (lightenExercises(session.exercises) !== null) {
+    return { kind: AdaptationChangeKind.LightenSession, sessionId: session.id };
+  }
+  return recoveryExercises(context, session) !== null
+    ? { kind: AdaptationChangeKind.SwapToRecovery, sessionId: session.id }
+    : null;
+}
 
 /**
  * Rules 2 and 3: a poor Check-in lightens (or makes a Recovery Session of) the heavy Session of
@@ -37,12 +55,7 @@ export function proposeCheckins(context: AdaptationContext): AdaptationProposal[
 
     if (isPoorCheckin(checkin)) {
       if (isRaised(history, AdaptationRule.PoorCheckin, checkin.id)) continue;
-      const change =
-        lightenExercises(session.exercises) !== null
-          ? { kind: AdaptationChangeKind.LightenSession as const, sessionId: session.id }
-          : recoveryExercises(context, session) !== null
-            ? { kind: AdaptationChangeKind.SwapToRecovery as const, sessionId: session.id }
-            : null;
+      const change = lightenOrRecovery(context, session);
       if (change === null) continue;
       proposals.push({
         ruleId: AdaptationRule.PoorCheckin,
@@ -56,12 +69,7 @@ export function proposeCheckins(context: AdaptationContext): AdaptationProposal[
     } else if (lowCheckinRule(checkin) !== null) {
       const ruleId = lowCheckinRule(checkin)!;
       if (isRaised(history, ruleId, checkin.id)) continue;
-      const change =
-        lightenExercises(session.exercises) !== null
-          ? { kind: AdaptationChangeKind.LightenSession as const, sessionId: session.id }
-          : recoveryExercises(context, session) !== null
-            ? { kind: AdaptationChangeKind.SwapToRecovery as const, sessionId: session.id }
-            : null;
+      const change = lightenOrRecovery(context, session);
       if (change === null) continue;
       proposals.push({
         ruleId,
