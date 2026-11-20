@@ -49,6 +49,8 @@ export {
   MAX_DISLIKES,
   MAX_EXERCISE_DISLIKES,
   MAX_EXERCISE_LIKES,
+  MIN_STYLE_POOL,
+  STYLE_EQUIPMENT,
   PORTION_UNIT_STEP,
   MAX_HEIGHT_CM,
   MAX_MEALS_PER_DAY,
@@ -367,3 +369,6 @@ export { slotTargets } from './utils/slot-targets.ts';
 export { templateAllergens } from './utils/template-allergens.ts';
 export { templateOrigins } from './utils/template-origins.ts';
 export { mealIdeas } from './utils/meal-ideas.ts';
+export { TrainingStyle } from './enums/training-style.ts';
+export { equipmentForStyle } from './utils/equipment-for-style.ts';
+export { stylePool } from './utils/style-pool.ts';

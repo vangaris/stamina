@@ -7,6 +7,7 @@ import { BodyHalf } from './enums/body-half.ts';
 import { ConsentPurpose } from './enums/consent-purpose.ts';
 import { Emphasis } from './enums/emphasis.ts';
 import { Equipment } from './enums/equipment.ts';
+import { TrainingStyle } from './enums/training-style.ts';
 import { Intensity } from './enums/intensity.ts';
 import { LaunchSport } from './enums/launch-sport.ts';
 import { MovementPattern } from './enums/movement-pattern.ts';
@@ -379,6 +380,29 @@ export const REFERRAL_QUESTIONS: readonly ScreeningQuestion[] = [
 export const CONSENT_TEXT_VERSIONS: Readonly<Record<ConsentPurpose, string>> = {
   [ConsentPurpose.Disclaimer]: 'disclaimer-v1',
   [ConsentPurpose.HealthData]: 'health-data-v1',
+};
+
+/**
+ * The fewest styled exercises a main-strength slot needs before the style filters it. Below this
+ * the slot uses the unstyled pool (a thin pool would repeat the same lifts), and the week says so.
+ */
+export const MIN_STYLE_POOL = 3;
+
+/**
+ * The kit a style usually means: choosing it adds this equipment to what the engine assumes,
+ * until a person can say exactly what they have. Always on top of `DEFAULT_EQUIPMENT`.
+ */
+export const STYLE_EQUIPMENT: Readonly<Record<TrainingStyle, readonly Equipment[]>> = {
+  [TrainingStyle.SimpleGym]: [Equipment.Barbell, Equipment.Bench, Equipment.Machine],
+  [TrainingStyle.CrossFit]: [
+    Equipment.Barbell,
+    Equipment.Kettlebell,
+    Equipment.PullUpBar,
+    Equipment.Box,
+  ],
+  [TrainingStyle.Calisthenics]: [Equipment.PullUpBar, Equipment.Box],
+  [TrainingStyle.Weightlifting]: [Equipment.Barbell, Equipment.Bench],
+  [TrainingStyle.Hyrox]: [Equipment.Kettlebell, Equipment.MedicineBall],
 };
 
 /** What a person is assumed to have until they say otherwise: bodyweight and dumbbells. */

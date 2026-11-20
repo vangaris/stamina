@@ -1,4 +1,6 @@
 import { DEFAULT_RECOVERY_WINDOW_HOURS } from '../config.ts';
+import { SessionFocus } from '../enums/session-focus.ts';
+import { SessionSlot } from '../enums/session-slot.ts';
 import { TrainingMode } from '../enums/training-mode.ts';
 import type {
   GenerateWeekInput,
@@ -15,6 +17,8 @@ import { pickExercises } from './pick-exercises.ts';
 import { placeSessions } from './place-sessions.ts';
 import { planFocuses } from './plan-focuses.ts';
 import { prescribe } from './prescribe.ts';
+import { slotCandidates } from './slot-candidates.ts';
+import { stylePool } from './style-pool.ts';
 import { validatePicks } from './validate-picks.ts';
 import { weekDates } from './week-dates.ts';
 
@@ -64,9 +68,11 @@ export function generateWeek(input: GenerateWeekInput): GeneratedWeek | null {
   const usedInWeek = new Set<string>();
   const likedIds = new Set(input.likedExerciseIds);
   const sessions: GeneratedSession[] = [];
+  let styleFallback = false;
   for (const [index, slot] of placed.entries()) {
     const pickInput: PickExercisesInput = {
       likedIds,
+      ...(input.trainingStyle === undefined ? {} : { style: input.trainingStyle }),
       library: input.library,
       equipment: input.equipment,
       excludedAreas: input.excludedAreas,
@@ -77,6 +83,7 @@ export function generateWeek(input: GenerateWeekInput): GeneratedWeek | null {
       usedInWeek,
     };
     const picks = chosenPicks(pickInput, input.picks?.[index]) ?? pickExercises(pickInput);
+    styleFallback ||= mainStrengthFellBack(pickInput);
     if (picks === null) return null;
     sessions.push({
       ...slot,
@@ -100,7 +107,7 @@ export function generateWeek(input: GenerateWeekInput): GeneratedWeek | null {
       }),
     });
   }
-  return { emphasis, startsOn, weekInBlock, limited, sessions };
+  return { emphasis, startsOn, weekInBlock, limited, sessions, styleFallback };
 }
 
 /** The caller's choice for one Session when it passes `validatePicks`, else `null`: the rules pick instead. */
@@ -113,4 +120,11 @@ function chosenPicks(
   if (spec === null) return null;
   const result = validatePicks(spec, chosen);
   return result.valid ? result.picks : null;
+}
+
+/** Whether a style was asked for and this Session's main-strength pool was too thin to use it. */
+function mainStrengthFellBack(input: PickExercisesInput): boolean {
+  if (input.style === undefined || input.focus === SessionFocus.Recovery) return false;
+  return stylePool(slotCandidates(input, SessionSlot.MainStrength, new Set()), input.style)
+    .fellBack;
 }
