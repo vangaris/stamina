@@ -47,3 +47,36 @@ test('"I played" hard the day before a heavy Session suggests a change; acceptin
   await expect(page.getByTestId('session-card')).toHaveCount(2);
   await expectNoAccessibilityViolations(page);
 });
+
+test('Undo on the change card puts the week back as it was', async ({ page }, testInfo) => {
+  test.setTimeout(JOURNEY_TIMEOUT_MS);
+  await signUpToReveal(page, testInfo.title, { flexibleWeek: true });
+  await page.getByTestId('reveal-continue').click();
+  await expect(page).toHaveURL(/\/today$/);
+
+  await page.getByTestId('week-link').click();
+  await expect(page.getByTestId('week-list')).toBeVisible();
+  const sessionsBefore = await page.getByTestId('session-card').allInnerTexts();
+  await page.goBack();
+
+  await page.getByTestId('played-open').click();
+  await page.getByTestId('played-save').click();
+  await expect(page.getByTestId('adaptation-card')).toHaveCount(1);
+  await page.getByTestId('adaptation-accept').click();
+
+  // The plan changed, and the card that took the suggestion's place offers the Undo.
+  await expect(page.getByTestId('adaptation-card')).toHaveCount(0);
+  const changed = page.getByTestId('adaptation-changed');
+  await expect(changed).toContainText('Your plan was changed.');
+  await expectNoAccessibilityViolations(page);
+
+  await page.getByTestId('adaptation-undo').click();
+  await expect(page.getByTestId('adaptation-notice')).toHaveText('Your plan is back as it was.');
+  await expect(changed).toHaveCount(0);
+
+  // Every Session is as it was; the Activity the person logged stays on its day.
+  await page.getByTestId('week-link').click();
+  await expect(page.getByTestId('week-list')).toBeVisible();
+  expect(await page.getByTestId('session-card').allInnerTexts()).toEqual(sessionsBefore);
+  await expect(page.getByTestId('week-list')).toContainText('Load');
+});

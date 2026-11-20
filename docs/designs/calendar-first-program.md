@@ -384,7 +384,7 @@ Cell shape: date, day type, Session summary (id, focus, minutes, status) or none
 
 #### 6. `apps/api/src/checkins/correct-checkin.ts` and `.test.ts`, `routes/checkin-routes.ts` (Create / Modify), `packages/contracts/src/checkin-schema.ts` (Modify)
 
-*   **Proposed Changes**: `POST /checkins/correct` with the same body as a first submit (id, date, sleep, soreness, energy). It requires an existing Check-in for that date, within `CHECKIN_CORRECTION_DAYS = 7` (domain config). It inserts a new row and calls `refreshAdaptations`. A proposal built on the old value is superseded by the existing stale-basis rule, so it can no longer be accepted. No migration.
+*   **Proposed Changes**: `POST /checkins/correct` with the same body as a first submit (id, date, sleep, soreness, energy). It requires an existing Check-in for that date, within `CHECKIN_CORRECTION_DAYS = 7` (domain config). It inserts a new row and calls `refreshAdaptations`. A Check-in suggestion is raised on one Check-in's id, so one whose Check-in is no longer the latest of its day stops standing (`isAdaptationSupported`) and cannot be accepted; the stale-basis rule alone would not catch it, because a correction changes no Session. No migration.
 
 #### 7. Client: `packages/app-core/src/handlers/undo-change-set.ts`, `correct-checkin.ts`, `get-change-sets.ts` (Create); `request-type.ts`, `create-app-registry.ts` (Modify); `apps/web/src/features/change-history/` (Create); `apps/web/src/features/checkin/` (Modify); fakes and fixtures
 

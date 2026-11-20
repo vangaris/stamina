@@ -59,3 +59,37 @@ test('three taps answer the Check-in on Today, then "Something unusual" lists th
     await expect(sheet.getByText(option, { exact: true })).toBeVisible();
   }
 });
+
+test('"Change my answers" asks the three questions again and the new answers count', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(JOURNEY_TIMEOUT_MS);
+  await signUpToReveal(page, testInfo.title);
+  await page.getByTestId('reveal-continue').click();
+  await expect(page).toHaveURL(/\/today$/);
+
+  await page.getByTestId('checkin-score-4').click();
+  await page.getByTestId('checkin-score-2').click();
+  await page.getByTestId('checkin-score-3').click();
+  await expect(page.getByTestId('checkin-done')).toBeVisible();
+
+  // Starting a correction, then going back from the first question, leaves the answers as they were.
+  await page.getByTestId('checkin-correct').click();
+  await expect(page.getByTestId('checkin-heading')).toHaveText('How did you sleep?');
+  await page.getByTestId('checkin-back').click();
+  await expect(page.getByTestId('checkin-answers')).toContainText('4 of 5');
+
+  // The correction: three new answers, then the card shows them.
+  await page.getByTestId('checkin-correct').click();
+  await page.getByTestId('checkin-score-5').click();
+  await page.getByTestId('checkin-score-5').click();
+  await page.getByTestId('checkin-score-5').click();
+  const answers = page.getByTestId('checkin-answers');
+  await expect(answers).toContainText('5 of 5');
+  await expect(answers).not.toContainText('4 of 5');
+  await expectNoAccessibilityViolations(page);
+
+  // Reloading keeps the correction: it is the latest Check-in of the day.
+  await page.reload();
+  await expect(page.getByTestId('checkin-answers')).toContainText('5 of 5');
+});

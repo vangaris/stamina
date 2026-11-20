@@ -1519,7 +1519,7 @@ export const changeSetUndo = pgTable(
       .references(() => appUser.id, { onDelete: 'cascade' }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
-  (table) => [
+  () => [
     pgPolicy('change_set_undo_owner_select', {
       for: 'select',
       to: APP_ROLE,
