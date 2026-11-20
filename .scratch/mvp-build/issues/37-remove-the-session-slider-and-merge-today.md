@@ -4,7 +4,7 @@
 
 **Blocked by:** 36: Calendar UI: Day, Week and Month
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 **Phase:** A (owner-only; nothing here needs a payment method)
 
