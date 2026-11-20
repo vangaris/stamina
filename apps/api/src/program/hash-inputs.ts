@@ -1,5 +1,6 @@
 import { RULES_VERSION, type GenerateWeekInput } from '@stamina/domain';
 import { canonicalJson } from './canonical-json.ts';
+import { hashText } from './hash-text.ts';
 
 const sorted = <T extends string>(values: readonly T[]): T[] => [...values].sort();
 
@@ -32,6 +33,5 @@ export async function hashInputs(input: GenerateWeekInput): Promise<string> {
     // Only a restarted Block asks for more reps in reserve, so every other week hashes as before.
     ...(input.rirBoost ? { rirBoost: input.rirBoost } : {}),
   });
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical));
-  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+  return hashText(canonical);
 }

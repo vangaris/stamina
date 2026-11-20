@@ -99,8 +99,19 @@ export {
   reminderStateSchema,
 } from './reminder-schema.ts';
 export { stopFlagPath } from './utils/stop-flag-path.ts';
+export { ChangeSetRejection } from './enums/change-set-rejection.ts';
+export { ChangeSetSubpath } from './enums/change-set-subpath.ts';
+export { CorrectCheckinRejection } from './enums/correct-checkin-rejection.ts';
+export { changeSetPath } from './utils/change-set-path.ts';
+export {
+  changeSetListSchema,
+  changeSetSchema,
+  exportedChangeSetSchema,
+  undoChangeSetResultSchema,
+} from './change-set-schema.ts';
 export {
   checkinSchema,
+  correctCheckinResultSchema,
   exportedCheckinSchema,
   latestCheckinResponseSchema,
   submitCheckinResultSchema,
@@ -205,6 +216,11 @@ export type {
   AcceptAdaptation,
   AcceptAdaptationResult,
   Adaptation,
+  ChangeSet,
+  ChangeSetList,
+  CorrectCheckinResult,
+  ExportedChangeSet,
+  UndoChangeSetResult,
   AdaptationChange,
   AnotherIdea,
   AnotherIdeaResult,

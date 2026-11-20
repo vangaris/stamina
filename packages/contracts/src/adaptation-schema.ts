@@ -80,6 +80,8 @@ export const acceptAdaptationResultSchema = z.discriminatedUnion('status', [
     recorded: z.boolean(),
     adaptation: adaptationSchema,
     program: programWeekSchema,
+    /** The Change set an accept made, to undo it; `null` for a replay of an accept the server already has. */
+    changeSetId: z.uuid().nullable(),
   }),
   z.object({
     status: z.literal(RecordStatus.Rejected),

@@ -23,6 +23,7 @@ import type { Db } from '../db/types.ts';
 import { withUser } from '../db/with-user.ts';
 import { toLoggedActivity } from '../activities/index.ts';
 import { readAdaptationRows, toExportedAdaptation } from '../adaptations/index.ts';
+import { readExportedChangeSets } from '../change-sets/index.ts';
 import { toCheckin } from '../checkins/index.ts';
 import { toExportedFeedback } from '../feedback/index.ts';
 import { readIssuedInvites } from '../invites/read-issued-invites.ts';
@@ -56,6 +57,7 @@ export async function exportUserData(
     activityRows,
     checkinRows,
     adaptationRows,
+    changeSetRows,
     stopFlagRows,
     weighInRows,
     waterRows,
@@ -100,6 +102,7 @@ export async function exportUserData(
       .where(eq(checkin.userId, userId))
       .orderBy(asc(checkin.submittedAt)),
     adaptationRows: await readAdaptationRows(tx, userId),
+    changeSetRows: await readExportedChangeSets(tx, userId),
     stopFlagRows: await tx
       .select()
       .from(stopFlag)
@@ -186,6 +189,7 @@ export async function exportUserData(
     activities: activityRows.map(toLoggedActivity),
     checkins: checkinRows.map(toCheckin),
     adaptations: adaptationRows.map(toExportedAdaptation),
+    changeSets: changeSetRows,
     stopFlags: stopFlagRows.map((row) => ({
       id: row.id,
       flag: row.flag,

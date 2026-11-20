@@ -10,15 +10,15 @@ import type { UserTx } from '../db/types.ts';
  * its exercises left as they are. Reproducibility columns come along: `inputs_hash`, `limited`
  * and `beta` are copied, `rules_version` is the engine's now, and `model` and `prompt_version`
  * stay only while the exercise ids are the ones the AI picked. An exercise that stays keeps its
- * `pick_reason`. Every revision must name the Session it replaces. The caller holds `lockUser`
+ * `pick_reason`. Returns the ids of the new rows, in the order of `revisions`. Every revision must name the Session it replaces. The caller holds `lockUser`
  * and has checked that nothing was done in those Sessions.
  */
 export async function reviseSessions(
   tx: UserTx,
   userId: string,
   revisions: readonly RevisedSession[],
-): Promise<void> {
-  if (revisions.length === 0) return;
+): Promise<string[]> {
+  if (revisions.length === 0) return [];
   const replacedIds = revisions.map(({ supersedes }) => supersedes!);
   const replaced = await tx.select().from(session).where(inArray(session.id, replacedIds));
   const replacedExercises = await tx
@@ -92,4 +92,5 @@ export async function reviseSessions(
       })),
     ),
   );
+  return stored.map(({ id }) => id);
 }

@@ -8,6 +8,8 @@ import {
 import {
   AdaptationRule,
   AdaptationStatus,
+  ChangeItemKind,
+  ChangeScope,
   Allergen,
   BodyArea,
   BodyDirection,
@@ -1420,6 +1422,110 @@ export const adaptationDecision = pgTable(
       using: sql`user_id = app_user_id()::uuid`,
     }),
     pgPolicy('adaptation_decision_owner_insert', {
+      for: 'insert',
+      to: APP_ROLE,
+      withCheck: sql`user_id = app_user_id()::uuid`,
+    }),
+  ],
+).enableRLS();
+
+/**
+ * One accepted change to the Program: what raised it, how far it reached, the rules that made it
+ * and the inputs they read (a hash, never the inputs). Append-only like `adaptation`: the app
+ * reads and inserts its own rows. "Undone" is a row in `change_set_undo`, never an update here.
+ */
+export const changeSet = pgTable(
+  'change_set',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => appUser.id, { onDelete: 'cascade' }),
+    /** What raised the change: the rule of the accepted Adaptation. */
+    trigger: text('trigger').$type<AdaptationRule>().notNull(),
+    scope: text('scope').$type<ChangeScope>().notNull(),
+    ruleIds: text('rule_ids').array().$type<AdaptationRule[]>().notNull(),
+    rulesVersion: integer('rules_version').notNull(),
+    inputsHash: text('inputs_hash').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    check('change_set_trigger_valid', isOneOf(table.trigger, Object.values(AdaptationRule))),
+    check('change_set_scope_valid', isOneOf(table.scope, Object.values(ChangeScope))),
+    check('change_set_rules_version_positive', sql`${table.rulesVersion} >= 1`),
+    check('change_set_inputs_hash_valid', sql`${table.inputsHash} ~ '^[0-9a-f]{64}$'`),
+    index('change_set_user_created').on(table.userId, table.createdAt),
+    pgPolicy('change_set_owner_select', {
+      for: 'select',
+      to: APP_ROLE,
+      using: sql`user_id = app_user_id()::uuid`,
+    }),
+    pgPolicy('change_set_owner_insert', {
+      for: 'insert',
+      to: APP_ROLE,
+      withCheck: sql`user_id = app_user_id()::uuid`,
+    }),
+  ],
+).enableRLS();
+
+/**
+ * What a Change set made, in the order it made it: the Session revisions (`ref_id` is the id of
+ * the new Session row). Append-only.
+ */
+export const changeSetItem = pgTable(
+  'change_set_item',
+  {
+    changeSetId: uuid('change_set_id')
+      .notNull()
+      .references(() => changeSet.id, { onDelete: 'cascade' }),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => appUser.id, { onDelete: 'cascade' }),
+    sequence: integer('sequence').notNull(),
+    kind: text('kind').$type<ChangeItemKind>().notNull(),
+    refId: uuid('ref_id').notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.changeSetId, table.sequence] }),
+    check('change_set_item_kind_valid', isOneOf(table.kind, Object.values(ChangeItemKind))),
+    check('change_set_item_sequence_valid', sql`${table.sequence} >= 0`),
+    pgPolicy('change_set_item_owner_select', {
+      for: 'select',
+      to: APP_ROLE,
+      using: sql`user_id = app_user_id()::uuid`,
+    }),
+    pgPolicy('change_set_item_owner_insert', {
+      for: 'insert',
+      to: APP_ROLE,
+      withCheck: sql`user_id = app_user_id()::uuid`,
+    }),
+  ],
+).enableRLS();
+
+/**
+ * The person undid a Change set. One per Change set (the unique key), so a second undo is a
+ * conflict the insert ignores and the first wins. Append-only.
+ */
+export const changeSetUndo = pgTable(
+  'change_set_undo',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    changeSetId: uuid('change_set_id')
+      .notNull()
+      .unique()
+      .references(() => changeSet.id, { onDelete: 'cascade' }),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => appUser.id, { onDelete: 'cascade' }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    pgPolicy('change_set_undo_owner_select', {
+      for: 'select',
+      to: APP_ROLE,
+      using: sql`user_id = app_user_id()::uuid`,
+    }),
+    pgPolicy('change_set_undo_owner_insert', {
       for: 'insert',
       to: APP_ROLE,
       withCheck: sql`user_id = app_user_id()::uuid`,

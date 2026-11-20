@@ -41,6 +41,8 @@ export enum ApiPath {
   Adaptations = '/adaptations',
   /** The Calendar: `GET /calendar?from=&to=` reads one cell per day, at most 42 days. */
   Calendar = '/calendar',
+  /** Accepted changes to the Program: `GET /change-sets` lists them, `POST /change-sets/{id}/undo` undoes one. */
+  ChangeSets = '/change-sets',
   /** How the week is going: `GET /progress` reads Sessions, Activities, the Load bars, the verdict and the weigh-in state. */
   Progress = '/progress',
   /** The optional weekly weigh-in: `POST /weigh-ins` stores one (kilograms). */

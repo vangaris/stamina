@@ -6,6 +6,7 @@ import { programWeekSchema } from './program-schema.ts';
 import { savedProfileSchema } from './saved-profile-schema.ts';
 import { exportedActivitySchema } from './activity-schema.ts';
 import { exportedAdaptationSchema } from './adaptation-schema.ts';
+import { exportedChangeSetSchema } from './change-set-schema.ts';
 import { exportedCheckinSchema } from './checkin-schema.ts';
 import { exportedFeedbackSchema } from './feedback-schema.ts';
 import { exportedInviteSchema } from './invites-schema.ts';
@@ -58,6 +59,8 @@ export const userExportSchema = z.object({
   checkins: z.array(exportedCheckinSchema),
   /** Every Adaptation suggested to the person, decided or not, oldest first. */
   adaptations: z.array(exportedAdaptationSchema),
+  /** Every accepted change to the Program, with the Sessions it made and when it was undone, oldest first. */
+  changeSets: z.array(exportedChangeSetSchema),
   /** Every stop flag the person reported, oldest first. */
   stopFlags: z.array(exportedStopFlagSchema),
   /** Every weigh-in the person logged, oldest first. */

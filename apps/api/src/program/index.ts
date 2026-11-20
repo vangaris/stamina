@@ -1,7 +1,9 @@
 export { FIRST_REVISION } from './config.ts';
 export { createProgram } from './create-program.ts';
 export { ProgramInputsStatus } from './enums/program-inputs-status.ts';
+export { canonicalJson } from './canonical-json.ts';
 export { hashInputs } from './hash-inputs.ts';
+export { hashText } from './hash-text.ts';
 export { readCurrentWeek } from './read-current-week.ts';
 export { generateAhead } from './generate-ahead.ts';
 export { readProgram } from './read-program.ts';
