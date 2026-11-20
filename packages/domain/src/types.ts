@@ -927,3 +927,27 @@ export interface CalendarCell {
   /** `isPoorCheckin` holds for that day's Check-in; false when there is none. */
   poorCheckin: boolean;
 }
+
+/** A stored Session revision the Calendar's Undo may replace: the one an accepted Adaptation made, and the one it replaced. */
+export interface UndoableSession {
+  /** The revision the Adaptation made. */
+  sessionId: string;
+  revision: number;
+  /** The revision it replaced. */
+  previous: { sessionId: string; blockId: string; date: string };
+}
+
+/** A revision already stored: the key `invertAdaptation` must not repeat. */
+export interface TakenRevision {
+  blockId: string;
+  date: string;
+  revision: number;
+}
+
+/** One Session of an undo: a new revision that replaces `replaces` and restores the content of `restores`. */
+export interface UndoStep {
+  replaces: string;
+  restores: string;
+  blockId: string;
+  revision: number;
+}

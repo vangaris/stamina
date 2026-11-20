@@ -18,7 +18,8 @@ import { FIRST_REVISION, hashInputs } from '../program/index.ts';
  * unfinished Sessions it replaces (both in date order): `supersedes_id` points at it and the
  * revision is one above, so those rows stop being current. `generation` and `rirBoost` are what
  * the week was generated from; the Sessions record their hash. The AI picked nothing, so `model`
- * and `prompt_version` are null. The caller holds `lockUser` and has checked that nothing was done
+ * and `prompt_version` are null. Returns the ids of the new Sessions, in the order of the week's
+ * Sessions. The caller holds `lockUser` and has checked that nothing was done
  * in the replaced Sessions.
  */
 export async function startBlockWeek(
@@ -27,7 +28,7 @@ export async function startBlockWeek(
   applied: AppliedAdaptation,
   generation: GenerationBasis,
   rirBoost: number,
-): Promise<void> {
+): Promise<string[]> {
   const week = applied.block;
   if (week === null) throw new Error('a new Block comes with a repeated week or a restarted Block');
 
@@ -104,4 +105,5 @@ export async function startBlockWeek(
       })),
     ),
   );
+  return ids;
 }

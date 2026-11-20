@@ -409,6 +409,10 @@ export const RULES_VERSION = 1;
 /** Weeks in a Block; the last one is the Deload. */
 export const WEEKS_IN_BLOCK = 4;
 export const DELOAD_WEEK_IN_BLOCK = 4;
+/** Hours after it was accepted that a Change set can still be undone. */
+export const UNDO_WINDOW_HOURS = 48;
+/** Days back from today that a logged Check-in can still be corrected. */
+export const CHECKIN_CORRECTION_DAYS = 7;
 /** Weeks of Sessions kept stored from the current week on (the current week and those after it), so the Calendar has a Program to show. */
 export const WEEKS_AHEAD = 4;
 /** Make more weeks once fewer than this many weeks are stored after the current one. */

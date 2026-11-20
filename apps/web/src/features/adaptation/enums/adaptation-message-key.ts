@@ -8,4 +8,14 @@ export enum AdaptationMessageKey {
   /** The decision is on this phone and goes out when the person is back online. */
   Queued = 'adaptation.queued',
   Failed = 'adaptation.failed',
+  /** A change was made and can be undone. */
+  Changed = 'adaptation.changed',
+  Undo = 'adaptation.undo',
+  Undone = 'adaptation.undone',
+  /** An Undo was refused: a Session of the change was started. */
+  UndoSessionStarted = 'adaptation.undoRefused.sessionStarted',
+  /** An Undo was refused: another change replaced a Session of this one. */
+  UndoChanged = 'adaptation.undoRefused.changed',
+  /** An Undo was refused: the window passed. */
+  UndoWindowPassed = 'adaptation.undoRefused.windowPassed',
 }

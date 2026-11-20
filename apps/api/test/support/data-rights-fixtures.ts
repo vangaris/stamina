@@ -1,4 +1,12 @@
-import { ApiPath, HttpMethod, SportKind, type UserExport } from '@stamina/contracts';
+import {
+  ApiPath,
+  ChangeSetSubpath,
+  HttpMethod,
+  RecordStatus,
+  SportKind,
+  changeSetPath,
+  type UserExport,
+} from '@stamina/contracts';
 import {
   AdaptationRule,
   LaunchSport,
@@ -79,7 +87,8 @@ export async function startDataRightsApi() {
  * One person with rows in every user-owned table, made only through the API's own flows (the
  * sport request is the one profile change at the end): profile, both consents, Screening, a
  * Program with its Blocks, Sessions and exercises, logged sets and a finished Session, an
- * Activity, a Check-in, an accepted Adaptation (so a suggestion and a decision), a stop flag, a
+ * Activity, a Check-in, an accepted Adaptation (so a suggestion, a decision and a Change set,
+ * which is then undone), a stop flag, a
  * weigh-in, the Unlock Meals setup with a day of meal ideas, a water log, a meal log, the
  * reminder settings, a requested sport, the invites they issued, a note and a week-4 answer.
  */
@@ -108,6 +117,15 @@ export async function seedEveryUserTable(
   await postPoorCheckin(user, SAT);
   const accepted = await postAccept(user, await adaptationOf(user, AdaptationRule.PoorCheckin));
   if (accepted.status !== 200) throw new Error(`accept failed: ${accepted.status}`);
+  // The accept made a Change set; undoing it gives the Undo table a row.
+  if (accepted.result.status !== RecordStatus.Saved || accepted.result.changeSetId === null) {
+    throw new Error('the accept made no Change set');
+  }
+  const undone = await user.call(
+    HttpMethod.Post,
+    changeSetPath(accepted.result.changeSetId, ChangeSetSubpath.Undo),
+  );
+  if (undone.status !== 200) throw new Error(`undo failed: ${undone.status}`);
 
   if ((await postWeighIn(user, { weightKg: 72.5, date: SAT })).status !== 200) {
     throw new Error('weigh-in failed');

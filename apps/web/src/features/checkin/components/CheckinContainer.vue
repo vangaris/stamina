@@ -14,7 +14,7 @@ const router = useRouter();
 const checkin = useCheckin({ onNavigate: (path) => void router.replace(path) });
 const { position, question, selected, sent, messageKey, asking, done, sending, canGoBack } =
   checkin;
-const { hasCheckin } = checkin;
+const { hasCheckin, canCorrect } = checkin;
 const { errorKey, unusualOpen, unusualDone } = checkin;
 
 onMounted(checkin.load);
@@ -48,6 +48,8 @@ watch(hasCheckin, (now) => {
         :answers="sent"
         :message-key="messageKey"
         :unusual-done="unusualDone"
+        :can-correct="canCorrect"
+        @correct="checkin.startCorrection"
         @nothing-unusual="checkin.nothingUnusual"
         @something-unusual="checkin.openUnusual"
       />

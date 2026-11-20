@@ -9,12 +9,15 @@ import {
   AdaptationStatus,
   RESTART_RIR_STEP,
   applyAdaptation,
+  isAdaptationSupported,
   isBasisCurrent,
+  toChangeScope,
 } from '@stamina/domain';
 import { lockUser } from '../db/lock-user.ts';
 import { adaptationDecision } from '../db/schema.ts';
 import type { Db, UserTx } from '../db/types.ts';
 import { withUser } from '../db/with-user.ts';
+import { writeChangeSet } from '../change-sets/index.ts';
 import { readProgram } from '../program/index.ts';
 
 import { isSameBasis } from './is-same-basis.ts';
@@ -68,6 +71,7 @@ export async function acceptAdaptation(
         recorded: false,
         adaptation: toAdaptation(stored),
         program: await readExistingProgram(tx, userId, today),
+        changeSetId: null,
       };
     }
 
@@ -83,6 +87,7 @@ export async function acceptAdaptation(
       context === null ||
       !isSameBasis(basis, row.basis) ||
       !isBasisCurrent(row.basis, context.sessions) ||
+      !isAdaptationSupported(row.ruleId, row.triggerKey, context.checkins) ||
       (row.validUntil !== null && row.validUntil < context.today)
     ) {
       return stale();
@@ -90,17 +95,24 @@ export async function acceptAdaptation(
     const applied = applyAdaptation(row.change, context);
     if (applied === null) return stale();
 
-    if (applied.block === null) {
-      await reviseSessions(tx, userId, applied.sessions);
-    } else {
-      await startBlockWeek(
-        tx,
-        userId,
-        applied,
-        context.generation,
-        row.change.kind === AdaptationChangeKind.RestartBlock ? RESTART_RIR_STEP : 0,
-      );
-    }
+    const madeIds =
+      applied.block === null
+        ? await reviseSessions(tx, userId, applied.sessions)
+        : await startBlockWeek(
+            tx,
+            userId,
+            applied,
+            context.generation,
+            row.change.kind === AdaptationChangeKind.RestartBlock ? RESTART_RIR_STEP : 0,
+          );
+    const changeSetId = await writeChangeSet(
+      tx,
+      userId,
+      row,
+      toChangeScope(row.change.kind),
+      madeIds,
+      now,
+    );
     const [decision] = await tx
       .insert(adaptationDecision)
       .values({
@@ -115,6 +127,7 @@ export async function acceptAdaptation(
       recorded: true,
       adaptation: toAdaptation({ row, decision: decision! }),
       program: await readExistingProgram(tx, userId, today),
+      changeSetId,
     };
   });
 }

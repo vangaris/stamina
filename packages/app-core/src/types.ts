@@ -2,7 +2,10 @@ import type {
   AcceptAdaptationResult,
   Adaptation,
   Calendar,
+  ChangeSet,
+  CorrectCheckinResult,
   DeclineAdaptationResult,
+  UndoChangeSetResult,
   AnswerWeek4 as AnswerWeek4Body,
   ApiClient,
   Checkin,
@@ -620,6 +623,21 @@ export interface SubmitCheckinRequest extends Request<SubmitCheckinResult | Queu
 
 export interface GetLatestCheckinRequest extends Request<Checkin | null> {
   readonly type: RequestType.GetLatestCheckin;
+}
+
+/** A newer Check-in for a day that already has one. */
+export interface CorrectCheckinRequest extends Request<CorrectCheckinResult> {
+  readonly type: RequestType.CorrectCheckin;
+  readonly checkin: SubmitCheckinBody;
+}
+
+export interface GetChangeSetsRequest extends Request<ChangeSet[]> {
+  readonly type: RequestType.GetChangeSets;
+}
+
+export interface UndoChangeSetRequest extends Request<UndoChangeSetResult> {
+  readonly type: RequestType.UndoChangeSet;
+  readonly changeSetId: string;
 }
 
 /** (`Request` suffix: `ReportStopFlag` is the contract's body type.) */

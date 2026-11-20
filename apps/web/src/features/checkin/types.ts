@@ -48,9 +48,12 @@ export interface CheckinDoneProps {
   messageKey: CheckinMessageKey | undefined;
   /** The "anything unusual" row is finished: hide it. */
   unusualDone: boolean;
+  /** Today's Check-in is on the server: offer to change its answers. */
+  canCorrect: boolean;
 }
 
 export interface CheckinDoneEmits {
+  (event: 'correct'): void;
   (event: 'nothing-unusual'): void;
   (event: 'something-unusual'): void;
 }

@@ -18,7 +18,10 @@ import { getSafetyDefinition } from './handlers/get-safety.ts';
 import { getSessionDefinition } from './handlers/get-session.ts';
 import { getSessionDetailDefinition } from './handlers/get-session-detail.ts';
 import { finishSessionDefinition } from './handlers/finish-session.ts';
+import { correctCheckinDefinition } from './handlers/correct-checkin.ts';
 import { getCalendarDefinition } from './handlers/get-calendar.ts';
+import { getChangeSetsDefinition } from './handlers/get-change-sets.ts';
+import { undoChangeSetDefinition } from './handlers/undo-change-set.ts';
 import { getWeekLoadDefinition } from './handlers/get-week-load.ts';
 import { getNutritionDefinition } from './handlers/get-nutrition.ts';
 import { getProgressDefinition } from './handlers/get-progress.ts';
@@ -95,6 +98,9 @@ export function createAppRegistry(): RequestRegistry<Services, Stores> {
     [RequestType.LogMeal]: logMealDefinition,
     [RequestType.SubmitCheckin]: submitCheckinDefinition,
     [RequestType.GetLatestCheckin]: getLatestCheckinDefinition,
+    [RequestType.CorrectCheckin]: correctCheckinDefinition,
+    [RequestType.GetChangeSets]: getChangeSetsDefinition,
+    [RequestType.UndoChangeSet]: undoChangeSetDefinition,
     [RequestType.ReportStopFlag]: reportStopFlagDefinition,
     [RequestType.ConfirmDoctorSeen]: confirmDoctorSeenDefinition,
     [RequestType.RecheckScreening]: recheckScreeningDefinition,

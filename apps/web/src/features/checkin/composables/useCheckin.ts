@@ -1,10 +1,12 @@
 import {
   AppError,
   AppErrorCode,
+  correctCheckin,
   getLatestCheckin,
   isQueued,
   submitCheckin,
 } from '@stamina/app-core';
+import { RecordStatus } from '@stamina/contracts';
 import { toLocalDate } from '@stamina/dates';
 import { newId } from '@stamina/ids';
 import { computed, ref } from 'vue';
@@ -47,6 +49,8 @@ export function useCheckin(options: UseCheckinOptions) {
   const messageKey = ref<CheckinMessageKey | undefined>();
   /** A Check-in is on the server: found when the card loaded, or sent since. False when that could not be read, and while one only waits on the phone. */
   const hasCheckin = ref(false);
+  /** The person is changing today's answers: the questions run again and the last answer sends a Correction. */
+  const correcting = ref(false);
   const unusualOpen = ref(false);
   const unusualDone = ref(false);
   /** Kept across a failed try, so sending it again cannot make a second Check-in. */
@@ -62,7 +66,10 @@ export function useCheckin(options: UseCheckinOptions) {
   );
   /** The place of the question, from 1. */
   const position = computed(() => step.value + 1);
-  const canGoBack = computed(() => step.value > 0 && !sending.value);
+  /** A correction can also go back from its first question, to leave it as it was. */
+  const canGoBack = computed(() => (step.value > 0 || correcting.value) && !sending.value);
+  /** Today's Check-in is on the server, so its answers can be changed. */
+  const canCorrect = computed(() => done.value && hasCheckin.value && !correcting.value);
 
   /** Finds out whether today's Check-in is in; if not, the questions start. */
   async function load() {
@@ -101,6 +108,20 @@ export function useCheckin(options: UseCheckinOptions) {
     status.value = CheckinStatus.Sending;
     messageKey.value = undefined;
     try {
+      if (correcting.value) {
+        const corrected = await mediator.send(correctCheckin(checkin));
+        attemptId = undefined;
+        correcting.value = false;
+        if (corrected.status === RecordStatus.Saved) {
+          sent.value = toAnswers(corrected.checkin);
+          status.value = CheckinStatus.Saved;
+          messageKey.value = CheckinMessageKey.Saved;
+        } else {
+          status.value = CheckinStatus.Answered;
+          messageKey.value = CheckinMessageKey.CorrectionRefused;
+        }
+        return;
+      }
       const result = await mediator.send(submitCheckin(checkin));
       if (isQueued(result)) {
         sent.value = toAnswers(checkin);
@@ -135,9 +156,28 @@ export function useCheckin(options: UseCheckinOptions) {
   /** Back to the question before, to change its answer. */
   function back() {
     if (!canGoBack.value) return;
+    if (step.value === 0) {
+      // Leaves a correction as it was: the card shows today's Check-in again.
+      correcting.value = false;
+      attemptId = undefined;
+      messageKey.value = CheckinMessageKey.Saved;
+      status.value = CheckinStatus.Answered;
+      return;
+    }
     step.value -= 1;
     status.value = CheckinStatus.Asking;
     messageKey.value = undefined;
+  }
+
+  /** Asks the three questions again, starting from today's answers, to change them. */
+  function startCorrection() {
+    if (!canCorrect.value || !sent.value) return;
+    correcting.value = true;
+    attemptId = undefined;
+    draft.value = { ...sent.value };
+    step.value = 0;
+    messageKey.value = undefined;
+    status.value = CheckinStatus.Asking;
   }
 
   function openUnusual() {
@@ -165,12 +205,15 @@ export function useCheckin(options: UseCheckinOptions) {
     done,
     sending,
     canGoBack,
+    canCorrect,
+    correcting,
     errorKey,
     unusualOpen,
     unusualDone,
     load,
     answer,
     back,
+    startCorrection,
     retry: send,
     openUnusual,
     nothingUnusual,

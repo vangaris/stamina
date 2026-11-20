@@ -4,9 +4,8 @@ import {
   addDays,
   type AdaptationContext,
 } from '@stamina/domain';
-import { and, eq, gte } from 'drizzle-orm';
 import { readLoadAnchor, readLoadEntries } from '../activities/index.ts';
-import { checkin } from '../db/schema.ts';
+import { latestCheckinPerDate } from '../checkins/latest-checkin-per-date.ts';
 import type { UserTx } from '../db/types.ts';
 import { ProgramInputsStatus, readCurrentWeek, readProgramInputs } from '../program/index.ts';
 import { readAdaptationHistory } from './read-adaptation-history.ts';
@@ -36,10 +35,7 @@ export async function readAdaptationContext(
   const since = addDays(today, -ADAPTATION_LOOKBACK_DAYS);
   const weekInBlock = week.sessions[0]!.weekInBlock;
   const { sessionEntries, activityRows } = await readLoadEntries(tx, userId);
-  const checkinRows = await tx
-    .select()
-    .from(checkin)
-    .where(and(eq(checkin.userId, userId), gte(checkin.date, since)));
+  const checkinRows = await latestCheckinPerDate(tx, userId, since);
 
   return {
     today,

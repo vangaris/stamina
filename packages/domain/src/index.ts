@@ -10,6 +10,8 @@ export {
   DELOAD_POOR_CHECKINS,
   DELOAD_SET_FACTOR,
   CALENDAR_MAX_DAYS,
+  CHECKIN_CORRECTION_DAYS,
+  UNDO_WINDOW_HOURS,
   DELOAD_WEEK_IN_BLOCK,
   TOP_UP_BELOW_WEEKS,
   WEEKS_AHEAD,
@@ -236,6 +238,9 @@ export type {
   CalendarCellActivity,
   CalendarSessionFact,
   GeneratedBlockWeek,
+  TakenRevision,
+  UndoableSession,
+  UndoStep,
   GeneratedWeek,
   GenerateWeeksAheadInput,
   PlayPattern,
@@ -305,6 +310,11 @@ export { validateTrainingWeek } from './utils/validate-training-week.ts';
 export { generateWeek } from './utils/generate-week.ts';
 export { generateWeeksAhead } from './utils/generate-weeks-ahead.ts';
 export { currentWeekStart } from './utils/current-week-start.ts';
+export { invertAdaptation } from './utils/invert-adaptation.ts';
+export { toChangeScope } from './utils/to-change-scope.ts';
+export { isAdaptationSupported } from './utils/is-adaptation-supported.ts';
+export { ChangeScope } from './enums/change-scope.ts';
+export { ChangeItemKind } from './enums/change-item-kind.ts';
 export { buildCalendarCells } from './utils/build-calendar-cells.ts';
 export { dayTypeFrom } from './utils/day-type-from.ts';
 export { proposeAdaptations } from './utils/propose-adaptations.ts';

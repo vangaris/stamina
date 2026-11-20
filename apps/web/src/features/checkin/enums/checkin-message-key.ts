@@ -3,4 +3,6 @@ export enum CheckinMessageKey {
   Saved = 'checkin.done.saved',
   Queued = 'checkin.done.queued',
   Failed = 'checkin.error.failed',
+  /** The correction was not accepted: no Check-in that day, or the day is too far back. */
+  CorrectionRefused = 'checkin.correct.refused',
 }

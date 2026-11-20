@@ -43,6 +43,7 @@ import {
   TrainingMode,
   type LoadEntry,
   summariseProgress,
+  toChangeScope,
 } from '@stamina/domain';
 import {
   FAKE_ADVICE_TEXT,
@@ -55,6 +56,7 @@ import {
 import { buildFakeProgram } from '../utils/build-fake-program.ts';
 import { toHardActivityDates } from '../utils/to-hard-activity-dates.ts';
 import { createFakeAdaptations, type FakeAdaptationContext } from './create-fake-adaptations.ts';
+import { createFakeChangeSets } from './create-fake-change-sets.ts';
 import { createFakeActivityLog, type FakeActivityContext } from './create-fake-activity-log.ts';
 import { createFakeCheckins } from './create-fake-checkins.ts';
 import { createFakeFeedback } from './create-fake-feedback.ts';
@@ -137,6 +139,7 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
   };
 
   const adaptations = createFakeAdaptations();
+  const changeSets = createFakeChangeSets();
   const adaptationContext = async (): Promise<FakeAdaptationContext> => {
     const userId = await requireUserId();
     const week = programs.get(userId);
@@ -456,6 +459,7 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
         consents: [...(consents.get(userId) ?? [])],
         sportRequests: sportRequests.has(userId) ? [sportRequests.get(userId)!] : [],
         adaptations: adaptations.all(userId),
+        changeSets: changeSets.all(userId),
         screenings: (screenings.get(userId) ?? []).map((stored) => ({
           ...toSaved(stored),
           answers: { ...stored.submission.answers },
@@ -478,6 +482,7 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
       reminders.forget(userId);
       stopFlags.forget(userId);
       adaptations.forget(userId);
+      changeSets.forget(userId);
       weighIns.forget(userId);
       nutrition.forget(userId);
       exerciseDislikes.delete(userId);
@@ -579,8 +584,21 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
     logMeal: async (meal) => nutrition.logMeal(await nutritionContext(), meal),
     anotherIdea: async (input) => nutrition.anotherIdea(await nutritionContext(), input),
     getAdaptations: async () => ({ adaptations: adaptations.pending(await adaptationContext()) }),
-    acceptAdaptation: async (id, accept) =>
-      adaptations.accept(await adaptationContext(), id, accept),
+    acceptAdaptation: async (id, accept) => {
+      const context = await adaptationContext();
+      const before = context.week;
+      const result = adaptations.accept(context, id, accept);
+      if (result.status !== RecordStatus.Saved || !result.recorded || !before) return result;
+      const { ruleId, change } = result.adaptation;
+      return {
+        ...result,
+        changeSetId: changeSets.record(context.userId, ruleId, toChangeScope(change.kind), before),
+      };
+    },
+    getChangeSets: async () => ({ changeSets: changeSets.list(await requireUserId()) }),
+    undoChangeSet: async (id) => changeSets.undo(await adaptationContext(), id),
+    correctCheckin: async (checkin) =>
+      checkins.correct(await requireUserId(), checkin, new Date().toISOString().slice(0, 10)),
     declineAdaptation: async (id) => adaptations.decline(await requireUserId(), id),
     createProgram: async () => {
       const userId = await requireUserId();

@@ -123,6 +123,7 @@ export function createFakeAdaptations() {
           recorded: false,
           adaptation: asDecided(row),
           program: context.program()!,
+          changeSetId: null,
         };
       }
       if (row.decision?.status === AdaptationStatus.Declined) {
@@ -148,6 +149,7 @@ export function createFakeAdaptations() {
         recorded: true,
         adaptation: asDecided(row),
         program: context.program()!,
+        changeSetId: null,
       };
     },
     decline(userId: string, id: string): DeclineAdaptationResult {

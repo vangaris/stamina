@@ -8,7 +8,14 @@ import { adaptationPath } from './utils/adaptation-path.ts';
 import { ApiError } from './api-error.ts';
 import { logActivityResultSchema, weekLoadSchema } from './activity-schema.ts';
 import { calendarSchema } from './calendar-schema.ts';
-import { latestCheckinResponseSchema, submitCheckinResultSchema } from './checkin-schema.ts';
+import { changeSetListSchema, undoChangeSetResultSchema } from './change-set-schema.ts';
+import { ChangeSetSubpath } from './enums/change-set-subpath.ts';
+import { changeSetPath } from './utils/change-set-path.ts';
+import {
+  correctCheckinResultSchema,
+  latestCheckinResponseSchema,
+  submitCheckinResultSchema,
+} from './checkin-schema.ts';
 import { CheckinSubpath } from './enums/checkin-subpath.ts';
 import { StopFlagSubpath } from './enums/stop-flag-subpath.ts';
 import { confirmDoctorSeenResultSchema, reportStopFlagResultSchema } from './stop-flag-schema.ts';
@@ -159,6 +166,12 @@ export function createApiClient({
       const response = await send(checkinPath(CheckinSubpath.Latest), {});
       return latestCheckinResponseSchema.parse(await response.json()).checkin;
     },
+    async correctCheckin(checkin) {
+      const response = await postJson(checkinPath(CheckinSubpath.Correct), checkin, [
+        HttpStatus.UnprocessableEntity,
+      ]);
+      return correctCheckinResultSchema.parse(await response.json());
+    },
     async submitFeedback(feedback) {
       const response = await postJson(feedbackPath(), feedback);
       return recordFeedbackResultSchema.parse(await response.json());
@@ -306,6 +319,16 @@ export function createApiClient({
         HttpStatus.UnprocessableEntity,
       ]);
       return declineAdaptationResultSchema.parse(await response.json());
+    },
+    async getChangeSets() {
+      const response = await send(changeSetPath(), {});
+      return changeSetListSchema.parse(await response.json());
+    },
+    async undoChangeSet(changeSetId) {
+      const response = await postEmpty(changeSetPath(changeSetId, ChangeSetSubpath.Undo), [
+        HttpStatus.UnprocessableEntity,
+      ]);
+      return undoChangeSetResultSchema.parse(await response.json());
     },
     async exportData() {
       const response = await send(ApiPath.MeExport, {});

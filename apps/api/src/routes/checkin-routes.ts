@@ -1,13 +1,20 @@
 import {
   CheckinSubpath,
   HttpStatus,
+  RecordStatus,
+  correctCheckinResultSchema,
   latestCheckinResponseSchema,
   submitCheckinResultSchema,
   submitCheckinSchema,
 } from '@stamina/contracts';
 import { Hono } from 'hono';
 import { authenticate, requireUserId, type TokenVerifier } from '../auth/index.ts';
-import { CheckinIdTakenError, readLatestCheckin, submitCheckin } from '../checkins/index.ts';
+import {
+  CheckinIdTakenError,
+  correctCheckin,
+  readLatestCheckin,
+  submitCheckin,
+} from '../checkins/index.ts';
 import type { Db } from '../db/types.ts';
 import { withUser } from '../db/with-user.ts';
 import { ApiErrorCode } from '../enums/api-error-code.ts';
@@ -31,6 +38,26 @@ export function checkinRoutes({ db, auth, now }: { db: Db; auth: TokenVerifier; 
     try {
       const result = await submitCheckin(db, requireUserId(c), body.data, now());
       return c.json(submitCheckinResultSchema.parse(result));
+    } catch (error) {
+      if (error instanceof CheckinIdTakenError) {
+        return c.json({ error: ApiErrorCode.IdTaken }, HttpStatus.Conflict);
+      }
+      throw error;
+    }
+  });
+
+  routes.post(`/${CheckinSubpath.Correct}`, authenticate(auth), async (c) => {
+    const body = submitCheckinSchema.safeParse(await c.req.json().catch(() => undefined));
+    if (!body.success) {
+      return c.json({ error: ApiErrorCode.InvalidRequest }, HttpStatus.BadRequest);
+    }
+
+    try {
+      const result = await correctCheckin(db, requireUserId(c), body.data, now());
+      return c.json(
+        correctCheckinResultSchema.parse(result),
+        result.status === RecordStatus.Saved ? HttpStatus.Ok : HttpStatus.UnprocessableEntity,
+      );
     } catch (error) {
       if (error instanceof CheckinIdTakenError) {
         return c.json({ error: ApiErrorCode.IdTaken }, HttpStatus.Conflict);

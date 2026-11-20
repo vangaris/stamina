@@ -2,6 +2,7 @@ import {
   CheckinSubpath,
   HttpMethod,
   checkinPath,
+  correctCheckinResultSchema,
   latestCheckinResponseSchema,
   submitCheckinResultSchema,
   type Checkin,
@@ -25,6 +26,15 @@ export async function postCheckin(user: FixtureUser, entry: SubmitCheckin) {
   return {
     status: response.status,
     result: submitCheckinResultSchema.parse(await response.json()),
+  };
+}
+
+/** Calls `POST /checkins/correct`. */
+export async function postCorrection(user: FixtureUser, entry: SubmitCheckin) {
+  const response = await user.call(HttpMethod.Post, checkinPath(CheckinSubpath.Correct), entry);
+  return {
+    status: response.status,
+    result: correctCheckinResultSchema.parse(await response.json()),
   };
 }
 

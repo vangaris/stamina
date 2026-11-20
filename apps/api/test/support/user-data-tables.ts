@@ -86,6 +86,9 @@ export const EXPORT_COVERAGE: ReadonlyMap<PgTable, ExportCoverage> = new Map<
   // A suggestion and the person's decision on it are exported together.
   [schema.adaptation, { exportedAs: 'adaptations' }],
   [schema.adaptationDecision, { exportedAs: 'adaptations' }],
+  [schema.changeSet, { exportedAs: 'changeSets' }],
+  [schema.changeSetItem, { exportedAs: 'changeSets' }],
+  [schema.changeSetUndo, { exportedAs: 'changeSets' }],
 ]);
 
 /** How many rows of each user-owned table point at `userId`, read as the table owner (no row-level security). */

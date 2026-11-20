@@ -1,11 +1,18 @@
 import { AppError, AppErrorCode, RequestType } from '@stamina/app-core';
+import { ChangeSetRejection } from '@stamina/contracts';
 import { AdaptationChangeKind } from '@stamina/domain';
 import { describe, expect, it } from 'vitest';
 import { RoutePath } from '../../../enums/route-path.ts';
 import { AdaptationCardState } from '../enums/adaptation-card-state.ts';
 import { AdaptationLoadStatus } from '../enums/adaptation-load-status.ts';
 import { AdaptationMessageKey } from '../enums/adaptation-message-key.ts';
-import { ALREADY_DECIDED, QUEUED, STALE } from '../testing/create-mock-mediator.ts';
+import {
+  ALREADY_DECIDED,
+  CHANGE_SET_ID,
+  QUEUED,
+  STALE,
+  refusedUndo,
+} from '../testing/create-mock-mediator.ts';
 import { makeAdaptation } from '../testing/make-adaptation.ts';
 import { setupAdaptations } from '../testing/setup-adaptations.ts';
 
@@ -179,5 +186,90 @@ describe('declining', () => {
 
     expect(setup.flow.noticeKey.value).toBe(AdaptationMessageKey.Failed);
     expect(setup.flow.cards.value.map(({ state }) => state)).toEqual([AdaptationCardState.Pending]);
+  });
+});
+
+describe('undoing the change an accept made', () => {
+  async function acceptedOne() {
+    const adaptation = makeAdaptation();
+    const setup = await loaded(adaptation);
+    await setup.flow.accept(adaptation.id);
+    return setup;
+  }
+
+  it('offers the Undo for the Change set the accept made, and nothing before it', async () => {
+    const adaptation = makeAdaptation();
+    const setup = await loaded(adaptation);
+    expect(setup.flow.lastChangeId.value).toBeUndefined();
+
+    await setup.flow.accept(adaptation.id);
+
+    expect(setup.flow.lastChangeId.value).toBe(CHANGE_SET_ID);
+  });
+
+  it('offers none for an accept that was queued offline or refused as stale', async () => {
+    const queued = makeAdaptation();
+    const first = await loaded(queued);
+    first.state.acceptOutcome = QUEUED;
+    await first.flow.accept(queued.id);
+    expect(first.flow.lastChangeId.value).toBeUndefined();
+
+    const stale = makeAdaptation();
+    const second = await loaded(stale);
+    second.state.acceptOutcome = STALE;
+    await second.flow.accept(stale.id);
+    expect(second.flow.lastChangeId.value).toBeUndefined();
+  });
+
+  it('sends the Undo, says the plan is back and asks for the plan and the list again', async () => {
+    const setup = await acceptedOne();
+    setup.requests.length = 0;
+
+    await setup.flow.undo();
+
+    expect(setup.undone).toEqual([CHANGE_SET_ID]);
+    expect(setup.flow.lastChangeId.value).toBeUndefined();
+    expect(setup.flow.noticeKey.value).toBe(AdaptationMessageKey.Undone);
+    expect(sentTypes(setup.requests)).toEqual(
+      expect.arrayContaining([RequestType.UndoChangeSet, RequestType.GetProgram]),
+    );
+  });
+
+  it('says why when the Undo is refused, and stops offering it', async () => {
+    for (const [reason, key] of [
+      [ChangeSetRejection.SessionStarted, AdaptationMessageKey.UndoSessionStarted],
+      [ChangeSetRejection.Changed, AdaptationMessageKey.UndoChanged],
+      [ChangeSetRejection.WindowPassed, AdaptationMessageKey.UndoWindowPassed],
+    ] as const) {
+      const setup = await acceptedOne();
+      setup.state.undoOutcome = refusedUndo(reason);
+
+      await setup.flow.undo();
+
+      expect(setup.flow.noticeKey.value).toBe(key);
+      expect(setup.flow.lastChangeId.value).toBeUndefined();
+    }
+  });
+
+  it('keeps the Undo on offer when sending fails, and sends a signed-out person to the start', async () => {
+    const failing = await acceptedOne();
+    failing.state.undoOutcome = new Error('network down');
+    await failing.flow.undo();
+    expect(failing.flow.noticeKey.value).toBe(AdaptationMessageKey.Failed);
+    expect(failing.flow.lastChangeId.value).toBe(CHANGE_SET_ID);
+    expect(failing.flow.undoing.value).toBe(false);
+
+    const signedOut = await acceptedOne();
+    signedOut.state.undoOutcome = new AppError(AppErrorCode.Unauthorized);
+    await signedOut.flow.undo();
+    expect(signedOut.onNavigate).toHaveBeenCalledWith(RoutePath.Start);
+  });
+
+  it('does nothing without a change to undo', async () => {
+    const setup = await loaded(makeAdaptation());
+
+    await setup.flow.undo();
+
+    expect(setup.undone).toEqual([]);
   });
 });

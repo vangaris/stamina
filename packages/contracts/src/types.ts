@@ -1,6 +1,13 @@
 import type { z } from 'zod';
 import type {
+  changeSetListSchema,
+  changeSetSchema,
+  exportedChangeSetSchema,
+  undoChangeSetResultSchema,
+} from './change-set-schema.ts';
+import type {
   checkinSchema,
+  correctCheckinResultSchema,
   exportedCheckinSchema,
   latestCheckinResponseSchema,
   submitCheckinResultSchema,
@@ -180,6 +187,11 @@ export type RecheckScreening = z.infer<typeof recheckScreeningSchema>;
 export type SubmitCheckin = z.infer<typeof submitCheckinSchema>;
 export type Checkin = z.infer<typeof checkinSchema>;
 export type SubmitCheckinResult = z.infer<typeof submitCheckinResultSchema>;
+export type CorrectCheckinResult = z.infer<typeof correctCheckinResultSchema>;
+export type ChangeSet = z.infer<typeof changeSetSchema>;
+export type ChangeSetList = z.infer<typeof changeSetListSchema>;
+export type UndoChangeSetResult = z.infer<typeof undoChangeSetResultSchema>;
+export type ExportedChangeSet = z.infer<typeof exportedChangeSetSchema>;
 export type LatestCheckinResponse = z.infer<typeof latestCheckinResponseSchema>;
 export type ExportedCheckin = z.infer<typeof exportedCheckinSchema>;
 export type SubmitFeedback = z.infer<typeof submitFeedbackSchema>;
@@ -294,6 +306,8 @@ export interface ApiClient {
   submitCheckin(checkin: SubmitCheckin): Promise<SubmitCheckinResult>;
   /** The latest Check-in, or `null` before the first. */
   getLatestCheckin(): Promise<Checkin | null>;
+  /** A newer Check-in for a day that already has one (the newest of a day counts); `422` is a `Rejected` result, not an error. */
+  correctCheckin(checkin: SubmitCheckin): Promise<CorrectCheckinResult>;
   /** Sends a note; a repeat of a feedback id the server has is ignored (`recorded` false). */
   submitFeedback(feedback: SubmitFeedback): Promise<RecordFeedbackResult>;
   /** Whether the week-4 prompt is due: the person is in their days 22 to 28 and has not answered. */
@@ -364,6 +378,10 @@ export interface ApiClient {
   acceptAdaptation(adaptationId: string, accept: AcceptAdaptation): Promise<AcceptAdaptationResult>;
   /** Declines a suggestion ("Keep my plan"); a repeat is ignored (`recorded` false); `422` (accepted already) is a `Rejected` result, not an error. */
   declineAdaptation(adaptationId: string): Promise<DeclineAdaptationResult>;
+  /** The person's latest accepted changes to the Program, newest first. */
+  getChangeSets(): Promise<ChangeSetList>;
+  /** Undoes one accepted change; a repeat of an undo the server has is ignored (`recorded` false); `422` is a `Rejected` result, not an error. */
+  undoChangeSet(changeSetId: string): Promise<UndoChangeSetResult>;
   /** Everything Stamina holds about the signed-in user. */
   exportData(): Promise<UserExport>;
   /** Hard-deletes the signed-in user's rows. Resolves once they are gone. */
