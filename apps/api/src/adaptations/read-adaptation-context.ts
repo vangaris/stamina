@@ -27,12 +27,12 @@ export async function readAdaptationContext(
   userId: string,
   now: Date,
 ): Promise<AdaptationContext | null> {
-  const week = await readCurrentWeek(tx, userId);
+  const today = now.toISOString().slice(0, 10);
+  const week = await readCurrentWeek(tx, userId, today);
   if (week === null) return null;
   const inputs = await readProgramInputs(tx, userId, now);
   if (inputs.status === ProgramInputsStatus.Refused) return null;
 
-  const today = now.toISOString().slice(0, 10);
   const since = addDays(today, -ADAPTATION_LOOKBACK_DAYS);
   const weekInBlock = week.sessions[0]!.weekInBlock;
   const { sessionEntries, activityRows } = await readLoadEntries(tx, userId);

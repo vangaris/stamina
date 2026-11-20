@@ -433,9 +433,9 @@ describe('Adaptations', () => {
       ]);
       const rows = await sessionRowsOf(api, user.userId);
       const replaced = new Set(details.map(({ id }) => id));
-      const fresh = rows.filter(({ id }) => !replaced.has(id));
+      const fresh = rows.filter(({ blockId }) => blockId === blocks[1]!.id);
       expect(fresh.map(({ supersedesId }) => supersedesId).sort()).toEqual([...replaced].sort());
-      expect(fresh.every(({ blockId }) => blockId === blocks[1]!.id)).toBe(true);
+      expect(fresh.every(({ id }) => !replaced.has(id))).toBe(true);
       // Nothing is raised again for the week that was just replaced.
       expect(await pendingRules(user)).toEqual([]);
     });
@@ -465,7 +465,9 @@ describe('Adaptations', () => {
       );
       expect((await blockRowsOf(api, user.userId)).map(({ position }) => position)).toEqual([1, 2]);
       const hashes = new Set(
-        (await sessionRowsOf(api, user.userId)).map(({ inputsHash }) => inputsHash),
+        (await sessionRowsOf(api, user.userId))
+          .filter(({ weekInBlock }) => weekInBlock === 1)
+          .map(({ inputsHash }) => inputsHash),
       );
       expect(hashes.size).toBe(2);
       expect(week.block.startsOn).toBe('2026-11-06');

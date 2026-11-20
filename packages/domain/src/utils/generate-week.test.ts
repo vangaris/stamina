@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { MAX_RIR } from '../config.ts';
+import { Emphasis } from '../enums/emphasis.ts';
 import { TrainingMode } from '../enums/training-mode.ts';
 import { PADEL_GENERATION, WEEK_START } from '../testing/adaptation-fixtures.ts';
 import { generateWeek } from './generate-week.ts';
@@ -40,5 +41,21 @@ describe('generateWeek rirBoost', () => {
         .flatMap(({ rir }) => (rir === null ? [] : [rir]));
       expect(Math.max(...rirs)).toBe(MAX_RIR);
     }
+  });
+});
+
+describe('generateWeek emphasis', () => {
+  it('uses the Block`s Emphasis when given and chooses one otherwise', () => {
+    const chosen = week(2);
+    const other =
+      chosen.emphasis === Emphasis.Strength ? Emphasis.StrengthEndurance : Emphasis.Strength;
+    const forced = generateWeek({
+      ...PADEL_GENERATION,
+      weekInBlock: 2,
+      startsOn: WEEK_START,
+      emphasis: other,
+    })!;
+    expect(forced.emphasis).toBe(other);
+    expect(chosen.emphasis).not.toBe(other);
   });
 });

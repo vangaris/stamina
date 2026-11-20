@@ -7,6 +7,7 @@ import { withUser } from '../db/with-user.ts';
 import { pickWeek, type StoredPickInfo } from '../picks/index.ts';
 import { ProgramInputsStatus } from './enums/program-inputs-status.ts';
 import { hashInputs } from './hash-inputs.ts';
+import { generateAhead } from './generate-ahead.ts';
 import { readProgram } from './read-program.ts';
 import { readProgramInputs } from './read-program-inputs.ts';
 import { storeWeek } from './store-week.ts';
@@ -26,7 +27,8 @@ const rejected = (reason: ProgramRejection): CreateProgramResult => ({
  * exists and the inputs (transaction); pick (no transaction); lock the user, read the inputs
  * again and store (transaction). If the inputs changed in between (a Screening or stop flag saved while the
  * model was thinking), the AI's picks are dropped and the rules' week for the new inputs is
- * stored: a Program never outlives the exclusions it was built under. Two simultaneous calls
+ * stored: a Program never outlives the exclusions it was built under. The reveal week is the only
+ * one the AI picks; the rest of the first Block is stored by rules only (`generateAhead`). Two simultaneous calls
  * both pick; the second finds the first's Program under the lock and returns it.
  *
  * Refusals, in order: no saved profile, missing consent or no Screening (`NotReady`); a Referred
@@ -41,9 +43,10 @@ export async function createProgram(
   now: () => Date,
 ): Promise<CreateProgramResult> {
   const at = now();
+  const today = at.toISOString().slice(0, 10);
 
   const first = await withUser(db, userId, async (tx) => {
-    const existing = await readProgram(tx, userId);
+    const existing = await readProgram(tx, userId, today);
     if (existing !== null) return { existing } as const;
     return { existing, inputs: await readProgramInputs(tx, userId, at) } as const;
   });
@@ -62,7 +65,7 @@ export async function createProgram(
   return withUser(db, userId, async (tx): Promise<CreateProgramResult> => {
     await lockUser(tx, userId);
 
-    const existing = await readProgram(tx, userId);
+    const existing = await readProgram(tx, userId, today);
     if (existing !== null) return { status: RecordStatus.Saved, program: existing };
 
     const current = await readProgramInputs(tx, userId, at);
@@ -81,7 +84,8 @@ export async function createProgram(
     }
 
     await storeWeek(tx, userId, week, { inputsHash, beta: current.beta, pickInfo });
-    const stored = await readProgram(tx, userId);
+    await generateAhead(tx, userId, at);
+    const stored = await readProgram(tx, userId, today);
     if (stored === null) throw new Error('the Program just stored cannot be read back');
     return { status: RecordStatus.Saved, program: stored };
   });

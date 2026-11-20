@@ -3,13 +3,15 @@ import {
   RecordStatus,
   createProgramResultSchema,
   programResponseSchema,
+  topUpProgramResponseSchema,
 } from '@stamina/contracts';
 import { Hono } from 'hono';
 import { authenticate, requireUserId, type TokenVerifier } from '../auth/index.ts';
 import type { AiGateway } from '../ai/index.ts';
 import type { Db } from '../db/types.ts';
+import { lockUser } from '../db/lock-user.ts';
 import { withUser } from '../db/with-user.ts';
-import { createProgram, readProgram } from '../program/index.ts';
+import { createProgram, generateAhead, readProgram } from '../program/index.ts';
 import type { AppEnv } from '../request-log.ts';
 
 /**
@@ -32,8 +34,20 @@ export function programRoutes({
 
   routes.get('/', authenticate(auth), async (c) => {
     const userId = requireUserId(c);
-    const program = await withUser(db, userId, (tx) => readProgram(tx, userId));
+    const program = await withUser(db, userId, (tx) =>
+      readProgram(tx, userId, now().toISOString().slice(0, 10)),
+    );
     return c.json(programResponseSchema.parse({ program }));
+  });
+
+  /** Keeps the stored weeks four deep; a no-op when enough are stored. Never runs inside a GET. */
+  routes.post('/top-up', authenticate(auth), async (c) => {
+    const userId = requireUserId(c);
+    const weeksMade = await withUser(db, userId, async (tx) => {
+      await lockUser(tx, userId);
+      return generateAhead(tx, userId, now());
+    });
+    return c.json(topUpProgramResponseSchema.parse({ weeksMade }));
   });
 
   routes.post('/', authenticate(auth), async (c) => {

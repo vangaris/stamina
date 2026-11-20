@@ -119,6 +119,9 @@ export const mainExerciseOf = (detail: SessionDetail): SessionExercise => {
   return found;
 };
 
+/** Added to the source revision so the inserted Session never meets one the Program stored. */
+const NEXT_SESSION_REVISION_STEP = 100;
+
 /**
  * Inserts, as the table owner, a later Session with the same exercises (new ids), `days` days after
  * `from`: the "next Session" of the same person. Returns its id.
@@ -130,7 +133,13 @@ export async function insertNextSession(api: TestApi, from: string, days: number
     .from(sessionExercise)
     .where(eq(sessionExercise.sessionId, from));
   const id = crypto.randomUUID();
-  await api.db.insert(session).values({ ...source!, id, date: addDays(source!.date, days) });
+  // A Program stores weeks ahead, so a Session may already hold that day in the Block: a higher revision keeps the key free.
+  await api.db.insert(session).values({
+    ...source!,
+    id,
+    date: addDays(source!.date, days),
+    revision: source!.revision + NEXT_SESSION_REVISION_STEP,
+  });
   await api.db
     .insert(sessionExercise)
     .values(exercises.map((row) => ({ ...row, id: crypto.randomUUID(), sessionId: id })));

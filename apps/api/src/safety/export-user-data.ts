@@ -43,6 +43,7 @@ export async function exportUserData(
   db: Db,
   cipher: FieldCipher,
   userId: string,
+  now: Date,
 ): Promise<UserExport> {
   const {
     profileRow,
@@ -76,7 +77,7 @@ export async function exportUserData(
       .from(screening)
       .where(eq(screening.userId, userId))
       .orderBy(asc(screening.takenAt)),
-    programWeek: await readProgram(tx, userId),
+    programWeek: await readProgram(tx, userId, now.toISOString().slice(0, 10)),
     programHistory: await readProgramHistory(tx, userId),
     setRows: await tx
       .select()

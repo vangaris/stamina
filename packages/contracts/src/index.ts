@@ -187,6 +187,7 @@ export {
   programBlockSchema,
   programExerciseSchema,
   programResponseSchema,
+  topUpProgramResponseSchema,
   programSessionSchema,
   programWeekSchema,
 } from './program-schema.ts';

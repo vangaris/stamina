@@ -11,14 +11,16 @@ export function exportRoutes({
   db,
   auth,
   cipher,
+  now,
 }: {
   db: Db;
   auth: TokenVerifier;
   cipher: FieldCipher;
+  now: () => Date;
 }) {
   const routes = new Hono<AppEnv>();
   routes.get('/', authenticate(auth), async (c) =>
-    c.json(userExportSchema.parse(await exportUserData(db, cipher, requireUserId(c)))),
+    c.json(userExportSchema.parse(await exportUserData(db, cipher, requireUserId(c), now()))),
   );
   return routes;
 }

@@ -30,12 +30,14 @@ export function generateWeek(input: GenerateWeekInput): GeneratedWeek | null {
   const limited = mode === TrainingMode.Limited;
   const week = weekDates(startsOn);
 
-  const emphasis = chooseEmphasis({
-    goal: input.goal,
-    sport,
-    mode,
-    month: monthOf(startsOn),
-  });
+  const emphasis =
+    input.emphasis ??
+    chooseEmphasis({
+      goal: input.goal,
+      sport,
+      mode,
+      month: monthOf(startsOn),
+    });
 
   const focuses = planFocuses({
     library: input.library,

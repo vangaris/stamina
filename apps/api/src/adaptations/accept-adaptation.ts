@@ -25,8 +25,8 @@ import { startBlockWeek } from './start-block-week.ts';
 import { toAdaptation } from './to-adaptation.ts';
 
 /** The Program as it is now; an Adaptation only exists for a person who has one. */
-const readExistingProgram = async (tx: UserTx, userId: string) => {
-  const week = await readProgram(tx, userId);
+const readExistingProgram = async (tx: UserTx, userId: string, today: string) => {
+  const week = await readProgram(tx, userId, today);
   if (week === null) throw new Error('an Adaptation belongs to a Program');
   return week;
 };
@@ -49,6 +49,7 @@ export async function acceptAdaptation(
   { basis }: AcceptAdaptation,
   now: Date,
 ): Promise<AcceptAdaptationResult | null> {
+  const today = now.toISOString().slice(0, 10);
   return withUser(db, userId, async (tx): Promise<AcceptAdaptationResult | null> => {
     await lockUser(tx, userId);
     const stored = await readAdaptation(tx, userId, adaptationId);
@@ -59,21 +60,21 @@ export async function acceptAdaptation(
         return {
           status: RecordStatus.Rejected,
           reason: AdaptationRejection.AlreadyDecided,
-          program: await readProgram(tx, userId),
+          program: await readProgram(tx, userId, today),
         };
       }
       return {
         status: RecordStatus.Saved,
         recorded: false,
         adaptation: toAdaptation(stored),
-        program: await readExistingProgram(tx, userId),
+        program: await readExistingProgram(tx, userId, today),
       };
     }
 
     const stale = async (): Promise<AcceptAdaptationResult> => ({
       status: RecordStatus.Rejected,
       reason: AdaptationRejection.Stale,
-      program: await readProgram(tx, userId),
+      program: await readProgram(tx, userId, today),
     });
 
     const { row } = stored;
@@ -113,7 +114,7 @@ export async function acceptAdaptation(
       status: RecordStatus.Saved,
       recorded: true,
       adaptation: toAdaptation({ row, decision: decision! }),
-      program: await readExistingProgram(tx, userId),
+      program: await readExistingProgram(tx, userId, today),
     };
   });
 }

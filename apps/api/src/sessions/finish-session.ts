@@ -5,6 +5,7 @@ import { sessionLog } from '../db/schema.ts';
 import type { Db } from '../db/types.ts';
 import { withUser } from '../db/with-user.ts';
 import { refreshAdaptations } from '../adaptations/index.ts';
+import { generateAhead } from '../program/index.ts';
 import { RecordIdTakenError } from './record-id-taken-error.ts';
 import { readSessionPlan } from './read-session-plan.ts';
 import { resolveCurrentSessionId } from './resolve-current-session-id.ts';
@@ -18,7 +19,8 @@ import { toFinishedSession } from './to-finished-session.ts';
  * another) changes nothing and returns the stored one with `recorded: false`. Runs under
  * `lockUser`, so two devices finishing at once store one record. A new finish runs the Adaptation
  * rules at `now` in the same transaction (`refreshAdaptations`), so two hard Sessions in a row can
- * raise a Deload at once.
+ * raise a Deload at once. Once that is committed it tops up the stored weeks (`generateAhead`)
+ * in a separate transaction, so the Program stays four weeks deep as weeks pass.
  */
 export async function finishSession(
   db: Db,
@@ -27,7 +29,7 @@ export async function finishSession(
   finish: FinishSession,
   now: Date,
 ): Promise<FinishSessionResult | null> {
-  return withUser(db, userId, async (tx) => {
+  const result = await withUser(db, userId, async (tx): Promise<FinishSessionResult | null> => {
     await lockUser(tx, userId);
     const current = await resolveCurrentSessionId(tx, sessionId);
     const plan = await readSessionPlan(tx, userId, current);
@@ -57,4 +59,13 @@ export async function finishSession(
     // The Session has no finish of its own (read under the lock), so the id belongs to another Session's.
     throw new RecordIdTakenError();
   });
+  // The top-up is a convenience: it runs after the finish is committed, in its own transaction,
+  // so a failure in it can never undo the finish. The next finish or top-up call tries again.
+  if (result?.recorded === true) {
+    await withUser(db, userId, async (tx) => {
+      await lockUser(tx, userId);
+      await generateAhead(tx, userId, now);
+    }).catch(() => undefined);
+  }
+  return result;
 }

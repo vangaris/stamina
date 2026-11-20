@@ -25,6 +25,7 @@ import {
   SessionSlot,
   TrainingMode,
   Weekday,
+  WEEKS_AHEAD,
 } from '@stamina/domain';
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -281,7 +282,8 @@ describe('program generation', () => {
 
     it('stores the reproducibility record and no AI fields', async () => {
       const rows = await api.db.select().from(session).where(eq(session.userId, user.userId));
-      expect(rows).toHaveLength(3);
+      // The reveal week plus the three weeks stored after it (`generateAhead`), three Sessions a week.
+      expect(rows).toHaveLength(WEEKS_AHEAD * 3);
       for (const row of rows) {
         expect(row.revision).toBe(1);
         expect(row.supersedesId).toBeNull();

@@ -236,7 +236,7 @@ The epic is split into tickets 33 to 45, numbered in build order. Paths follow t
     *   [ ] Running the generator twice creates no duplicates.
     *   [ ] Weeks that cross a Block boundary create Block N+1 with the Emphasis chosen as `start-block-week.ts` chooses it today.
     *   [ ] `readProgram` still returns the current week, defined as the week containing today. `readProgramWeeks(from, to)` returns stored weeks.
-    *   [ ] Unstarted future weeks are regenerated when the profile, Screening or a stop flag changes.
+    *   [ ] A later Block hides the weeks of an earlier Block that start on or after it (a repeated week or restarted Block).
     *   [ ] Started and past weeks are never changed.
 
 No migration is expected: the existing unique keys `block_program_position` and `session_block_date_revision` already make creation idempotent. If implementation finds a missing column, it needs its own sign-off.
@@ -265,9 +265,9 @@ No migration is expected: the existing unique keys `block_program_position` and 
 
 *   **Proposed Changes**: Top up after a Session finishes, after a Program is created, and from an explicit "top up" call made when the app opens. Never inside a GET.
 
-#### 7. Regeneration of unstarted weeks: `apps/api/src/program/regenerate-unstarted-weeks.ts` (Create), called from the profile update, Screening and stop-flag code paths (`apps/api/src/profile/`, `apps/api/src/safety/`, `apps/api/src/stop-flags/`)
+#### 7. Regeneration of unstarted weeks (moved to ticket 47)
 
-*   **Proposed Changes**: Regenerates future weeks with no logged sets, using the same domain function.
+*   **Proposed Changes**: Regenerating unstarted future weeks when the profile, Screening or a stop flag changes needs a rule for weeks whose Session count differs and for exercises that change under the person. It is its own ticket (47), blocked by this one.
 
 #### 8. Callers of the current week (verify and Modify where needed)
 

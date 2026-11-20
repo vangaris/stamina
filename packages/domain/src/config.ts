@@ -409,6 +409,10 @@ export const RULES_VERSION = 1;
 /** Weeks in a Block; the last one is the Deload. */
 export const WEEKS_IN_BLOCK = 4;
 export const DELOAD_WEEK_IN_BLOCK = 4;
+/** Weeks of Sessions kept stored from the current week on (the current week and those after it), so the Calendar has a Program to show. */
+export const WEEKS_AHEAD = 4;
+/** Make more weeks once fewer than this many weeks are stored after the current one. */
+export const TOP_UP_BELOW_WEEKS = 3;
 /** Sets of a Deload week are the build week's sets times this, rounded up, never below one. */
 export const DELOAD_SET_FACTOR = 0.5;
 /** Reps in reserve for week 1, 2, 3 and 4 of a Block (index = week - 1). Week 4 is the Deload. */
