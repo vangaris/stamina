@@ -43,6 +43,7 @@ import { stopFlagRoutes } from './routes/stop-flag-routes.ts';
 import { adviceRoutes } from './routes/advice-routes.ts';
 import { exerciseDislikeRoutes } from './routes/exercise-dislike-routes.ts';
 import { exerciseLikeRoutes } from './routes/exercise-like-routes.ts';
+import { trainingStyleRoutes } from './routes/training-style-routes.ts';
 import { mealLogRoutes } from './routes/meal-log-routes.ts';
 import { waterRoutes } from './routes/water-routes.ts';
 import { weighInRoutes } from './routes/weigh-in-routes.ts';
@@ -143,6 +144,7 @@ export function createApp({
   app.route(ApiPath.Exercises, exerciseRoutes({ db, auth }));
   app.route(ApiPath.ExerciseDislikes, exerciseDislikeRoutes({ db, auth }));
   app.route(ApiPath.ExerciseLikes, exerciseLikeRoutes({ db, auth }));
+  app.route(ApiPath.TrainingStyle, trainingStyleRoutes({ db, auth }));
   app.route(ApiPath.Advice, adviceRoutes({ db, ai, auth }));
   app.route(ApiPath.Sports, sportRoutes({ db, auth }));
 

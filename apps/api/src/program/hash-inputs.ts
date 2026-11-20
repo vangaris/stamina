@@ -32,6 +32,8 @@ export async function hashInputs(input: GenerateWeekInput): Promise<string> {
     startsOn: input.startsOn,
     // Only a restarted Block asks for more reps in reserve, so every other week hashes as before.
     ...(input.rirBoost ? { rirBoost: input.rirBoost } : {}),
+    // A style changes the picks (and the equipment above); no style hashes as before.
+    ...(input.trainingStyle ? { trainingStyle: input.trainingStyle } : {}),
     // Likes change the picks, so they are part of what made a Session; none hashes as before.
     ...(input.likedExerciseIds?.length ? { likedExerciseIds: sorted(input.likedExerciseIds) } : {}),
   });

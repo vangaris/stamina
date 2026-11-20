@@ -228,6 +228,8 @@ export const profile = pgTable(
     eatingPattern: text('eating_pattern').$type<EatingPattern>(),
     allergens: text('allergens').array().$type<Allergen[]>(),
     dislikes: text('dislikes').array(),
+    /** How the person likes to train; null until they choose. Set by `PUT /training-style`, never by the profile save. */
+    trainingStyle: text('training_style').$type<TrainingStyle>(),
     mealsPerDay: integer('meals_per_day'),
     cookingEffort: text('cooking_effort').$type<CookingEffort>(),
     /** Set only for a body-composition Goal, even when the setup is saved; null is maintenance. */
@@ -275,6 +277,14 @@ export const profile = pgTable(
       isOneOf(table.eatingPattern, Object.values(EatingPattern)),
     ),
     check('profile_allergens_valid', hasOnly(table.allergens, Object.values(Allergen))),
+    check(
+      'profile_training_style_valid',
+      sql`${table.trainingStyle} is null or ${table.trainingStyle} in (${sql.raw(
+        Object.values(TrainingStyle)
+          .map((v) => `'${v}'`)
+          .join(', '),
+      )})`,
+    ),
     check(
       'profile_dislikes_valid',
       sql`cardinality(${table.dislikes}) <= ${sql.raw(String(MAX_DISLIKES))}`,
@@ -435,7 +445,11 @@ export const exercise = pgTable(
     movementPattern: text('movement_pattern').$type<MovementPattern>().notNull(),
     highLoadAreas: text('high_load_areas').array().$type<BodyArea[]>().notNull(),
     slots: text('slots').array().$type<SessionSlot[]>().notNull(),
-    styles: text('styles').array().$type<TrainingStyle[]>().notNull().default(sql`'{}'`),
+    styles: text('styles')
+      .array()
+      .$type<TrainingStyle[]>()
+      .notNull()
+      .default(sql`'{}'`),
     rirSuitable: boolean('rir_suitable').notNull(),
     easierId: text('easier_id').references((): AnyPgColumn => exercise.id),
     harderId: text('harder_id').references((): AnyPgColumn => exercise.id),

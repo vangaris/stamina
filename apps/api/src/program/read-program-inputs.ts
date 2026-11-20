@@ -3,7 +3,9 @@ import {
   type GenerateWeekInput,
   addDays,
   ConsentPurpose,
-  DEFAULT_EQUIPMENT,
+  OLYMPIC_LIFTS_REVIEWED,
+  equipmentForStyle,
+  libraryForOlympicLifts,
   TrainingMode,
   libraryWithoutDislikes,
   mergeExcludedAreas,
@@ -61,6 +63,8 @@ export async function readProgramInputs(
       .from(exercise)
       .orderBy(sql`${exercise.id} collate "C"`)
   ).map(toExercise);
+  const plannable = libraryForOlympicLifts(library, OLYMPIC_LIFTS_REVIEWED);
+  const style = profileRow.trainingStyle ?? null;
   const input: GenerateWeekInput = {
     goal: saved.goal,
     playDays: saved.playDays,
@@ -70,8 +74,9 @@ export async function readProgramInputs(
     sport: await findProfileSport(tx, saved),
     mode: screening.trainingMode,
     excludedAreas: mergeExcludedAreas(screening.excludedAreas, stop),
-    equipment: DEFAULT_EQUIPMENT,
-    library,
+    equipment: equipmentForStyle(style ?? undefined),
+    library: plannable,
+    ...(style === null ? {} : { trainingStyle: style }),
     weekInBlock: FIRST_WEEK_IN_BLOCK,
     startsOn: addDays(now.toISOString().slice(0, 10), START_DELAY_DAYS),
   };
@@ -84,7 +89,7 @@ export async function readProgramInputs(
     // would leave a Session unfillable.
     input: {
       ...input,
-      library: libraryWithoutDislikes(input, library, await readExerciseDislikeIds(tx, userId)),
+      library: libraryWithoutDislikes(input, plannable, await readExerciseDislikeIds(tx, userId)),
       likedExerciseIds: await readExerciseLikeIds(tx, userId),
     },
   };

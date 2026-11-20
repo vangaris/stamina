@@ -1,5 +1,5 @@
 {
-  "id": "1e76846f-2975-49f3-909a-6b585e65bb36",
+  "id": "2dc51131-6f4f-4640-a159-3d6fe8401424",
   "prevId": "18f132b8-f624-4f47-9d09-eb57c210e084",
   "version": "7",
   "dialect": "postgresql",
@@ -2405,6 +2405,12 @@
           "primaryKey": false,
           "notNull": false
         },
+        "training_style": {
+          "name": "training_style",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
         "meals_per_day": {
           "name": "meals_per_day",
           "type": "integer",
@@ -2504,6 +2510,10 @@
         "profile_allergens_valid": {
           "name": "profile_allergens_valid",
           "value": "\"profile\".\"allergens\" <@ ARRAY['celery', 'gluten', 'crustaceans', 'eggs', 'fish', 'lupin', 'milk', 'molluscs', 'mustard', 'tree-nuts', 'peanuts', 'sesame', 'soybeans', 'sulphites']::text[]"
+        },
+        "profile_training_style_valid": {
+          "name": "profile_training_style_valid",
+          "value": "\"profile\".\"training_style\" is null or \"profile\".\"training_style\" in ('simple-gym', 'crossfit', 'calisthenics', 'weightlifting', 'hyrox')"
         },
         "profile_dislikes_valid": {
           "name": "profile_dislikes_valid",

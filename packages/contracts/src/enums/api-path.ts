@@ -54,6 +54,7 @@ export enum ApiPath {
   /** The exercises the person does not want in their plan: `GET` reads the list, `PUT` replaces it. */
   ExerciseDislikes = '/exercise-dislikes',
   ExerciseLikes = '/exercise-likes',
+  TrainingStyle = '/training-style',
   /** `POST /meal-logs` records ate it / something else / skipped for a meal slot, idempotent on the client-made id. */
   MealLogs = '/meal-logs',
 }

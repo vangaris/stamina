@@ -31,6 +31,7 @@ import { ApiPath } from './enums/api-path.ts';
 import { NutritionIdeas } from './enums/nutrition-ideas.ts';
 import { exerciseDislikesSchema } from './exercise-dislikes-schema.ts';
 import { exerciseLikesSchema } from './exercise-likes-schema.ts';
+import { trainingStyleSchema } from './training-style-schema.ts';
 import { exerciseNamesResponseSchema } from './exercise-schema.ts';
 import { ExerciseSubpath } from './enums/exercise-subpath.ts';
 import { exercisePath } from './utils/exercise-path.ts';
@@ -234,6 +235,14 @@ export function createApiClient({
     async getExerciseLikes() {
       const response = await send(ApiPath.ExerciseLikes, {});
       return exerciseLikesSchema.parse(await response.json());
+    },
+    async getTrainingStyle() {
+      const response = await send(ApiPath.TrainingStyle, {});
+      return trainingStyleSchema.parse(await response.json());
+    },
+    async saveTrainingStyle(choice) {
+      const response = await putJson(ApiPath.TrainingStyle, choice);
+      return trainingStyleSchema.parse(await response.json());
     },
     async saveExerciseLikes(likes) {
       const response = await putJson(ApiPath.ExerciseLikes, likes);
