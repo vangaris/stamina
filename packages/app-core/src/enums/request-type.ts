@@ -27,6 +27,7 @@ export enum RequestType {
   LogActivity = 'LogActivity',
   GetWeekLoad = 'GetWeekLoad',
   GetProgress = 'GetProgress',
+  GetCalendar = 'GetCalendar',
   LogWeighIn = 'LogWeighIn',
   GetNutrition = 'GetNutrition',
   SaveNutritionSetup = 'SaveNutritionSetup',

@@ -1,6 +1,7 @@
 import type {
   AcceptAdaptationResult,
   Adaptation,
+  Calendar,
   DeclineAdaptationResult,
   AnswerWeek4 as AnswerWeek4Body,
   ApiClient,
@@ -346,6 +347,10 @@ export interface PlanCache {
   saveWeekLoad(week: WeekLoad): Promise<void>;
   /** The week's Load as last fetched; undefined when none is kept, or when what is stored is malformed. */
   readWeekLoad(): Promise<WeekLoad | undefined>;
+  /** Only the days from today on that `CALENDAR_CACHE_DAYS` covers are kept, so offline the Calendar shows this week ahead. */
+  saveCalendar(calendar: Calendar): Promise<void>;
+  /** The kept days; undefined when none are kept, or when what is stored is malformed. */
+  readCalendar(): Promise<Calendar | undefined>;
   saveProgress(progress: Progress): Promise<void>;
   /** The Progress as last fetched; undefined when none is kept, or when what is stored is malformed. */
   readProgress(): Promise<Progress | undefined>;
@@ -652,6 +657,13 @@ export interface DeclineAdaptationRequest extends Request<DeclineAdaptationResul
 
 export interface GetWeekLoad extends Request<WeekLoad> {
   readonly type: RequestType.GetWeekLoad;
+}
+
+/** One cell per day from `from` to `to` (`YYYY-MM-DD`, both included, at most 42 days). */
+export interface GetCalendarRequest extends Request<Calendar> {
+  readonly type: RequestType.GetCalendar;
+  readonly from: string;
+  readonly to: string;
 }
 
 export interface GetProgress extends Request<Progress> {

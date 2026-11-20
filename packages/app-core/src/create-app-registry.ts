@@ -18,6 +18,7 @@ import { getSafetyDefinition } from './handlers/get-safety.ts';
 import { getSessionDefinition } from './handlers/get-session.ts';
 import { getSessionDetailDefinition } from './handlers/get-session-detail.ts';
 import { finishSessionDefinition } from './handlers/finish-session.ts';
+import { getCalendarDefinition } from './handlers/get-calendar.ts';
 import { getWeekLoadDefinition } from './handlers/get-week-load.ts';
 import { getNutritionDefinition } from './handlers/get-nutrition.ts';
 import { getProgressDefinition } from './handlers/get-progress.ts';
@@ -84,6 +85,7 @@ export function createAppRegistry(): RequestRegistry<Services, Stores> {
     [RequestType.LogActivity]: logActivityDefinition,
     [RequestType.GetWeekLoad]: getWeekLoadDefinition,
     [RequestType.GetProgress]: getProgressDefinition,
+    [RequestType.GetCalendar]: getCalendarDefinition,
     [RequestType.LogWeighIn]: logWeighInDefinition,
     [RequestType.GetNutrition]: getNutritionDefinition,
     [RequestType.SaveNutritionSetup]: saveNutritionSetupDefinition,

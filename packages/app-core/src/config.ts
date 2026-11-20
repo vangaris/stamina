@@ -149,6 +149,7 @@ export const CACHE_KEY = {
   program: 'program',
   clearedScreening: 'cleared-screening',
   weekLoad: 'week-load',
+  calendar: 'calendar',
   progress: 'progress',
   nutrition: 'nutrition',
   stop: 'stop',
@@ -156,6 +157,9 @@ export const CACHE_KEY = {
   adaptations: 'adaptations',
   sessionDetailPrefix: 'session:',
 } as const;
+
+/** Days from today that the Calendar keeps for offline use: this week ahead, not the Month. */
+export const CALENDAR_CACHE_DAYS = 7;
 
 /** Joins a user id and a Session id into the key the fake API keeps that Session's sets and finish under. */
 export const FAKE_KEY_SEPARATOR = ':';

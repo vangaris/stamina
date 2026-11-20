@@ -15,4 +15,6 @@ export enum ApiErrorCode {
   AlreadyAnswered = 'already_answered',
   /** The week-4 prompt is answered only in the person's days 22 to 28. Not retryable now. */
   OutsideWindow = 'outside_window',
+  /** A Calendar read asked for more than 42 days. Not retryable as it is. */
+  CalendarRangeTooLarge = 'calendar_range_too_large',
 }

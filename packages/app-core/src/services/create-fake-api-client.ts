@@ -15,6 +15,7 @@ import {
   SportKind,
   ProgramRejection,
   type Adaptation,
+  type Checkin,
   type ProgramWeek,
   type SavedProfile,
   type SavedScreening,
@@ -25,7 +26,10 @@ import {
 import {
   CONSENT_TEXT_VERSIONS,
   ConsentPurpose,
+  buildCalendarCells,
+  CALENDAR_MAX_DAYS,
   checkEligibility,
+  daysBetween,
   evaluateScreening,
   Goal,
   isGoalAvailable,
@@ -502,6 +506,31 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
     getWeekLoad: async () => {
       const context = await activityContext();
       return activityLog.week(context, finishedSessionEntries(context.userId));
+    },
+    getCalendar: async (from, to) => {
+      const userId = await requireUserId();
+      if (to < from || daysBetween(from, to) + 1 > CALENDAR_MAX_DAYS) {
+        throw new ApiError(HttpStatus.BadRequest);
+      }
+      const latest = new Map<string, Checkin>();
+      for (const entry of checkins.all(userId)) {
+        const kept = latest.get(entry.date);
+        if (kept === undefined || entry.submittedAt >= kept.submittedAt)
+          latest.set(entry.date, entry);
+      }
+      return {
+        cells: buildCalendarCells({
+          from,
+          to,
+          sessions: (programs.get(userId)?.sessions ?? []).map(
+            ({ id, date, focus, minutes, status }) => ({ id, date, focus, minutes, status }),
+          ),
+          activities: activityLog
+            .all(userId)
+            .map(({ id, date, planned, intensity }) => ({ id, date, planned, intensity })),
+          checkins: [...latest.values()],
+        }),
+      };
     },
     getProgress: async () => {
       const context = await activityContext();

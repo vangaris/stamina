@@ -45,4 +45,6 @@ Stack frames refer to the bundled files; without uploaded source maps lines poin
 
 ## Adding a field
 
+`GET /calendar?from=&to=` logs as `/calendar`: the days asked for are in the query string, which the log never holds, and the answer (a poor Check-in flag per day) is health data that reaches neither logs nor error reports (test: `apps/api/test/calendar.test.ts`).
+
 Adding a log field or an error-report field is a privacy decision. Extend the allowlist (`RequestLogRecord`, or `EVENT_FIELDS` / `TAG_FIELDS` / `FRAME_FIELDS` in `packages/util/safe-log/src/scrub.ts`), the table above and the sentinel tests in the same change, and call it out in the PR description.

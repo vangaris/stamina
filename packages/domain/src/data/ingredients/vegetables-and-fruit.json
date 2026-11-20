@@ -904,9 +904,7 @@
       "en": "Celery",
       "el": "Σέλινο"
     },
-    "allergens": [
-      "celery"
-    ],
+    "allergens": ["celery"],
     "per100g": {
       "kcal": 14,
       "proteinG": 0.7,
@@ -936,9 +934,7 @@
       "en": "Celeriac",
       "el": "Σελινόριζα"
     },
-    "allergens": [
-      "celery"
-    ],
+    "allergens": ["celery"],
     "per100g": {
       "kcal": 42,
       "proteinG": 1.5,
@@ -2445,9 +2441,7 @@
       "en": "Raisins",
       "el": "Σταφίδες"
     },
-    "allergens": [
-      "sulphites"
-    ],
+    "allergens": ["sulphites"],
     "per100g": {
       "kcal": 299,
       "proteinG": 3.1,
@@ -2490,9 +2484,7 @@
       "en": "Sultanas",
       "el": "Σουλτανίνες"
     },
-    "allergens": [
-      "sulphites"
-    ],
+    "allergens": ["sulphites"],
     "per100g": {
       "kcal": 299,
       "proteinG": 3.1,
@@ -2535,9 +2527,7 @@
       "en": "Dried apricots",
       "el": "Αποξηραμένα βερίκοκα"
     },
-    "allergens": [
-      "sulphites"
-    ],
+    "allergens": ["sulphites"],
     "per100g": {
       "kcal": 241,
       "proteinG": 3.4,
@@ -2580,9 +2570,7 @@
       "en": "Prunes",
       "el": "Αποξηραμένα δαμάσκηνα"
     },
-    "allergens": [
-      "sulphites"
-    ],
+    "allergens": ["sulphites"],
     "per100g": {
       "kcal": 240,
       "proteinG": 2.2,
@@ -2625,9 +2613,7 @@
       "en": "Dried figs",
       "el": "Αποξηραμένα σύκα"
     },
-    "allergens": [
-      "sulphites"
-    ],
+    "allergens": ["sulphites"],
     "per100g": {
       "kcal": 249,
       "proteinG": 3.3,
@@ -2743,9 +2729,7 @@
       "en": "Dried mango",
       "el": "Αποξηραμένο μάνγκο"
     },
-    "allergens": [
-      "sulphites"
-    ],
+    "allergens": ["sulphites"],
     "per100g": {
       "kcal": 319,
       "proteinG": 2.5,
@@ -2788,9 +2772,7 @@
       "en": "Dried apple",
       "el": "Αποξηραμένο μήλο"
     },
-    "allergens": [
-      "sulphites"
-    ],
+    "allergens": ["sulphites"],
     "per100g": {
       "kcal": 243,
       "proteinG": 0.9,

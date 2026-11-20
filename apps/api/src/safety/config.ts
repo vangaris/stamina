@@ -13,6 +13,7 @@ export const HEALTH_DATA_PATHS: readonly ApiPath[] = [
   ApiPath.Screening,
   ApiPath.StopFlags,
   ApiPath.Program,
+  ApiPath.Calendar,
   ApiPath.Sessions,
   ApiPath.Activities,
   ApiPath.Checkins,

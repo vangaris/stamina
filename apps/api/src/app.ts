@@ -24,6 +24,7 @@ import { checkinRoutes } from './routes/checkin-routes.ts';
 import { consentRoutes } from './routes/consent-routes.ts';
 import { doctorOkRoutes } from './routes/doctor-ok-routes.ts';
 import { exerciseRoutes } from './routes/exercise-routes.ts';
+import { calendarRoutes } from './routes/calendar-routes.ts';
 import { exportRoutes } from './routes/export-routes.ts';
 import { feedbackRoutes } from './routes/feedback-routes.ts';
 import { inviteRoutes } from './routes/invite-routes.ts';
@@ -115,6 +116,7 @@ export function createApp({
   app.route(ApiPath.MeExport, exportRoutes({ db, auth, cipher, now }));
   app.route(ApiPath.Profile, profileRoutes({ db, auth }));
   app.route(ApiPath.Program, programRoutes({ db, ai, auth, now }));
+  app.route(ApiPath.Calendar, calendarRoutes({ db, auth }));
   app.route(ApiPath.Sessions, sessionRoutes({ db, auth, now }));
   app.route(ApiPath.Activities, activityRoutes({ db, auth, now }));
   app.route(ApiPath.Adaptations, adaptationRoutes({ db, auth, now }));

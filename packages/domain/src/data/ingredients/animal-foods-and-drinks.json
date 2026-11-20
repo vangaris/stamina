@@ -555,9 +555,7 @@
       "en": "Salmon, baked",
       "el": "Σολομός, ψημένος"
     },
-    "allergens": [
-      "fish"
-    ],
+    "allergens": ["fish"],
     "per100g": {
       "kcal": 206,
       "proteinG": 22,
@@ -587,9 +585,7 @@
       "en": "Salmon, raw",
       "el": "Σολομός, ωμός"
     },
-    "allergens": [
-      "fish"
-    ],
+    "allergens": ["fish"],
     "per100g": {
       "kcal": 208,
       "proteinG": 20,
@@ -619,9 +615,7 @@
       "en": "Smoked salmon",
       "el": "Καπνιστός σολομός"
     },
-    "allergens": [
-      "fish"
-    ],
+    "allergens": ["fish"],
     "per100g": {
       "kcal": 117,
       "proteinG": 18,
@@ -651,9 +645,7 @@
       "en": "Trout, cooked",
       "el": "Πέστροφα, μαγειρεμένη"
     },
-    "allergens": [
-      "fish"
-    ],
+    "allergens": ["fish"],
     "per100g": {
       "kcal": 168,
       "proteinG": 24,
@@ -683,9 +675,7 @@
       "en": "Tuna, canned in water, drained",
       "el": "Τόνος κονσέρβα σε νερό, στραγγισμένος"
     },
-    "allergens": [
-      "fish"
-    ],
+    "allergens": ["fish"],
     "per100g": {
       "kcal": 116,
       "proteinG": 26,
@@ -728,9 +718,7 @@
       "en": "Tuna, canned in oil, drained",
       "el": "Τόνος κονσέρβα σε λάδι, στραγγισμένος"
     },
-    "allergens": [
-      "fish"
-    ],
+    "allergens": ["fish"],
     "per100g": {
       "kcal": 198,
       "proteinG": 29,
@@ -773,9 +761,7 @@
       "en": "Tuna steak, cooked",
       "el": "Τόνος φρέσκος, μαγειρεμένος"
     },
-    "allergens": [
-      "fish"
-    ],
+    "allergens": ["fish"],
     "per100g": {
       "kcal": 184,
       "proteinG": 30,
@@ -805,9 +791,7 @@
       "en": "Sardines, canned in oil, drained",
       "el": "Σαρδέλες κονσέρβα σε λάδι, στραγγισμένες"
     },
-    "allergens": [
-      "fish"
-    ],
+    "allergens": ["fish"],
     "per100g": {
       "kcal": 208,
       "proteinG": 25,
@@ -837,9 +821,7 @@
       "en": "Anchovies, canned in oil, drained",
       "el": "Αντσούγιες κονσέρβα σε λάδι, στραγγισμένες"
     },
-    "allergens": [
-      "fish"
-    ],
+    "allergens": ["fish"],
     "per100g": {
       "kcal": 210,
       "proteinG": 29,
@@ -869,9 +851,7 @@
       "en": "Mackerel, cooked",
       "el": "Σκουμπρί, μαγειρεμένο"
     },
-    "allergens": [
-      "fish"
-    ],
+    "allergens": ["fish"],
     "per100g": {
       "kcal": 262,
       "proteinG": 24,
@@ -901,9 +881,7 @@
       "en": "Cod, cooked",
       "el": "Μπακαλιάρος, μαγειρεμένος"
     },
-    "allergens": [
-      "fish"
-    ],
+    "allergens": ["fish"],
     "per100g": {
       "kcal": 105,
       "proteinG": 23,
@@ -933,9 +911,7 @@
       "en": "Sea bream, cooked",
       "el": "Τσιπούρα, μαγειρεμένη"
     },
-    "allergens": [
-      "fish"
-    ],
+    "allergens": ["fish"],
     "per100g": {
       "kcal": 150,
       "proteinG": 25,
@@ -978,9 +954,7 @@
       "en": "Sea bass, cooked",
       "el": "Λαβράκι, μαγειρεμένο"
     },
-    "allergens": [
-      "fish"
-    ],
+    "allergens": ["fish"],
     "per100g": {
       "kcal": 124,
       "proteinG": 24,
@@ -1023,9 +997,7 @@
       "en": "Swordfish, cooked",
       "el": "Ξιφίας, μαγειρεμένος"
     },
-    "allergens": [
-      "fish"
-    ],
+    "allergens": ["fish"],
     "per100g": {
       "kcal": 172,
       "proteinG": 26,
@@ -1055,9 +1027,7 @@
       "en": "Prawns, cooked",
       "el": "Γαρίδες, μαγειρεμένες"
     },
-    "allergens": [
-      "crustaceans"
-    ],
+    "allergens": ["crustaceans"],
     "per100g": {
       "kcal": 99,
       "proteinG": 24,
@@ -1100,9 +1070,7 @@
       "en": "Crab meat, cooked",
       "el": "Κρέας καβουριού, μαγειρεμένο"
     },
-    "allergens": [
-      "crustaceans"
-    ],
+    "allergens": ["crustaceans"],
     "per100g": {
       "kcal": 97,
       "proteinG": 19,
@@ -1132,9 +1100,7 @@
       "en": "Squid, raw",
       "el": "Καλαμάρι, ωμό"
     },
-    "allergens": [
-      "molluscs"
-    ],
+    "allergens": ["molluscs"],
     "per100g": {
       "kcal": 92,
       "proteinG": 15.6,
@@ -1164,9 +1130,7 @@
       "en": "Octopus, cooked",
       "el": "Χταπόδι, μαγειρεμένο"
     },
-    "allergens": [
-      "molluscs"
-    ],
+    "allergens": ["molluscs"],
     "per100g": {
       "kcal": 164,
       "proteinG": 30,
@@ -1196,9 +1160,7 @@
       "en": "Mussels, cooked",
       "el": "Μύδια, μαγειρεμένα"
     },
-    "allergens": [
-      "molluscs"
-    ],
+    "allergens": ["molluscs"],
     "per100g": {
       "kcal": 172,
       "proteinG": 24,
@@ -1241,9 +1203,7 @@
       "en": "Egg, whole, raw",
       "el": "Αυγό ολόκληρο, ωμό"
     },
-    "allergens": [
-      "eggs"
-    ],
+    "allergens": ["eggs"],
     "per100g": {
       "kcal": 143,
       "proteinG": 12.6,
@@ -1273,9 +1233,7 @@
       "en": "Egg, hard-boiled",
       "el": "Αυγό βραστό"
     },
-    "allergens": [
-      "eggs"
-    ],
+    "allergens": ["eggs"],
     "per100g": {
       "kcal": 155,
       "proteinG": 13,
@@ -1305,9 +1263,7 @@
       "en": "Egg white",
       "el": "Ασπράδι αυγού"
     },
-    "allergens": [
-      "eggs"
-    ],
+    "allergens": ["eggs"],
     "per100g": {
       "kcal": 52,
       "proteinG": 11,
@@ -1337,9 +1293,7 @@
       "en": "Egg yolk",
       "el": "Κρόκος αυγού"
     },
-    "allergens": [
-      "eggs"
-    ],
+    "allergens": ["eggs"],
     "per100g": {
       "kcal": 322,
       "proteinG": 16,
@@ -1369,9 +1323,7 @@
       "en": "Whole milk",
       "el": "Πλήρες γάλα"
     },
-    "allergens": [
-      "milk"
-    ],
+    "allergens": ["milk"],
     "per100g": {
       "kcal": 61,
       "proteinG": 3.2,
@@ -1414,9 +1366,7 @@
       "en": "Semi-skimmed milk",
       "el": "Γάλα με μειωμένα λιπαρά"
     },
-    "allergens": [
-      "milk"
-    ],
+    "allergens": ["milk"],
     "per100g": {
       "kcal": 46,
       "proteinG": 3.4,
@@ -1459,9 +1409,7 @@
       "en": "Skimmed milk",
       "el": "Άπαχο γάλα"
     },
-    "allergens": [
-      "milk"
-    ],
+    "allergens": ["milk"],
     "per100g": {
       "kcal": 34,
       "proteinG": 3.4,
@@ -1504,9 +1452,7 @@
       "en": "Goat milk",
       "el": "Κατσικίσιο γάλα"
     },
-    "allergens": [
-      "milk"
-    ],
+    "allergens": ["milk"],
     "per100g": {
       "kcal": 69,
       "proteinG": 3.6,
@@ -1536,9 +1482,7 @@
       "en": "Greek yoghurt, full fat",
       "el": "Στραγγιστό γιαούρτι πλήρες"
     },
-    "allergens": [
-      "milk"
-    ],
+    "allergens": ["milk"],
     "per100g": {
       "kcal": 97,
       "proteinG": 9,
@@ -1581,9 +1525,7 @@
       "en": "Greek yoghurt, 2% fat",
       "el": "Στραγγιστό γιαούρτι 2%"
     },
-    "allergens": [
-      "milk"
-    ],
+    "allergens": ["milk"],
     "per100g": {
       "kcal": 73,
       "proteinG": 10,
@@ -1626,9 +1568,7 @@
       "en": "Greek yoghurt, fat free",
       "el": "Στραγγιστό γιαούρτι 0%"
     },
-    "allergens": [
-      "milk"
-    ],
+    "allergens": ["milk"],
     "per100g": {
       "kcal": 59,
       "proteinG": 10,
@@ -1671,9 +1611,7 @@
       "en": "Plain yoghurt, whole milk",
       "el": "Γιαούρτι πλήρες, σκέτο"
     },
-    "allergens": [
-      "milk"
-    ],
+    "allergens": ["milk"],
     "per100g": {
       "kcal": 61,
       "proteinG": 3.5,
@@ -1716,9 +1654,7 @@
       "en": "Cottage cheese",
       "el": "Τυρί cottage"
     },
-    "allergens": [
-      "milk"
-    ],
+    "allergens": ["milk"],
     "per100g": {
       "kcal": 98,
       "proteinG": 11,
@@ -1761,9 +1697,7 @@
       "en": "Feta",
       "el": "Φέτα"
     },
-    "allergens": [
-      "milk"
-    ],
+    "allergens": ["milk"],
     "per100g": {
       "kcal": 264,
       "proteinG": 14,
@@ -1806,9 +1740,7 @@
       "en": "Halloumi",
       "el": "Χαλούμι"
     },
-    "allergens": [
-      "milk"
-    ],
+    "allergens": ["milk"],
     "per100g": {
       "kcal": 321,
       "proteinG": 22,
@@ -1838,9 +1770,7 @@
       "en": "Mozzarella",
       "el": "Μοτσαρέλα"
     },
-    "allergens": [
-      "milk"
-    ],
+    "allergens": ["milk"],
     "per100g": {
       "kcal": 280,
       "proteinG": 28,
@@ -1883,9 +1813,7 @@
       "en": "Parmesan",
       "el": "Παρμεζάνα"
     },
-    "allergens": [
-      "milk"
-    ],
+    "allergens": ["milk"],
     "per100g": {
       "kcal": 431,
       "proteinG": 38,
@@ -1928,9 +1856,7 @@
       "en": "Graviera",
       "el": "Γραβιέρα"
     },
-    "allergens": [
-      "milk"
-    ],
+    "allergens": ["milk"],
     "per100g": {
       "kcal": 400,
       "proteinG": 27,
@@ -1960,9 +1886,7 @@
       "en": "Kasseri",
       "el": "Κασέρι"
     },
-    "allergens": [
-      "milk"
-    ],
+    "allergens": ["milk"],
     "per100g": {
       "kcal": 360,
       "proteinG": 25,
@@ -1992,9 +1916,7 @@
       "en": "Manouri",
       "el": "Μανούρι"
     },
-    "allergens": [
-      "milk"
-    ],
+    "allergens": ["milk"],
     "per100g": {
       "kcal": 254,
       "proteinG": 11,
@@ -2024,9 +1946,7 @@
       "en": "Ricotta",
       "el": "Ρικότα"
     },
-    "allergens": [
-      "milk"
-    ],
+    "allergens": ["milk"],
     "per100g": {
       "kcal": 174,
       "proteinG": 11,
@@ -2056,9 +1976,7 @@
       "en": "Cheddar",
       "el": "Τσένταρ"
     },
-    "allergens": [
-      "milk"
-    ],
+    "allergens": ["milk"],
     "per100g": {
       "kcal": 403,
       "proteinG": 25,
@@ -2088,9 +2006,7 @@
       "en": "Cream cheese",
       "el": "Τυρί κρέμα"
     },
-    "allergens": [
-      "milk"
-    ],
+    "allergens": ["milk"],
     "per100g": {
       "kcal": 342,
       "proteinG": 6,
@@ -2120,9 +2036,7 @@
       "en": "Butter",
       "el": "Βούτυρο"
     },
-    "allergens": [
-      "milk"
-    ],
+    "allergens": ["milk"],
     "per100g": {
       "kcal": 717,
       "proteinG": 0.9,
@@ -2165,9 +2079,7 @@
       "en": "Whipping cream",
       "el": "Κρέμα γάλακτος"
     },
-    "allergens": [
-      "milk"
-    ],
+    "allergens": ["milk"],
     "per100g": {
       "kcal": 340,
       "proteinG": 2.8,

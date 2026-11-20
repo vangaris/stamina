@@ -1,5 +1,6 @@
 import {
   adaptationSchema,
+  calendarSchema,
   checkinSchema,
   nutritionStateSchema,
   progressSchema,
@@ -55,6 +56,13 @@ export function createDexiePlanCache(database: Dexie): PlanCache {
     },
     async readWeekLoad() {
       const parsed = weekLoadSchema.safeParse((await table.get(CACHE_KEY.weekLoad))?.value);
+      return parsed.success ? parsed.data : undefined;
+    },
+    async saveCalendar(calendar) {
+      await table.put({ key: CACHE_KEY.calendar, value: calendar });
+    },
+    async readCalendar() {
+      const parsed = calendarSchema.safeParse((await table.get(CACHE_KEY.calendar))?.value);
       return parsed.success ? parsed.data : undefined;
     },
     async saveProgress(progress) {

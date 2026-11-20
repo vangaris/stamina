@@ -393,9 +393,7 @@
       "en": "Lupini beans, prepared",
       "el": "Λούπινα, έτοιμα"
     },
-    "allergens": [
-      "lupin"
-    ],
+    "allergens": ["lupin"],
     "per100g": {
       "kcal": 119,
       "proteinG": 15.6,
@@ -438,9 +436,7 @@
       "en": "Edamame beans, shelled",
       "el": "Εντάμαμε, ξεφλουδισμένα"
     },
-    "allergens": [
-      "soybeans"
-    ],
+    "allergens": ["soybeans"],
     "per100g": {
       "kcal": 121,
       "proteinG": 11.9,
@@ -483,9 +479,7 @@
       "en": "Firm tofu",
       "el": "Τόφου, σφιχτό"
     },
-    "allergens": [
-      "soybeans"
-    ],
+    "allergens": ["soybeans"],
     "per100g": {
       "kcal": 144,
       "proteinG": 17.3,
@@ -528,9 +522,7 @@
       "en": "Silken tofu",
       "el": "Τόφου, μεταξένιο"
     },
-    "allergens": [
-      "soybeans"
-    ],
+    "allergens": ["soybeans"],
     "per100g": {
       "kcal": 55,
       "proteinG": 4.8,
@@ -573,9 +565,7 @@
       "en": "Tempeh",
       "el": "Τεμπέ"
     },
-    "allergens": [
-      "soybeans"
-    ],
+    "allergens": ["soybeans"],
     "per100g": {
       "kcal": 192,
       "proteinG": 20.3,
@@ -618,9 +608,7 @@
       "en": "Seitan",
       "el": "Σέιταν"
     },
-    "allergens": [
-      "gluten"
-    ],
+    "allergens": ["gluten"],
     "per100g": {
       "kcal": 143,
       "proteinG": 25,
@@ -663,9 +651,7 @@
       "en": "Almonds",
       "el": "Αμύγδαλα"
     },
-    "allergens": [
-      "tree-nuts"
-    ],
+    "allergens": ["tree-nuts"],
     "per100g": {
       "kcal": 579,
       "proteinG": 21.2,
@@ -708,9 +694,7 @@
       "en": "Walnuts",
       "el": "Καρύδια"
     },
-    "allergens": [
-      "tree-nuts"
-    ],
+    "allergens": ["tree-nuts"],
     "per100g": {
       "kcal": 654,
       "proteinG": 15.2,
@@ -753,9 +737,7 @@
       "en": "Cashew nuts",
       "el": "Κάσιους"
     },
-    "allergens": [
-      "tree-nuts"
-    ],
+    "allergens": ["tree-nuts"],
     "per100g": {
       "kcal": 553,
       "proteinG": 18.2,
@@ -798,9 +780,7 @@
       "en": "Pistachios",
       "el": "Φιστίκια Αιγίνης"
     },
-    "allergens": [
-      "tree-nuts"
-    ],
+    "allergens": ["tree-nuts"],
     "per100g": {
       "kcal": 560,
       "proteinG": 20.2,
@@ -843,9 +823,7 @@
       "en": "Hazelnuts",
       "el": "Φουντούκια"
     },
-    "allergens": [
-      "tree-nuts"
-    ],
+    "allergens": ["tree-nuts"],
     "per100g": {
       "kcal": 628,
       "proteinG": 15,
@@ -888,9 +866,7 @@
       "en": "Pecans",
       "el": "Πεκάν"
     },
-    "allergens": [
-      "tree-nuts"
-    ],
+    "allergens": ["tree-nuts"],
     "per100g": {
       "kcal": 691,
       "proteinG": 9.2,
@@ -933,9 +909,7 @@
       "en": "Brazil nuts",
       "el": "Καρύδια Βραζιλίας"
     },
-    "allergens": [
-      "tree-nuts"
-    ],
+    "allergens": ["tree-nuts"],
     "per100g": {
       "kcal": 659,
       "proteinG": 14.3,
@@ -978,9 +952,7 @@
       "en": "Pine nuts",
       "el": "Κουκουνάρι"
     },
-    "allergens": [
-      "tree-nuts"
-    ],
+    "allergens": ["tree-nuts"],
     "per100g": {
       "kcal": 673,
       "proteinG": 13.7,
@@ -1023,9 +995,7 @@
       "en": "Peanuts",
       "el": "Φιστίκια αράπικα"
     },
-    "allergens": [
-      "peanuts"
-    ],
+    "allergens": ["peanuts"],
     "per100g": {
       "kcal": 567,
       "proteinG": 25.8,
@@ -1068,9 +1038,7 @@
       "en": "Sesame seeds",
       "el": "Σουσάμι"
     },
-    "allergens": [
-      "sesame"
-    ],
+    "allergens": ["sesame"],
     "per100g": {
       "kcal": 573,
       "proteinG": 17.7,
@@ -1113,9 +1081,7 @@
       "en": "Tahini",
       "el": "Ταχίνι"
     },
-    "allergens": [
-      "sesame"
-    ],
+    "allergens": ["sesame"],
     "per100g": {
       "kcal": 595,
       "proteinG": 17,
@@ -1330,9 +1296,7 @@
       "en": "Peanut butter",
       "el": "Φυστικοβούτυρο"
     },
-    "allergens": [
-      "peanuts"
-    ],
+    "allergens": ["peanuts"],
     "per100g": {
       "kcal": 588,
       "proteinG": 25,
@@ -1375,9 +1339,7 @@
       "en": "Almond butter",
       "el": "Βούτυρο αμυγδάλου"
     },
-    "allergens": [
-      "tree-nuts"
-    ],
+    "allergens": ["tree-nuts"],
     "per100g": {
       "kcal": 614,
       "proteinG": 21,
@@ -1592,9 +1554,7 @@
       "en": "Sesame oil",
       "el": "Σησαμέλαιο"
     },
-    "allergens": [
-      "sesame"
-    ],
+    "allergens": ["sesame"],
     "per100g": {
       "kcal": 884,
       "proteinG": 0,
@@ -1809,10 +1769,7 @@
       "en": "Soy sauce",
       "el": "Σάλτσα σόγιας"
     },
-    "allergens": [
-      "soybeans",
-      "gluten"
-    ],
+    "allergens": ["soybeans", "gluten"],
     "per100g": {
       "kcal": 53,
       "proteinG": 8.1,
@@ -1984,10 +1941,7 @@
       "en": "Dijon mustard",
       "el": "Μουστάρδα Dijon"
     },
-    "allergens": [
-      "mustard",
-      "sulphites"
-    ],
+    "allergens": ["mustard", "sulphites"],
     "per100g": {
       "kcal": 66,
       "proteinG": 4,
@@ -2030,10 +1984,7 @@
       "en": "Mayonnaise",
       "el": "Μαγιονέζα"
     },
-    "allergens": [
-      "eggs",
-      "mustard"
-    ],
+    "allergens": ["eggs", "mustard"],
     "per100g": {
       "kcal": 680,
       "proteinG": 1,
@@ -2119,9 +2070,7 @@
       "en": "Hummus",
       "el": "Χούμους"
     },
-    "allergens": [
-      "sesame"
-    ],
+    "allergens": ["sesame"],
     "per100g": {
       "kcal": 229,
       "proteinG": 8,
@@ -2164,9 +2113,7 @@
       "en": "Balsamic vinegar",
       "el": "Βαλσαμικό ξίδι"
     },
-    "allergens": [
-      "sulphites"
-    ],
+    "allergens": ["sulphites"],
     "per100g": {
       "kcal": 76,
       "proteinG": 0.5,
@@ -2209,10 +2156,7 @@
       "en": "Basil pesto",
       "el": "Πέστο βασιλικού"
     },
-    "allergens": [
-      "milk",
-      "tree-nuts"
-    ],
+    "allergens": ["milk", "tree-nuts"],
     "per100g": {
       "kcal": 450,
       "proteinG": 5,
@@ -2255,10 +2199,7 @@
       "en": "Vegetable stock cube",
       "el": "Κύβος λαχανικών"
     },
-    "allergens": [
-      "celery",
-      "gluten"
-    ],
+    "allergens": ["celery", "gluten"],
     "per100g": {
       "kcal": 200,
       "proteinG": 7,
@@ -2288,10 +2229,7 @@
       "en": "Chicken stock cube",
       "el": "Κύβος κότας"
     },
-    "allergens": [
-      "celery",
-      "gluten"
-    ],
+    "allergens": ["celery", "gluten"],
     "per100g": {
       "kcal": 200,
       "proteinG": 7,
@@ -2321,9 +2259,7 @@
       "en": "Vegetable stock",
       "el": "Ζωμός λαχανικών"
     },
-    "allergens": [
-      "celery"
-    ],
+    "allergens": ["celery"],
     "per100g": {
       "kcal": 5,
       "proteinG": 0.3,
@@ -2882,9 +2818,7 @@
       "en": "Soy milk, unsweetened",
       "el": "Γάλα σόγιας, χωρίς ζάχαρη"
     },
-    "allergens": [
-      "soybeans"
-    ],
+    "allergens": ["soybeans"],
     "per100g": {
       "kcal": 33,
       "proteinG": 2.9,
@@ -2927,9 +2861,7 @@
       "en": "Oat milk",
       "el": "Γάλα βρώμης"
     },
-    "allergens": [
-      "gluten"
-    ],
+    "allergens": ["gluten"],
     "per100g": {
       "kcal": 45,
       "proteinG": 1,
@@ -2972,9 +2904,7 @@
       "en": "Almond milk, unsweetened",
       "el": "Γάλα αμυγδάλου, χωρίς ζάχαρη"
     },
-    "allergens": [
-      "tree-nuts"
-    ],
+    "allergens": ["tree-nuts"],
     "per100g": {
       "kcal": 15,
       "proteinG": 0.6,

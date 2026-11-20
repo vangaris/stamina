@@ -39,6 +39,7 @@ export { finishSession } from './handlers/finish-session.ts';
 export { getSession } from './handlers/get-session.ts';
 export { getSessionDetail } from './handlers/get-session-detail.ts';
 export { getWeekLoad } from './handlers/get-week-load.ts';
+export { getCalendar } from './handlers/get-calendar.ts';
 export { getProgress } from './handlers/get-progress.ts';
 export { logWeighIn } from './handlers/log-weigh-in.ts';
 export { anotherIdea } from './handlers/another-idea.ts';
@@ -106,6 +107,7 @@ export type {
   GetSession,
   GetNutritionRequest,
   GetProgress,
+  GetCalendarRequest,
   GetSessionDetail,
   GetWeekLoad,
   GrantConsent,
