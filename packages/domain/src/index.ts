@@ -311,6 +311,7 @@ export { generateWeek } from './utils/generate-week.ts';
 export { generateWeeksAhead } from './utils/generate-weeks-ahead.ts';
 export { currentWeekStart } from './utils/current-week-start.ts';
 export { invertAdaptation } from './utils/invert-adaptation.ts';
+export { toChangeScope } from './utils/to-change-scope.ts';
 export { isAdaptationSupported } from './utils/is-adaptation-supported.ts';
 export { ChangeScope } from './enums/change-scope.ts';
 export { ChangeItemKind } from './enums/change-item-kind.ts';

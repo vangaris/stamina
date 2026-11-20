@@ -1,4 +1,5 @@
-import { AdaptationChangeKind, ChangeScope } from '@stamina/domain';
+import { AdaptationChangeKind } from '../enums/adaptation-change-kind.ts';
+import { ChangeScope } from '../enums/change-scope.ts';
 
 /**
  * How far an accepted Adaptation reached: a repeated week or a restarted Block remakes the week

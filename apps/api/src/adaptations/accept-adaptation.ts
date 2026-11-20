@@ -11,12 +11,13 @@ import {
   applyAdaptation,
   isAdaptationSupported,
   isBasisCurrent,
+  toChangeScope,
 } from '@stamina/domain';
 import { lockUser } from '../db/lock-user.ts';
 import { adaptationDecision } from '../db/schema.ts';
 import type { Db, UserTx } from '../db/types.ts';
 import { withUser } from '../db/with-user.ts';
-import { toChangeScope, writeChangeSet } from '../change-sets/index.ts';
+import { writeChangeSet } from '../change-sets/index.ts';
 import { readProgram } from '../program/index.ts';
 
 import { isSameBasis } from './is-same-basis.ts';

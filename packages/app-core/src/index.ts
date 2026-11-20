@@ -39,7 +39,10 @@ export { finishSession } from './handlers/finish-session.ts';
 export { getSession } from './handlers/get-session.ts';
 export { getSessionDetail } from './handlers/get-session-detail.ts';
 export { getWeekLoad } from './handlers/get-week-load.ts';
+export { correctCheckin } from './handlers/correct-checkin.ts';
 export { getCalendar } from './handlers/get-calendar.ts';
+export { getChangeSets } from './handlers/get-change-sets.ts';
+export { undoChangeSet } from './handlers/undo-change-set.ts';
 export { getProgress } from './handlers/get-progress.ts';
 export { logWeighIn } from './handlers/log-weigh-in.ts';
 export { anotherIdea } from './handlers/another-idea.ts';
@@ -100,7 +103,10 @@ export type {
   GetAccountEmailRequest,
   GetAdaptationsRequest,
   GetHealth,
+  CorrectCheckinRequest,
+  GetChangeSetsRequest,
   GetLatestCheckinRequest,
+  UndoChangeSetRequest,
   GetProfile,
   GetRemindersRequest,
   GetSafety,
