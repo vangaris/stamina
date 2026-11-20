@@ -51,8 +51,10 @@ export { logWater } from './handlers/log-water.ts';
 export { logMeal } from './handlers/log-meal.ts';
 export { advise } from './handlers/advise.ts';
 export { getExerciseDislikes } from './handlers/get-exercise-dislikes.ts';
+export { getExerciseLikes } from './handlers/get-exercise-likes.ts';
 export { listExercises } from './handlers/list-exercises.ts';
 export { saveExerciseDislikes } from './handlers/save-exercise-dislikes.ts';
+export { saveExerciseLikes } from './handlers/save-exercise-likes.ts';
 export { saveFoodDislikes } from './handlers/save-food-dislikes.ts';
 export { saveNutritionSetup } from './handlers/save-nutrition-setup.ts';
 export { logActivity } from './handlers/log-activity.ts';
@@ -151,8 +153,10 @@ export type {
   LogWeighInRequest,
   AdviseRequest,
   GetExerciseDislikesRequest,
+  GetExerciseLikesRequest,
   ListExercisesRequest,
   SaveExerciseDislikesRequest,
+  SaveExerciseLikesRequest,
   SaveFoodDislikesRequest,
   SaveNutritionSetupRequest,
   RecheckScreeningRequest,

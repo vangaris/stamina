@@ -52,6 +52,7 @@ import type {
   AdviceResult,
   ExerciseChoice,
   ExerciseDislikes,
+  ExerciseLikes,
   SaveProfileResult,
   SaveScreeningResult,
   ScreeningSubmission,
@@ -745,6 +746,15 @@ export interface GetExerciseDislikesRequest extends Request<ExerciseDislikes> {
 export interface SaveExerciseDislikesRequest extends Request<ExerciseDislikes> {
   readonly type: RequestType.SaveExerciseDislikes;
   readonly dislikes: ExerciseDislikes;
+}
+
+export interface GetExerciseLikesRequest extends Request<ExerciseLikes> {
+  readonly type: RequestType.GetExerciseLikes;
+}
+
+export interface SaveExerciseLikesRequest extends Request<ExerciseLikes> {
+  readonly type: RequestType.SaveExerciseLikes;
+  readonly likes: ExerciseLikes;
 }
 
 export interface GetProgram extends Request<ProgramWeek | null> {

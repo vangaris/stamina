@@ -37,6 +37,7 @@ function emptyExport(overrides: Partial<UserExport> = {}): UserExport {
     mealIdeaDays: [],
     reminder: null,
     exerciseDislikes: [],
+    exerciseLikes: [],
     screenings: [],
     ...overrides,
   };

@@ -32,8 +32,10 @@ import { logWeighInDefinition } from './handlers/log-weigh-in.ts';
 import { anotherIdeaDefinition } from './handlers/another-idea.ts';
 import { adviseDefinition } from './handlers/advise.ts';
 import { getExerciseDislikesDefinition } from './handlers/get-exercise-dislikes.ts';
+import { getExerciseLikesDefinition } from './handlers/get-exercise-likes.ts';
 import { listExercisesDefinition } from './handlers/list-exercises.ts';
 import { saveExerciseDislikesDefinition } from './handlers/save-exercise-dislikes.ts';
+import { saveExerciseLikesDefinition } from './handlers/save-exercise-likes.ts';
 import { saveFoodDislikesDefinition } from './handlers/save-food-dislikes.ts';
 import { saveNutritionSetupDefinition } from './handlers/save-nutrition-setup.ts';
 import { logSetDefinition } from './handlers/log-set.ts';
@@ -81,6 +83,8 @@ export function createAppRegistry(): RequestRegistry<Services, Stores> {
     [RequestType.ListExercises]: listExercisesDefinition,
     [RequestType.GetExerciseDislikes]: getExerciseDislikesDefinition,
     [RequestType.SaveExerciseDislikes]: saveExerciseDislikesDefinition,
+    [RequestType.GetExerciseLikes]: getExerciseLikesDefinition,
+    [RequestType.SaveExerciseLikes]: saveExerciseLikesDefinition,
     [RequestType.CreateProgram]: createProgramDefinition,
     [RequestType.GetSessionDetail]: getSessionDetailDefinition,
     [RequestType.LogSet]: logSetDefinition,
