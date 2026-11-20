@@ -4,7 +4,7 @@
 
 **Blocked by:** 36: Calendar UI: Day, Week and Month
 
-**Status:** in-progress
+**Status:** done
 
 **Phase:** A (owner-only; nothing here needs a payment method)
 
@@ -31,7 +31,7 @@ See the design section above. It is the single source for the files to create or
 - [x] `SessionDetail` (`/session/:id`) still works
 - [x] The app builds, typechecks and passes its tests with no reference to the removed files
 - [x] The Carousel in `packages/ui` and its e2e spec are untouched
-- [ ] **`/code-review`** run and its findings fixed
+- [x] **`/code-review`** run and its findings fixed
 
 ## Notes
 
