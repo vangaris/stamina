@@ -9,6 +9,10 @@ export enum AdaptationRule {
   PoorCheckin = 'poor-checkin',
   /** Soreness at 2 or below while today's Session loads a targeted area. */
   SoreArea = 'sore-area',
+  /** Sleep at 2 or below on its own (a Check-in that is not poor), while a heavy Session is planned that day. */
+  LowSleep = 'low-sleep',
+  /** Energy at 2 or below on its own (a Check-in that is not poor), while a heavy Session is planned that day. */
+  LowEnergy = 'low-energy',
   /** Load above 1.3 times the person's average for two weeks running. */
   DeloadLoad = 'deload-load',
   /** Three poor Check-ins in five days. */

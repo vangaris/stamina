@@ -5,6 +5,8 @@ import type { CheckinFact } from '../types.ts';
 const CHECKIN_RULES: readonly AdaptationRule[] = [
   AdaptationRule.PoorCheckin,
   AdaptationRule.SoreArea,
+  AdaptationRule.LowSleep,
+  AdaptationRule.LowEnergy,
 ];
 
 /**

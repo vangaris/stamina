@@ -532,13 +532,27 @@ describe('never harder: every suggestion the rules raise, applied', () => {
     expectNeverHarder(applyAdaptation(proposal!.change, context)!, context);
   });
 
+  it('a single low sleep or energy answer lightens the Session, never harder', () => {
+    for (const [answers, rule] of [
+      [[2, 3, 3], AdaptationRule.LowSleep],
+      [[3, 3, 2], AdaptationRule.LowEnergy],
+    ] as [[number, number, number], AdaptationRule][]) {
+      const context = adaptationContext({
+        today: '2026-11-07',
+        sessions: layout([Lower, '2026-11-07']),
+        checkins: [checkinFact('c1', '2026-11-07', answers)],
+      });
+      const proposals = proposeAdaptations(context);
+      expect(proposals.map(({ ruleId }) => ruleId)).toEqual([rule]);
+      expectNeverHarder(applyAdaptation(proposals[0]!.change, context)!, context);
+    }
+  });
+
   it('a good Check-in produces nothing at all', () => {
     for (const answers of [
       [5, 5, 5],
       [3, 3, 3],
       [3, 4, 5],
-      [2, 3, 3],
-      [3, 3, 2],
     ] as [number, number, number][]) {
       const context = adaptationContext({
         today: '2026-11-07',
