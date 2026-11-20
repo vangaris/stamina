@@ -1344,7 +1344,7 @@ export const exerciseDislike = pgTable(
 
 /**
  * The exercises a person likes (one row per person and exercise). The engine ranks a liked exercise
- * ahead of otherwise equal candidates when it picks and swaps; a like never admits an exercise the
+ * ahead of otherwise equal candidates when it generates a week (not yet when it swaps); a like never admits an exercise the
  * equipment, safety or dislike filters dropped. A like and a dislike of one exercise never both
  * stand: saving one removes the other. The app role reads, adds and removes its own rows; deleting
  * the exercise or the person removes them. Health-adjacent: never logged, returned only to the

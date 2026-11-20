@@ -1,6 +1,6 @@
 # 42: Likes
 
-**What to build:** The user marks exercises they like beside dislikes; Likes rank those exercises ahead of otherwise equal ones when plans and swaps are made. Food likes and preferred equipment moved to ticket 50.
+**What to build:** The user marks exercises they like beside dislikes; Likes rank those exercises ahead of otherwise equal ones when a week is generated (swaps and Recovery picks do not use them yet). Food likes and preferred equipment moved to ticket 50.
 
 **Blocked by:** 33: Calendar epic: decisions, glossary and tickets
 
