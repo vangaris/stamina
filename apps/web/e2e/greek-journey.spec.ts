@@ -68,9 +68,9 @@ test('a whole journey in Greek: sign-up, onboarding, reveal, Today, Check-in, Pr
     await checkGreekScreen(page, headingKey, [headingKey, introKey]);
   }
 
-  // The Session tab: the week as slides.
-  await page.goto('/session');
-  await checkGreekScreen(page, 'sessionTab.title', []);
+  // The Calendar: the week, month and day of the Program.
+  await page.goto('/calendar');
+  await checkGreekScreen(page, 'nav.calendar', []);
 
   // Meals: locked, so the unlock form (no extra setup).
   await nav.getByRole('link', exact('nav.meals')).click();

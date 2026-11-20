@@ -2,7 +2,6 @@
   "nav": {
     "label": "Main",
     "today": "Today",
-    "session": "Session",
     "calendar": "Calendar",
     "meals": "Meals",
     "progress": "Progress"
@@ -578,14 +577,6 @@
       "week": "See your week"
     },
     "backToWeek": "Back to your week"
-  },
-  "sessionTab": {
-    "title": "Your Sessions",
-    "carousel": "Sessions this week",
-    "previous": "Previous Session",
-    "next": "Next Session",
-    "slide": "Session {position} of {total}",
-    "review": "Review"
   },
   "stopFlag": {
     "title": "Anything unusual today?",

@@ -38,7 +38,7 @@ test.describe('signed in and cleared', () => {
     await expect(page.getByTestId('api-status')).toHaveAttribute('data-state', 'ok');
 
     const nav = page.getByRole('navigation', { name: 'Main' });
-    for (const tab of ['Today', 'Session', 'Meals', 'Progress']) {
+    for (const tab of ['Today', 'Calendar', 'Meals', 'Progress']) {
       const link = nav.getByRole('link', { name: tab });
       await expect(link).toBeVisible();
       // 44 px minimum tap target; fails if the UI package's classes are not compiled into the CSS.
@@ -53,13 +53,9 @@ test.describe('signed in and cleared', () => {
     await signUpToToday(page, testInfo.title);
     const nav = page.getByRole('navigation', { name: 'Main' });
 
-    // The Session tab's own heading is "Your Sessions" (the week as a slider); the others match their tab.
-    const headings: Record<string, string> = { Session: 'Your Sessions' };
-    for (const tab of ['Session', 'Meals', 'Progress', 'Today']) {
+    for (const tab of ['Calendar', 'Meals', 'Progress', 'Today']) {
       await nav.getByRole('link', { name: tab }).click();
-      await expect(
-        page.getByRole('heading', { name: headings[tab] ?? tab, level: 1, exact: true }),
-      ).toBeVisible();
+      await expect(page.getByRole('heading', { name: tab, level: 1, exact: true })).toBeVisible();
       await expect(nav.getByRole('link', { name: tab })).toHaveAttribute('aria-current', 'page');
     }
   });

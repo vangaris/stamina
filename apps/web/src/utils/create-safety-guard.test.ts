@@ -49,7 +49,6 @@ describe('the safety guard', () => {
     expect(GATED_ROUTES).toEqual([
       RouteName.Today,
       RouteName.Calendar,
-      RouteName.Session,
       RouteName.SessionDetail,
       RouteName.Meals,
       RouteName.Progress,

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AdviceTopicKind } from '@stamina/contracts';
 import { Button, ButtonVariant } from '@stamina/ui-button';
 import { Card } from '@stamina/ui-card';
 import { Icon, IconName } from '@stamina/ui-icon';
@@ -8,6 +9,7 @@ import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { RouteName } from '../../../enums/route-name.ts';
 import { i18n } from '../../../i18n.ts';
+import { AdviceButton } from '../../advice/index.ts';
 import { useCalendar } from '../composables/useCalendar.ts';
 import { CalendarStatus } from '../enums/calendar-status.ts';
 import { CalendarView } from '../enums/calendar-view.ts';
@@ -42,7 +44,10 @@ onMounted(flow.load);
 
 <template>
   <section class="flex flex-col gap-4">
-    <h1 class="text-xl font-semibold">{{ t('nav.calendar') }}</h1>
+    <div class="flex items-center justify-between gap-2">
+      <h1 class="text-xl font-semibold">{{ t('nav.calendar') }}</h1>
+      <AdviceButton :topic="{ kind: AdviceTopicKind.Plan }" :label="t('advice.topic.plan')" />
+    </div>
     <Tabs v-model="activeView" :items="items" :label="t('calendar.viewLabel')">
       <template v-for="id in Object.values(CalendarView)" :key="id" #[id]>
         <div class="flex flex-col gap-3 pt-3">

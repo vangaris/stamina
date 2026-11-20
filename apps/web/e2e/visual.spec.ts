@@ -12,7 +12,7 @@ const MAX_DIFF_PIXEL_RATIO = 0.01;
 
 const TABS = [
   { name: 'today', path: '/today' },
-  { name: 'session', path: '/session' },
+  { name: 'calendar', path: '/calendar' },
   { name: 'meals', path: '/meals' },
   { name: 'progress', path: '/progress' },
 ] as const;

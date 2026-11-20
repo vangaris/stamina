@@ -10,7 +10,6 @@ import { createSafetyGuard } from './utils/create-safety-guard.ts';
 export const tabs = [
   { id: TabId.Today, path: RoutePath.Today },
   { id: TabId.Calendar, path: RoutePath.Calendar },
-  { id: TabId.Session, path: RoutePath.Session },
   { id: TabId.Meals, path: RoutePath.Meals },
   { id: TabId.Progress, path: RoutePath.Progress },
 ] as const;
@@ -26,11 +25,6 @@ const routes: RouteRecordRaw[] = [
     path: RoutePath.Calendar,
     name: RouteName.Calendar,
     component: () => import('./pages/CalendarPage.vue'),
-  },
-  {
-    path: RoutePath.Session,
-    name: RouteName.Session,
-    component: () => import('./pages/SessionPage.vue'),
   },
   {
     path: RoutePath.SessionDetail,
