@@ -33,7 +33,7 @@ test.describe('a phone set to Greek', () => {
 
     await expect(page.locator('html')).toHaveAttribute('lang', 'el');
     const nav = page.getByRole('navigation', { name: 'Κύρια πλοήγηση' });
-    for (const tab of ['Σήμερα', 'Προπόνηση', 'Γεύματα', 'Πρόοδος']) {
+    for (const tab of ['Σήμερα', 'Ημερολόγιο', 'Γεύματα', 'Πρόοδος']) {
       await expect(nav.getByRole('link', { name: tab })).toBeVisible();
     }
     await expect(page.getByRole('heading', { name: 'Σήμερα' })).toBeVisible();

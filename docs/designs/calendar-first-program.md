@@ -332,7 +332,7 @@ Cell shape: date, day type, Session summary (id, focus, minutes, status) or none
 
 *   **Blocked by**: 36.
 *   **Acceptance**:
-    *   [ ] `/session` and the Session tab are gone and `/today` redirects to the Day view.
+    *   [ ] `/session` and the Session tab are gone. (The merge of Today into the Day view, with `/today` redirecting, is ticket 48.)
     *   [ ] `SessionDetail` (`/session/:id`) still works.
     *   [ ] The app builds, typechecks and passes its tests with no reference left to the removed files.
 
@@ -345,6 +345,12 @@ Cell shape: date, day type, Session summary (id, focus, minutes, status) or none
 *   **Proposed Changes**: Remove references, keep the `SessionDetail` route, and make `/today` redirect to the Day view. Keep the `/` redirect pointing at the Calendar.
 
 #### 3. E2E and baselines: `apps/web/e2e/session-tab.spec.ts` (Delete), `today-progress.spec.ts` and `greek-journey.spec.ts` (Modify, `/session` becomes the calendar), `visual.spec.ts` (Modify, replace the `/session` shot), the 8 `session-*` snapshots (Delete), new calendar snapshots (Create). `ui-kit-carousel.spec.ts` stays untouched.
+
+### Ticket 48: Merge Today into the Calendar's Day view
+
+*   **Blocked by**: 37.
+*   **Why split**: about twenty e2e specs assert the `/today` URL and six exits (onboarding, reveal, safety, stop flags, install guide, push notification) send people there, so folding Today in is its own change. Ticket 37 only removes the Session slider and tab, and gives the Calendar the plan advice and Session advice buttons the slider had.
+*   **Acceptance**: the Day view of today shows everything Today shows; `/today` redirects to the Calendar, which opens on the Day view; the Today tab is gone; the specs and baselines move with it.
 
 ### Ticket 38: Change set, undo and Check-in correction
 

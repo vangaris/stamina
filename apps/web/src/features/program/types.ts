@@ -61,13 +61,6 @@ export interface BlockSummaryProps {
   block: ProgramBlock;
 }
 
-export interface SessionSlideProps {
-  session: ProgramSession;
-  locale: Locale;
-  /** Where the Session stands; nothing: not started. */
-  progress?: SessionProgress | undefined;
-}
-
 export interface SessionCardProps {
   session: ProgramSession;
   /** The Block's emphasis: power and speed adds a cue beside the main-strength work. */

@@ -1,8 +1,12 @@
 <script setup lang="ts">
+import { AdviceTopicKind } from '@stamina/contracts';
 import { Button, ButtonVariant } from '@stamina/ui-button';
 import { Card } from '@stamina/ui-card';
 import { useI18n } from 'vue-i18n';
+import { AdviceButton } from '../../advice/index.ts';
+import { DAY_HEADING_FORMAT } from '../config.ts';
 import type { DayViewProps } from '../types.ts';
+import { formatCalendarDate } from '../utils/format-calendar-date.ts';
 
 defineProps<DayViewProps>();
 defineEmits<{ openSession: [sessionId: string] }>();
@@ -18,15 +22,21 @@ const { t } = useI18n();
     </p>
     <Card v-if="cell.session" data-testid="calendar-day-session">
       <div class="flex flex-col gap-3">
-        <div class="flex flex-col">
-          <span class="text-base font-semibold">
-            {{ t(`program.focus.${cell.session.focus}`) }}
-          </span>
-          <span class="text-sm text-text-muted">
-            {{ t('program.session.minutes', { minutes: cell.session.minutes }) }}
-            ·
-            {{ t(`calendar.session.status.${cell.session.status}`) }}
-          </span>
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex flex-col">
+            <span class="text-base font-semibold">
+              {{ t(`program.focus.${cell.session.focus}`) }}
+            </span>
+            <span class="text-sm text-text-muted">
+              {{ t('program.session.minutes', { minutes: cell.session.minutes }) }}
+              ·
+              {{ t(`calendar.session.status.${cell.session.status}`) }}
+            </span>
+          </div>
+          <AdviceButton
+            :topic="{ kind: AdviceTopicKind.Session, sessionId: cell.session.id }"
+            :label="`${formatCalendarDate(cell.date, locale, DAY_HEADING_FORMAT)} · ${t(`program.focus.${cell.session.focus}`)}`"
+          />
         </div>
         <Button :variant="ButtonVariant.Secondary" @click="$emit('openSession', cell.session.id)">
           {{ t('calendar.session.open') }}
