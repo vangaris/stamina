@@ -1262,6 +1262,24 @@
         "failed": "We couldn't save your list. Try again."
       }
     },
+    "likes": {
+      "link": "Exercises I like",
+      "title": "Exercises I like",
+      "intro": "Pick exercises you enjoy. New plans choose them first when they fit. A safety rule always comes first, and a plan you already have stays as it is.",
+      "loading": "Loading the exercises…",
+      "loadFailed": "We couldn't load the exercises.",
+      "retry": "Try again",
+      "search": "Search exercises",
+      "count": "{count} of {max} picked",
+      "listLabel": "Exercises",
+      "empty": "No exercise matches your search.",
+      "save": "Save",
+      "saved": "Saved. Your next plan picks these first when it can.",
+      "errors": {
+        "offline": "You're offline. Connect and try again.",
+        "failed": "We couldn't save your list. Try again."
+      }
+    },
     "how": {
       "link": "How your Program is built",
       "title": "How your Program is built",

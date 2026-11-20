@@ -14,6 +14,7 @@ export enum RoutePath {
   SettingsFood = '/settings/food',
   /** The exercises the person does not want in their plan. */
   SettingsExercises = '/settings/exercises',
+  SettingsLikes = '/settings/likes',
   /** How the Program is built and adapted, in plain words. */
   SettingsHow = '/settings/how',
   /** The person's own invite codes. */

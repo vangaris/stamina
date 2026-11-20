@@ -75,6 +75,12 @@ const routes: RouteRecordRaw[] = [
       import('./features/exercise-dislikes/index.ts').then((m) => m.ExerciseDislikesContainer),
   },
   {
+    path: RoutePath.SettingsLikes,
+    name: RouteName.SettingsLikes,
+    component: () =>
+      import('./features/exercise-likes/index.ts').then((m) => m.ExerciseLikesContainer),
+  },
+  {
     path: RoutePath.SettingsHow,
     name: RouteName.SettingsHow,
     component: () => import('./features/settings/index.ts').then((m) => m.HowItWorksContainer),
