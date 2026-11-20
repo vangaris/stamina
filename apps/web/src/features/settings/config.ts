@@ -33,8 +33,12 @@ export const SETTINGS_GROUPS: readonly SettingsGroupConfig[] = [
   },
   {
     group: SettingsGroup.Preferences,
+    entries: [{ entry: SettingsEntry.Food, to: RoutePath.SettingsFood }],
+  },
+  {
+    group: SettingsGroup.Training,
     entries: [
-      { entry: SettingsEntry.Food, to: RoutePath.SettingsFood },
+      { entry: SettingsEntry.Style, to: RoutePath.SettingsStyle },
       { entry: SettingsEntry.Exercises, to: RoutePath.SettingsExercises },
       { entry: SettingsEntry.Likes, to: RoutePath.SettingsLikes },
     ],
