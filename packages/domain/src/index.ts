@@ -313,6 +313,7 @@ export { currentWeekStart } from './utils/current-week-start.ts';
 export { invertAdaptation } from './utils/invert-adaptation.ts';
 export { toChangeScope } from './utils/to-change-scope.ts';
 export { isAdaptationSupported } from './utils/is-adaptation-supported.ts';
+export { lowCheckinRule } from './utils/low-checkin-rule.ts';
 export { ChangeScope } from './enums/change-scope.ts';
 export { ChangeItemKind } from './enums/change-item-kind.ts';
 export { buildCalendarCells } from './utils/build-calendar-cells.ts';

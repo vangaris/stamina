@@ -214,6 +214,50 @@ describe('Adaptations', () => {
       expect(await pendingRules(user)).toEqual([AdaptationRule.SoreArea]);
     });
 
+    it('with only low sleep lightens the Session of its day, and is a card of its own', async () => {
+      const { user, week } = await player();
+      const lower = sessionOfFocus(week, SessionFocus.Lower);
+      await postCheckin(user, checkinOf(SAT, { sleep: 2, soreness: 4, energy: 4 }));
+
+      const suggestion = await adaptationOf(user, AdaptationRule.LowSleep);
+
+      expect(suggestion).toMatchObject({
+        change: { kind: AdaptationChangeKind.LightenSession, sessionId: lower.id },
+        params: { sleep: 2 },
+        basis: [{ sessionId: lower.id, revision: 1 }],
+        validUntil: SAT,
+      });
+      expect(await pendingRules(user)).toEqual([AdaptationRule.LowSleep]);
+      const lightened = sessionOfFocus(await acceptedProgram(user, suggestion), SessionFocus.Lower);
+      expect(lightened.revision).toBe(2);
+    });
+
+    it('with only low energy lightens the Session of its day', async () => {
+      const { user } = await player();
+      await postCheckin(user, checkinOf(SAT, { sleep: 4, soreness: 4, energy: 1 }));
+
+      expect(await pendingRules(user)).toEqual([AdaptationRule.LowEnergy]);
+      expect((await adaptationOf(user, AdaptationRule.LowEnergy)).params).toEqual({ energy: 1 });
+    });
+
+    it('with two low answers is poor and gives the day one card, not a second one for sleep', async () => {
+      const { user } = await player();
+      await postCheckin(user, checkinOf(SAT, { sleep: 2, soreness: 2, energy: 4 }));
+
+      expect(await pendingRules(user)).toEqual([AdaptationRule.PoorCheckin]);
+    });
+
+    it('with low sleep is raised once: asking again, or declining, does not raise it again', async () => {
+      const { user } = await player();
+      await postCheckin(user, checkinOf(SAT, { sleep: 2, soreness: 4, energy: 4 }));
+      const suggestion = await adaptationOf(user, AdaptationRule.LowSleep);
+
+      expect(await pendingRules(user)).toEqual([AdaptationRule.LowSleep]);
+      await postDecline(user, suggestion.id);
+
+      expect(await pendingRules(user)).toEqual([]);
+    });
+
     it('that is good changes nothing, nor does one on a day with no heavy Session', async () => {
       const { user } = await player();
 

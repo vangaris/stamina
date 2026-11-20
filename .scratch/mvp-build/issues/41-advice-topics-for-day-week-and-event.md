@@ -2,7 +2,7 @@
 
 **What to build:** The Advice chat opens from a day, a week or an Event with that item as context and can offer Options.
 
-**Blocked by:** 39: Change questions, Scope and optional suggestions
+**Blocked by:** 49: Change questions flow
 
 **Status:** ready-for-agent
 
@@ -28,7 +28,7 @@ See the design section above. It is the single source for the files to create or
 ## To do (agent)
 
 - [ ] A day, a week and an Event can each open the Advice chat with that item as context
-- [ ] An answer can carry Option buttons that enter the ticket 39 flow
+- [ ] An answer can carry Option buttons that enter the ticket 49 flow
 - [ ] A test shows no health value reaches the AI prompt
 - [ ] **`/code-review`** run and its findings fixed
 

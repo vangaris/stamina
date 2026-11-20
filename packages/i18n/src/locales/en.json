@@ -765,7 +765,9 @@
       "deload-checkins": "You had {count} low Check-ins in the last {days} days.",
       "deload-effort": "Your last {sessions} Sessions felt {margin} or more above the planned effort.",
       "repeat-week": "You missed {missed, plural, one {# Session} other {# Sessions}} in week {weekInBlock}.",
-      "restart-block": "It has been {daysOff} days since your last Session."
+      "restart-block": "It has been {daysOff} days since your last Session.",
+      "low-sleep": "Your sleep was {sleep} out of 5 in today's Check-in, and a heavy Session is planned.",
+      "low-energy": "Your energy was {energy} out of 5 in today's Check-in, and a heavy Session is planned."
     },
     "changed": "Your plan was changed.",
     "undo": "Undo",

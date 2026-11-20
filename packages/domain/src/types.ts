@@ -493,6 +493,8 @@ export type AdaptationChange =
  * - `DeloadEffort`: `sessions`, `margin`
  * - `RepeatWeek`: `missed`, `weekInBlock`
  * - `RestartBlock`: `daysOff`
+ * - `LowSleep`: `sleep`
+ * - `LowEnergy`: `energy`
  */
 export type AdaptationReasonParams = Readonly<Record<string, number>>;
 

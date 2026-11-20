@@ -346,6 +346,80 @@ describe('proposeAdaptations: PoorCheckin', () => {
   });
 });
 
+describe('proposeAdaptations: LowSleep and LowEnergy', () => {
+  const sat = '2026-11-07';
+  const ctx = (answers: [number, number, number], overrides: Partial<AdaptationContext> = {}) =>
+    adaptationContext({
+      today: sat,
+      sessions: layout([Lower, sat]),
+      checkins: [checkinFact('c1', sat, answers)],
+      ...overrides,
+    });
+  const rules = (context: AdaptationContext) =>
+    proposeAdaptations(context).map(({ ruleId }) => ruleId);
+  const of = (context: AdaptationContext, rule: AdaptationRule) =>
+    ofRule(proposeAdaptations(context), rule)[0];
+
+  it('lightens the heavy Session of the day for sleep at 2 or below on its own', () => {
+    expect(of(ctx([2, 4, 4]), AdaptationRule.LowSleep)).toEqual({
+      ruleId: AdaptationRule.LowSleep,
+      triggerKey: 'c1',
+      ask: 1,
+      change: { kind: AdaptationChangeKind.LightenSession, sessionId: 's1' },
+      params: { sleep: 2 },
+      basis: [{ sessionId: 's1', revision: 1 }],
+      validUntil: sat,
+    });
+  });
+
+  it('does the same for energy at 2 or below on its own', () => {
+    expect(of(ctx([4, 4, 1]), AdaptationRule.LowEnergy)).toMatchObject({
+      triggerKey: 'c1',
+      change: { kind: AdaptationChangeKind.LightenSession, sessionId: 's1' },
+      params: { energy: 1 },
+    });
+  });
+
+  it('raises one card for a Check-in, sleep first', () => {
+    expect(rules(ctx([4, 4, 4]))).toEqual([]);
+    expect(rules(ctx([3, 3, 3]))).toEqual([]);
+    expect(rules(ctx([2, 4, 4]))).toEqual([AdaptationRule.LowSleep]);
+    expect(rules(ctx([4, 4, 2]))).toEqual([AdaptationRule.LowEnergy]);
+  });
+
+  it('leaves a poor Check-in to its own rule, so the day gets one card', () => {
+    expect(rules(ctx([2, 2, 4]))).toEqual([AdaptationRule.PoorCheckin]);
+    expect(rules(ctx([2, 4, 2]))).toEqual([AdaptationRule.PoorCheckin]);
+    expect(rules(ctx([1, 1, 1]))).toEqual([AdaptationRule.PoorCheckin]);
+  });
+
+  it('leaves low soreness to its own rule', () => {
+    expect(rules(ctx([4, 2, 4]))).toEqual([AdaptationRule.SoreArea]);
+  });
+
+  it('suggests nothing on a day with no heavy Session or for a started Session', () => {
+    expect(rules(ctx([1, 4, 4], { sessions: layout([Lower, '2026-11-08']) }))).toEqual([]);
+    const [session] = layout([Lower, sat]);
+    expect(rules(ctx([1, 4, 4], { sessions: [{ ...session!, started: true }] }))).toEqual([]);
+  });
+
+  it('is raised once per Check-in, in any status', () => {
+    for (const status of Object.values(AdaptationStatus)) {
+      const stored = [history(AdaptationRule.LowSleep, 'c1', status)];
+      expect(of(ctx([1, 4, 4], { history: stored }), AdaptationRule.LowSleep)).toBeUndefined();
+    }
+  });
+
+  it('is raised again for a corrected Check-in of the same day, which has its own id', () => {
+    const stored = [history(AdaptationRule.LowSleep, 'c1', AdaptationStatus.Pending)];
+    const corrected = ctx([1, 4, 4], {
+      history: stored,
+      checkins: [checkinFact('c2', sat, [1, 4, 4])],
+    });
+    expect(of(corrected, AdaptationRule.LowSleep)?.triggerKey).toBe('c2');
+  });
+});
+
 describe('proposeAdaptations: SoreArea', () => {
   const sat = '2026-11-07';
   const ctx = (

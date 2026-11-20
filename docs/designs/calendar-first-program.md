@@ -390,49 +390,55 @@ Cell shape: date, day type, Session summary (id, focus, minutes, status) or none
 
 *   **Proposed Changes**: Undo button on the change card, correction action on the Check-in. Both queue offline and replay safely by id.
 
-### Ticket 39: Question step, scope and optional suggestions
+### Ticket 39: Low sleep and low energy suggestions
 
 *   **Blocked by**: 38.
 *   **Acceptance**:
-    *   [ ] An event starts a bottom-sheet question flow that ends in an accept, with the first question being the scope.
-    *   [ ] A low Check-in value shows an optional card, at most once per day per rule. PoorCheckin replaces the single-value card on the same day.
-    *   [ ] A typed idea is mapped to a confirmed option or to "pick one". Pain, injury or illness wording gets the fixed safe reply.
+    *   [ ] A low Check-in value (sleep or energy at or below 2) shows an optional card at most once per Check-in; a poor Check-in replaces it with its own single card.
+    *   [ ] A single low sleep or energy answer lightens the Session like a poor Check-in does, never harder.
+    *   [ ] A Correction raises a new suggestion from the corrected answers, and one built on a replaced Check-in stops standing.
+    *   [ ] API-seam tests cover a low sleep value and a low energy value.
+
+Built as `LowSleep` and `LowEnergy` in `AdaptationRule`, `lowCheckinRule` (sleep first), `proposeCheckins`, `isAdaptationSupported`, migration `0024` (widens `adaptation_rule_valid` and `change_set_trigger_valid`) and the reason strings. `POOR_CHECKIN_SCORE` is the "low answer" value, so there is no new constant. The question flow this section was first written with moved to ticket 49.
+
+### Ticket 49: Change questions flow
+
+*   **Blocked by**: 39, 38.
+*   **Acceptance**:
+    *   [ ] An Event (or, until Events exist, a logged Activity) starts a bottom-sheet question flow whose first question is the Scope, and it ends in an accept.
+    *   [ ] A typed idea is mapped to a confirmed Option or to "pick one"; pain, injury or illness wording gets the fixed safe reply.
     *   [ ] The flow works with `AI_PROVIDER` unset.
-    *   [ ] API-seam tests cover a padel event, a low sleep value and a typed idea.
+    *   [ ] API-seam tests cover a padel Activity, a typed idea and the safe reply.
 
 First question: "How far should this change reach?" with options "Today only" and "This week" (the Program option arrives in ticket 44). First intents for the matcher: move this Session to a named weekday, make today lighter, keep as planned. EN and EL weekday names and phrases are config data.
 
-#### 1. `apps/api/drizzle/0024_change_flow.sql` and `schema.ts` (Create / Modify)
+#### 1. `apps/api/drizzle/0025_change_flow.sql` and `schema.ts` (Create / Modify)
 
 *   **Proposed Changes**: `change_proposal` (id made on the device, user_id, trigger, trigger_ref, scope, state in asking/proposed/accepted/dismissed, answers, inputs_hash, created_at) and `change_note` (id, change_proposal_id, user_id, body, created_at), the private note for a typed idea. Both are health data, with RLS, export and delete. Needs Vang's sign-off.
 
-#### 2. `packages/domain/src/utils/` (`negotiate-scope.ts`, `reconcile-after-accept.ts`, `match-typed-idea.ts`, `detect-health-wording.ts`, `is-low-checkin-value.ts`, each with a test) and `enums/` (`change-scope.ts`, `change-question-id.ts`, `change-option-kind.ts`) and `data/change-questions.ts` (Create)
+#### 2. `packages/domain/src/utils/` (`negotiate-scope.ts`, `reconcile-after-accept.ts`, `match-typed-idea.ts`, `detect-health-wording.ts`, each with a test) and `enums/` (`change-question-id.ts`, `change-option-kind.ts`) and `data/change-questions.ts` (Create)
 
-*   **Proposed Changes**: The scope negotiator returns the smallest scope the rules allow (Stop flag, Limited mode and Screening veto) and the user can only narrow it. `detect-health-wording.ts` is a new domain detector for pain, injury and illness wording with its own EN and EL word list, reviewed by Vang. It cannot import the API-side `find-advice-problem.ts`. `is-low-checkin-value.ts` flags sleep or energy at or below `LOW_CHECKIN_VALUE = 2` (domain config).
+*   **Proposed Changes**: The scope negotiator returns the smallest scope the rules allow (Stop flag, Limited mode and Screening veto) and the user can only narrow it. `detect-health-wording.ts` is a new domain detector for pain, injury and illness wording with its own EN and EL word list, reviewed by Vang. It cannot import the API-side `find-advice-problem.ts`.
 
-#### 3. `packages/domain/src/utils/propose-adaptations.ts` and `propose-checkins.ts`, `enums/adaptation-rule.ts` (Modify); `packages/contracts/src/adaptation-schema.ts`; `apps/web/src/features/adaptation/config.ts` and the EN and EL reason keys (Modify)
-
-*   **Proposed Changes**: Add `LowSleep` and `LowEnergy` rules. The existing `(rule, trigger, ask)` unique key gives at most one per day per rule. When PoorCheckin fires, the low-value rules are skipped. Note that a SoreArea rule already fires on single soreness at or below 2 and is unchanged.
-
-#### 4. `apps/api/src/adaptations/refresh-adaptations.ts` and `read-adaptation-context.ts` (Modify), `apps/api/src/change-flow/` (`start-change.ts`, `answer-change.ts`, `read-change.ts`, `save-note.ts`, tests) and `routes/change-flow-routes.ts` (Create)
+#### 3. `apps/api/src/adaptations/refresh-adaptations.ts` and `read-adaptation-context.ts` (Modify), `apps/api/src/change-flow/` (`start-change.ts`, `answer-change.ts`, `read-change.ts`, `save-note.ts`, tests) and `routes/change-flow-routes.ts` (Create)
 
 *   **Proposed Changes**: `refreshAdaptations(tx, userId, now, trigger?)` takes an optional event trigger. The context includes the answers. The flow state lives in `change_proposal`, and accept uses the existing Adaptation path.
 
-#### 5. `apps/web/src/features/change-flow/` (Create), `packages/app-core/src/handlers/` (`start-change.ts`, `answer-change.ts`, `get-change.ts`), `request-type.ts`, `create-app-registry.ts` (Create / Modify)
+#### 4. `apps/web/src/features/change-flow/` (Create), `packages/app-core/src/handlers/` (`start-change.ts`, `answer-change.ts`, `get-change.ts`), `request-type.ts`, `create-app-registry.ts` (Create / Modify)
 
 *   **Proposed Changes**: Bottom sheet (the existing `Sheet`) with questions, option buttons, "something else" as a typed idea with a confirm step, accept and undo. Requests queue offline except the typed-idea note, which is online only.
 
-#### 6. `packages/i18n/src/locales/en.json` and `el.json` (Modify)
+#### 5. `packages/i18n/src/locales/en.json` and `el.json` (Modify)
 
 *   **Proposed Changes**: Questions, options, reasons and the safe reply, in wellness wording only. Needs Vang's sign-off.
 
 ### Ticket 40: Events
 
-*   **Blocked by**: 35, 39.
+*   **Blocked by**: 35, 49.
 *   **Acceptance**:
     *   [ ] A user can add a padel game, a competition or a tournament as a planned Activity, including one more than a day ahead.
     *   [ ] Cancelling adds a cancel row, and Load and Adaptations skip a cancelled Activity.
-    *   [ ] Adding an event opens the ticket 39 flow.
+    *   [ ] Adding an event opens the ticket 49 flow.
     *   [ ] Playing an event writes the played Activity through the existing path.
 
 Mapping: padel becomes the Padel sport at hard intensity; a competition or tournament becomes a hard Activity; "other" asks for the sport.
@@ -455,14 +461,14 @@ Mapping: padel becomes the Padel sport at hard intensity; a competition or tourn
 
 #### 5. `packages/contracts/src/activity-schema.ts` (Modify), `packages/app-core/src/handlers/cancel-activity.ts` (Create), `request-type.ts`, `create-app-registry.ts` (Modify), `apps/web/src/features/calendar-event/` (Create)
 
-*   **Proposed Changes**: Add and cancel requests, queued offline and replay-safe. The add-event bottom sheet opens the ticket 39 flow.
+*   **Proposed Changes**: Add and cancel requests, queued offline and replay-safe. The add-event bottom sheet opens the ticket 49 flow.
 
 ### Ticket 41: Advice topics for day, week and event
 
 *   **Blocked by**: 39.
 *   **Acceptance**:
     *   [ ] A day, week and event can each open the Advice chat with that item as context.
-    *   [ ] The answer can carry option buttons that enter the ticket 39 flow.
+    *   [ ] The answer can carry option buttons that enter the ticket 49 flow.
     *   [ ] A test shows no health value reaches the AI prompt.
 
 #### 1. `packages/contracts/src/enums/advice-topic-kind.ts`, `enums/advice-question.ts`, `advice-schema.ts` (Modify)
@@ -535,7 +541,7 @@ Style values: simple gym, CrossFit, calisthenics, weightlifting, Hyrox. Lead-in 
 
 ### Ticket 44: Whole-Program reshape and event preparation (last)
 
-*   **Blocked by**: 34, 38, 39, 40.
+*   **Blocked by**: 34, 38, 49, 40.
 *   **Needs Vang's sign-off and physio review**, and the load cap value.
 *   **Acceptance**:
     *   [ ] With a tournament on the calendar, the user can reshape stored weeks toward its date, sees a diff, and accepts or declines.
