@@ -12,6 +12,8 @@ export function toGenerationBasis({
   excludedAreas,
   equipment,
   library,
+  likedExerciseIds,
+  trainingStyle,
 }: GenerateWeekInput): GenerationBasis {
   return {
     goal,
@@ -24,5 +26,8 @@ export function toGenerationBasis({
     excludedAreas,
     equipment,
     library,
+    // Later weeks and a restarted Block plan from the same likes and style as the first week.
+    ...(likedExerciseIds === undefined ? {} : { likedExerciseIds }),
+    ...(trainingStyle === undefined ? {} : { trainingStyle }),
   };
 }
