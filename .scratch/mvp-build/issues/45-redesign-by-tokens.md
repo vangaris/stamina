@@ -4,7 +4,7 @@
 
 **Blocked by:** 37: Remove the Session slider and merge Today
 
-**Status:** in-progress
+**Status:** done
 
 **Phase:** A (owner-only; nothing here needs a payment method)
 
@@ -27,11 +27,13 @@ See the design section above. It is the single source for the files to create or
 
 ## To do (agent)
 
-- [ ] The new tokens apply to Today and Week, then Month
-- [ ] Approved Greek copy and safety wording are unchanged
-- [ ] Visual baselines are rebuilt
-- [ ] **`/code-review`** run and its findings fixed
+- [x] The new tokens apply to Today and Week, then Month
+- [x] Approved Greek copy and safety wording are unchanged
+- [x] Visual baselines are rebuilt
+- [x] **`/code-review`** run and its findings fixed
 
 ## Notes
 
+- First increment, from the Runna study's "colour-coded workout types (adapt, later)": three Session-type colour roles (`session-lower`, `session-upper`, `session-recovery`, each with soft and on-soft, light and dark, contrast-tested), a `Tag` UI component (`@stamina/ui-tag`) and a `SessionFocusTag` in the program feature. The focus name stays as text beside the colour, so colour is never the only signal. It shows on Today, the Week and Day views and the Session card; the Session dot in Week and Month takes the same colour.
+- No copy changed. The local visual baselines (darwin) did not change because their pages hold no Session; the linux baselines are made in CI. Further increments (type scale, spacing, tab icons) stay for later tickets if wanted.
 - Created 2026-11-20 by ticket 33 from the design in `docs/designs/calendar-first-program.md`.

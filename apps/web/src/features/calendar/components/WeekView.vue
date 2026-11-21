@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { SessionFocusTag } from '../../program/index.ts';
 import { weekdayOf } from '@stamina/domain';
 import { Card } from '@stamina/ui-card';
 import { useI18n } from 'vue-i18n';
@@ -36,12 +37,17 @@ const { t } = useI18n();
               </span>
             </div>
             <span class="flex items-center gap-1 pt-1">
-              <CalendarDotMark v-for="dot in toCellDots(cell)" :key="dot" :dot="dot" />
+              <CalendarDotMark
+                v-for="dot in toCellDots(cell)"
+                :key="dot"
+                :dot="dot"
+                :focus="cell.session?.focus"
+              />
             </span>
           </div>
-          <p class="mt-2 text-sm text-text">
+          <p class="mt-2 flex flex-wrap items-center gap-2 text-sm text-text">
             <template v-if="cell.session">
-              {{ t(`program.focus.${cell.session.focus}`) }} ·
+              <SessionFocusTag :focus="cell.session.focus" />
               {{ t('program.session.minutes', { minutes: cell.session.minutes }) }}
             </template>
             <template v-else>{{ t(`meals.dayType.${cell.dayType}`) }}</template>

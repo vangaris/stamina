@@ -49,6 +49,11 @@ const PAIRS: [string, string, number][] = [
   ['accent', 'surface', 4.5],
   ['load', 'surface', 4.5],
   ['danger', 'surface', 4.5],
+  ...(['lower', 'upper', 'recovery'] as const).flatMap((kind): [string, string, number][] => [
+    [`on-session-${kind}-soft`, `session-${kind}-soft`, 4.5],
+    [`session-${kind}`, 'surface', 3],
+    [`session-${kind}`, `session-${kind}-soft`, 3],
+  ]),
   ['focus', 'bg', 3],
   ['focus', 'surface', 3],
   ['border-strong', 'bg', 3],

@@ -12,6 +12,7 @@ import { formatDate } from '../utils/format-date.ts';
 import { groupSessionBlocks } from '../utils/group-session-blocks.ts';
 import { showsPowerSpeedCue } from '../utils/shows-power-speed-cue.ts';
 import ExerciseRow from './ExerciseRow.vue';
+import SessionFocusTag from './SessionFocusTag.vue';
 
 const props = defineProps<SessionCardProps>();
 
@@ -28,8 +29,8 @@ const blocks = computed(() => groupSessionBlocks(props.session));
         <h3 :id="headingId" class="text-base font-semibold">
           {{ formatDate(session.date, locale) }}
         </h3>
-        <p class="text-sm text-text-muted">
-          {{ t(`program.focus.${session.focus}`) }} ·
+        <p class="flex flex-wrap items-center gap-2 text-sm text-text-muted">
+          <SessionFocusTag :focus="session.focus" />
           {{ t('program.session.minutes', { minutes: session.minutes }) }}
         </p>
         <p

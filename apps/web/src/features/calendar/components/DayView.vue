@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { SessionFocusTag } from '../../program/index.ts';
 import { AdviceTopicKind } from '@stamina/contracts';
 import { Button, ButtonVariant } from '@stamina/ui-button';
 import { Card } from '@stamina/ui-card';
@@ -25,7 +26,7 @@ const { t } = useI18n();
         <div class="flex items-start justify-between gap-2">
           <div class="flex flex-col">
             <span class="text-base font-semibold">
-              {{ t(`program.focus.${cell.session.focus}`) }}
+              <SessionFocusTag :focus="cell.session.focus" />
             </span>
             <span class="text-sm text-text-muted">
               {{ t('program.session.minutes', { minutes: cell.session.minutes }) }}
