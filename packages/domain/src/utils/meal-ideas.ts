@@ -23,6 +23,7 @@ export function mealIdeas(input: MealIdeasInput): (MealIdea | null)[] {
       slotIndex,
       slotsOfKind: targets.filter(({ slot }) => slot === target.slot).length,
       taken,
+      ...(input.likes === undefined ? {} : { likes: input.likes }),
     });
     if (!template) return null;
     taken.add(template.id);

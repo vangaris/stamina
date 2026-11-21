@@ -873,6 +873,8 @@ export interface PickTemplateInput {
   slotsOfKind: number;
   /** Ids of the templates already given to other slots of the day; avoided while another fits. */
   taken: ReadonlySet<string>;
+  /** Foods the person likes (free text, like dislikes): a template that has one is preferred, never required. */
+  likes?: readonly string[];
 }
 
 export interface MealIdeasInput extends TemplateEligibilityInput {
@@ -881,6 +883,8 @@ export interface MealIdeasInput extends TemplateEligibilityInput {
   effort: CookingEffort;
   mealsPerDay: number;
   targets: SlotTargetsDay;
+  /** Foods the person likes: a soft preference among the templates that already pass every filter. */
+  likes?: readonly string[];
 }
 
 /** The wall clock of one time zone at one instant. */

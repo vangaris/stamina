@@ -393,3 +393,4 @@ export { EventPrepBlock } from './enums/event-prep-block.ts';
 export { EventPrepKind } from './enums/event-prep-kind.ts';
 export { planEventPrep } from './utils/plan-event-prep.ts';
 export type { EventPrepChange, EventPrepInput, EventPrepPlan } from './utils/plan-event-prep.ts';
+export { equipmentWithFallback } from './utils/equipment-with-fallback.ts';
