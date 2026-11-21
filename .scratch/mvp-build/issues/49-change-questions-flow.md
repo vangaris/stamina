@@ -4,7 +4,7 @@
 
 **Blocked by:** 39: Low sleep and low energy suggestions, 38: Change set, undo and Check-in correction
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 **Phase:** A (owner-only; nothing here needs a payment method)
 
