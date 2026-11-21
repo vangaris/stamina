@@ -15,7 +15,17 @@ import type { AppEnv } from '../request-log.ts';
  * person's included); `404` before a profile exists. Bodies and answers are health data: never
  * logged, never stored, and an invalid request is never echoed.
  */
-export function adviceRoutes({ db, ai, auth }: { db: Db; ai: AiGateway; auth: TokenVerifier }) {
+export function adviceRoutes({
+  db,
+  ai,
+  auth,
+  now,
+}: {
+  db: Db;
+  ai: AiGateway;
+  auth: TokenVerifier;
+  now: () => Date;
+}) {
   const routes = new Hono<AppEnv>();
 
   routes.post('/', authenticate(auth), async (c) => {
@@ -23,7 +33,7 @@ export function adviceRoutes({ db, ai, auth }: { db: Db; ai: AiGateway; auth: To
     if (!body.success) {
       return c.json({ error: ApiErrorCode.InvalidRequest }, HttpStatus.BadRequest);
     }
-    const result = await advise(db, ai, requireUserId(c), body.data);
+    const result = await advise(db, ai, requireUserId(c), body.data, now());
     if (result === null)
       return c.json({ error: ApiErrorCode.InvalidRequest }, HttpStatus.BadRequest);
     return c.json(adviceResultSchema.parse(result));

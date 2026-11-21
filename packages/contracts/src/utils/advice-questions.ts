@@ -8,4 +8,7 @@ export const ADVICE_QUESTIONS: Readonly<Record<AdviceTopicKind, readonly AdviceQ
   [AdviceTopicKind.Food]: [AdviceQuestion.SwapFood],
   [AdviceTopicKind.Session]: [AdviceQuestion.WhySession, AdviceQuestion.SessionEffort],
   [AdviceTopicKind.Exercise]: [AdviceQuestion.HowToDo, AdviceQuestion.EasierOrHarder],
+  [AdviceTopicKind.Day]: [AdviceQuestion.WhyDay],
+  [AdviceTopicKind.Week]: [AdviceQuestion.WhyWeek],
+  [AdviceTopicKind.Event]: [AdviceQuestion.AboutEvent],
 };

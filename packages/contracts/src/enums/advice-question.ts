@@ -11,4 +11,7 @@ export enum AdviceQuestion {
   SessionEffort = 'session-effort',
   HowToDo = 'how-to-do',
   EasierOrHarder = 'easier-or-harder',
+  WhyDay = 'why-day',
+  WhyWeek = 'why-week',
+  AboutEvent = 'about-event',
 }

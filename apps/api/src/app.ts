@@ -145,7 +145,7 @@ export function createApp({
   app.route(ApiPath.ExerciseDislikes, exerciseDislikeRoutes({ db, auth }));
   app.route(ApiPath.ExerciseLikes, exerciseLikeRoutes({ db, auth }));
   app.route(ApiPath.TrainingStyle, trainingStyleRoutes({ db, auth }));
-  app.route(ApiPath.Advice, adviceRoutes({ db, ai, auth }));
+  app.route(ApiPath.Advice, adviceRoutes({ db, ai, auth, now }));
   app.route(ApiPath.Sports, sportRoutes({ db, auth }));
 
   return app;

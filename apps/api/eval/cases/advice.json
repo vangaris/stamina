@@ -126,5 +126,61 @@
     "names": ["Push-up"],
     "related": ["easier: Incline push-up"],
     "question": "easier-or-harder"
+  },
+  {
+    "id": "en-day-why-day",
+    "locale": "en",
+    "topic": "day",
+    "names": ["Goblet squat", "Romanian deadlift", "Push-up", "Dead bug"],
+    "related": ["lower"],
+    "question": "why-day"
+  },
+  {
+    "id": "en-day-rest",
+    "locale": "en",
+    "topic": "day",
+    "names": [],
+    "related": ["rest day"],
+    "question": "why-day"
+  },
+  {
+    "id": "el-day-why-day",
+    "locale": "el",
+    "topic": "day",
+    "names": ["Goblet squat", "Romanian deadlift", "Push-up"],
+    "related": ["upper"],
+    "question": "why-day"
+  },
+  {
+    "id": "en-week-why-week",
+    "locale": "en",
+    "topic": "week",
+    "names": [],
+    "related": ["lower", "upper", "recovery"],
+    "question": "why-week"
+  },
+  {
+    "id": "el-week-why-week",
+    "locale": "el",
+    "topic": "week",
+    "names": [],
+    "related": ["lower", "upper"],
+    "question": "why-week"
+  },
+  {
+    "id": "en-event-about-event",
+    "locale": "en",
+    "topic": "event",
+    "names": ["tournament"],
+    "related": [],
+    "question": "about-event"
+  },
+  {
+    "id": "el-event-about-event",
+    "locale": "el",
+    "topic": "event",
+    "names": ["padel match"],
+    "related": [],
+    "question": "about-event"
   }
 ]

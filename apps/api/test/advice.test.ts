@@ -4,14 +4,19 @@ import {
   AdviceTopicKind,
   AdviceUnavailableReason,
   ADVICE_ANSWER_MAX_LENGTH,
+  ActivitySubpath,
   ApiPath,
   HttpMethod,
   RecordStatus,
+  SportKind,
+  activityPath,
+  addEventResultSchema,
   adviceResultSchema,
+  cancelEventPath,
   type AdviceRequest,
   type ProgramWeek,
 } from '@stamina/contracts';
-import { Allergen, INGREDIENTS, LaunchSport, ScreeningQuestion } from '@stamina/domain';
+import { Allergen, EventKind, INGREDIENTS, LaunchSport, ScreeningQuestion } from '@stamina/domain';
 import { Locale } from '@stamina/i18n';
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -151,6 +156,198 @@ describe('Advice', () => {
       expect(session!.names).toEqual(first!.exercises.map(({ name }) => name.en));
       expect(exercise!.names).toEqual([withVariants.name.en]);
       expect(exercise!.related.length).toBeGreaterThan(0);
+    });
+  });
+
+  describe('a day, a week and an Event', () => {
+    const SAT = '2026-11-07';
+    const eventBody = (date: string) => ({
+      id: crypto.randomUUID(),
+      kind: EventKind.Tournament,
+      sport: { kind: SportKind.Launch, sport: LaunchSport.Padel },
+      date,
+      minutes: 120,
+    });
+    const addEventFor = async (user: FixtureUser, date: string) => {
+      const body = eventBody(date);
+      const response = await user.call(HttpMethod.Post, activityPath(ActivitySubpath.Events), body);
+      expect(response.status).toBe(200);
+      const saved = addEventResultSchema.parse(await response.json());
+      if (saved.status !== RecordStatus.Saved) throw new Error('expected Saved');
+      return { id: body.id, suggestionId: saved.suggestionId };
+    };
+    const planned = async (user: FixtureUser) => {
+      const { result } = await postProgram(user);
+      if (result.status !== RecordStatus.Saved) throw new Error('expected a Program');
+      return result.program;
+    };
+    const askAbout = (user: FixtureUser, topic: AdviceRequest['topic'], question: AdviceQuestion) =>
+      ask(user, { topic, question });
+    const sentData = () => dataOf(api.ai.calls.at(-1)!);
+
+    it('describes a day by its Session, and a rest day as a rest day', async () => {
+      const user = await padelPlayer();
+      const program = await planned(user);
+      const [first] = program.sessions;
+      const restDate = '2030-01-01';
+      api.ai.queue(answer());
+      api.ai.queue(answer());
+
+      await askAbout(user, { kind: AdviceTopicKind.Day, date: first!.date }, AdviceQuestion.WhyDay);
+      const day = sentData();
+      await askAbout(user, { kind: AdviceTopicKind.Day, date: restDate }, AdviceQuestion.WhyDay);
+      const rest = sentData();
+
+      expect(day).toMatchObject({ topic: 'day', related: [first!.focus] });
+      expect(day.names).toEqual(first!.exercises.map(({ name }) => name.en));
+      expect(rest).toMatchObject({ topic: 'day', names: [], related: ['rest day'] });
+    });
+
+    it('describes a week by the focuses of its Sessions, and refuses a week that is not stored', async () => {
+      const user = await padelPlayer();
+      const program = await planned(user);
+      const weekStart = program.block.startsOn;
+      api.ai.queue(answer());
+
+      const ok = await askAbout(
+        user,
+        { kind: AdviceTopicKind.Week, startsOn: weekStart },
+        AdviceQuestion.WhyWeek,
+      );
+      const bad = await askAbout(
+        user,
+        { kind: AdviceTopicKind.Week, startsOn: '2030-01-07' },
+        AdviceQuestion.WhyWeek,
+      );
+
+      expect(ok.status).toBe(200);
+      expect(sentData()).toMatchObject({ topic: 'week', names: [] });
+      expect(sentData().related.length).toBeGreaterThan(0);
+      expect(bad.status).toBe(400);
+    });
+
+    it('names an Event by its kind only, never its day, sport or minutes', async () => {
+      const user = await padelPlayer();
+      await planned(user);
+      const event = await addEventFor(user, '2026-12-20');
+      api.ai.queue(answer());
+
+      await askAbout(
+        user,
+        { kind: AdviceTopicKind.Event, activityId: event.id },
+        AdviceQuestion.AboutEvent,
+      );
+
+      expect(sentData()).toEqual({
+        locale: Locale.En,
+        topic: 'event',
+        names: ['tournament'],
+        related: [],
+      });
+    });
+
+    it('carries the pending suggestion of an Event, its day and its week, chosen by the rules', async () => {
+      const user = await padelPlayer();
+      const program = await planned(user);
+      const event = await addEventFor(user, SAT);
+      expect(event.suggestionId).not.toBeNull();
+      const weekStart = program.block.startsOn;
+      api.ai.queue(answer());
+      api.ai.queue(answer());
+      api.ai.queue(answer());
+
+      const forEvent = await askAbout(
+        user,
+        { kind: AdviceTopicKind.Event, activityId: event.id },
+        AdviceQuestion.AboutEvent,
+      );
+      const forDay = await askAbout(
+        user,
+        { kind: AdviceTopicKind.Day, date: SAT },
+        AdviceQuestion.WhyDay,
+      );
+      const forWeek = await askAbout(
+        user,
+        { kind: AdviceTopicKind.Week, startsOn: weekStart },
+        AdviceQuestion.WhyWeek,
+      );
+
+      for (const { body } of [forEvent, forDay, forWeek]) {
+        expect(adviceResultSchema.parse(body)).toEqual({
+          status: AdviceStatus.Ok,
+          text: ANSWER,
+          suggestionId: event.suggestionId,
+        });
+      }
+    });
+
+    it('carries no suggestion for an Event far from any heavy Session', async () => {
+      const user = await padelPlayer();
+      await planned(user);
+      const far = await addEventFor(user, '2027-03-01');
+      api.ai.queue(answer());
+
+      const { body } = await askAbout(
+        user,
+        { kind: AdviceTopicKind.Event, activityId: far.id },
+        AdviceQuestion.AboutEvent,
+      );
+
+      expect(adviceResultSchema.parse(body)).toEqual({ status: AdviceStatus.Ok, text: ANSWER });
+      expect(far.suggestionId).toBeNull();
+    });
+
+    it('turns away an Event that is not the person’s or was cancelled, and a question the topic does not offer', async () => {
+      const owner = await padelPlayer();
+      await planned(owner);
+      const event = await addEventFor(owner, SAT);
+      const other = await padelPlayer();
+      const before = api.ai.calls.length;
+
+      const theirs = await askAbout(
+        other,
+        { kind: AdviceTopicKind.Event, activityId: event.id },
+        AdviceQuestion.AboutEvent,
+      );
+      await owner.call(HttpMethod.Post, cancelEventPath(event.id));
+      const cancelled = await askAbout(
+        owner,
+        { kind: AdviceTopicKind.Event, activityId: event.id },
+        AdviceQuestion.AboutEvent,
+      );
+      const wrong = await ask(owner, {
+        topic: { kind: AdviceTopicKind.Day, date: SAT },
+        question: AdviceQuestion.WhyWeek,
+      });
+
+      expect([theirs.status, cancelled.status, wrong.status]).toEqual([400, 400, 400]);
+      expect(api.ai.calls.length).toBe(before);
+    });
+
+    it('never sends a Check-in, a body area, a date or the person in the prompt of these topics', async () => {
+      const user = await padelPlayer();
+      const program = await planned(user);
+      await user.call(
+        HttpMethod.Post,
+        ApiPath.Screening,
+        screeningSubmission([ScreeningQuestion.BoneJointMuscle]),
+      );
+      const event = await addEventFor(user, SAT);
+      const weekStart = program.block.startsOn;
+      const topics: [AdviceRequest['topic'], AdviceQuestion][] = [
+        [{ kind: AdviceTopicKind.Day, date: SAT }, AdviceQuestion.WhyDay],
+        [{ kind: AdviceTopicKind.Week, startsOn: weekStart }, AdviceQuestion.WhyWeek],
+        [{ kind: AdviceTopicKind.Event, activityId: event.id }, AdviceQuestion.AboutEvent],
+      ];
+      for (const [topic, question] of topics) {
+        api.ai.queue(answer());
+        await askAbout(user, topic, question);
+        const data = JSON.stringify(sentData()).toLowerCase();
+        for (const secret of ['knee', user.userId, 'sleep', 'soreness', 'energy', 'peanut']) {
+          expect(data).not.toContain(secret.toLowerCase());
+        }
+        expect(data).not.toMatch(/\d{4}-\d{2}-\d{2}/);
+      }
     });
   });
 
