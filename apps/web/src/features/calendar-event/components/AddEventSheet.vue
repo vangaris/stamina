@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { AdaptationChange } from '@stamina/contracts';
 import { EventKind, MAX_PLAY_MINUTES, MIN_PLAY_MINUTES } from '@stamina/domain';
 import { Button, ButtonType, ButtonVariant } from '@stamina/ui-button';
 import { ChipGroup } from '@stamina/ui-chip-group';
@@ -8,7 +9,7 @@ import { TextField, TextFieldType } from '@stamina/ui-text-field';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
-import { toChangeMessage } from '../../adaptation/index.ts';
+import { toOptionLabel } from '../../adaptation/index.ts';
 import { ChangeFlowSheet } from '../../change-flow/index.ts';
 import { EVENT_KINDS, EVENT_MINUTES_STEP } from '../config.ts';
 import { useAddEvent } from '../composables/useAddEvent.ts';
@@ -27,10 +28,7 @@ const { open, saving, messageKey, queued, kind, date, minutes, otherName } = flo
 const kindOptions = computed(() =>
   EVENT_KINDS.map((value) => ({ value, label: t(`calendarEvent.kind.${value}`) })),
 );
-const optionLabel = (change: Parameters<typeof toChangeMessage>[0]) => {
-  const { key, params } = toChangeMessage(change, (weekday) => t(`onboarding.weekdays.${weekday}`));
-  return t(key, params);
-};
+const optionLabel = (change: AdaptationChange) => toOptionLabel(change, t);
 
 function pickKind(value: unknown) {
   if (EVENT_KINDS.includes(value as EventKind)) kind.value = value as EventKind;

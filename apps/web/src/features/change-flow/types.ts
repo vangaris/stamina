@@ -11,6 +11,15 @@ export interface UseChangeFlowOptions {
   mediator?: Mediator;
 }
 
+export interface UseSuggestionFlowOptions {
+  /** Called when the person must sign in again. */
+  onNavigate: (path: RoutePath) => void;
+  /** Called whenever the plan may have changed (an Option accepted): read it again. */
+  onChanged: () => void;
+  /** Defaults to the app mediator. */
+  mediator?: Mediator;
+}
+
 export interface ChangeFlowSheetProps {
   /** The suggestion the flow is about. */
   adaptationId: string;

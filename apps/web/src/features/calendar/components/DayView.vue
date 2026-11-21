@@ -18,10 +18,17 @@ const { t } = useI18n();
 
 <template>
   <div class="flex flex-col gap-3" data-testid="calendar-day">
-    <p class="text-sm text-text-muted">
-      {{ t(`meals.dayType.${cell.dayType}`) }}
-      <template v-if="cell.date === today"> · {{ t('calendar.today') }}</template>
-    </p>
+    <div class="flex items-center justify-between gap-2">
+      <p class="text-sm text-text-muted">
+        {{ t(`meals.dayType.${cell.dayType}`) }}
+        <template v-if="cell.date === today"> · {{ t('calendar.today') }}</template>
+      </p>
+      <AdviceButton
+        :topic="{ kind: AdviceTopicKind.Day, date: cell.date }"
+        :label="formatCalendarDate(cell.date, locale, DAY_HEADING_FORMAT)"
+        @changed="$emit('changed')"
+      />
+    </div>
     <Card v-if="cell.session" data-testid="calendar-day-session">
       <div class="flex flex-col gap-3">
         <div class="flex items-start justify-between gap-2">

@@ -63,6 +63,8 @@ const open = defineModel<boolean>('open', { default: false });
             {{ unavailableText }}
           </p>
         </div>
+        <!-- What the parent offers once there is an answer: a follow-up action. -->
+        <slot v-if="status === AdviceSheetStatus.Answered" name="after-answer" />
         <Button
           v-if="status !== AdviceSheetStatus.Loading"
           :variant="ButtonVariant.Secondary"
