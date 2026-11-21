@@ -20,7 +20,7 @@ import type { AppEnv } from '../request-log.ts';
  * `GET /profile` and `POST /profile` for the signed-in user. The body is health-adjacent: it is
  * never logged, and a rejected body is never echoed.
  */
-export function profileRoutes({ db, auth }: { db: Db; auth: TokenVerifier }) {
+export function profileRoutes({ db, auth, now }: { db: Db; auth: TokenVerifier; now: () => Date }) {
   const routes = new Hono<AppEnv>();
 
   routes.get('/', authenticate(auth), async (c) => {
@@ -36,7 +36,7 @@ export function profileRoutes({ db, auth }: { db: Db; auth: TokenVerifier }) {
     const body = profileSubmissionSchema.safeParse(await c.req.json().catch(() => undefined));
     if (!body.success) return c.json({ error: ApiErrorCode.InvalidRequest }, HttpStatus.BadRequest);
 
-    const result = saveProfileResultSchema.parse(await saveProfile(db, userId, body.data));
+    const result = saveProfileResultSchema.parse(await saveProfile(db, userId, body.data, now()));
     return c.json(
       result,
       result.status === SaveProfileStatus.Saved ? HttpStatus.Ok : HttpStatus.UnprocessableEntity,

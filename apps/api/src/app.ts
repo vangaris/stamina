@@ -118,7 +118,7 @@ export function createApp({
 
   app.route(ApiPath.Me, meRoutes({ db, auth, now }));
   app.route(ApiPath.MeExport, exportRoutes({ db, auth, cipher, now }));
-  app.route(ApiPath.Profile, profileRoutes({ db, auth }));
+  app.route(ApiPath.Profile, profileRoutes({ db, auth, now }));
   app.route(ApiPath.Program, programRoutes({ db, ai, auth, now }));
   app.route(ApiPath.Calendar, calendarRoutes({ db, auth }));
   app.route(ApiPath.ChangeSets, changeSetRoutes({ db, auth, now }));
@@ -139,7 +139,7 @@ export function createApp({
   app.route(ApiPath.StopFlags, stopFlagRoutes({ db, auth, now }));
   app.route(ApiPath.Consent, consentRoutes({ db, auth }));
   app.route(ApiPath.Screening, screeningRoutes({ db, auth, cipher, now }));
-  app.route(ApiPath.DoctorOk, doctorOkRoutes({ db, auth }));
+  app.route(ApiPath.DoctorOk, doctorOkRoutes({ db, auth, now }));
   app.route(ApiPath.Invites, inviteRoutes({ db, auth }));
   app.route(ApiPath.Feedback, feedbackRoutes({ db, auth, now }));
   app.route(ApiPath.Exercises, exerciseRoutes({ db, auth }));

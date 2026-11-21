@@ -14,6 +14,8 @@ import { eq, sql } from 'drizzle-orm';
 import { reviseForNewPain } from '../adaptations/index.ts';
 import { profile, screening } from '../db/schema.ts';
 import type { UserTx } from '../db/types.ts';
+import { remakeLaterWeeks } from '../program/remake-later-weeks.ts';
+import { readLatestScreening } from './read-latest-screening.ts';
 import { toSavedScreening } from './to-saved-screening.ts';
 
 /**
@@ -33,6 +35,7 @@ export async function storeScreening(
   now: Date,
 ): Promise<SaveScreeningResult> {
   const outcome = evaluateScreening(submission);
+  const previous = await readLatestScreening(tx, userId);
   const [row] = await tx
     .insert(screening)
     .values({
@@ -56,7 +59,12 @@ export async function storeScreening(
       .where(eq(profile.userId, userId));
   }
 
+  // A switch to or from Limited mode reaches the weeks after this one, which are made again.
+  const saved = toSavedScreening(row!);
+  if (previous !== undefined && toSavedScreening(previous).trainingMode !== saved.trainingMode) {
+    await remakeLaterWeeks(tx, userId, now);
+  }
   // Planned Sessions never keep an exercise on an area the new Screening excludes.
   await reviseForNewPain(tx, userId, now);
-  return { status: RecordStatus.Saved, screening: toSavedScreening(row!), goalChanged };
+  return { status: RecordStatus.Saved, screening: saved, goalChanged };
 }

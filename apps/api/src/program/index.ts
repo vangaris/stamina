@@ -6,6 +6,7 @@ export { hashInputs } from './hash-inputs.ts';
 export { hashText } from './hash-text.ts';
 export { readCurrentWeek } from './read-current-week.ts';
 export { generateAhead } from './generate-ahead.ts';
+export { remakeLaterWeeks } from './remake-later-weeks.ts';
 export { readProgram } from './read-program.ts';
 export { readProgramWeeks } from './read-program-weeks.ts';
 export { readStoredWeeks } from './read-stored-weeks.ts';
