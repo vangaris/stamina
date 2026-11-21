@@ -23,6 +23,8 @@ export enum RequestType {
   GetExerciseLikes = 'GetExerciseLikes',
   SaveExerciseLikes = 'SaveExerciseLikes',
   GetTrainingStyle = 'GetTrainingStyle',
+  GetChangeOptions = 'GetChangeOptions',
+  InterpretIdea = 'InterpretIdea',
   SaveTrainingStyle = 'SaveTrainingStyle',
   CreateProgram = 'CreateProgram',
   GetSessionDetail = 'GetSessionDetail',

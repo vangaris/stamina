@@ -100,11 +100,12 @@ export function useAdaptations(options: UseAdaptationsOptions) {
     return adaptations.value.find((adaptation) => adaptation.id === id);
   }
 
-  async function accept(id: string) {
+  /** Accepts the suggestion, or the Option the person chose in the Change flow instead of its own change. */
+  async function accept(id: string, optionId?: string) {
     const adaptation = find(id);
     if (!adaptation) return;
     await decide(adaptation, async () => {
-      const result = await mediator.send(acceptAdaptation(adaptation));
+      const result = await mediator.send(acceptAdaptation(adaptation, optionId));
       if (isQueued(result)) return setState(id, AdaptationCardState.Queued);
       drop(id);
       if (result.status === RecordStatus.Rejected && result.reason === AdaptationRejection.Stale) {

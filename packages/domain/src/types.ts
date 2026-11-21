@@ -1,3 +1,5 @@
+import type { ChangeScope } from './enums/change-scope.ts';
+import type { IdeaOutcome } from './enums/idea-outcome.ts';
 import type { TrainingStyle } from './enums/training-style.ts';
 import type { Allergen } from './enums/allergen.ts';
 import type { Origin } from './enums/origin.ts';
@@ -966,3 +968,17 @@ export interface UndoStep {
   blockId: string;
   revision: number;
 }
+
+/** One thing the rules can do about a trigger, offered to the person as a button. */
+export interface ChangeOption {
+  /** Stable for the same change (`recovery`, `drop-set`, `move:YYYY-MM-DD`), so the server can find it again. */
+  id: string;
+  /** `Day`: the Session stays on its day. `Week`: it may move to another day of the week. */
+  scope: ChangeScope;
+  change: AdaptationChange;
+}
+
+/** What `matchTypedIdea` made of a typed idea. */
+export type TypedIdeaResult =
+  | { outcome: IdeaOutcome.Option; optionId: string }
+  | { outcome: IdeaOutcome.Keep | IdeaOutcome.PickOne | IdeaOutcome.Safe };

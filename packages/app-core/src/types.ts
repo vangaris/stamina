@@ -52,7 +52,9 @@ import type {
   AdviceResult,
   ExerciseChoice,
   ExerciseDislikes,
+  ChangeOptions,
   ExerciseLikes,
+  TypedIdeaResultView,
   TrainingStyleChoice,
   SaveProfileResult,
   SaveScreeningResult,
@@ -668,6 +670,19 @@ export interface GetAdaptationsRequest extends Request<Adaptation[]> {
 export interface AcceptAdaptationRequest extends Request<AcceptAdaptationResult | Queued> {
   readonly type: RequestType.AcceptAdaptation;
   readonly adaptation: Adaptation;
+  /** An Option the person chose instead of the suggestion's own change. */
+  readonly optionId?: string | undefined;
+}
+
+export interface GetChangeOptionsRequest extends Request<ChangeOptions> {
+  readonly type: RequestType.GetChangeOptions;
+  readonly adaptationId: string;
+}
+
+export interface InterpretIdeaRequest extends Request<TypedIdeaResultView> {
+  readonly type: RequestType.InterpretIdea;
+  readonly adaptationId: string;
+  readonly text: string;
 }
 
 export interface DeclineAdaptationRequest extends Request<DeclineAdaptationResult | Queued> {

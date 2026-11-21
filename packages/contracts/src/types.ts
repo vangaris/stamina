@@ -31,6 +31,12 @@ import type {
   adviceTopicSchema,
 } from './advice-schema.ts';
 import type { exerciseDislikesSchema } from './exercise-dislikes-schema.ts';
+import type {
+  changeOptionSchema,
+  changeOptionsSchema,
+  typedIdeaResultSchema,
+  typedIdeaSchema,
+} from './change-flow-schema.ts';
 import type { exerciseLikesSchema } from './exercise-likes-schema.ts';
 import type { trainingStyleSchema } from './training-style-schema.ts';
 import type {
@@ -268,6 +274,10 @@ export type SessionRevisionRef = z.infer<typeof sessionRevisionRefSchema>;
 export type AdaptationChange = z.infer<typeof adaptationChangeSchema>;
 export type Adaptation = z.infer<typeof adaptationSchema>;
 export type AdaptationList = z.infer<typeof adaptationListSchema>;
+export type ChangeOptionView = z.infer<typeof changeOptionSchema>;
+export type ChangeOptions = z.infer<typeof changeOptionsSchema>;
+export type TypedIdea = z.infer<typeof typedIdeaSchema>;
+export type TypedIdeaResultView = z.infer<typeof typedIdeaResultSchema>;
 export type AcceptAdaptation = z.infer<typeof acceptAdaptationSchema>;
 export type AcceptAdaptationResult = z.infer<typeof acceptAdaptationResultSchema>;
 export type DeclineAdaptationResult = z.infer<typeof declineAdaptationResultSchema>;
@@ -386,6 +396,8 @@ export interface ApiClient {
   acceptAdaptation(adaptationId: string, accept: AcceptAdaptation): Promise<AcceptAdaptationResult>;
   /** Declines a suggestion ("Keep my plan"); a repeat is ignored (`recorded` false); `422` (accepted already) is a `Rejected` result, not an error. */
   declineAdaptation(adaptationId: string): Promise<DeclineAdaptationResult>;
+  getChangeOptions(adaptationId: string): Promise<ChangeOptions>;
+  interpretIdea(adaptationId: string, idea: TypedIdea): Promise<TypedIdeaResultView>;
   /** The person's latest accepted changes to the Program, newest first. */
   getChangeSets(): Promise<ChangeSetList>;
   /** Undoes one accepted change; a repeat of an undo the server has is ignored (`recorded` false); `422` is a `Rejected` result, not an error. */

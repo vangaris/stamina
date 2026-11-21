@@ -776,6 +776,32 @@
       "sessionStarted": "This change can't be undone: you've already started a Session in it.",
       "changed": "This change can't be undone: your plan was changed again since.",
       "windowPassed": "This change can't be undone any more: too much time has passed."
+    },
+    "choose": "Choose another way"
+  },
+  "changeFlow": {
+    "title": "Change your plan",
+    "close": "Close",
+    "loading": "Looking at your options…",
+    "loadFailed": "We couldn't load your options.",
+    "retry": "Try again",
+    "none": "There is nothing else we can offer for this right now.",
+    "options": "Choose a change",
+    "confirm": "Use this change",
+    "keep": "Keep my plan",
+    "scope": {
+      "question": "How far should this change reach?",
+      "day": "Today only",
+      "week": "This week"
+    },
+    "idea": {
+      "label": "Something else in mind?",
+      "hint": "Type it in your own words. We match it to one of the changes above, and nothing changes until you confirm.",
+      "read": "Match my idea",
+      "pickOne": "We couldn't match that to one change. Please pick one above.",
+      "safe": "If something hurts or you feel unwell, rest and speak to a health professional. You can note how you feel in today's Check-in, and your plan will take it into account.",
+      "offline": "You're offline. Pick one of the changes above, or try again when you're connected.",
+      "failed": "We couldn't read that. Please pick one of the changes above."
     }
   },
   "today": {

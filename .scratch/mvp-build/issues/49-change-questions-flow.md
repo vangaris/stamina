@@ -4,7 +4,7 @@
 
 **Blocked by:** 39: Low sleep and low energy suggestions, 38: Change set, undo and Check-in correction
 
-**Status:** ready-for-agent
+**Status:** done
 
 **Phase:** A (owner-only; nothing here needs a payment method)
 
@@ -27,13 +27,16 @@ The design's ticket 39 section lists the pieces: `change_proposal` and `change_n
 
 ## To do (agent)
 
-- [ ] **Design note:** the flow's states, where Options come from (the rules' feasible changes for the trigger), and what the typed intents are
-- [ ] An Event (or, until Events exist, a logged Activity) starts a bottom-sheet question flow whose first question is the Scope, and it ends in an accept
-- [ ] A typed idea is mapped to a confirmed Option or to "pick one"; pain, injury or illness wording gets the fixed safe reply
-- [ ] The flow works with `AI_PROVIDER` unset
-- [ ] API-seam tests cover a padel Activity, a typed idea and the safe reply
-- [ ] **`/code-review`** run and its findings fixed
+- [x] **Design note:** the flow's states, where Options come from (the rules' feasible changes for the trigger), and what the typed intents are (in the design doc, ticket 49 section)
+- [x] An Event (or, until Events exist, a logged Activity) starts a bottom-sheet question flow whose first question is the Scope, and it ends in an accept
+- [x] A typed idea is mapped to a confirmed Option or to "pick one"; pain, injury or illness wording gets the fixed safe reply
+- [x] The flow works with `AI_PROVIDER` unset
+- [x] API-seam tests cover a padel Activity, a typed idea and the safe reply
+- [x] **`/code-review`** run and its findings fixed
 
 ## Notes
 
+- Built stateless, with no migration: `GET /adaptations/{id}/options`, `POST /adaptations/{id}/idea` and an optional `optionId` on accept. The Options are the rules' own feasible changes (`changeOptions`: Recovery swap and dropped set on the Session's day, scope Day; a move to another day, scope Week), each checked with `applyAdaptation`; accept recomputes them and refuses one the rules no longer offer.
+- Deviations from the design text, on purpose: no `change_proposal` or `change_note` tables, because the typed text is read and forgotten (never stored, logged or sent to the AI), which is stricter than a private note; no `negotiateScope` or `reconcileAfterAccept`, because the scope is which Options the rules offer and accept already refuses a stale basis. The Program scope arrives with ticket 44. Stop-flag, Limited and Screening vetoes come for free: the rules do not run, so there are no Options, when the engine cannot run for the person.
+- Vang's sign-off needed: the health-wording detector and its EN and EL word lists (`data/change-idea-words.ts`), the matcher's EN and EL words, and the EN and EL strings under `changeFlow` and `adaptation.choose`. No migration.
 - Split out of ticket 39 on 2026-11-20. Tickets 40, 41 and 44 wait on this one.

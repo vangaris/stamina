@@ -17,6 +17,8 @@ export interface AdaptationCardView {
   change: MessageSpec;
   /** Why it is suggested. */
   reason: MessageSpec;
+  /** The rules offer more than one way to do this, so the person may choose how (the Change flow). */
+  canChoose: boolean;
 }
 
 export interface UseAdaptationsOptions {

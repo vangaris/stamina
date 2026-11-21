@@ -278,6 +278,8 @@ export type {
   ActivityFact,
   GenerationBasis,
   AdaptationChange,
+  ChangeOption,
+  TypedIdeaResult,
   AdaptationContext,
   AdaptationHistoryEntry,
   AdaptationProposal,
@@ -375,3 +377,7 @@ export { TrainingStyle } from './enums/training-style.ts';
 export { equipmentForStyle } from './utils/equipment-for-style.ts';
 export { stylePool } from './utils/style-pool.ts';
 export { libraryForOlympicLifts } from './utils/library-for-olympic-lifts.ts';
+export { IdeaOutcome } from './enums/idea-outcome.ts';
+export { changeOptions } from './utils/change-options.ts';
+export { detectHealthWording } from './utils/detect-health-wording.ts';
+export { matchTypedIdea } from './utils/match-typed-idea.ts';

@@ -412,7 +412,9 @@ Built as `LowSleep` and `LowEnergy` in `AdaptationRule`, `lowCheckinRule` (sleep
 
 First question: "How far should this change reach?" with options "Today only" and "This week" (the Program option arrives in ticket 44). First intents for the matcher: move this Session to a named weekday, make today lighter, keep as planned. EN and EL weekday names and phrases are config data.
 
-#### 1. `apps/api/drizzle/0025_change_flow.sql` and `schema.ts` (Create / Modify)
+> **As built (ticket 49).** The flow is stateless and needs no migration: the sheet reads the Options for a pending unplanned-Activity suggestion (`GET /adaptations/{id}/options`), maps a typed idea (`POST /adaptations/{id}/idea`, read and forgotten) and accepts with `optionId`. `change_proposal`, `change_note`, `negotiateScope` and `reconcileAfterAccept` below were not built (see the ticket notes for why). Events (ticket 40) will start the same sheet.
+
+#### 1. (not built) `apps/api/drizzle/0025_change_flow.sql` and `schema.ts`
 
 *   **Proposed Changes**: `change_proposal` (id made on the device, user_id, trigger, trigger_ref, scope, state in asking/proposed/accepted/dismissed, answers, inputs_hash, created_at) and `change_note` (id, change_proposal_id, user_id, body, created_at), the private note for a typed idea. Both are health data, with RLS, export and delete. Needs Vang's sign-off.
 

@@ -9,16 +9,28 @@ import { weekdayOf } from './weekday-of.ts';
 
 /**
  * The first day the Session can move to for an unplanned hard Activity, trying
- * `MOVE_SESSION_OFFSETS` in order, or `null` when none fits. The day is inside the current week,
- * today or later, a day the person can train with no Session of the week on it, not a day with a
- * hard Activity (planned or logged), and clear of the recovery window after the logged Activity
- * and before the next planned hard Activity.
+ * `MOVE_SESSION_OFFSETS` in order, or `null` when none fits (see `moveDestinations`).
  */
 export function moveDestination(
   context: AdaptationContext,
   session: AdaptationSession,
   activity: ActivityFact,
 ): string | null {
+  return moveDestinations(context, session, activity)[0] ?? null;
+}
+
+/**
+ * Every day the Session can move to for an unplanned hard Activity, in `MOVE_SESSION_OFFSETS`
+ * order. Each day is inside the current week,
+ * today or later, a day the person can train with no Session of the week on it, not a day with a
+ * hard Activity (planned or logged), and clear of the recovery window after the logged Activity
+ * and before the next planned hard Activity.
+ */
+export function moveDestinations(
+  context: AdaptationContext,
+  session: AdaptationSession,
+  activity: ActivityFact,
+): string[] {
   const { generation, weekStartsOn, today, sessions, activities } = context;
   const window = recoveryWindowHours(generation.sport, session.focus);
   const weekEndsOn = addDays(weekStartsOn, DAYS_IN_WEEK - 1);
@@ -30,6 +42,7 @@ export function moveDestination(
     .filter(({ intensity }) => intensity === Intensity.Hard)
     .map(({ date }) => date);
 
+  const destinations: string[] = [];
   for (const offset of MOVE_SESSION_OFFSETS) {
     const to = addDays(session.date, offset);
     if (to < weekStartsOn || to > weekEndsOn || to < today) continue;
@@ -39,7 +52,7 @@ export function moveDestination(
     if (daysBetween(activity.date, to) * HOURS_PER_DAY <= window) continue;
     const nextHard = plannedHard.filter((date) => date > to).sort()[0];
     if (nextHard !== undefined && daysBetween(to, nextHard) * HOURS_PER_DAY <= window) continue;
-    return to;
+    destinations.push(to);
   }
-  return null;
+  return destinations;
 }

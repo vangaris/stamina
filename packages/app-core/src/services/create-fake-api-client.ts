@@ -45,6 +45,9 @@ import {
   summariseProgress,
   toChangeScope,
   type TrainingStyle,
+  IdeaOutcome,
+  detectHealthWording,
+  matchTypedIdea,
 } from '@stamina/domain';
 import {
   FAKE_ADVICE_TEXT,
@@ -631,6 +634,13 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
     undoChangeSet: async (id) => changeSets.undo(await adaptationContext(), id),
     correctCheckin: async (checkin) =>
       checkins.correct(await requireUserId(), checkin, new Date().toISOString().slice(0, 10)),
+    getChangeOptions: async (id) => ({ options: adaptations.options(await requireUserId(), id) }),
+    interpretIdea: async (id, { text }) => {
+      const options = adaptations.options(await requireUserId(), id);
+      return detectHealthWording(text)
+        ? { outcome: IdeaOutcome.Safe }
+        : matchTypedIdea(text, options);
+    },
     declineAdaptation: async (id) => adaptations.decline(await requireUserId(), id),
     createProgram: async () => {
       const userId = await requireUserId();
