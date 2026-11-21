@@ -100,6 +100,10 @@ export {
   VOLUME_FLEX,
   EMERGENCY_NUMBER,
   MAX_ACTIVITY_FUTURE_DAYS,
+  EVENT_BUILD_DAYS,
+  EVENT_PREP_LOAD_CAP,
+  EVENT_PREP_MAX_SETS,
+  EVENT_TAPER_DAYS,
   MAX_PLANNED_EVENT_DAYS,
   MEAL_IDEA_MAX_PORTIONS,
   MEAL_IDEA_MAX_UNITS,
@@ -385,3 +389,7 @@ export { IdeaOutcome } from './enums/idea-outcome.ts';
 export { changeOptions } from './utils/change-options.ts';
 export { detectHealthWording } from './utils/detect-health-wording.ts';
 export { matchTypedIdea } from './utils/match-typed-idea.ts';
+export { EventPrepBlock } from './enums/event-prep-block.ts';
+export { EventPrepKind } from './enums/event-prep-kind.ts';
+export { planEventPrep } from './utils/plan-event-prep.ts';
+export type { EventPrepChange, EventPrepInput, EventPrepPlan } from './utils/plan-event-prep.ts';

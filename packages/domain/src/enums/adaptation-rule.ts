@@ -23,4 +23,6 @@ export enum AdaptationRule {
   RepeatWeek = 'repeat-week',
   /** Two or more weeks without a Session. */
   RestartBlock = 'restart-block',
+  /** The person accepted a reshape of the weeks toward a tournament; recorded on its Change set, never raised as a suggestion. */
+  EventPrep = 'event-prep',
 }

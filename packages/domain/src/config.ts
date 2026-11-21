@@ -638,6 +638,18 @@ export const MAX_PLANNED_EVENT_DAYS = 365;
 export const CALENDAR_MAX_DAYS = 42;
 /** A weigh-in may be dated at most this many days before the server's UTC date (a late entry; keeps years like 0000 out). */
 export const MAX_WEIGH_IN_PAST_DAYS = 366;
+/**
+ * The most sets event prep may add in a week, as a share of that week's planned sets. A placeholder
+ * until Vang and a physio confirm it: a tournament is the one case where the plan may add work, and
+ * only this much, only well before the event.
+ */
+export const EVENT_PREP_LOAD_CAP = 0.1;
+/** The days before an event whose Sessions are eased off (the taper). */
+export const EVENT_TAPER_DAYS = 3;
+/** The days before the taper in which a Session may be built up. */
+export const EVENT_BUILD_DAYS = 14;
+/** No exercise gets more sets than this from prep. */
+export const EVENT_PREP_MAX_SETS = 5;
 /** How many weeks before this one the average Load covers. */
 export const LOAD_AVERAGE_WEEKS = 4;
 
