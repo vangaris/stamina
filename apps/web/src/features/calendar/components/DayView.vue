@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { EventList } from '../../calendar-event/index.ts';
 import { SessionFocusTag } from '../../program/index.ts';
 import { AdviceTopicKind } from '@stamina/contracts';
 import { Button, ButtonVariant } from '@stamina/ui-button';
@@ -10,7 +11,7 @@ import type { DayViewProps } from '../types.ts';
 import { formatCalendarDate } from '../utils/format-calendar-date.ts';
 
 defineProps<DayViewProps>();
-defineEmits<{ openSession: [sessionId: string] }>();
+defineEmits<{ openSession: [sessionId: string]; changed: [] }>();
 
 const { t } = useI18n();
 </script>
@@ -49,7 +50,12 @@ const { t } = useI18n();
       :key="activity.id"
       data-testid="calendar-day-activity"
     >
-      <div class="flex flex-col">
+      <EventList
+        v-if="activity.eventKind"
+        :events="[{ id: activity.id, kind: activity.eventKind }]"
+        @changed="$emit('changed')"
+      />
+      <div v-else class="flex flex-col">
         <span class="text-base font-semibold">
           {{ t(activity.planned ? 'calendar.activity.planned' : 'calendar.activity.logged') }}
         </span>

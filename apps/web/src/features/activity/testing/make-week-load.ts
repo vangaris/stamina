@@ -22,6 +22,7 @@ export function makeLoggedActivity(overrides: Partial<LoggedActivity> = {}): Log
     load: activityLoad(intensity, minutes),
     planned: false,
     source: ActivitySource.Manual,
+    eventKind: null,
     loggedAt: '2026-11-10T18:00:00.000Z',
     ...overrides,
   };

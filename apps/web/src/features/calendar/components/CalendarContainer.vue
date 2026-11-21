@@ -10,6 +10,7 @@ import { useRouter } from 'vue-router';
 import { RouteName } from '../../../enums/route-name.ts';
 import { i18n } from '../../../i18n.ts';
 import { AdviceButton } from '../../advice/index.ts';
+import { AddEventSheet } from '../../calendar-event/index.ts';
 import { useCalendar } from '../composables/useCalendar.ts';
 import { CalendarStatus } from '../enums/calendar-status.ts';
 import { CalendarView } from '../enums/calendar-view.ts';
@@ -46,7 +47,10 @@ onMounted(flow.load);
   <section class="flex flex-col gap-4">
     <div class="flex items-center justify-between gap-2">
       <h1 class="text-xl font-semibold">{{ t('nav.calendar') }}</h1>
-      <AdviceButton :topic="{ kind: AdviceTopicKind.Plan }" :label="t('advice.topic.plan')" />
+      <div class="flex items-center gap-2">
+        <AddEventSheet @changed="flow.load" />
+        <AdviceButton :topic="{ kind: AdviceTopicKind.Plan }" :label="t('advice.topic.plan')" />
+      </div>
     </div>
     <Tabs v-model="activeView" :items="items" :label="t('calendar.viewLabel')">
       <template v-for="id in Object.values(CalendarView)" :key="id" #[id]>
@@ -101,6 +105,7 @@ onMounted(flow.load);
               :today="flow.today()"
               :locale="locale"
               @open-session="openSession"
+              @changed="flow.load"
             />
             <WeekView
               v-else-if="id === CalendarView.Week"

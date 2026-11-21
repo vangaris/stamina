@@ -804,6 +804,39 @@
       "failed": "We couldn't read that. Please pick one of the changes above."
     }
   },
+  "calendarEvent": {
+    "add": "Add an event",
+    "title": "Add an event",
+    "close": "Close",
+    "kindLabel": "What is it?",
+    "kind": {
+      "padel": "Padel match",
+      "competition": "Competition",
+      "tournament": "Tournament",
+      "other": "Other sport"
+    },
+    "date": "Day",
+    "minutes": {
+      "label": "How long",
+      "decrease": "Fewer minutes",
+      "increase": "More minutes",
+      "unit": "{count, plural, one {minute} other {minutes}}"
+    },
+    "sport": "Which sport?",
+    "save": "Add event",
+    "queued": "Saved on this phone. It will be added when you are back online.",
+    "errors": {
+      "failed": "We couldn't add that. Please try again.",
+      "outOfRange": "Pick a day from yesterday to a year ahead.",
+      "missingDate": "Pick a day.",
+      "missingSport": "Tell us which sport."
+    },
+    "list": {
+      "cancel": "Cancel event",
+      "cancelLabel": "Cancel {event}",
+      "cancelFailed": "We couldn't cancel that. Please try again."
+    }
+  },
   "today": {
     "loading": "Loading your day…",
     "header": {

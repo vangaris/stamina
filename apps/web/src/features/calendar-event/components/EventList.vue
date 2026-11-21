@@ -1,0 +1,44 @@
+<script setup lang="ts">
+import { Button, ButtonVariant } from '@stamina/ui-button';
+import { useI18n } from 'vue-i18n';
+import { useRouter } from 'vue-router';
+import { useCancelEvent } from '../composables/useCancelEvent.ts';
+import type { EventListEmits, EventListProps } from '../types.ts';
+
+defineProps<EventListProps>();
+const emit = defineEmits<EventListEmits>();
+
+const { t } = useI18n();
+const router = useRouter();
+const flow = useCancelEvent({
+  onNavigate: (path) => void router.replace(path),
+  onChanged: () => emit('changed'),
+});
+</script>
+
+<template>
+  <ul v-if="events.length > 0" class="flex flex-col gap-2" data-testid="event-list">
+    <li
+      v-for="event in events"
+      :key="event.id"
+      class="flex items-center justify-between gap-2"
+      data-testid="event-row"
+    >
+      <span class="text-base text-text">{{ t(`calendarEvent.kind.${event.kind}`) }}</span>
+      <Button
+        :variant="ButtonVariant.Secondary"
+        :disabled="flow.busyId.value !== undefined"
+        :aria-label="
+          t('calendarEvent.list.cancelLabel', { event: t(`calendarEvent.kind.${event.kind}`) })
+        "
+        data-testid="event-cancel"
+        @click="flow.cancel(event.id)"
+      >
+        {{ t('calendarEvent.list.cancel') }}
+      </Button>
+    </li>
+    <li v-if="flow.messageKey.value" role="alert" class="text-sm text-danger">
+      {{ t(flow.messageKey.value) }}
+    </li>
+  </ul>
+</template>

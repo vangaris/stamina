@@ -40,6 +40,7 @@ export function savedResult(activity: LogActivity): LogActivityResult {
       load: activityLoad(activity.intensity, activity.minutes),
       planned: false,
       source: ActivitySource.Manual,
+      eventKind: null,
       loggedAt: '2026-11-06T12:00:00.000Z',
     },
   };

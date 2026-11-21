@@ -8,7 +8,6 @@ import {
   SportKind,
   activityPath,
   addEventResultSchema,
-  adaptationPath,
   calendarSchema,
   cancelEventPath,
   userExportSchema,

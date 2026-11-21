@@ -445,6 +445,8 @@ First question: "How far should this change reach?" with options "Today only" an
 
 Mapping: padel becomes the Padel sport at hard intensity; a competition or tournament becomes a hard Activity; "other" asks for the sport.
 
+> **As built (ticket 40).** Migration `0027_activity_events.sql`: `activity.source` gains `event`, `activity.event_kind`, and `activity_cancel` (activity id, `reason` of `cancelled` or `played`). An Event is stored with `planned = false`, so the unplanned-Activity rule raises the suggestion; Load reads played Activities only. See the ticket notes.
+
 #### 1. `apps/api/drizzle/0025_activity_cancel.sql` and `schema.ts` (Create / Modify)
 
 *   **Proposed Changes**: `activity_cancel` (id made on the device, user_id, activity_id, created_at), unique on `activity_id` so each Activity is cancelled at most once. RLS: insert and select own rows. Needs Vang's sign-off.

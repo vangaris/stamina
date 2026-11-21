@@ -83,3 +83,36 @@ test.describe('in Greek', () => {
     await checkGreekScreen(page, 'nav.calendar', []);
   });
 });
+
+test('adding an Event opens the Change flow, and the Event can be cancelled from its day', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(JOURNEY_TIMEOUT_MS);
+  // Trains any day and plays on varying days: the first Session is tomorrow, so a hard Event today
+  // always falls inside its recovery window, whatever day the test runs on.
+  await signUpToReveal(page, testInfo.title, { flexibleWeek: true });
+  await page.getByTestId('reveal-continue').click();
+  await page.goto('/calendar');
+
+  await page.getByTestId('event-open').click();
+  const sheet = page.getByTestId('event-sheet');
+  await expect(sheet).toBeVisible();
+  await expectNoAccessibilityViolations(page);
+  await page.getByRole('radio', { name: 'Tournament' }).click();
+  await page.getByTestId('event-save').click();
+
+  // The Event raised a suggestion, so the Change flow opens for it.
+  const flow = page.getByTestId('change-flow');
+  await expect(flow).toBeVisible();
+  await expect(flow).toContainText('How far should this change reach?');
+  await page.getByTestId('change-flow-keep').click();
+  await expect(flow).toBeHidden();
+
+  // The Event is on today's cell and in the Day view, where it can be cancelled.
+  await expect(page.getByTestId('calendar-week')).toContainText('1 Activity');
+  await page.getByRole('tab', { name: 'Day', exact: true }).click();
+  await expect(page.getByTestId('event-row')).toHaveCount(1);
+  await expect(page.getByTestId('event-row')).toContainText('Tournament');
+  await page.getByTestId('event-cancel').click();
+  await expect(page.getByTestId('event-row')).toHaveCount(0);
+});

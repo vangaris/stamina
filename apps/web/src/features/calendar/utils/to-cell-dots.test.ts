@@ -12,7 +12,7 @@ describe('toCellDots', () => {
   it('marks a Session, an Activity and a low Check-in, in that order', () => {
     const cell = {
       ...sessionCell('2026-11-12'),
-      activities: [{ id: 'a', planned: true, intensity: Intensity.Easy }],
+      activities: [{ id: 'a', planned: true, intensity: Intensity.Easy, eventKind: null }],
       poorCheckin: true,
     };
     expect(toCellDots(cell)).toEqual([
@@ -26,8 +26,8 @@ describe('toCellDots', () => {
     const cell = {
       ...hardActivityCell('2026-11-12'),
       activities: [
-        { id: 'a', planned: true, intensity: Intensity.Easy },
-        { id: 'b', planned: false, intensity: Intensity.Hard },
+        { id: 'a', planned: true, intensity: Intensity.Easy, eventKind: null },
+        { id: 'b', planned: false, intensity: Intensity.Hard, eventKind: null },
       ],
     };
     expect(toCellDots(cell)).toEqual([CalendarDot.HardActivity]);
