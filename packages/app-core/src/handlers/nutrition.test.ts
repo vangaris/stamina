@@ -14,6 +14,7 @@ import {
 import {
   Allergen,
   BodyDirection,
+  Equipment,
   CookingEffort,
   DayType,
   EatingPattern,
@@ -42,10 +43,14 @@ import { ServicesMode } from '../enums/services-mode.ts';
 import {
   AppErrorCode,
   anotherIdea,
+  exportData,
+  getEquipment,
   getNutrition,
   logMeal,
   logWater,
+  saveEquipment,
   saveFoodDislikes,
+  saveFoodLikes,
   saveNutritionSetup,
   signOut,
 } from '../index.ts';
@@ -852,6 +857,42 @@ describe('Meals through the mediator', () => {
       expect(await services.waterLog.list()).toEqual([]);
       expect(await services.mealLogs.list()).toEqual([]);
       expect(await services.offlineQueue.pending()).toEqual([]);
+    });
+  });
+});
+
+describe('Foods I like and My equipment through the mediator', () => {
+  it('saves the liked foods after the setup and shows them in the setup', async () => {
+    const { mediator } = await setup();
+    await mediator.send(saveNutritionSetup(setupOf()));
+
+    expect(await mediator.send(saveFoodLikes({ likes: ['salmon', 'oats'] }))).toEqual({
+      likes: ['salmon', 'oats'],
+    });
+    const nutrition = await mediator.send(getNutrition(today()));
+    expect(nutrition.status === NutritionStatus.Ready && nutrition.setup.likes).toEqual([
+      'salmon',
+      'oats',
+    ]);
+  });
+
+  it('keeps the equipment as a whole sorted list, empty for "not said", and online only', async () => {
+    const { mediator, network } = await setup();
+    expect(await mediator.send(getEquipment())).toEqual({ equipment: [] });
+
+    expect(
+      await mediator.send(saveEquipment({ equipment: [Equipment.Dumbbell, Equipment.Barbell] })),
+    ).toEqual({ equipment: [Equipment.Barbell, Equipment.Dumbbell] });
+    expect((await mediator.send(exportData())).equipment).toEqual([
+      Equipment.Barbell,
+      Equipment.Dumbbell,
+    ]);
+    await expect(
+      mediator.send(saveEquipment({ equipment: [Equipment.Box, Equipment.Box] })),
+    ).rejects.toMatchObject({ code: AppErrorCode.ValidationFailed });
+    network.online = false;
+    await expect(mediator.send(getEquipment())).rejects.toMatchObject({
+      code: AppErrorCode.Offline,
     });
   });
 });

@@ -22,6 +22,7 @@ test('Settings groups its screens, every one is in view at phone size and one ta
     'Every day',
     'My preferences',
     'How I train',
+    'My exercises',
     'Safety and privacy',
     'About Stamina',
     'Beta',
@@ -108,6 +109,28 @@ test('Settings -> How I train saves a style and keeps it after a reload', async 
 
   await page.reload();
   await expect(page.getByLabel('Training style')).toHaveValue('calisthenics');
+});
+
+test('Settings -> My equipment saves a list and keeps it after a reload', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(JOURNEY_TIMEOUT_MS);
+  await signUpToReveal(page, testInfo.title);
+  await page.getByTestId('reveal-continue').click();
+  await page.getByTestId('settings-link').click();
+  await page.getByTestId('settings-equipment-link').click();
+  await expect(page).toHaveURL(/\/settings\/equipment$/);
+  await expectNoAccessibilityViolations(page);
+
+  await page.getByRole('checkbox', { name: 'Barbell' }).click();
+  await page.getByRole('checkbox', { name: 'Bench' }).click();
+  await page.getByTestId('equipment-save').click();
+  await expect(page.getByTestId('equipment-saved')).toBeVisible();
+
+  await page.reload();
+  await expect(page.getByRole('checkbox', { name: 'Barbell' })).toBeChecked();
+  await expect(page.getByRole('checkbox', { name: 'Bench' })).toBeChecked();
+  await expect(page.getByRole('checkbox', { name: 'Kettlebell' })).not.toBeChecked();
 });
 
 test('Exercises picked in onboarding are saved once the person has consented', async ({

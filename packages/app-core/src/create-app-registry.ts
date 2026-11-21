@@ -44,6 +44,9 @@ import { listExercisesDefinition } from './handlers/list-exercises.ts';
 import { saveExerciseDislikesDefinition } from './handlers/save-exercise-dislikes.ts';
 import { saveExerciseLikesDefinition } from './handlers/save-exercise-likes.ts';
 import { saveTrainingStyleDefinition } from './handlers/save-training-style.ts';
+import { getEquipmentDefinition } from './handlers/get-equipment.ts';
+import { saveEquipmentDefinition } from './handlers/save-equipment.ts';
+import { saveFoodLikesDefinition } from './handlers/save-food-likes.ts';
 import { saveFoodDislikesDefinition } from './handlers/save-food-dislikes.ts';
 import { saveNutritionSetupDefinition } from './handlers/save-nutrition-setup.ts';
 import { logSetDefinition } from './handlers/log-set.ts';
@@ -113,6 +116,9 @@ export function createAppRegistry(): RequestRegistry<Services, Stores> {
     [RequestType.GetNutrition]: getNutritionDefinition,
     [RequestType.SaveNutritionSetup]: saveNutritionSetupDefinition,
     [RequestType.SaveFoodDislikes]: saveFoodDislikesDefinition,
+    [RequestType.SaveFoodLikes]: saveFoodLikesDefinition,
+    [RequestType.GetEquipment]: getEquipmentDefinition,
+    [RequestType.SaveEquipment]: saveEquipmentDefinition,
     [RequestType.AnotherIdea]: anotherIdeaDefinition,
     [RequestType.LogWater]: logWaterDefinition,
     [RequestType.LogMeal]: logMealDefinition,

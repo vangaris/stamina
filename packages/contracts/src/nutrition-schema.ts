@@ -9,6 +9,7 @@ import {
   MAX_BODY_WEIGHT_KG,
   MAX_DISLIKE_LENGTH,
   MAX_DISLIKES,
+  MAX_LIKED_FOODS,
   MAX_HEIGHT_CM,
   MAX_MEALS_PER_DAY,
   MealLogStatus,
@@ -37,6 +38,15 @@ const dislikesSchema = z.array(z.string().trim().min(1).max(MAX_DISLIKE_LENGTH))
 export const foodDislikesSchema = z.object({ dislikes: dislikesSchema });
 
 /**
+ * `PUT /nutrition/likes`: the foods the person likes (free text, like dislikes), replacing the
+ * list. A soft preference: meal ideas lean toward them, never past an allergen, a pattern or a
+ * dislike. Health-adjacent: never logged.
+ */
+export const foodLikesSchema = z.object({
+  likes: z.array(z.string().trim().min(1).max(MAX_DISLIKE_LENGTH)).max(MAX_LIKED_FOODS),
+});
+
+/**
  * The Unlock Meals setup: body stats for the energy formula, food preferences and meals per day.
  * `weightKg` is the weight the targets are based on (it follows later weigh-ins that differ by
  * 2 kg or more). `bodyDirection` is asked only when the Goal is body composition, `null` otherwise
@@ -50,6 +60,8 @@ export const nutritionSetupSchema = z.object({
   eatingPattern: z.enum(EatingPattern),
   allergens: z.array(z.enum(Allergen)).refine(isUnique, { message: 'allergens must be unique' }),
   dislikes: dislikesSchema,
+  /** The foods the person likes; absent in a setup being saved (`PUT /nutrition/likes` sets them). */
+  likes: foodLikesSchema.shape.likes.optional(),
   mealsPerDay: whole.min(MIN_MEALS_PER_DAY).max(MAX_MEALS_PER_DAY),
   cookingEffort: z.enum(CookingEffort),
   bodyDirection: z.enum(BodyDirection).nullable(),

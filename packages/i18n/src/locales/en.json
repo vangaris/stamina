@@ -1299,6 +1299,7 @@
       "daily": "Every day",
       "preferences": "My preferences",
       "training": "How I train",
+      "exercises": "My exercises",
       "privacy": "Safety and privacy",
       "about": "About Stamina",
       "beta": "Beta"
@@ -1396,6 +1397,57 @@
       "errors": {
         "offline": "You're offline. Connect and try again.",
         "failed": "We couldn't save your style. Try again."
+      }
+    },
+    "foodLikes": {
+      "link": "Foods I like",
+      "title": "Foods I like",
+      "intro": "Tell us what you enjoy. New meal ideas lean toward these when they fit. An allergen, your eating pattern and the foods you avoid always come first, and meals you already logged stay as they are.",
+      "loading": "Loading your list…",
+      "loadFailed": "We couldn't load your list.",
+      "retry": "Try again",
+      "locked": "Set up Meals first: the list starts there.",
+      "openMeals": "Open Meals",
+      "off": "Meals are switched off for now, so there is no list to change.",
+      "save": "Save",
+      "saved": "Saved. Your next meal ideas lean toward these when they fit.",
+      "errors": {
+        "offline": "You're offline. Connect and try again.",
+        "failed": "We couldn't save your list. Try again."
+      },
+      "field": {
+        "label": "Foods you like",
+        "hint": "Add up to {max}.",
+        "add": "Add",
+        "listLabel": "Foods you like",
+        "remove": "Remove {name}"
+      }
+    },
+    "equipment": {
+      "link": "My equipment",
+      "title": "My equipment",
+      "intro": "Tick what you have. New plans use it, unless it is too little to fill a Session, and then we plan with a usual kit. A safety rule always comes first, and a plan you already have stays as it is.",
+      "loading": "Loading your list…",
+      "loadFailed": "We couldn't load your list.",
+      "retry": "Try again",
+      "label": "Equipment you have",
+      "save": "Save",
+      "saved": "Saved. Your next plan uses this.",
+      "errors": {
+        "offline": "You're offline. Connect and try again.",
+        "failed": "We couldn't save your list. Try again."
+      },
+      "items": {
+        "dumbbell": "Dumbbells",
+        "barbell": "Barbell",
+        "kettlebell": "Kettlebell",
+        "resistance-band": "Resistance bands",
+        "machine": "Machines or cables",
+        "pull-up-bar": "Pull-up bar",
+        "bench": "Bench",
+        "box": "Box or sturdy step",
+        "medicine-ball": "Medicine ball",
+        "foam-roller": "Foam roller"
       }
     },
     "how": {

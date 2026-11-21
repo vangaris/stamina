@@ -792,6 +792,8 @@ export const MAX_HEIGHT_CM = 230;
 export const MIN_MEALS_PER_DAY = 3;
 export const MAX_MEALS_PER_DAY = 5;
 export const MAX_DISLIKES = 10;
+/** The most foods a person can mark as liked (free text, like dislikes). */
+export const MAX_LIKED_FOODS = 10;
 export const MAX_DISLIKE_LENGTH = 40;
 /** The most exercises a person may mark as disliked (the library is a few hundred). */
 export const MAX_EXERCISE_DISLIKES = 30;

@@ -10,6 +10,8 @@ export enum RouteName {
   SettingsExercises = 'settings-exercises',
   SettingsLikes = 'settings-likes',
   SettingsStyle = 'settings-style',
+  SettingsFoodLikes = 'settings-food-likes',
+  SettingsEquipment = 'settings-equipment',
   SettingsHow = 'settings-how',
   SettingsInvites = 'settings-invites',
   SettingsData = 'settings-data',

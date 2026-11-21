@@ -72,12 +72,18 @@ export interface UnlockMealsFormProps {
 export interface DislikeFieldProps {
   /** The foods already added, in the order added. */
   dislikes: readonly string[];
+  /** Where the field's words live in the i18n messages; the Unlock Meals dislikes when absent. */
+  keyPrefix?: string;
+  /** The most foods the list may hold; `MAX_DISLIKES` when absent. */
+  max?: number;
 }
 
 export interface DislikeFieldEmits {
   (event: 'add'): void;
   (event: 'remove', dislike: string): void;
 }
+
+export type UseFoodLikesOptions = UseFoodDislikesOptions;
 
 export interface UseFoodDislikesOptions {
   /** Called when the person must sign in again. */

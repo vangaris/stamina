@@ -13,6 +13,7 @@ import {
 } from '@stamina/domain';
 import { RoutePath } from '../../enums/route-path.ts';
 import { NutritionMessageKey } from './enums/nutrition-message-key.ts';
+import { FoodLikesMessageKey } from './enums/food-likes-message-key.ts';
 import { FoodDislikesMessageKey } from './enums/food-dislikes-message-key.ts';
 import { UnlockMessageKey } from './enums/unlock-message-key.ts';
 
@@ -31,6 +32,11 @@ export const UNLOCK_ERROR_KEYS: Partial<Record<AppErrorCode, UnlockMessageKey>> 
 /** What a failed save of the dislikes says, by error code; anything else is `Failed`. */
 export const FOOD_DISLIKES_ERROR_KEYS: Partial<Record<AppErrorCode, FoodDislikesMessageKey>> = {
   [AppErrorCode.Offline]: FoodDislikesMessageKey.Offline,
+};
+
+/** What a failed save of the liked foods says, by error code; anything else is `Failed`. */
+export const FOOD_LIKES_ERROR_KEYS: Partial<Record<AppErrorCode, FoodLikesMessageKey>> = {
+  [AppErrorCode.Offline]: FoodLikesMessageKey.Offline,
 };
 
 /** The water buttons, in the order they are shown. */

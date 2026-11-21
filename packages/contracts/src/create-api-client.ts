@@ -36,6 +36,7 @@ import { adviceResultSchema } from './advice-schema.ts';
 import { ApiPath } from './enums/api-path.ts';
 import { NutritionIdeas } from './enums/nutrition-ideas.ts';
 import { changeOptionsSchema, typedIdeaResultSchema } from './change-flow-schema.ts';
+import { equipmentSchema } from './equipment-schema.ts';
 import { exerciseDislikesSchema } from './exercise-dislikes-schema.ts';
 import { exerciseLikesSchema } from './exercise-likes-schema.ts';
 import { trainingStyleSchema } from './training-style-schema.ts';
@@ -75,6 +76,7 @@ import { progressSchema } from './progress-schema.ts';
 import { logWeighInResultSchema } from './weigh-in-schema.ts';
 import {
   foodDislikesSchema,
+  foodLikesSchema,
   nutritionStateSchema,
   saveNutritionSetupResultSchema,
 } from './nutrition-schema.ts';
@@ -324,6 +326,18 @@ export function createApiClient({
     async saveFoodDislikes(dislikes) {
       const response = await putJson(nutritionPath(NutritionSubpath.Dislikes), dislikes);
       return foodDislikesSchema.parse(await response.json());
+    },
+    async saveFoodLikes(likes) {
+      const response = await putJson(nutritionPath(NutritionSubpath.Likes), likes);
+      return foodLikesSchema.parse(await response.json());
+    },
+    async getEquipment() {
+      const response = await send(ApiPath.Equipment, {});
+      return equipmentSchema.parse(await response.json());
+    },
+    async saveEquipment(choice) {
+      const response = await putJson(ApiPath.Equipment, choice);
+      return equipmentSchema.parse(await response.json());
     },
     async saveNutritionSetup(setup) {
       const response = await putJson(nutritionPath(NutritionSubpath.Setup), setup, [

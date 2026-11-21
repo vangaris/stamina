@@ -5,6 +5,7 @@ import {
   ConsentPurpose,
   OLYMPIC_LIFTS_REVIEWED,
   equipmentForStyle,
+  equipmentWithFallback,
   libraryForOlympicLifts,
   TrainingMode,
   libraryWithoutDislikes,
@@ -65,6 +66,8 @@ export async function readProgramInputs(
   ).map(toExercise);
   const plannable = libraryForOlympicLifts(library, OLYMPIC_LIFTS_REVIEWED);
   const style = profileRow.trainingStyle ?? null;
+  // What the style usually means, until the person says what they have.
+  const defaultKit = equipmentForStyle(style ?? undefined);
   const input: GenerateWeekInput = {
     goal: saved.goal,
     playDays: saved.playDays,
@@ -74,12 +77,18 @@ export async function readProgramInputs(
     sport: await findProfileSport(tx, saved),
     mode: screening.trainingMode,
     excludedAreas: mergeExcludedAreas(screening.excludedAreas, stop),
-    equipment: equipmentForStyle(style ?? undefined),
+    equipment: defaultKit,
     library: plannable,
     ...(style === null ? {} : { trainingStyle: style }),
     weekInBlock: FIRST_WEEK_IN_BLOCK,
     startsOn: addDays(now.toISOString().slice(0, 10), START_DELAY_DAYS),
   };
+  // What the person has replaces the assumed kit, unless that would leave a Session unfillable.
+  const equipment = equipmentWithFallback(
+    { ...input, library: plannable },
+    profileRow.equipment,
+    defaultKit,
+  );
   return {
     status: ProgramInputsStatus.Ready,
     beta: saved.sport.kind === SportKind.Other,
@@ -89,7 +98,12 @@ export async function readProgramInputs(
     // would leave a Session unfillable.
     input: {
       ...input,
-      library: libraryWithoutDislikes(input, plannable, await readExerciseDislikeIds(tx, userId)),
+      equipment,
+      library: libraryWithoutDislikes(
+        { ...input, equipment },
+        plannable,
+        await readExerciseDislikeIds(tx, userId),
+      ),
       likedExerciseIds: await readExerciseLikeIds(tx, userId),
     },
   };

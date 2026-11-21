@@ -47,6 +47,7 @@ export {
   FAT_MIN_ENERGY_SHARE,
   MAX_DISLIKE_LENGTH,
   MAX_DISLIKES,
+  MAX_LIKED_FOODS,
   MAX_EXERCISE_DISLIKES,
   MAX_EXERCISE_LIKES,
   MIN_STYLE_POOL,
@@ -393,3 +394,4 @@ export { EventPrepBlock } from './enums/event-prep-block.ts';
 export { EventPrepKind } from './enums/event-prep-kind.ts';
 export { planEventPrep } from './utils/plan-event-prep.ts';
 export type { EventPrepChange, EventPrepInput, EventPrepPlan } from './utils/plan-event-prep.ts';
+export { equipmentWithFallback } from './utils/equipment-with-fallback.ts';

@@ -1160,9 +1160,10 @@ describe('Nutrition targets and water', () => {
         await (await user.call(HttpMethod.Get, ApiPath.MeExport)).json(),
       );
 
-      expect(exported.nutritionSetup).toEqual(
-        setupOf({ allergens: [Allergen.Sesame], dislikes: ['okra'], weightKg: 82 }),
-      );
+      expect(exported.nutritionSetup).toEqual({
+        ...setupOf({ allergens: [Allergen.Sesame], dislikes: ['okra'], weightKg: 82 }),
+        likes: [],
+      });
       expect(exported.waterLogs).toEqual([
         { id: entry.id, date: TODAY, ml: 500, loggedAt: expect.any(String) },
       ]);
