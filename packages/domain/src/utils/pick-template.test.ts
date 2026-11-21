@@ -5,7 +5,9 @@ import { matchesDislike } from './matches-dislike.ts';
 import { pickTemplate } from './pick-template.ts';
 import { templateIngredients } from './template-ingredients.ts';
 
-const [first, second] = TEMPLATES.filter((template) => template.slot === TEMPLATES[0]!.slot);
+const [first, second] = TEMPLATES.filter(
+  (template) => template.slot === TEMPLATES[0]!.slot && template.effort === TEMPLATES[0]!.effort,
+);
 const input = (overrides = {}) => ({
   candidates: [first!, second!],
   effort: first!.effort as CookingEffort,

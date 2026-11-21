@@ -65,6 +65,7 @@ export async function readNutritionDay(
       pattern: setup.eatingPattern,
       allergens: setup.allergens,
       dislikes: setup.dislikes,
+      likes: setup.likes ?? [],
       effort: setup.cookingEffort,
       mealsPerDay: setup.mealsPerDay,
       targets,

@@ -19,6 +19,7 @@ import { exportedMealLogSchema } from './meal-log-schema.ts';
 import { exportedMealIdeaDaySchema } from './meal-idea-schema.ts';
 import { exportedWaterLogSchema } from './water-schema.ts';
 import { exerciseDislikesSchema } from './exercise-dislikes-schema.ts';
+import { equipmentSchema } from './equipment-schema.ts';
 import { exerciseLikesSchema } from './exercise-likes-schema.ts';
 import { trainingStyleSchema } from './training-style-schema.ts';
 import { exportedReminderSchema } from './reminder-schema.ts';
@@ -83,6 +84,8 @@ export const userExportSchema = z.object({
   exerciseDislikes: exerciseDislikesSchema.shape.exerciseIds,
   exerciseLikes: exerciseLikesSchema.shape.exerciseIds,
   trainingStyle: trainingStyleSchema.shape.style,
+  /** The equipment the person said they have; empty when they have not said. */
+  equipment: equipmentSchema.shape.equipment,
   /** Every note and week-4 answer the person sent, oldest first. */
   feedback: z.array(exportedFeedbackSchema),
   /** Every invite code the person issued, oldest first; whether it was used, never by whom. */

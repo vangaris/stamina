@@ -250,6 +250,7 @@ export async function exportUserData(
     exerciseDislikes: exerciseDislikeIds,
     exerciseLikes: exerciseLikeIds,
     trainingStyle: profileRow?.trainingStyle ?? null,
+    equipment: [...(profileRow?.equipment ?? [])].sort(),
     feedback: feedbackRows.map(toExportedFeedback),
     invitesIssued: issuedInvites,
     sportRequests: sportRequestRows.map((row) => ({

@@ -42,6 +42,7 @@ import type {
   eventPrepChangeSchema,
   eventPrepDraftSchema,
 } from './event-prep-schema.ts';
+import type { equipmentSchema } from './equipment-schema.ts';
 import type { exerciseLikesSchema } from './exercise-likes-schema.ts';
 import type { trainingStyleSchema } from './training-style-schema.ts';
 import type {
@@ -131,6 +132,7 @@ import type {
 import type {
   nutritionMealSchema,
   foodDislikesSchema,
+  foodLikesSchema,
   nutritionSetupSchema,
   nutritionStateSchema,
   saveNutritionSetupResultSchema,
@@ -269,6 +271,8 @@ export type LogWeighIn = z.infer<typeof logWeighInSchema>;
 export type LogWeighInResult = z.infer<typeof logWeighInResultSchema>;
 export type ExportedWeighIn = z.infer<typeof exportedWeighInSchema>;
 export type FoodDislikes = z.infer<typeof foodDislikesSchema>;
+export type FoodLikes = z.infer<typeof foodLikesSchema>;
+export type EquipmentChoice = z.infer<typeof equipmentSchema>;
 export type NutritionSetup = z.infer<typeof nutritionSetupSchema>;
 export type NutritionMeal = z.infer<typeof nutritionMealSchema>;
 export type NutritionState = z.infer<typeof nutritionStateSchema>;
@@ -399,6 +403,9 @@ export interface ApiClient {
   saveNutritionSetup(setup: NutritionSetup): Promise<SaveNutritionSetupResult>;
   /** Replaces the foods the person does not want, after the Unlock Meals setup (`404` before it and `422` while Nutrition is off are an `ApiError`). */
   saveFoodDislikes(dislikes: FoodDislikes): Promise<FoodDislikes>;
+  saveFoodLikes(likes: FoodLikes): Promise<FoodLikes>;
+  getEquipment(): Promise<EquipmentChoice>;
+  saveEquipment(choice: EquipmentChoice): Promise<EquipmentChoice>;
   /** A repeat of a water log id the server has returns the stored row and counts once. A day too far ahead is an `ApiError` 400; while the latest Screening has Nutrition off it is an `ApiError` 422 and nothing is stored. */
   logWater(water: LogWater): Promise<LogWaterResult>;
   /** A repeat of a meal log id the server has returns the stored row and stores nothing new; the latest log of a slot wins. A day too far ahead is an `ApiError` 400; while the latest Screening has Nutrition off it is an `ApiError` 422 and nothing is stored. */

@@ -55,6 +55,7 @@ export enum ApiPath {
   ExerciseDislikes = '/exercise-dislikes',
   ExerciseLikes = '/exercise-likes',
   TrainingStyle = '/training-style',
+  Equipment = '/equipment',
   /** `POST /meal-logs` records ate it / something else / skipped for a meal slot, idempotent on the client-made id. */
   MealLogs = '/meal-logs',
 }

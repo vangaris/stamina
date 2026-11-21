@@ -204,6 +204,13 @@
       "when": 1795275245107,
       "tag": "0028_event_prep_rule",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1795291684033,
+      "tag": "0029_food_likes_and_equipment",
+      "breakpoints": true
     }
   ]
 }

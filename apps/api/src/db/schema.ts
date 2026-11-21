@@ -19,6 +19,7 @@ import {
   EnergySex,
   EverydayActivity,
   MAX_DISLIKES,
+  MAX_LIKED_FOODS,
   MAX_HEIGHT_CM,
   MAX_MEALS_PER_DAY,
   MIN_HEIGHT_CM,
@@ -232,6 +233,17 @@ export const profile = pgTable(
     dislikes: text('dislikes').array(),
     /** How the person likes to train; null until they choose. Set by `PUT /training-style`, never by the profile save. */
     trainingStyle: text('training_style').$type<TrainingStyle>(),
+    /** Foods the person likes (free text, like `dislikes`): a soft preference in meal ideas. Set by `PUT /nutrition/likes`; empty when none. */
+    likedFoods: text('liked_foods')
+      .array()
+      .notNull()
+      .default(sql`'{}'`),
+    /** The equipment the person has; empty means they have not said, and the engine assumes the default kit and what their style usually means. Set by `PUT /equipment`. */
+    equipment: text('equipment')
+      .array()
+      .$type<Equipment[]>()
+      .notNull()
+      .default(sql`'{}'`),
     mealsPerDay: integer('meals_per_day'),
     cookingEffort: text('cooking_effort').$type<CookingEffort>(),
     /** Set only for a body-composition Goal, even when the setup is saved; null is maintenance. */
@@ -287,6 +299,11 @@ export const profile = pgTable(
           .join(', '),
       )})`,
     ),
+    check(
+      'profile_liked_foods_valid',
+      sql`cardinality(${table.likedFoods}) <= ${sql.raw(String(MAX_LIKED_FOODS))}`,
+    ),
+    check('profile_equipment_valid', hasOnly(table.equipment, Object.values(Equipment))),
     check(
       'profile_dislikes_valid',
       sql`cardinality(${table.dislikes}) <= ${sql.raw(String(MAX_DISLIKES))}`,

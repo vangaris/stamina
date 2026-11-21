@@ -20,6 +20,7 @@ export function toNutritionSetup(
     eatingPattern: row.eatingPattern,
     allergens: row.allergens,
     dislikes: row.dislikes,
+    likes: row.likedFoods,
     mealsPerDay: row.mealsPerDay,
     cookingEffort: row.cookingEffort,
     bodyDirection: bodyDirectionApplies ? row.bodyDirection : null,

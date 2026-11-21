@@ -30,11 +30,13 @@ export {
   mealSlotTimeSchema,
   nutritionMealSchema,
   foodDislikesSchema,
+  foodLikesSchema,
   nutritionSetupSchema,
   nutritionStateSchema,
   saveNutritionSetupResultSchema,
 } from './nutrition-schema.ts';
 export { exerciseDislikesSchema } from './exercise-dislikes-schema.ts';
+export { equipmentSchema } from './equipment-schema.ts';
 export { exerciseLikesSchema } from './exercise-likes-schema.ts';
 export { trainingStyleSchema } from './training-style-schema.ts';
 export { exportedWaterLogSchema, logWaterResultSchema, logWaterSchema } from './water-schema.ts';
@@ -285,6 +287,8 @@ export type {
   ExportedMealIdeaDay,
   ExportedMealLog,
   FoodDislikes,
+  FoodLikes,
+  EquipmentChoice,
   LogMeal,
   LogMealResult,
   NutritionMeal,
