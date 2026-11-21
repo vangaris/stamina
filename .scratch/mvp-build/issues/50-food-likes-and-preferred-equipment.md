@@ -4,7 +4,7 @@
 
 **Blocked by:** 42: Likes
 
-**Status:** in-progress
+**Status:** done
 
 **Phase:** A (owner-only; nothing here needs a payment method)
 
@@ -28,13 +28,17 @@ Ticket 42 shipped exercise likes only. Food likes need the nutrition setup and t
 
 ## To do (agent)
 
-- [ ] A user can like and unlike foods and sees them in Settings
-- [ ] A user can set the equipment they have and sees it in Settings
-- [ ] Liked foods weigh meal ideas; food dislikes still hard-filter
-- [ ] Equipment narrows the library; a Session is never left unfillable
-- [ ] Both appear in export and are removed on delete
-- [ ] **`/code-review`** run and its findings fixed
+- [x] A user can like and unlike foods and sees them in Settings
+- [x] A user can set the equipment they have and sees it in Settings
+- [x] Liked foods weigh meal ideas; food dislikes still hard-filter
+- [x] Equipment narrows the library; a Session is never left unfillable
+- [x] Both appear in export and are removed on delete
+- [x] **`/code-review`** run and its findings fixed
 
 ## Notes
 
+- Built as: migration `0029` adds `profile.liked_foods` and `profile.equipment` (empty means none or not said). Food likes are free text like dislikes (`PUT /nutrition/likes`, same limits via `MAX_LIKED_FOODS`, shown as `setup.likes`, in the export with the setup): `pickTemplate` prefers a template that has a liked food (`matchesDislike`) after every filter and the effort pool, so an allergen, the eating pattern and a dislike always win. The AI meal-idea prompt and the "another idea" rotation are unchanged (a likes line in the prompt would need Vang's sign-off).
+- Equipment: `GET/PUT /equipment` on the profile, in the export; `readProgramInputs` plans with it through `equipmentWithFallback`, which falls back to the default kit plus the training style's usual kit when nothing is set or the list is too thin to fill a Session, so it never blocks a Program (like a dislike) and a safety exclusion still wins. When equipment is set it replaces the style's assumed kit.
+- Settings: "Foods I like" (Preferences), "My equipment" (Training) and a new "My exercises" group for the exercise screens, so each group keeps three entries or fewer.
+- Vang's sign-off needed: migration `0029` and the EN and EL strings under `settings.foodLikes` and `settings.equipment` (and the "My exercises" group heading).
 - Split out of ticket 42 on 2026-11-20.

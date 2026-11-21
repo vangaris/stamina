@@ -63,6 +63,9 @@ export { listExercises } from './handlers/list-exercises.ts';
 export { saveExerciseDislikes } from './handlers/save-exercise-dislikes.ts';
 export { saveExerciseLikes } from './handlers/save-exercise-likes.ts';
 export { saveTrainingStyle } from './handlers/save-training-style.ts';
+export { getEquipment } from './handlers/get-equipment.ts';
+export { saveEquipment } from './handlers/save-equipment.ts';
+export { saveFoodLikes } from './handlers/save-food-likes.ts';
 export { saveFoodDislikes } from './handlers/save-food-dislikes.ts';
 export { saveNutritionSetup } from './handlers/save-nutrition-setup.ts';
 export { logActivity } from './handlers/log-activity.ts';
@@ -173,7 +176,10 @@ export type {
   SaveExerciseDislikesRequest,
   SaveExerciseLikesRequest,
   SaveTrainingStyleRequest,
+  GetEquipmentRequest,
+  SaveEquipmentRequest,
   SaveFoodDislikesRequest,
+  SaveFoodLikesRequest,
   SaveNutritionSetupRequest,
   RecheckScreeningRequest,
   RecordDoctorOk,

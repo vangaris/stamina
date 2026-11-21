@@ -4,11 +4,8 @@ import { Equipment } from '../enums/equipment.ts';
 import { PADEL_GENERATION, WEEK_START } from '../testing/adaptation-fixtures.ts';
 import { equipmentWithFallback } from './equipment-with-fallback.ts';
 
-const { equipment: _ignored, ...input } = {
-  ...PADEL_GENERATION,
-  weekInBlock: 1,
-  startsOn: WEEK_START,
-};
+const { equipment, ...input } = { ...PADEL_GENERATION, weekInBlock: 1, startsOn: WEEK_START };
+void equipment;
 const FALLBACK = [...DEFAULT_EQUIPMENT, Equipment.Barbell];
 
 describe('equipmentWithFallback', () => {

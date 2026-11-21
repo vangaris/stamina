@@ -9,6 +9,7 @@ import {
   type ProfileState,
   type Request,
   type SaveFoodDislikesRequest,
+  type SaveFoodLikesRequest,
   type SaveNutritionSetupRequest,
 } from '@stamina/app-core';
 import {
@@ -18,6 +19,7 @@ import {
   SaveNutritionSetupStatus,
   type AnotherIdea,
   type FoodDislikes,
+  type FoodLikes,
   type LogMeal,
   type LogWater,
   type NutritionSetup,
@@ -50,6 +52,7 @@ export function createMockMediator() {
     mealError: undefined as Error | undefined,
     anotherError: undefined as Error | undefined,
     dislikesError: undefined as Error | undefined,
+    likesError: undefined as Error | undefined,
     /** Set: another idea answers with this rejection. */
     anotherRejection: undefined as AnotherIdeaRejection | undefined,
   };
@@ -62,6 +65,7 @@ export function createMockMediator() {
   const mealLogs: LogMeal[] = [];
   const anotherRequests: AnotherIdea[] = [];
   const dislikeSaves: FoodDislikes[] = [];
+  const likeSaves: FoodLikes[] = [];
 
   async function answer(request: Request): Promise<unknown> {
     switch (request.type) {
@@ -96,6 +100,18 @@ export function createMockMediator() {
           };
         }
         return dislikes;
+      }
+      case RequestType.SaveFoodLikes: {
+        const { likes } = request as SaveFoodLikesRequest;
+        likeSaves.push(likes);
+        if (state.likesError) throw state.likesError;
+        if (state.nutrition.status === NutritionStatus.Ready) {
+          state.nutrition = {
+            ...state.nutrition,
+            setup: { ...state.nutrition.setup, likes: likes.likes },
+          };
+        }
+        return likes;
       }
       case RequestType.LogWater: {
         const { water } = request as LogWaterRequest;
@@ -169,6 +185,7 @@ export function createMockMediator() {
     mealLogs,
     anotherRequests,
     dislikeSaves,
+    likeSaves,
     setProfile,
   };
 }

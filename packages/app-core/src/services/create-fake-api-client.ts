@@ -45,6 +45,7 @@ import {
   type LoadEntry,
   summariseProgress,
   toChangeScope,
+  type Equipment,
   type TrainingStyle,
   EventKind,
   IdeaOutcome,
@@ -186,6 +187,7 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
   const exerciseDislikes = new Map<string, string[]>();
   const exerciseLikes = new Map<string, string[]>();
   const trainingStyles = new Map<string, TrainingStyle | null>();
+  const equipment = new Map<string, Equipment[]>();
   const stopFlags = createFakeStopFlags();
 
   const activityLog = createFakeActivityLog();
@@ -474,6 +476,7 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
         exerciseDislikes: exerciseDislikes.get(userId) ?? [],
         exerciseLikes: exerciseLikes.get(userId) ?? [],
         trainingStyle: trainingStyles.get(userId) ?? null,
+        equipment: [...(equipment.get(userId) ?? [])].sort(),
         consents: [...(consents.get(userId) ?? [])],
         sportRequests: sportRequests.has(userId) ? [sportRequests.get(userId)!] : [],
         adaptations: adaptations.all(userId),
@@ -506,6 +509,7 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
       exerciseDislikes.delete(userId);
       exerciseLikes.delete(userId);
       trainingStyles.delete(userId);
+      equipment.delete(userId);
     },
     advise: async (request) => {
       await requireUserId();
@@ -525,6 +529,13 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
         (exerciseLikes.get(userId) ?? []).filter((id) => !exerciseIds.includes(id)),
       );
       return { exerciseIds: [...exerciseIds].sort() };
+    },
+    getEquipment: async () => ({
+      equipment: [...(equipment.get(await requireUserId()) ?? [])].sort(),
+    }),
+    saveEquipment: async ({ equipment: chosen }) => {
+      equipment.set(await requireUserId(), [...chosen]);
+      return { equipment: [...chosen].sort() };
     },
     getTrainingStyle: async () => ({
       style: trainingStyles.get(await requireUserId()) ?? null,
@@ -644,6 +655,9 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
         nutrition: nutrition.read(await nutritionContext(), today),
       };
     },
+    saveFoodLikes: async ({ likes }) => ({
+      likes: [...nutrition.saveLikes(await nutritionContext(), likes)],
+    }),
     saveFoodDislikes: async ({ dislikes }) => ({
       dislikes: [...nutrition.saveDislikes(await nutritionContext(), dislikes)],
     }),

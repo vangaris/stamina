@@ -10,6 +10,10 @@ export enum SettingsEntry {
   Likes = 'likes',
   /** How the person likes to train, which shapes the main lifts of new plans. */
   Style = 'style',
+  /** The foods the person likes, which meal ideas lean toward. */
+  FoodLikes = 'foodLikes',
+  /** The equipment the person has, which new plans use. */
+  Equipment = 'equipment',
   Safety = 'safety',
   Data = 'data',
   Invites = 'invites',

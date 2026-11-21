@@ -58,6 +58,8 @@ describe('the safety guard', () => {
       RouteName.SettingsExercises,
       RouteName.SettingsLikes,
       RouteName.SettingsStyle,
+      RouteName.SettingsFoodLikes,
+      RouteName.SettingsEquipment,
       RouteName.SettingsInvites,
       RouteName.Reveal,
       RouteName.Week,

@@ -22,6 +22,8 @@ import type {
   AnotherIdea,
   AnotherIdeaResult,
   AcceptEventPrepResult,
+  EquipmentChoice,
+  FoodLikes,
   AddEvent as AddEventBody,
   EventPrepDraft,
   AddEventResult,
@@ -628,6 +630,20 @@ export interface LogActivityRequest extends Request<LogActivityResult | Queued> 
 export interface AddEventRequest extends Request<AddEventResult | Queued> {
   readonly type: RequestType.AddEvent;
   readonly event: AddEventBody;
+}
+
+export interface SaveFoodLikesRequest extends Request<FoodLikes> {
+  readonly type: RequestType.SaveFoodLikes;
+  readonly likes: FoodLikes;
+}
+
+export interface GetEquipmentRequest extends Request<EquipmentChoice> {
+  readonly type: RequestType.GetEquipment;
+}
+
+export interface SaveEquipmentRequest extends Request<EquipmentChoice> {
+  readonly type: RequestType.SaveEquipment;
+  readonly choice: EquipmentChoice;
 }
 
 export interface GetEventPrepRequest extends Request<EventPrepDraft> {
