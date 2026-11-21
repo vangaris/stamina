@@ -4,7 +4,7 @@
 
 **Blocked by:** 34: Multi-week generator
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 **Phase:** A (owner-only; nothing here needs a payment method)
 
