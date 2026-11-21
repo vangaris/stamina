@@ -20,6 +20,8 @@ export function useAdvice(options: UseAdviceOptions) {
   const status = ref(AdviceSheetStatus.Idle);
   const asked = ref<AdviceQuestion | undefined>();
   const answer = ref<string | undefined>();
+  /** A pending suggestion about this item the person can change the plan through, when the answer came with one. */
+  const suggestionId = ref<string | undefined>();
   const messageKey = ref<AdviceMessageKey>(AdviceMessageKey.Failed);
   /** Counts the questions started or dropped; a result for an older one is ignored. */
   let turn = 0;
@@ -30,6 +32,7 @@ export function useAdvice(options: UseAdviceOptions) {
     status.value = AdviceSheetStatus.Idle;
     asked.value = undefined;
     answer.value = undefined;
+    suggestionId.value = undefined;
   }
 
   async function ask(topic: AdviceTopic, question: AdviceQuestion) {
@@ -37,12 +40,14 @@ export function useAdvice(options: UseAdviceOptions) {
     const mine = turn;
     asked.value = question;
     answer.value = undefined;
+    suggestionId.value = undefined;
     status.value = AdviceSheetStatus.Loading;
     try {
       const result = await mediator.send(advise({ topic, question }));
       if (mine !== turn) return;
       if (result.status === AdviceStatus.Ok) {
         answer.value = result.text;
+        suggestionId.value = result.suggestionId;
         status.value = AdviceSheetStatus.Answered;
         return;
       }
@@ -58,5 +63,5 @@ export function useAdvice(options: UseAdviceOptions) {
     status.value = AdviceSheetStatus.Unavailable;
   }
 
-  return { status, asked, answer, messageKey, ask, reset };
+  return { status, asked, answer, suggestionId, messageKey, ask, reset };
 }

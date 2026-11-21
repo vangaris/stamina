@@ -27,6 +27,11 @@ export const adviceTopicSchema = z.discriminatedUnion('kind', [
     kind: z.literal(AdviceTopicKind.Exercise),
     exerciseId: z.string().min(1).max(EXERCISE_ID_MAX_LENGTH),
   }),
+  /** A day of the Calendar, `YYYY-MM-DD`. */
+  z.object({ kind: z.literal(AdviceTopicKind.Day), date: z.iso.date() }),
+  /** A week of the Calendar, by its first day, `YYYY-MM-DD`. */
+  z.object({ kind: z.literal(AdviceTopicKind.Week), startsOn: z.iso.date() }),
+  z.object({ kind: z.literal(AdviceTopicKind.Event), activityId: z.uuid() }),
 ]);
 
 /**
@@ -45,6 +50,11 @@ export const adviceResultSchema = z.discriminatedUnion('status', [
   z.object({
     status: z.literal(AdviceStatus.Ok),
     text: z.string().min(1).max(ADVICE_ANSWER_MAX_LENGTH),
+    /**
+     * A pending suggestion about this day, week or Event that the person can change the plan
+     * through (the Change flow), chosen by the rules and never by the model; absent when there is none.
+     */
+    suggestionId: z.uuid().optional(),
   }),
   z.object({
     status: z.literal(AdviceStatus.Unavailable),

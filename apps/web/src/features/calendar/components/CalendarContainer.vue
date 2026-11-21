@@ -107,8 +107,19 @@ onMounted(flow.load);
               @open-session="openSession"
               @changed="flow.load"
             />
+            <div
+              v-else-if="id === CalendarView.Week && cells[0]"
+              class="flex items-center justify-between gap-2"
+            >
+              <p class="text-sm text-text-muted">{{ t('calendar.weekAdvice') }}</p>
+              <AdviceButton
+                :topic="{ kind: AdviceTopicKind.Week, startsOn: cells[0].date }"
+                :label="heading"
+                @changed="flow.load"
+              />
+            </div>
             <WeekView
-              v-else-if="id === CalendarView.Week"
+              v-if="id === CalendarView.Week"
               :cells="cells"
               :today="flow.today()"
               :locale="locale"

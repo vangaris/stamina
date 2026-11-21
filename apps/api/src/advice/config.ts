@@ -5,7 +5,7 @@ import { AdviceQuestion } from '@stamina/contracts';
  * `build-advice-prompt.ts` or `advice-answer-schema.ts`: the evaluation set runs in CI when they
  * change. Safety-critical: the prompt and the validators need Vang's sign-off note in the PR.
  */
-export const ADVICE_PROMPT_VERSION = 'advice-v1';
+export const ADVICE_PROMPT_VERSION = 'advice-v2';
 
 /**
  * One call, no retry: the person's daily AI calls are shared with meal ideas and Session picks,
@@ -31,6 +31,12 @@ export const ADVICE_QUESTION_INTENT: Readonly<Record<AdviceQuestion, string>> = 
   [AdviceQuestion.SessionEffort]:
     'Say in plain words how a Session like this should feel (steady effort, leaving some in reserve), and that it is fine to stop early.',
   [AdviceQuestion.HowToDo]: 'Give two or three short cues for doing this exercise with good form.',
+  [AdviceQuestion.WhyDay]:
+    'Explain in plain words what this day of a training plan is for, from its focus and its exercises if it has a Session, or why a rest day belongs in a plan if it does not.',
+  [AdviceQuestion.WhyWeek]:
+    'Explain in plain words how the Sessions of this week fit together, from their focuses, and why rest between them matters.',
+  [AdviceQuestion.AboutEvent]:
+    'Say in plain words how someone can treat a day like this event: eat and drink normally, keep the day before easy, and let the body recover after it.',
   [AdviceQuestion.EasierOrHarder]:
     'Say in plain words when someone might pick the easier or the harder version, using only the named variants if any are given.',
 };

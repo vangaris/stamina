@@ -13,8 +13,9 @@ const QUESTIONS = [
   { id: 'swap-meal', label: 'What can I swap?' },
 ];
 
-function mountSheet(props: Record<string, unknown> = {}) {
+function mountSheet(props: Record<string, unknown> = {}, slots: Record<string, string> = {}) {
   return mount(AdviceSheet, {
+    slots,
     attachTo: document.body,
     props: {
       open: true,
@@ -75,6 +76,18 @@ describe('AdviceSheet', () => {
     expect(w.get('[aria-live="polite"]').text()).toBe('It gives you steady energy for training.');
     await w.get('[data-testid="advice-ask-another"]').trigger('click');
     expect(w.emitted('ask-another')).toHaveLength(1);
+  });
+
+  it('shows what the parent offers after an answer, and only then', () => {
+    const slots = { 'after-answer': '<button data-testid="follow-up">Change my plan</button>' };
+
+    const answered = mountSheet({ status: AdviceSheetStatus.Answered, answer: 'Yes.' }, slots);
+    const loading = mountSheet({ status: AdviceSheetStatus.Loading }, slots);
+    const none = mountSheet({ status: AdviceSheetStatus.Unavailable }, slots);
+
+    expect(answered.find('[data-testid="follow-up"]').exists()).toBe(true);
+    expect(loading.find('[data-testid="follow-up"]').exists()).toBe(false);
+    expect(none.find('[data-testid="follow-up"]').exists()).toBe(false);
   });
 
   it('says plainly when there is no answer, and still offers another question', () => {

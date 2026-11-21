@@ -6,3 +6,4 @@ export type {
   UseAdaptationsOptions,
 } from './types.ts';
 export { toChangeMessage } from './utils/to-change-message.ts';
+export { toOptionLabel } from './utils/to-option-label.ts';

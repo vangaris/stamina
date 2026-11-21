@@ -15,3 +15,8 @@ export interface AdviceButtonProps {
   /** The selection in words, shown first in the sheet and named by the button ("Lunch · chicken and rice"). */
   label: string;
 }
+
+export interface AdviceButtonEmits {
+  /** The person changed the plan through the Change flow an answer led to: read it again. */
+  (event: 'changed'): void;
+}

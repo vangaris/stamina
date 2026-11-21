@@ -45,7 +45,8 @@
     "activity": {
       "planned": "Planned Activity",
       "logged": "Logged Activity"
-    }
+    },
+    "weekAdvice": "This week"
   },
   "status": {
     "server": "Server: {state}",
@@ -1249,14 +1250,18 @@
       "why-session": "What is this Session for?",
       "session-effort": "How should it feel?",
       "how-to-do": "How do I do it well?",
-      "easier-or-harder": "When would I pick an easier or harder one?"
+      "easier-or-harder": "When would I pick an easier or harder one?",
+      "why-day": "What is this day for?",
+      "why-week": "How does this week fit together?",
+      "about-event": "How should I treat this event?"
     },
     "unavailable": {
       "notAvailable": "Advice is not available right now. Your plan is still here and works without it.",
       "capped": "You've used today's advice. Try again tomorrow.",
       "failed": "We couldn't come up with a good answer. Try another question.",
       "offline": "You're offline. Connect and try again."
-    }
+    },
+    "changePlan": "Change my plan"
   },
   "settings": {
     "link": "Settings",
@@ -1391,7 +1396,7 @@
         },
         "advice": {
           "title": "Asking for advice",
-          "body": "The advice button explains one item in words. It never changes your Program."
+          "body": "The advice button explains one item in words. It never changes your Program on its own: when a change is possible, you choose it and confirm it."
         },
         "safety": {
           "title": "Safety first",

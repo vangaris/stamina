@@ -1,7 +1,9 @@
 import { AdviceTopicKind, type AdviceTopic } from '@stamina/contracts';
-import { getIngredient } from '@stamina/domain';
-import { eq, inArray } from 'drizzle-orm';
-import { exercise } from '../db/schema.ts';
+import { ActivitySource, DAYS_IN_WEEK, EventKind, addDays, getIngredient } from '@stamina/domain';
+import { and, eq, inArray } from 'drizzle-orm';
+import { isNotCancelled } from '../activities/index.ts';
+import { activity, exercise } from '../db/schema.ts';
+import { readStoredWeeks } from '../program/read-stored-weeks.ts';
 import type { UserTx } from '../db/types.ts';
 import { readSession } from '../sessions/index.ts';
 import type { AdviceTopicDescription } from './types.ts';
@@ -14,6 +16,14 @@ const ingredientNames = (ids: readonly string[]): string[] | null => {
     names.push(ingredient.names.en);
   }
   return names;
+};
+
+/** What an Event is called to the model: its kind only, never the sport, day or minutes. */
+const EVENT_NAMES: Record<EventKind, string> = {
+  [EventKind.Padel]: 'padel match',
+  [EventKind.Competition]: 'competition',
+  [EventKind.Tournament]: 'tournament',
+  [EventKind.Other]: 'sports event',
 };
 
 /**
@@ -46,6 +56,42 @@ export async function describeAdviceTopic(
         names: detail.exercises.map(({ name }) => name.en),
         related: [detail.focus],
       };
+    }
+    case AdviceTopicKind.Day: {
+      const weeks = await readStoredWeeks(tx, userId);
+      const row = weeks.flatMap((week) => week.sessions).find(({ date }) => date === topic.date);
+      if (row === undefined) return { kind: topic.kind, names: [], related: ['rest day'] };
+      const detail = await readSession(tx, userId, row.id);
+      if (detail === null) return null;
+      return {
+        kind: topic.kind,
+        names: detail.exercises.map(({ name }) => name.en),
+        related: [detail.focus],
+      };
+    }
+    case AdviceTopicKind.Week: {
+      const weeks = await readStoredWeeks(tx, userId);
+      const week = weeks.find(({ startsOn }) => startsOn === topic.startsOn);
+      if (week === undefined) return null;
+      const inWeek = week.sessions.filter(
+        ({ date }) => date >= week.startsOn && date <= addDays(week.startsOn, DAYS_IN_WEEK - 1),
+      );
+      return { kind: topic.kind, names: [], related: inWeek.map(({ focus }) => focus) };
+    }
+    case AdviceTopicKind.Event: {
+      const [row] = await tx
+        .select({ eventKind: activity.eventKind })
+        .from(activity)
+        .where(
+          and(
+            eq(activity.id, topic.activityId),
+            eq(activity.userId, userId),
+            eq(activity.source, ActivitySource.Event),
+            isNotCancelled(tx),
+          ),
+        );
+      if (row?.eventKind == null) return null;
+      return { kind: topic.kind, names: [EVENT_NAMES[row.eventKind]], related: [] };
     }
     case AdviceTopicKind.Exercise: {
       const [row] = await tx.select().from(exercise).where(eq(exercise.id, topic.exerciseId));

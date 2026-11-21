@@ -47,6 +47,27 @@ describe('useAdvice', () => {
     expect(sent[0]).toMatchObject({ advice: { topic: TOPIC, question: AdviceQuestion.WhyPlan } });
   });
 
+  it('keeps the suggestion an answer came with, and drops it on reset or the next question', async () => {
+    const { flow, pending } = setup();
+    const SUGGESTION = '9a1f3c50-1d5b-4a8e-8f4a-2f1e6b7c8d90';
+
+    const asking = flow.ask(
+      { kind: AdviceTopicKind.Day, date: '2026-11-07' },
+      AdviceQuestion.WhyDay,
+    );
+    pending[0]!.resolve({ status: AdviceStatus.Ok, text: 'Heavy day.', suggestionId: SUGGESTION });
+    await asking;
+    expect(flow.suggestionId.value).toBe(SUGGESTION);
+
+    flow.reset();
+    expect(flow.suggestionId.value).toBeUndefined();
+
+    const next = flow.ask(TOPIC, AdviceQuestion.WhyPlan);
+    pending[1]!.resolve(ok('Steady work.'));
+    await next;
+    expect(flow.suggestionId.value).toBeUndefined();
+  });
+
   it.each([
     [AdviceUnavailableReason.NotAvailable, AdviceMessageKey.NotAvailable],
     [AdviceUnavailableReason.Capped, AdviceMessageKey.Capped],

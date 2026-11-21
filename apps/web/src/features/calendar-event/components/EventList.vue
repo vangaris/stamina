@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { AdviceTopicKind } from '@stamina/contracts';
 import { Button, ButtonVariant } from '@stamina/ui-button';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
+import { AdviceButton } from '../../advice/index.ts';
 import { useCancelEvent } from '../composables/useCancelEvent.ts';
 import type { EventListEmits, EventListProps } from '../types.ts';
 
@@ -25,6 +27,11 @@ const flow = useCancelEvent({
       data-testid="event-row"
     >
       <span class="text-base text-text">{{ t(`calendarEvent.kind.${event.kind}`) }}</span>
+      <AdviceButton
+        :topic="{ kind: AdviceTopicKind.Event, activityId: event.id }"
+        :label="t(`calendarEvent.kind.${event.kind}`)"
+        @changed="emit('changed')"
+      />
       <Button
         :variant="ButtonVariant.Secondary"
         :disabled="flow.busyId.value !== undefined"
