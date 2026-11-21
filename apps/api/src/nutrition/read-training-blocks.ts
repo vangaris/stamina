@@ -9,7 +9,7 @@ import {
   type TrainingBlock,
 } from '@stamina/domain';
 import { and, eq } from 'drizzle-orm';
-import { readLoadAnchor } from '../activities/index.ts';
+import { isNotCancelled, readLoadAnchor } from '../activities/index.ts';
 import { activity } from '../db/schema.ts';
 import type { UserTx } from '../db/types.ts';
 import { readPlannedSessions } from '../progress/index.ts';
@@ -52,7 +52,7 @@ export async function readTrainingBlocks(
   const logged = await tx
     .select()
     .from(activity)
-    .where(and(eq(activity.userId, userId), eq(activity.date, date)));
+    .where(and(eq(activity.userId, userId), eq(activity.date, date), isNotCancelled(tx)));
   for (const row of logged) {
     const ref: SportRef =
       row.sportKind === SportKind.Launch

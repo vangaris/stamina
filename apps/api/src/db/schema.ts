@@ -56,7 +56,9 @@ import {
   MIN_SESSION_RPE,
   MIN_SET_RPE,
   WEEKS_IN_BLOCK,
+  ActivityCancelReason,
   ActivitySource,
+  EventKind,
   Intensity,
   MAX_PLAY_MINUTES,
   MIN_PLAY_MINUTES,
@@ -894,6 +896,8 @@ export const activity = pgTable(
     planned: boolean('planned').notNull(),
     hot: boolean('hot').notNull(),
     source: text('source').$type<ActivitySource>().notNull(),
+    /** Set for an Event the person planned ahead (`source` is `event`); null for a played Activity. */
+    eventKind: text('event_kind').$type<EventKind>(),
     loggedAt: timestamp('logged_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [
@@ -913,6 +917,14 @@ export const activity = pgTable(
     ),
     check('activity_load_valid', sql`${table.load} = ${table.rpe} * ${table.minutes}`),
     check('activity_source_valid', isOneOf(table.source, Object.values(ActivitySource))),
+    check(
+      'activity_event_kind_valid',
+      sql`(${table.source} = ${literal(ActivitySource.Event)}) = (${table.eventKind} is not null) and (${table.eventKind} is null or ${table.eventKind} in (${sql.raw(
+        Object.values(EventKind)
+          .map((kind) => `'${kind}'`)
+          .join(', '),
+      )}))`,
+    ),
     index('activity_user_date').on(table.userId, table.date),
     pgPolicy('activity_owner_select', {
       for: 'select',
@@ -920,6 +932,42 @@ export const activity = pgTable(
       using: sql`user_id = app_user_id()::uuid`,
     }),
     pgPolicy('activity_owner_insert', {
+      for: 'insert',
+      to: APP_ROLE,
+      withCheck: sql`user_id = app_user_id()::uuid`,
+    }),
+  ],
+).enableRLS();
+
+/**
+ * An Event that left the calendar: cancelled by the person, or replaced by the Activity they
+ * played that day. One row per Event, never changed or removed; Load and the Adaptation rules skip
+ * an Event that has one. The app role reads and adds its own rows; the row goes with its Activity
+ * or its person. Health-adjacent: never logged, returned only to the person and in the export.
+ */
+export const activityCancel = pgTable(
+  'activity_cancel',
+  {
+    activityId: uuid('activity_id')
+      .primaryKey()
+      .references(() => activity.id, { onDelete: 'cascade' }),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => appUser.id, { onDelete: 'cascade' }),
+    reason: text('reason').$type<ActivityCancelReason>().notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    check(
+      'activity_cancel_reason_valid',
+      isOneOf(table.reason, Object.values(ActivityCancelReason)),
+    ),
+    pgPolicy('activity_cancel_owner_select', {
+      for: 'select',
+      to: APP_ROLE,
+      using: sql`user_id = app_user_id()::uuid`,
+    }),
+    pgPolicy('activity_cancel_owner_insert', {
       for: 'insert',
       to: APP_ROLE,
       withCheck: sql`user_id = app_user_id()::uuid`,

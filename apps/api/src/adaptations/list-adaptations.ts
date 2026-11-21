@@ -34,7 +34,7 @@ export async function listAdaptations(db: Db, userId: string, now: Date): Promis
         ({ row }) =>
           (row.validUntil === null || row.validUntil >= context.today) &&
           isBasisCurrent(row.basis, context.sessions) &&
-          isAdaptationSupported(row.ruleId, row.triggerKey, context.checkins),
+          isAdaptationSupported(row.ruleId, row.triggerKey, context),
       )
       .map(({ row }) => toAdaptation({ row, decision: null }));
   });

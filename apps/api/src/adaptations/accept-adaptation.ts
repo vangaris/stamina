@@ -88,7 +88,7 @@ export async function acceptAdaptation(
       context === null ||
       !isSameBasis(basis, row.basis) ||
       !isBasisCurrent(row.basis, context.sessions) ||
-      !isAdaptationSupported(row.ruleId, row.triggerKey, context.checkins) ||
+      !isAdaptationSupported(row.ruleId, row.triggerKey, context) ||
       (row.validUntil !== null && row.validUntil < context.today)
     ) {
       return stale();

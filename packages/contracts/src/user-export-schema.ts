@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { exportedProgramSchema } from './program-history-schema.ts';
 import { programWeekSchema } from './program-schema.ts';
 import { savedProfileSchema } from './saved-profile-schema.ts';
-import { exportedActivitySchema } from './activity-schema.ts';
+import { exportedActivityCancelSchema, exportedActivitySchema } from './activity-schema.ts';
 import { exportedAdaptationSchema } from './adaptation-schema.ts';
 import { exportedChangeSetSchema } from './change-set-schema.ts';
 import { exportedCheckinSchema } from './checkin-schema.ts';
@@ -57,6 +57,8 @@ export const userExportSchema = z.object({
   sessionLogs: z.array(exportedFinishSchema),
   /** Every Activity the person logged, oldest first. */
   activities: z.array(exportedActivitySchema),
+  /** Events that left the calendar, cancelled or played. */
+  activityCancels: z.array(exportedActivityCancelSchema),
   /** Every Check-in the person sent, oldest first. */
   checkins: z.array(exportedCheckinSchema),
   /** Every Adaptation suggested to the person, decided or not, oldest first. */

@@ -1,6 +1,7 @@
 import {
   CALENDAR_MAX_DAYS,
   DayType,
+  EventKind,
   Intensity,
   SessionFocus,
   SessionStatus,
@@ -23,7 +24,13 @@ export const calendarCellSchema = z.object({
     })
     .nullable(),
   activities: z.array(
-    z.object({ id: z.uuid(), planned: z.boolean(), intensity: z.enum(Intensity) }),
+    z.object({
+      id: z.uuid(),
+      planned: z.boolean(),
+      intensity: z.enum(Intensity),
+      /** Set for an Event planned ahead and not yet played; null for a played Activity. */
+      eventKind: z.enum(EventKind).nullable(),
+    }),
   ),
   poorCheckin: z.boolean(),
 });

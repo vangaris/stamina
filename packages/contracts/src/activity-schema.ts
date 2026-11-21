@@ -1,5 +1,7 @@
 import {
+  ActivityCancelReason,
   ActivitySource,
+  EventKind,
   Intensity,
   MAX_PLAY_MINUTES,
   MIN_PLAY_MINUTES,
@@ -36,6 +38,8 @@ export const loggedActivitySchema = logActivitySchema.extend({
   /** The day was one of the person's play days. */
   planned: z.boolean(),
   source: z.enum(ActivitySource),
+  /** What kind of Event it was planned as; null for an Activity the person played and logged. */
+  eventKind: z.enum(EventKind).nullable(),
   loggedAt: z.iso.datetime(),
 });
 
@@ -51,6 +55,44 @@ export const logActivityResultSchema = z.discriminatedUnion('status', [
   }),
   z.object({ status: z.literal(RecordStatus.Rejected), reason: z.enum(ActivityRejection) }),
 ]);
+
+/**
+ * Planning an Event ahead: a padel match, a competition, a tournament or another sport's event.
+ * The id is made on the device, so a replay is recognised. Every Event is a hard Activity; the
+ * server sets the RPE and Load. The day may be up to `MAX_PLANNED_EVENT_DAYS` ahead.
+ */
+export const addEventSchema = z.object({
+  id: z.uuid(),
+  kind: z.enum(EventKind),
+  sport: sportSchema,
+  date: isoDate,
+  minutes: z.number().int().min(MIN_PLAY_MINUTES).max(MAX_PLAY_MINUTES),
+});
+
+/**
+ * `POST /activities/events` answers `200` with `Saved` (the stored Event; `recorded` false for a
+ * replay; `suggestionId` the pending suggestion the Event raised, if any, for the Change flow) or
+ * `422` with `Rejected`.
+ */
+export const addEventResultSchema = z.discriminatedUnion('status', [
+  z.object({
+    status: z.literal(RecordStatus.Saved),
+    recorded: z.boolean(),
+    activity: loggedActivitySchema,
+    suggestionId: z.uuid().nullable(),
+  }),
+  z.object({ status: z.literal(RecordStatus.Rejected), reason: z.enum(ActivityRejection) }),
+]);
+
+/** `POST /activities/{id}/cancel` answers `200` (`recorded` false when it was already off the calendar) or `404`. */
+export const cancelEventResultSchema = z.object({ recorded: z.boolean() });
+
+/** An Event that left the calendar, as the export lists it. */
+export const exportedActivityCancelSchema = z.object({
+  activityId: z.uuid(),
+  reason: z.enum(ActivityCancelReason),
+  createdAt: z.iso.datetime(),
+});
 
 /** An Activity planned from the person's play days, with the logged one that fills it, if any. */
 export const plannedActivitySchema = z.object({

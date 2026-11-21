@@ -97,6 +97,9 @@ import type { screeningSubmissionSchema } from './screening-submission-schema.ts
 import type {
   exportedActivitySchema,
   loggedActivitySchema,
+  addEventResultSchema,
+  addEventSchema,
+  cancelEventResultSchema,
   logActivityResultSchema,
   logActivitySchema,
   plannedActivitySchema,
@@ -242,6 +245,9 @@ export type SessionResponse = z.infer<typeof sessionResponseSchema>;
 export type LogSetResult = z.infer<typeof logSetResultSchema>;
 export type FinishSessionResult = z.infer<typeof finishSessionResultSchema>;
 export type LogActivity = z.infer<typeof logActivitySchema>;
+export type AddEvent = z.infer<typeof addEventSchema>;
+export type AddEventResult = z.infer<typeof addEventResultSchema>;
+export type CancelEventResult = z.infer<typeof cancelEventResultSchema>;
 export type LoggedActivity = z.infer<typeof loggedActivitySchema>;
 export type ExportedActivity = z.infer<typeof exportedActivitySchema>;
 export type LogActivityResult = z.infer<typeof logActivityResultSchema>;
@@ -366,6 +372,8 @@ export interface ApiClient {
   finishSession(sessionId: string, finish: FinishSession): Promise<FinishSessionResult>;
   /** A repeat of an Activity id the server has is ignored (`recorded` false); `422` is a `Rejected` result, not an error. */
   logActivity(activity: LogActivity): Promise<LogActivityResult>;
+  addEvent(event: AddEvent): Promise<AddEventResult>;
+  cancelEvent(activityId: string): Promise<CancelEventResult>;
   /** The week that holds today: its Load, the average of the weeks before, and its Activities. */
   getWeekLoad(): Promise<WeekLoad>;
   /** One cell per day from `from` to `to` (`YYYY-MM-DD`, both included, at most 42 days); a longer range is an `ApiError` 400. */

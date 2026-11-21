@@ -6,7 +6,12 @@ import {
 import { AdaptationSubpath } from './enums/adaptation-subpath.ts';
 import { adaptationPath } from './utils/adaptation-path.ts';
 import { ApiError } from './api-error.ts';
-import { logActivityResultSchema, weekLoadSchema } from './activity-schema.ts';
+import {
+  addEventResultSchema,
+  cancelEventResultSchema,
+  logActivityResultSchema,
+  weekLoadSchema,
+} from './activity-schema.ts';
 import { calendarSchema } from './calendar-schema.ts';
 import { changeSetListSchema, undoChangeSetResultSchema } from './change-set-schema.ts';
 import { ChangeSetSubpath } from './enums/change-set-subpath.ts';
@@ -25,7 +30,7 @@ import { reminderStateSchema } from './reminder-schema.ts';
 import { checkinPath } from './utils/checkin-path.ts';
 import { stopFlagPath } from './utils/stop-flag-path.ts';
 import { ActivitySubpath } from './enums/activity-subpath.ts';
-import { activityPath } from './utils/activity-path.ts';
+import { activityPath, cancelEventPath } from './utils/activity-path.ts';
 import { adviceResultSchema } from './advice-schema.ts';
 import { ApiPath } from './enums/api-path.ts';
 import { NutritionIdeas } from './enums/nutrition-ideas.ts';
@@ -274,6 +279,16 @@ export function createApiClient({
     async logActivity(activity) {
       const response = await postJson(activityPath(), activity, [HttpStatus.UnprocessableEntity]);
       return logActivityResultSchema.parse(await response.json());
+    },
+    async addEvent(event) {
+      const response = await postJson(activityPath(ActivitySubpath.Events), event, [
+        HttpStatus.UnprocessableEntity,
+      ]);
+      return addEventResultSchema.parse(await response.json());
+    },
+    async cancelEvent(activityId) {
+      const response = await postEmpty(cancelEventPath(activityId));
+      return cancelEventResultSchema.parse(await response.json());
     },
     async getWeekLoad() {
       const response = await send(activityPath(ActivitySubpath.Week), {});

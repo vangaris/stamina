@@ -18,7 +18,7 @@ const activity = (
   intensity: Intensity,
   planned = true,
   id = `a-${date}`,
-): CalendarActivityFact => ({ id, date, planned, intensity });
+): CalendarActivityFact => ({ id, date, planned, intensity, eventKind: null });
 const checkin = (date: string, answers: [number, number, number]): CheckinFact => ({
   id: `c-${date}`,
   date,
@@ -76,8 +76,8 @@ describe('buildCalendarCells', () => {
     });
     expect(tuesday!.dayType).toBe(DayType.HardActivity);
     expect(tuesday!.activities).toEqual([
-      { id: 'a1', planned: false, intensity: Intensity.Hard },
-      { id: 'a2', planned: true, intensity: Intensity.Easy },
+      { id: 'a1', planned: false, intensity: Intensity.Hard, eventKind: null },
+      { id: 'a2', planned: true, intensity: Intensity.Easy, eventKind: null },
     ]);
     expect(wednesday!.dayType).toBe(DayType.Activity);
   });

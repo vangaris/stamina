@@ -100,6 +100,7 @@ export {
   VOLUME_FLEX,
   EMERGENCY_NUMBER,
   MAX_ACTIVITY_FUTURE_DAYS,
+  MAX_PLANNED_EVENT_DAYS,
   MEAL_IDEA_MAX_PORTIONS,
   MEAL_IDEA_MAX_UNITS,
   MEAL_IDEA_ENERGY_TOLERANCE,
@@ -183,7 +184,10 @@ export { SessionStatus } from './enums/session-status.ts';
 export { Eligibility } from './enums/eligibility.ts';
 export { Goal } from './enums/goal.ts';
 export { Intensity } from './enums/intensity.ts';
+export { ActivityCancelReason } from './enums/activity-cancel-reason.ts';
 export { ActivitySource } from './enums/activity-source.ts';
+export { EventKind } from './enums/event-kind.ts';
+export { eventDefaults } from './utils/event-defaults.ts';
 export { StopAction } from './enums/stop-action.ts';
 export { StopFlag } from './enums/stop-flag.ts';
 export { LaunchSport } from './enums/launch-sport.ts';

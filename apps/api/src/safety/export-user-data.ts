@@ -3,6 +3,7 @@ import { asc, eq } from 'drizzle-orm';
 import type { FieldCipher } from '../crypto/index.ts';
 import {
   activity,
+  activityCancel,
   checkin,
   consent,
   feedback,
@@ -56,6 +57,7 @@ export async function exportUserData(
     setRows,
     finishRows,
     activityRows,
+    activityCancelRows,
     checkinRows,
     adaptationRows,
     changeSetRows,
@@ -98,6 +100,11 @@ export async function exportUserData(
       .from(activity)
       .where(eq(activity.userId, userId))
       .orderBy(asc(activity.loggedAt)),
+    activityCancelRows: await tx
+      .select()
+      .from(activityCancel)
+      .where(eq(activityCancel.userId, userId))
+      .orderBy(asc(activityCancel.createdAt)),
     checkinRows: await tx
       .select()
       .from(checkin)
@@ -190,6 +197,11 @@ export async function exportUserData(
       sessionId: row.sessionId,
     })),
     activities: activityRows.map(toLoggedActivity),
+    activityCancels: activityCancelRows.map(({ activityId, reason, createdAt }) => ({
+      activityId,
+      reason,
+      createdAt: createdAt.toISOString(),
+    })),
     checkins: checkinRows.map(toCheckin),
     adaptations: adaptationRows.map(toExportedAdaptation),
     changeSets: changeSetRows,

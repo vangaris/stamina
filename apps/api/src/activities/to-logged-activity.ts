@@ -17,6 +17,7 @@ export function toLoggedActivity(row: ActivityRow): LoggedActivity {
     load: row.load,
     planned: row.planned,
     source: row.source,
+    eventKind: row.eventKind,
     loggedAt: row.loggedAt.toISOString(),
   };
 }

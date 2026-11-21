@@ -1,3 +1,4 @@
+import type { EventKind } from './enums/event-kind.ts';
 import type { ChangeScope } from './enums/change-scope.ts';
 import type { IdeaOutcome } from './enums/idea-outcome.ts';
 import type { TrainingStyle } from './enums/training-style.ts';
@@ -915,6 +916,7 @@ export interface CalendarActivityFact {
   date: string;
   planned: boolean;
   intensity: Intensity;
+  eventKind: EventKind | null;
 }
 
 /** What `buildCalendarCells` reads: the days from `from` to `to` (inclusive, `YYYY-MM-DD`) and what is stored for them. */
@@ -933,6 +935,8 @@ export interface CalendarCellActivity {
   id: string;
   planned: boolean;
   intensity: Intensity;
+  /** Set for an Event planned ahead and not yet played; null for a played Activity. */
+  eventKind: EventKind | null;
 }
 
 /** One day of the Calendar. */
