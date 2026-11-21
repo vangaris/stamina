@@ -4,7 +4,7 @@
 
 **Blocked by:** 42: Likes
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 **Phase:** A (owner-only; nothing here needs a payment method)
 
