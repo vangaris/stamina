@@ -21,6 +21,9 @@ import type {
   InvitesResponse,
   AnotherIdea,
   AnotherIdeaResult,
+  AddEvent as AddEventBody,
+  AddEventResult,
+  CancelEventResult,
   LogActivity as LogActivityBody,
   LogActivityResult,
   LogSet as LogSetBody,
@@ -617,6 +620,17 @@ export interface FinishSessionRequest extends Request<FinishSessionResult | Queu
 export interface LogActivityRequest extends Request<LogActivityResult | Queued> {
   readonly type: RequestType.LogActivity;
   readonly activity: LogActivityBody;
+}
+
+/** (`Request` suffix: `AddEvent` is the contract's body type.) */
+export interface AddEventRequest extends Request<AddEventResult | Queued> {
+  readonly type: RequestType.AddEvent;
+  readonly event: AddEventBody;
+}
+
+export interface CancelEventRequest extends Request<CancelEventResult | Queued> {
+  readonly type: RequestType.CancelEvent;
+  readonly activityId: string;
 }
 
 /** (`Request` suffix: `SubmitCheckin` is the contract's body type.) */

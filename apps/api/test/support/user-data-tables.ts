@@ -75,6 +75,7 @@ export const EXPORT_COVERAGE: ReadonlyMap<PgTable, ExportCoverage> = new Map<
   [schema.setLog, { exportedAs: 'setLogs' }],
   [schema.sessionLog, { exportedAs: 'sessionLogs' }],
   [schema.activity, { exportedAs: 'activities' }],
+  [schema.activityCancel, { exportedAs: 'activityCancels' }],
   [schema.checkin, { exportedAs: 'checkins' }],
   [schema.waterLog, { exportedAs: 'waterLogs' }],
   [schema.mealLog, { exportedAs: 'mealLogs' }],

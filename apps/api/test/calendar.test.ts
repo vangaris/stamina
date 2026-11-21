@@ -104,7 +104,12 @@ describe('Calendar', () => {
 
     expect(cell!.dayType).toBe(DayType.HardActivity);
     expect(cell!.activities).toEqual([
-      { id: result.activity.id, planned: result.activity.planned, intensity: Intensity.Hard },
+      {
+        id: result.activity.id,
+        planned: result.activity.planned,
+        intensity: Intensity.Hard,
+        eventKind: null,
+      },
     ]);
   });
 

@@ -38,6 +38,7 @@ function emptyExport(overrides: Partial<UserExport> = {}): UserExport {
     reminder: null,
     exerciseDislikes: [],
     exerciseLikes: [],
+    activityCancels: [],
     trainingStyle: null,
     screenings: [],
     ...overrides,
@@ -69,6 +70,7 @@ const activity = (
   load: 720,
   planned: true,
   source: ActivitySource.Manual,
+  eventKind: null,
   loggedAt,
 });
 

@@ -1,6 +1,7 @@
 import type { Calendar } from '@stamina/contracts';
 import { SessionStatus, buildCalendarCells, type CheckinFact } from '@stamina/domain';
 import { and, asc, desc, eq, gte, inArray, lte } from 'drizzle-orm';
+import { isNotCancelled } from '../activities/index.ts';
 import { activity, checkin, sessionLog } from '../db/schema.ts';
 import type { UserTx } from '../db/types.ts';
 import { readStoredWeeks } from '../program/index.ts';
@@ -41,9 +42,17 @@ export async function readCalendar(
       date: activity.date,
       planned: activity.planned,
       intensity: activity.intensity,
+      eventKind: activity.eventKind,
     })
     .from(activity)
-    .where(and(eq(activity.userId, userId), gte(activity.date, from), lte(activity.date, to)))
+    .where(
+      and(
+        eq(activity.userId, userId),
+        gte(activity.date, from),
+        lte(activity.date, to),
+        isNotCancelled(tx),
+      ),
+    )
     .orderBy(asc(activity.loggedAt));
 
   const checkinRows = await tx

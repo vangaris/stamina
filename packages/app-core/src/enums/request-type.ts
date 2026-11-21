@@ -24,6 +24,8 @@ export enum RequestType {
   SaveExerciseLikes = 'SaveExerciseLikes',
   GetTrainingStyle = 'GetTrainingStyle',
   GetChangeOptions = 'GetChangeOptions',
+  AddEvent = 'AddEvent',
+  CancelEvent = 'CancelEvent',
   InterpretIdea = 'InterpretIdea',
   SaveTrainingStyle = 'SaveTrainingStyle',
   CreateProgram = 'CreateProgram',

@@ -1,14 +1,18 @@
 import {
+  ActivitySubpath,
   ApiPath,
   ChangeSetSubpath,
   HttpMethod,
   RecordStatus,
   SportKind,
+  activityPath,
+  cancelEventPath,
   changeSetPath,
   type UserExport,
 } from '@stamina/contracts';
 import {
   AdaptationRule,
+  EventKind,
   LaunchSport,
   SessionFocus,
   StopFlag,
@@ -113,6 +117,18 @@ export async function seedEveryUserTable(
   // An unplanned match and a poor Check-in on Saturday: an Adaptation, accepted.
   setClock(noon(SAT, 11));
   await postHardActivity(user, SAT);
+  // A planned Event that the person then cancelled: an activity row and its cancel row.
+  const eventId = crypto.randomUUID();
+  const planned = await user.call(HttpMethod.Post, activityPath(ActivitySubpath.Events), {
+    id: eventId,
+    kind: EventKind.Tournament,
+    sport: { kind: SportKind.Launch, sport: LaunchSport.Padel },
+    date: addDays(SAT, 10),
+    minutes: 120,
+  });
+  if (planned.status !== 200) throw new Error(`event failed: ${planned.status}`);
+  const cancelled = await user.call(HttpMethod.Post, cancelEventPath(eventId));
+  if (cancelled.status !== 200) throw new Error(`cancel event failed: ${cancelled.status}`);
   setClock(noon(SAT));
   await postPoorCheckin(user, SAT);
   const accepted = await postAccept(user, await adaptationOf(user, AdaptationRule.PoorCheckin));

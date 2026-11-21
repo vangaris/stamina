@@ -24,7 +24,7 @@ export function buildCalendarCells({
     const session = sessions.find((row) => row.date === date);
     const dayActivities = activities
       .filter((row) => row.date === date)
-      .map(({ id, planned, intensity }) => ({ id, planned, intensity }));
+      .map(({ id, planned, intensity, eventKind }) => ({ id, planned, intensity, eventKind }));
     const checkin = checkins.find((row) => row.date === date);
     return {
       date,

@@ -34,7 +34,7 @@ export async function readAdaptationContext(
 
   const since = addDays(today, -ADAPTATION_LOOKBACK_DAYS);
   const weekInBlock = week.sessions[0]!.weekInBlock;
-  const { sessionEntries, activityRows } = await readLoadEntries(tx, userId);
+  const { sessionEntries, activityRows, eventRows } = await readLoadEntries(tx, userId);
   const checkinRows = await latestCheckinPerDate(tx, userId, since);
 
   return {
@@ -45,7 +45,7 @@ export async function readAdaptationContext(
     programStartsOn: await readLoadAnchor(tx, userId, today),
     sessions: await readAdaptationSessions(tx, week.sessions),
     finished: await readFinishedFacts(tx, userId),
-    activities: activityRows
+    activities: [...activityRows, ...eventRows]
       .filter(({ date }) => date >= since)
       .map(({ id, date, intensity, minutes, load, planned }) => ({
         id,

@@ -446,7 +446,8 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
         programHistory: [],
         setLogs: [],
         sessionLogs: [],
-        activities: activityLog.all(userId),
+        activities: [...activityLog.all(userId), ...activityLog.allEvents(userId)],
+        activityCancels: activityLog.cancels(userId),
         checkins: checkins.all(userId),
         feedback: feedback.all(userId),
         invitesIssued: invites.all(userId).map(({ code, createdAt }) => ({
@@ -543,6 +544,12 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
     finishSession: async (sessionId, finish) =>
       sessionLog.finish(await sessionTarget(sessionId), finish),
     logActivity: async (activity) => activityLog.log(await activityContext(), activity),
+    addEvent: async (event) => activityLog.addEvent(await activityContext(), event),
+    cancelEvent: async (id) => {
+      const result = activityLog.cancelEvent(await requireUserId(), id);
+      if (result === null) throw new ApiError(HttpStatus.NotFound);
+      return result;
+    },
     getWeekLoad: async () => {
       const context = await activityContext();
       return activityLog.week(context, finishedSessionEntries(context.userId));
@@ -565,9 +572,15 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
           sessions: (programs.get(userId)?.sessions ?? []).map(
             ({ id, date, focus, minutes, status }) => ({ id, date, focus, minutes, status }),
           ),
-          activities: activityLog
-            .all(userId)
-            .map(({ id, date, planned, intensity }) => ({ id, date, planned, intensity })),
+          activities: [...activityLog.all(userId), ...activityLog.events(userId)].map(
+            ({ id, date, planned, intensity, eventKind }) => ({
+              id,
+              date,
+              planned,
+              intensity,
+              eventKind,
+            }),
+          ),
           checkins: [...latest.values()],
         }),
       };

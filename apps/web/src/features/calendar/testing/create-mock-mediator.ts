@@ -39,7 +39,9 @@ export const sessionCell = (date: string, id = `session-${date}`): CalendarCell 
 export const hardActivityCell = (date: string): CalendarCell =>
   makeCell(date, {
     dayType: DayType.HardActivity,
-    activities: [{ id: `activity-${date}`, planned: true, intensity: Intensity.Hard }],
+    activities: [
+      { id: `activity-${date}`, planned: true, intensity: Intensity.Hard, eventKind: null },
+    ],
   });
 
 /**

@@ -213,13 +213,16 @@ describe('TextField', () => {
       expect(wrapper.get('input').attributes('type')).toBe('text');
     });
 
-    it.each([TextFieldType.Email, TextFieldType.Tel, TextFieldType.Password, TextFieldType.Search])(
-      'supports type=%s',
-      (type) => {
-        const wrapper = mountField({ props: { label: 'Field', type } });
-        expect(wrapper.get('input').attributes('type')).toBe(type);
-      },
-    );
+    it.each([
+      TextFieldType.Email,
+      TextFieldType.Tel,
+      TextFieldType.Password,
+      TextFieldType.Search,
+      TextFieldType.Date,
+    ])('supports type=%s', (type) => {
+      const wrapper = mountField({ props: { label: 'Field', type } });
+      expect(wrapper.get('input').attributes('type')).toBe(type);
+    });
 
     it('sends undeclared attributes and listeners to the input, not the wrapper', async () => {
       let blurred = 0;
