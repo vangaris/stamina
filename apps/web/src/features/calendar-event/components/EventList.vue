@@ -4,7 +4,10 @@ import { Button, ButtonVariant } from '@stamina/ui-button';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { AdviceButton } from '../../advice/index.ts';
+import { EventKind } from '@stamina/domain';
+import { ref } from 'vue';
 import { useCancelEvent } from '../composables/useCancelEvent.ts';
+import EventPrepSheet from './EventPrepSheet.vue';
 import type { EventListEmits, EventListProps } from '../types.ts';
 
 defineProps<EventListProps>();
@@ -12,6 +15,13 @@ const emit = defineEmits<EventListEmits>();
 
 const { t } = useI18n();
 const router = useRouter();
+/** The tournament whose Prepare sheet is open. */
+const preparing = ref<string | undefined>();
+const prepOpen = ref(false);
+function prepare(id: string) {
+  preparing.value = id;
+  prepOpen.value = true;
+}
 const flow = useCancelEvent({
   onNavigate: (path) => void router.replace(path),
   onChanged: () => emit('changed'),
@@ -33,6 +43,14 @@ const flow = useCancelEvent({
         @changed="emit('changed')"
       />
       <Button
+        v-if="event.kind === EventKind.Tournament"
+        :variant="ButtonVariant.Secondary"
+        data-testid="event-prepare"
+        @click="prepare(event.id)"
+      >
+        {{ t('eventPrep.prepare') }}
+      </Button>
+      <Button
         :variant="ButtonVariant.Secondary"
         :disabled="flow.busyId.value !== undefined"
         :aria-label="
@@ -44,6 +62,12 @@ const flow = useCancelEvent({
         {{ t('calendarEvent.list.cancel') }}
       </Button>
     </li>
+    <EventPrepSheet
+      v-if="preparing"
+      v-model:open="prepOpen"
+      :activity-id="preparing"
+      @changed="emit('changed')"
+    />
     <li v-if="flow.messageKey.value" role="alert" class="text-sm text-danger">
       {{ t(flow.messageKey.value) }}
     </li>

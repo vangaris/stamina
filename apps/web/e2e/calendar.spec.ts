@@ -116,3 +116,37 @@ test('adding an Event opens the Change flow, and the Event can be cancelled from
   await page.getByTestId('event-cancel').click();
   await expect(page.getByTestId('event-row')).toHaveCount(0);
 });
+
+test('a tournament two weeks ahead can be prepared for: the draft is shown, accepted into the plan, and undone', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(JOURNEY_TIMEOUT_MS);
+  await signUpToReveal(page, testInfo.title, { flexibleWeek: true });
+  await page.getByTestId('reveal-continue').click();
+  await page.goto('/calendar');
+
+  // The tournament is 14 days out: inside the stored weeks, far from any heavy Session's recovery window.
+  const date = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000);
+  const day = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  await page.getByTestId('event-open').click();
+  await page.getByRole('radio', { name: 'Tournament' }).click();
+  await page.getByTestId('event-date').fill(day);
+  await page.getByTestId('event-save').click();
+  await expect(page.getByTestId('event-sheet')).toBeHidden();
+
+  // Two weeks on, open that day, and prepare.
+  await page.getByTestId('calendar-next').click();
+  await page.getByTestId('calendar-next').click();
+  await page.getByTestId(`calendar-day-${day}`).click();
+  await page.getByTestId('event-prepare').click();
+  const sheet = page.getByTestId('event-prep');
+  await expect(sheet).toBeVisible();
+  await expect(page.getByTestId('event-prep-changes')).toBeVisible();
+  await expect(page.getByTestId('event-prep-change').first()).toContainText('sets');
+  await expectNoAccessibilityViolations(page);
+
+  await page.getByTestId('event-prep-accept').click();
+  await expect(page.getByTestId('event-prep-accepted')).toBeVisible();
+  await page.getByTestId('event-prep-undo').click();
+  await expect(page.getByTestId('event-prep-undone')).toBeVisible();
+});

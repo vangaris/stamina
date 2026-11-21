@@ -35,9 +35,9 @@ export function useCalendar(options: UseCalendarOptions) {
   const range = computed(() => calendarRange(view.value, anchor.value));
   const dayCell = computed(() => cells.value.find(({ date }) => date === anchor.value));
 
-  async function load() {
+  async function read(showLoading: boolean) {
     const ask = ++latestAsk;
-    status.value = CalendarStatus.Loading;
+    if (showLoading) status.value = CalendarStatus.Loading;
     messageKey.value = undefined;
     const { from, to } = range.value;
     try {
@@ -55,6 +55,14 @@ export function useCalendar(options: UseCalendarOptions) {
       status.value = CalendarStatus.Failed;
     }
   }
+
+  /** Asks for the range with a loading state: the views give way until the answer is here. */
+  const load = () => read(true);
+  /**
+   * Asks again without the loading state, so a sheet open over the day (an Event's Prepare, an
+   * Advice answer) keeps its place while the plan it changed is read again.
+   */
+  const refresh = () => read(false);
 
   const setView = (next: CalendarView) => {
     view.value = next;
@@ -85,6 +93,7 @@ export function useCalendar(options: UseCalendarOptions) {
     dayCell,
     range,
     load,
+    refresh,
     setView,
     move,
     goToday,

@@ -34,6 +34,8 @@ export const REASON_MESSAGE_KEYS: Record<AdaptationRule, string> = {
   [AdaptationRule.DeloadEffort]: 'adaptation.reason.deload-effort',
   [AdaptationRule.RepeatWeek]: 'adaptation.reason.repeat-week',
   [AdaptationRule.RestartBlock]: 'adaptation.reason.restart-block',
+  // Prep is never raised as a suggestion; this keeps the map total.
+  [AdaptationRule.EventPrep]: 'adaptation.reason.event-prep',
 };
 
 export const ROUTE_WHEN_SIGNED_OUT = RoutePath.Start;

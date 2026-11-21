@@ -21,7 +21,9 @@ import type {
   InvitesResponse,
   AnotherIdea,
   AnotherIdeaResult,
+  AcceptEventPrepResult,
   AddEvent as AddEventBody,
+  EventPrepDraft,
   AddEventResult,
   CancelEventResult,
   LogActivity as LogActivityBody,
@@ -626,6 +628,16 @@ export interface LogActivityRequest extends Request<LogActivityResult | Queued> 
 export interface AddEventRequest extends Request<AddEventResult | Queued> {
   readonly type: RequestType.AddEvent;
   readonly event: AddEventBody;
+}
+
+export interface GetEventPrepRequest extends Request<EventPrepDraft> {
+  readonly type: RequestType.GetEventPrep;
+  readonly activityId: string;
+}
+
+export interface AcceptEventPrepRequest extends Request<AcceptEventPrepResult> {
+  readonly type: RequestType.AcceptEventPrep;
+  readonly activityId: string;
 }
 
 export interface CancelEventRequest extends Request<CancelEventResult | Queued> {
