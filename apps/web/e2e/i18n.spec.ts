@@ -20,7 +20,10 @@ test.describe('a phone set to Greek', () => {
     expect(results.violations).toEqual([]);
   });
 
-  test('shows Today in Greek once signed in and cleared', async ({ page, browser }, testInfo) => {
+  test('shows the Calendar, which holds Today, in Greek once signed in and cleared', async ({
+    page,
+    browser,
+  }, testInfo) => {
     test.skip(!!process.env.PLAYWRIGHT_BASE_URL, 'needs the local stack with the seed script');
     // The sign-up screens are worded in English in the tests: do them in an English phone and
     // hand the session cookie to the Greek one.
@@ -29,14 +32,14 @@ test.describe('a phone set to Greek', () => {
     await page.context().addCookies((await english.storageState()).cookies);
     await english.close();
 
-    await page.goto('/today');
+    await page.goto('/calendar');
 
     await expect(page.locator('html')).toHaveAttribute('lang', 'el');
     const nav = page.getByRole('navigation', { name: 'Κύρια πλοήγηση' });
-    for (const tab of ['Σήμερα', 'Ημερολόγιο', 'Γεύματα', 'Πρόοδος']) {
+    for (const tab of ['Ημερολόγιο', 'Γεύματα', 'Πρόοδος']) {
       await expect(nav.getByRole('link', { name: tab })).toBeVisible();
     }
-    await expect(page.getByRole('heading', { name: 'Σήμερα' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Ημερολόγιο' })).toBeVisible();
     // The ICU argument {state} is filled in by the Greek message, with a Greek state name.
     await expect(page.getByTestId('api-status')).toHaveText(
       /^Διακομιστής: (Συνδέθηκε|Έλεγχος…|Η βάση δεδομένων δεν είναι διαθέσιμη|Εκτός σύνδεσης)$/,

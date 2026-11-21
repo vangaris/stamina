@@ -41,8 +41,8 @@ test('the reveal shows the first week, then Today, and the week view lists it by
   expect(await page.getByTestId('week-list').innerText()).toBe(firstWeek);
 
   await page.getByTestId('reveal-continue').click();
-  await expect(page).toHaveURL(/\/today$/);
-  await expect(page.getByRole('heading', { name: 'Today' })).toBeVisible();
+  await expect(page).toHaveURL(/\/calendar$/);
+  await expect(page.getByRole('heading', { name: 'Calendar' })).toBeVisible();
 
   // The week view is reachable from Today and lists every day of the week.
   await page.getByTestId('week-link').click();
@@ -66,8 +66,8 @@ test('someone who chose food only skips the reveal and is told there is no train
   await page.goto('/reveal');
 
   await expect(page.getByTestId('reveal-unavailable')).toContainText('food only');
-  await page.getByRole('button', { name: 'Continue to Today' }).click();
-  await expect(page).toHaveURL(/\/today$/);
+  await page.getByRole('button', { name: 'Continue to the Calendar' }).click();
+  await expect(page).toHaveURL(/\/calendar$/);
 
   await page.goto('/week');
   await expect(page.getByTestId('week-empty')).toBeVisible();

@@ -49,13 +49,13 @@ test('the Stop button stops training until a doctor has seen the person, and the
   await expect(page.getByRole('heading', { name: 'Training is paused' })).toBeVisible();
   await expect(page.getByTestId('stop-emergency')).toContainText('call 112 now');
   await expectNoAccessibilityViolations(page);
-  await page.goto('/today');
+  await page.goto('/calendar');
   await expect(page).toHaveURL(/\/paused$/);
 
   // The only way back is the confirmation. The questions were answered, so none are asked again.
   await expect(page.getByTestId('paused-confirm')).toHaveText('A doctor has seen me');
   await page.getByTestId('paused-confirm').click();
-  await expect(page).toHaveURL(/\/today$/);
+  await expect(page).toHaveURL(/\/calendar$/);
 
   // A head knock reported from a Session; the sheet is closed before its question is answered.
   await page.getByTestId('week-link').click();
@@ -77,5 +77,5 @@ test('the Stop button stops training until a doctor has seen the person, and the
   await expect(owed).toHaveCount(HEAD_KNOCK_QUESTIONS);
   await owed.first().getByRole('radio', { name: 'No', exact: true }).click();
   await page.getByTestId('paused-recheck-submit').click();
-  await expect(page).toHaveURL(/\/today$/);
+  await expect(page).toHaveURL(/\/calendar$/);
 });

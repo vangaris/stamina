@@ -144,7 +144,7 @@ onBeforeUnmount(session.close);
     <DoneView
       v-else-if="phase === SessionPhase.Done && finished"
       :finished="finished"
-      @today="router.push(RoutePath.Today)"
+      @today="router.push(RoutePath.Calendar)"
       @week="router.push(RoutePath.Week)"
     />
     <ConfirmFinishSheet

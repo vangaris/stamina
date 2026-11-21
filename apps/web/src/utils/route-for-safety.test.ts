@@ -52,7 +52,7 @@ describe('routeForSafety', () => {
       { status: SafetyStatus.Paused, screening, stop: pausing },
       RoutePath.Paused,
     ],
-    ['being ready', { status: SafetyStatus.Ready, screening, stop }, RoutePath.Today],
+    ['being ready', { status: SafetyStatus.Ready, screening, stop }, RoutePath.Calendar],
   ])('sends %s to %s', (_name, state, path) => {
     expect(routeForSafety(state)).toBe(path);
   });

@@ -101,7 +101,7 @@ test('deleting everything signs the person out, and signing in again finds no pr
 
   // Signed out, at the start.
   await expect(page).toHaveURL(/\/start$/);
-  await page.goto('/today');
+  await page.goto('/calendar');
   await expect(page).toHaveURL(/\/start$/);
 
   // The data is gone: a new invite and the same email start onboarding from the beginning.
@@ -147,7 +147,7 @@ test('withdrawing health-data consent stops the app, keeps export and delete, an
   expect(consents.find((consent) => consent.purpose === 'disclaimer')?.withdrawnAt).toBeNull();
 
   // Health-data screens are closed; the data screen stays open.
-  await page.goto('/today');
+  await page.goto('/calendar');
   await expect(page).toHaveURL(/\/consent$/);
   await page.goto('/settings/data');
   await expect(page.getByRole('heading', { name: 'Health data is switched off' })).toBeVisible();
@@ -158,5 +158,5 @@ test('withdrawing health-data consent stops the app, keeps export and delete, an
   await page.getByRole('checkbox', { name: /I have read and accept/ }).check();
   await page.getByRole('checkbox', { name: /I agree that Stamina may process/ }).check();
   await page.getByRole('button', { name: 'Continue' }).click();
-  await expect(page).toHaveURL(/\/today$/);
+  await expect(page).toHaveURL(/\/calendar$/);
 });

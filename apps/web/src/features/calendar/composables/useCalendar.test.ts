@@ -20,17 +20,17 @@ function setup() {
 }
 
 describe('useCalendar', () => {
-  it('opens on the Week view around today, asking for the Monday-to-Sunday week', async () => {
+  it('opens on the Day view of today, asking for that one day', async () => {
     const { flow, asked } = setup();
 
     await flow.load();
 
-    expect(flow.view.value).toBe(CalendarView.Week);
+    expect(flow.view.value).toBe(CalendarView.Day);
     expect(flow.anchor.value).toBe(TODAY);
     expect(flow.today()).toBe(TODAY);
-    expect(asked()).toEqual([[RequestType.GetCalendar, '2026-11-09', '2026-11-15']]);
+    expect(asked()).toEqual([[RequestType.GetCalendar, TODAY, TODAY]]);
     expect(flow.status.value).toBe(CalendarStatus.Ready);
-    expect(flow.cells.value).toHaveLength(7);
+    expect(flow.cells.value).toHaveLength(1);
   });
 
   it('reads today again each time, so a screen left open past midnight moves on', async () => {
@@ -49,14 +49,14 @@ describe('useCalendar', () => {
     const { flow, state } = setup();
     state.days.set('2026-11-10', sessionCell('2026-11-10'));
 
-    await flow.load();
+    await flow.setView(CalendarView.Week);
 
     expect(flow.cells.value.filter(({ session }) => session !== null)).toHaveLength(1);
   });
 
   it('reads again without the loading state on refresh, so what is open over the day keeps its place', async () => {
     const { flow, state } = setup();
-    await flow.load();
+    await flow.setView(CalendarView.Week);
     state.days.set('2026-11-10', sessionCell('2026-11-10'));
 
     const refreshing = flow.refresh();
@@ -83,7 +83,7 @@ describe('useCalendar', () => {
 
   it('moves back and forward by the view`s own step, and back to today', async () => {
     const { flow } = setup();
-    await flow.load();
+    await flow.setView(CalendarView.Week);
 
     await flow.next();
     expect(flow.anchor.value).toBe('2026-11-19');

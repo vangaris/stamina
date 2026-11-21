@@ -4,7 +4,7 @@
 
 **Blocked by:** 37: Remove the Session slider and merge Today
 
-**Status:** in-progress
+**Status:** done
 
 **Phase:** A (owner-only; nothing here needs a payment method)
 
@@ -28,12 +28,15 @@ Ticket 37 removed the Session slider and tab but left Today alone: folding it in
 
 ## To do (agent)
 
-- [ ] **Design note:** how the Day view holds Today (embed or extract) and which route replaces `/today` for each exit
-- [ ] The Day view of today shows everything Today showed, and `/today` redirects to the Calendar
-- [ ] The Today tab is gone and the Calendar opens on the Day view
-- [ ] The e2e specs, the push-notification default URL and the visual baselines are updated
-- [ ] **`/code-review`** run and its findings fixed
+- [x] **Design note:** how the Day view holds Today (embed or extract) and which route replaces `/today` for each exit (embed; every exit goes to the Calendar)
+- [x] The Day view of today shows everything Today showed, and `/today` redirects to the Calendar
+- [x] The Today tab is gone and the Calendar opens on the Day view
+- [x] The e2e specs, the push-notification default URL and the visual baselines are updated (macOS baselines here; the Linux ones come from CI, and the Today ones are deleted)
+- [x] **`/code-review`** run and its findings fixed
 
 ## Notes
 
+- Design: `TodayContainer` is embedded as it is (new `embedded` prop drops its `h1`, so the page has one) in the Day view when the day is today; other days keep the read-model card. Every exit that sent people to `RoutePath.Today` (onboarding, reveal, install guide, safety, stop flags, Week's back link, the Session screen, the safety guard) now goes straight to `RoutePath.Calendar`, and `/today` stays as a redirect for old links and bookmarks. `PUSH_DEFAULT_URL` is `/calendar`. The tab bar is Calendar, Meals, Progress; `RouteName.Today`, `TabId.Today`, `TodayPage` are gone.
+- Copy changed (Greek needs Vang's sign-off): "Continue to the Calendar" (reveal), "Back to the Calendar" (Week and Session back links).
+- A saved change inside the Day view reads the Calendar again without the loading state (`refresh`), so the embedded Today keeps its place.
 - Split out of ticket 37 on 2026-11-20. Ticket 37 gave the Calendar the plan advice button and the Session advice button the slider had.

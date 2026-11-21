@@ -386,7 +386,7 @@
     "retry": "Try again",
     "reveal": {
       "title": "Your first week is ready",
-      "continue": "Continue to Today"
+      "continue": "Continue to the Calendar"
     },
     "block": {
       "name": {
@@ -456,7 +456,7 @@
     "freeDay": "Free day",
     "playDay": "Play day",
     "empty": "You do not have a Program yet.",
-    "backToToday": "Back to Today"
+    "backToToday": "Back to the Calendar"
   },
   "session": {
     "loading": "Opening your Session…",
@@ -574,7 +574,7 @@
       "explanation": "Load is how hard it felt times how long it took: RPE {rpe} x {minutes, plural, one {# minute} other {# minutes}}.",
       "queued": "Saved on this phone. It will sync when you are back online.",
       "saved": "Saved.",
-      "today": "Back to Today",
+      "today": "Back to the Calendar",
       "week": "See your week"
     },
     "backToWeek": "Back to your week"

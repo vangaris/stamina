@@ -8,19 +8,15 @@ import { createSafetyGuard } from './utils/create-safety-guard.ts';
 
 /** Labels are message keys (`nav.<id>`); the shell translates them. */
 export const tabs = [
-  { id: TabId.Today, path: RoutePath.Today },
   { id: TabId.Calendar, path: RoutePath.Calendar },
   { id: TabId.Meals, path: RoutePath.Meals },
   { id: TabId.Progress, path: RoutePath.Progress },
 ] as const;
 
 const routes: RouteRecordRaw[] = [
-  { path: RoutePath.Root, redirect: RoutePath.Today },
-  {
-    path: RoutePath.Today,
-    name: RouteName.Today,
-    component: () => import('./pages/TodayPage.vue'),
-  },
+  { path: RoutePath.Root, redirect: RoutePath.Calendar },
+  // Today lives in the Calendar's Day view now; the old address (a bookmark, a push) lands there.
+  { path: RoutePath.Today, redirect: RoutePath.Calendar },
   {
     path: RoutePath.Calendar,
     name: RouteName.Calendar,

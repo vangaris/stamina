@@ -86,7 +86,7 @@ describe('useScreening: arriving', () => {
     const ready = await setup();
     await ready.services.api.saveScreening(screeningSubmission());
     await ready.flow.load();
-    expect(ready.onNavigate).toHaveBeenCalledWith(RoutePath.Today);
+    expect(ready.onNavigate).toHaveBeenCalledWith(RoutePath.Calendar);
 
     const referred = await setup();
     await referred.services.api.saveScreening(screeningSubmission([ScreeningQuestion.Fainting]));

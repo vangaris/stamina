@@ -11,7 +11,6 @@ const JOURNEY_TIMEOUT_MS = 180_000;
 const MAX_DIFF_PIXEL_RATIO = 0.01;
 
 const TABS = [
-  { name: 'today', path: '/today' },
   { name: 'calendar', path: '/calendar' },
   { name: 'meals', path: '/meals' },
   { name: 'progress', path: '/progress' },
@@ -42,13 +41,13 @@ const changing = (page: Page) => [
  * artifact of that run, copy the `*-actual.png` files under its `test-results` folder over the Linux baselines as
  * `<name>-phone-linux.png`, and review the images in the diff.
  */
-test('the four tabs keep their layout at phone width, in light and dark', async ({
+test('the three tabs keep their layout at phone width, in light and dark', async ({
   page,
 }, testInfo) => {
   test.setTimeout(JOURNEY_TIMEOUT_MS);
   await signUpToReveal(page, testInfo.title);
   await page.getByTestId('reveal-continue').click();
-  await expect(page).toHaveURL(/\/today$/);
+  await expect(page).toHaveURL(/\/calendar$/);
 
   for (const scheme of SCHEMES) {
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });

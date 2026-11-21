@@ -1,5 +1,6 @@
 export enum RoutePath {
   Root = '/',
+  /** The old address of Today: it redirects to the Calendar, where the Day view holds Today. */
   Today = '/today',
   /** Day, Week and Month views of the Program, from `GET /calendar`. */
   Calendar = '/calendar',

@@ -37,7 +37,7 @@ export function createSafetyGuard({
       if (state.status !== SafetyStatus.Ready) return routeForSafety(state);
       const blocked =
         to.name === RouteName.SessionDetail && isTrainingBlocked(state.stop, toLocalDate(now()));
-      return blocked ? RoutePath.Today : true;
+      return blocked ? RoutePath.Calendar : true;
     } catch (error) {
       if (error instanceof AppError && error.code === AppErrorCode.Unauthorized) {
         return RoutePath.Start;

@@ -56,6 +56,6 @@ export const PAUSED_ERROR_KEYS: Partial<Record<AppErrorCode, StopFlagMessageKey>
 };
 
 /** A Session's stop leaves the Session screen for Today (and the guard takes a paused person on from there). */
-export const ROUTE_AFTER_SESSION_STOP = RoutePath.Today;
+export const ROUTE_AFTER_SESSION_STOP = RoutePath.Calendar;
 
 export const ROUTE_WHEN_SIGNED_OUT = RoutePath.Start;

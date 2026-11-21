@@ -53,7 +53,7 @@ test('the cleared path: consent, every question answered, then Today', async ({
   ]);
 
   // Nobody gets to Today without a Screening.
-  await page.goto('/today');
+  await page.goto('/calendar');
   await expect(page).toHaveURL(/\/screening$/);
 
   // Ten questions and the starting level, none answered for the person.
@@ -75,14 +75,14 @@ test('the cleared path: consent, every question answered, then Today', async ({
   await expect(page.getByText('Get professional advice before training')).toHaveCount(0);
   await expectNoAccessibilityViolations(page);
   await continueFromOutcome(page);
-  await expect(page).toHaveURL(/\/today$/);
-  await expect(page.getByRole('heading', { name: 'Today' })).toBeVisible();
+  await expect(page).toHaveURL(/\/calendar$/);
+  await expect(page.getByRole('heading', { name: 'Calendar' })).toBeVisible();
 
   // Done is done: the tabs open, and the consent and Screening addresses lead on to Today.
   await page.goto('/meals');
   await expect(page.getByRole('heading', { name: 'Meals', level: 1 })).toBeVisible();
   await page.goto('/screening');
-  await expect(page).toHaveURL(/\/today$/);
+  await expect(page).toHaveURL(/\/calendar$/);
 });
 
 test('Nutrition off and an excluded area are explained, and training goes on', async ({
@@ -103,7 +103,7 @@ test('Nutrition off and an excluded area are explained, and training goes on', a
   ).toBeVisible();
   await expectNoAccessibilityViolations(page);
   await continueFromOutcome(page);
-  await expect(page).toHaveURL(/\/today$/);
+  await expect(page).toHaveURL(/\/calendar$/);
 });
 
 test('the referred path: a calm screen, export, then "a doctor has said I can train" and Limited mode', async ({
@@ -136,21 +136,21 @@ test('the referred path: a calm screen, export, then "a doctor has said I can tr
   await expect(page.getByText('Your data was downloaded.')).toBeVisible();
 
   // No tab opens while Referred.
-  await page.goto('/today');
+  await page.goto('/calendar');
   await expect(page).toHaveURL(/\/referred$/);
 
   await page.getByRole('button', { name: 'A doctor has said I can train' }).click();
   await expect(page.getByRole('heading', { name: 'Limited mode is on' })).toBeVisible();
   await expectNoAccessibilityViolations(page);
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
-  await expect(page).toHaveURL(/\/today$/);
-  await expect(page.getByRole('heading', { name: 'Today' })).toBeVisible();
+  await expect(page).toHaveURL(/\/calendar$/);
+  await expect(page.getByRole('heading', { name: 'Calendar' })).toBeVisible();
 
   // Limited stays: Today opens again after a reload, and the referral screen leads back to it.
   await page.reload();
-  await expect(page).toHaveURL(/\/today$/);
+  await expect(page).toHaveURL(/\/calendar$/);
   await page.goto('/referred');
-  await expect(page).toHaveURL(/\/today$/);
+  await expect(page).toHaveURL(/\/calendar$/);
 });
 
 test('a pregnancy referral says "your doctor or midwife" and has no Limited path', async ({

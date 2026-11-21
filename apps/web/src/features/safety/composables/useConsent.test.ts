@@ -122,7 +122,7 @@ describe('useConsent', () => {
 
     await flow.load();
 
-    expect(onNavigate).toHaveBeenCalledWith(RoutePath.Today);
+    expect(onNavigate).toHaveBeenCalledWith(RoutePath.Calendar);
   });
 
   it('names each box that is still unticked and sends nothing', async () => {

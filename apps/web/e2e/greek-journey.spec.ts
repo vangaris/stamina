@@ -24,8 +24,8 @@ test('a whole journey in Greek: sign-up, onboarding, reveal, Today, Check-in, Pr
   await page.getByTestId('reveal-continue').click();
 
   // Today, with the Check-in: three taps, in Greek.
-  await expect(page).toHaveURL(/\/today$/);
-  await checkGreekScreen(page, 'nav.today', ENGLISH_KEYS.today);
+  await expect(page).toHaveURL(/\/calendar$/);
+  await checkGreekScreen(page, 'nav.calendar', ENGLISH_KEYS.today);
   const heading = page.getByTestId('checkin-heading');
   await expect(heading).toHaveText(el('checkin.sleep.question'));
   await page.getByTestId('checkin-score-4').click();
@@ -37,7 +37,7 @@ test('a whole journey in Greek: sign-up, onboarding, reveal, Today, Check-in, Pr
   await expect(page.getByTestId('checkin-answers')).toContainText(
     el('checkin.done.score', { score: 4, max: 5 }),
   );
-  await checkGreekScreen(page, 'nav.today', ENGLISH_KEYS.checkinDone);
+  await checkGreekScreen(page, 'nav.calendar', ENGLISH_KEYS.checkinDone);
 
   // The week view.
   await page.getByTestId('week-link').click();
@@ -52,7 +52,7 @@ test('a whole journey in Greek: sign-up, onboarding, reveal, Today, Check-in, Pr
 
   // Settings, from Today.
   // The tab bar link is covered by the Progress content here (reported as a finding), so go by URL.
-  await page.goto('/today');
+  await page.goto('/calendar');
   await page.getByTestId('settings-link').click();
   await expect(page).toHaveURL(/\/settings$/);
   await checkGreekScreen(page, 'settings.title', ENGLISH_KEYS.settings);
@@ -79,7 +79,7 @@ test('a whole journey in Greek: sign-up, onboarding, reveal, Today, Check-in, Pr
   await checkGreekScreen(page, 'meals.unlock.title', ENGLISH_KEYS.meals);
 
   // Feedback, from the button on Today.
-  await page.goto('/today');
+  await page.goto('/calendar');
   await page.getByTestId('feedback-open').click();
   const sheet = page.getByTestId('feedback-sheet');
   await expect(

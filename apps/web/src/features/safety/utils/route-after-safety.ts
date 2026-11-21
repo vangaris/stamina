@@ -10,7 +10,7 @@ export async function routeAfterSafety(mediator: Mediator): Promise<RoutePath> {
   try {
     const state = await mediator.send(getProfile());
     const wantsTraining = state.status === ProfileStatus.Present && !!state.profile.trainingWeek;
-    return wantsTraining ? RoutePath.Reveal : RoutePath.Today;
+    return wantsTraining ? RoutePath.Reveal : RoutePath.Calendar;
   } catch {
     return RoutePath.Reveal;
   }

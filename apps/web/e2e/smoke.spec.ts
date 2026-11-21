@@ -38,7 +38,7 @@ test.describe('signed in and cleared', () => {
     await expect(page.getByTestId('api-status')).toHaveAttribute('data-state', 'ok');
 
     const nav = page.getByRole('navigation', { name: 'Main' });
-    for (const tab of ['Today', 'Calendar', 'Meals', 'Progress']) {
+    for (const tab of ['Calendar', 'Meals', 'Progress']) {
       const link = nav.getByRole('link', { name: tab });
       await expect(link).toBeVisible();
       // 44 px minimum tap target; fails if the UI package's classes are not compiled into the CSS.
@@ -49,11 +49,11 @@ test.describe('signed in and cleared', () => {
     expect(results.violations).toEqual([]);
   });
 
-  test('tabs navigate between the four screens', async ({ page }, testInfo) => {
+  test('tabs navigate between the three screens', async ({ page }, testInfo) => {
     await signUpToToday(page, testInfo.title);
     const nav = page.getByRole('navigation', { name: 'Main' });
 
-    for (const tab of ['Calendar', 'Meals', 'Progress', 'Today']) {
+    for (const tab of ['Meals', 'Progress', 'Calendar']) {
       await nav.getByRole('link', { name: tab }).click();
       await expect(page.getByRole('heading', { name: tab, level: 1, exact: true })).toBeVisible();
       await expect(nav.getByRole('link', { name: tab })).toHaveAttribute('aria-current', 'page');

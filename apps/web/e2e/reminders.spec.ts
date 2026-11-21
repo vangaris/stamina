@@ -29,7 +29,7 @@ test('the reminder is set from Settings and the time survives a reload', async (
   await withoutPush(page);
   await signUpToReveal(page, testInfo.title);
   await page.getByTestId('reveal-continue').click();
-  await expect(page).toHaveURL(/\/today$/);
+  await expect(page).toHaveURL(/\/calendar$/);
 
   await page.getByTestId('settings-link').click();
   await page.getByTestId('settings-reminders-link').click();
@@ -62,7 +62,7 @@ test('the first Check-in asks about a daily reminder, and "Yes" sets it for 18:0
   await withoutPush(page);
   await signUpToReveal(page, testInfo.title);
   await page.getByTestId('reveal-continue').click();
-  await expect(page).toHaveURL(/\/today$/);
+  await expect(page).toHaveURL(/\/calendar$/);
   await expect(page.getByTestId('reminder-prompt')).toBeHidden();
 
   await answerFirstCheckin(page);
@@ -84,7 +84,7 @@ test('"Not now" hides the question', async ({ page }, testInfo) => {
   await withoutPush(page);
   await signUpToReveal(page, testInfo.title);
   await page.getByTestId('reveal-continue').click();
-  await expect(page).toHaveURL(/\/today$/);
+  await expect(page).toHaveURL(/\/calendar$/);
 
   await answerFirstCheckin(page);
   await expect(page.getByTestId('reminder-prompt')).toBeVisible();
@@ -101,7 +101,7 @@ test('a reload before answering keeps the question', async ({ page }, testInfo) 
   await withoutPush(page);
   await signUpToReveal(page, testInfo.title);
   await page.getByTestId('reveal-continue').click();
-  await expect(page).toHaveURL(/\/today$/);
+  await expect(page).toHaveURL(/\/calendar$/);
 
   await answerFirstCheckin(page);
   await expect(page.getByTestId('reminder-prompt')).toBeVisible();

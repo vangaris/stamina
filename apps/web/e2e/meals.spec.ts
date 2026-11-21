@@ -109,8 +109,11 @@ test('unlock Meals, see the targets, log water, and Today shows the meal slots a
     DEFAULT_MEAL_SLOTS,
   );
   await expectNoAccessibilityViolations(page);
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Today' }).click();
-  await expect(page).toHaveURL(/\/today$/);
+  await page
+    .getByRole('navigation', { name: 'Main' })
+    .getByRole('link', { name: 'Calendar' })
+    .click();
+  await expect(page).toHaveURL(/\/calendar$/);
   await expect(page.locator('[data-kind="meal-slot"]').filter({ hasText: swapped })).toHaveCount(1);
   await openMeals(page);
   await expect((await currentMealSlide(page)).getByTestId('meal-day-title')).toHaveText(swapped);
@@ -144,8 +147,11 @@ test('unlock Meals, see the targets, log water, and Today shows the meal slots a
   await expect(page.getByTestId('meals-water-progress')).toContainText('250 of');
 
   // Today: the meal slots and the water bar with what was drunk.
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Today' }).click();
-  await expect(page).toHaveURL(/\/today$/);
+  await page
+    .getByRole('navigation', { name: 'Main' })
+    .getByRole('link', { name: 'Calendar' })
+    .click();
+  await expect(page).toHaveURL(/\/calendar$/);
   await expect(page.getByTestId('unlock-meals-card')).toHaveCount(0);
   await expect(page.locator('[data-kind="meal-slot"]')).toHaveCount(DEFAULT_MEAL_SLOTS);
   // The water bar and the Check-in are both in view without scrolling on a small phone.
@@ -266,7 +272,7 @@ test('a person with Nutrition switched off sees the notice, no targets and no wa
   await answerScreening(page, { yes: [QUESTION.eatingDisorder] });
   await page.getByRole('button', { name: 'Continue' }).click();
   await continueFromOutcome(page);
-  await expect(page).toHaveURL(/\/today$/);
+  await expect(page).toHaveURL(/\/calendar$/);
 
   await expect(page.getByTestId('unlock-meals-card')).toHaveCount(0);
   await expect(page.getByTestId('water-bar')).toHaveCount(0);

@@ -21,7 +21,7 @@ describe('routeAfterSafety', () => {
       inviteCode: FAKE_INVITE.validCode,
     });
 
-    expect(await routeAfterSafety(mediator)).toBe(RoutePath.Today);
+    expect(await routeAfterSafety(mediator)).toBe(RoutePath.Calendar);
   });
 
   it('shows the reveal when the profile cannot be read', async () => {
