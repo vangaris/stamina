@@ -18,6 +18,7 @@ export async function saveScreening(
   cipher: FieldCipher,
   userId: string,
   submission: ScreeningSubmission,
+  now: Date,
 ): Promise<SaveScreeningResult> {
   const stored: StoredAnswers = { answers: submission.answers, bodyAreas: submission.bodyAreas };
   const answersEncrypted = await cipher.encrypt(JSON.stringify(stored), userId);
@@ -26,6 +27,6 @@ export async function saveScreening(
     await lockUser(tx, userId);
     const gate = await readScreeningGate(tx, userId);
     if ('status' in gate) return gate;
-    return storeScreening(tx, userId, gate.goal, submission, answersEncrypted);
+    return storeScreening(tx, userId, gate.goal, submission, answersEncrypted, now);
   });
 }

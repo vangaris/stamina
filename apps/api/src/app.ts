@@ -137,7 +137,7 @@ export function createApp({
   app.route(ApiPath.Safety, safetyRoutes({ db, auth }));
   app.route(ApiPath.StopFlags, stopFlagRoutes({ db, auth, now }));
   app.route(ApiPath.Consent, consentRoutes({ db, auth }));
-  app.route(ApiPath.Screening, screeningRoutes({ db, auth, cipher }));
+  app.route(ApiPath.Screening, screeningRoutes({ db, auth, cipher, now }));
   app.route(ApiPath.DoctorOk, doctorOkRoutes({ db, auth }));
   app.route(ApiPath.Invites, inviteRoutes({ db, auth }));
   app.route(ApiPath.Feedback, feedbackRoutes({ db, auth, now }));

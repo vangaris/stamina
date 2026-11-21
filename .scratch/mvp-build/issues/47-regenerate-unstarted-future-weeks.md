@@ -1,10 +1,10 @@
 # 47: Regenerate unstarted future weeks
 
-**What to build:** When the profile, Screening or a stop flag changes, the Sessions of weeks that have not started are remade for the new inputs, so a stored plan never outlives the exclusions or schedule it was built under.
+**What to build:** When a stop flag or a Screening excludes a body area, the Sessions of the later stored weeks that load it are rewritten too, so a stored plan never outlives the exclusions it was built under. Profile and Limited-mode changes moved to ticket 52.
 
 **Blocked by:** 34: Multi-week generator
 
-**Status:** in-progress
+**Status:** done
 
 **Phase:** A (owner-only; nothing here needs a payment method)
 
@@ -16,10 +16,10 @@ Ticket 34 stores four weeks ahead. Until a week starts, a change to the person's
 
 ## Scope
 
-- Decide how an unpaired stored Session leaves the Program (a new revision marked as removed, a read rule such as the one `readStoredWeeks` uses for a later Block, or a cancel record); record it in the design.
-- Remake the Sessions of every stored week that has not started and has no logged set, from the person's current inputs, through `reviseSessions` where the count matches.
-- Run it after a profile update, a new Screening and a stop-flag report, under `lockUser`.
-- Never touch a started, finished or past week.
+- Rewrite, for every stored week after the current one, each Session nothing was done in that loads a newly excluded area (`reviseAvoidingAreas` per week, stored by `reviseSessions`); one revision replaces one Session, so the unpaired-Session question does not arise.
+- Run it after a new-pain stop flag and after a new or re-checked Screening, under `lockUser`, in the same transaction.
+- Never touch a started, finished or past Session.
+- Moved to ticket 52: a changed training week or profile, and a Limited-mode change, which add or remove Sessions or change more than excluded areas.
 
 ## Rules that apply
 
@@ -29,12 +29,13 @@ Ticket 34 stores four weeks ahead. Until a week starts, a change to the person's
 
 ## To do (agent)
 
-- [ ] **Design note:** the unpaired-Session rule
-- [ ] A profile, Screening or stop-flag change remakes unstarted future weeks
-- [ ] Started and past weeks are never changed
-- [ ] API-seam tests cover a new excluded area, a changed training week and a Limited-mode change
-- [ ] **`/code-review`** run and its findings fixed
+- [x] **Design note:** the unpaired-Session rule (not needed here: revisions pair 1:1; decided in ticket 52)
+- [x] A Screening or new-pain stop flag rewrites later stored weeks that load a newly excluded area
+- [x] Started and past Sessions are never changed (`upcomingSessions` keeps only not-started Sessions dated today or later)
+- [x] API-seam tests cover a new excluded area from a stop flag and from a Screening (training-week and Limited-mode tests move with ticket 52)
+- [x] **`/code-review`** run and its findings fixed
 
 ## Notes
 
+- Narrowed on 2026-11-21: the safety case (excluded areas) is done here; `storeScreening` now calls `reviseForNewPain`, so Screening and re-check also rewrite the current and later weeks. The existing new-pain adaptation test now counts only this week's revisions.
 - Split out of ticket 34 on 2026-11-20. Ticket 34's `readStoredWeeks` already hides an earlier Block's weeks that a later Block replaces (repeat week, restart Block).
