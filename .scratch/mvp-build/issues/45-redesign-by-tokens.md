@@ -4,7 +4,7 @@
 
 **Blocked by:** 37: Remove the Session slider and merge Today
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 **Phase:** A (owner-only; nothing here needs a payment method)
 
