@@ -10,3 +10,8 @@ export function activityPath(subpath?: ActivitySubpath): string {
 export function cancelEventPath(activityId: string): string {
   return `${ApiPath.Activities}/${activityId}/${ActivitySubpath.Cancel}`;
 }
+
+/** `/activities/{id}/prep`: the draft (`GET`) and the accept (`POST`) of preparing for a tournament. */
+export function eventPrepPath(activityId: string): string {
+  return `${ApiPath.Activities}/${activityId}/${ActivitySubpath.Prep}`;
+}

@@ -30,7 +30,8 @@ import { reminderStateSchema } from './reminder-schema.ts';
 import { checkinPath } from './utils/checkin-path.ts';
 import { stopFlagPath } from './utils/stop-flag-path.ts';
 import { ActivitySubpath } from './enums/activity-subpath.ts';
-import { activityPath, cancelEventPath } from './utils/activity-path.ts';
+import { acceptEventPrepResultSchema, eventPrepDraftSchema } from './event-prep-schema.ts';
+import { activityPath, cancelEventPath, eventPrepPath } from './utils/activity-path.ts';
 import { adviceResultSchema } from './advice-schema.ts';
 import { ApiPath } from './enums/api-path.ts';
 import { NutritionIdeas } from './enums/nutrition-ideas.ts';
@@ -289,6 +290,14 @@ export function createApiClient({
     async cancelEvent(activityId) {
       const response = await postEmpty(cancelEventPath(activityId));
       return cancelEventResultSchema.parse(await response.json());
+    },
+    async getEventPrep(activityId) {
+      const response = await send(eventPrepPath(activityId), {});
+      return eventPrepDraftSchema.parse(await response.json());
+    },
+    async acceptEventPrep(activityId) {
+      const response = await postEmpty(eventPrepPath(activityId), [HttpStatus.UnprocessableEntity]);
+      return acceptEventPrepResultSchema.parse(await response.json());
     },
     async getWeekLoad() {
       const response = await send(activityPath(ActivitySubpath.Week), {});

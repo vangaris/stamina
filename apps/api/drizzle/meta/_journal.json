@@ -197,6 +197,13 @@
       "when": 1795273332754,
       "tag": "0027_activity_events",
       "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1795275245107,
+      "tag": "0028_event_prep_rule",
+      "breakpoints": true
     }
   ]
 }
