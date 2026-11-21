@@ -29,6 +29,7 @@ export async function recheckScreening(
   cipher: FieldCipher,
   userId: string,
   recheck: RecheckScreening,
+  now: Date,
 ): Promise<SaveScreeningResult> {
   return withUser(db, userId, async (tx): Promise<SaveScreeningResult> => {
     await lockUser(tx, userId);
@@ -52,6 +53,6 @@ export async function recheckScreening(
     };
     const stored: StoredAnswers = { answers: submission.answers, bodyAreas: submission.bodyAreas };
     const answersEncrypted = await cipher.encrypt(JSON.stringify(stored), userId);
-    return storeScreening(tx, userId, gate.goal, submission, answersEncrypted);
+    return storeScreening(tx, userId, gate.goal, submission, answersEncrypted, now);
   });
 }

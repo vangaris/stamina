@@ -516,7 +516,11 @@ describe('Deciding on Adaptations', () => {
         expect(planned.exercises.some(({ exerciseId }) => loadsKnee(exerciseId))).toBe(false);
       }
       const rows = await sessionRowsOf(api, user.userId);
-      expect(rows.filter(({ supersedesId }) => supersedesId !== null)).toHaveLength(ahead.length);
+      // The later stored weeks are rewritten too; this week's revisions are exactly the planned ones.
+      const weekDates = new Set(week.sessions.map(({ date }) => date));
+      expect(
+        rows.filter(({ supersedesId, date }) => supersedesId !== null && weekDates.has(date)),
+      ).toHaveLength(ahead.length);
       expect(
         await api.db.select().from(adaptation).where(eq(adaptation.userId, user.userId)),
       ).toEqual([]);

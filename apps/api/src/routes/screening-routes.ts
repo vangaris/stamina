@@ -27,10 +27,12 @@ export function screeningRoutes({
   db,
   auth,
   cipher,
+  now,
 }: {
   db: Db;
   auth: TokenVerifier;
   cipher: FieldCipher;
+  now: () => Date;
 }) {
   const routes = new Hono<AppEnv>();
   routes.post('/', authenticate(auth), async (c) => {
@@ -39,7 +41,7 @@ export function screeningRoutes({
     if (!body.success) return c.json({ error: ApiErrorCode.InvalidRequest }, HttpStatus.BadRequest);
 
     const result = saveScreeningResultSchema.parse(
-      await saveScreening(db, cipher, userId, body.data),
+      await saveScreening(db, cipher, userId, body.data, now()),
     );
     return c.json(
       result,
@@ -53,7 +55,7 @@ export function screeningRoutes({
     if (!body.success) return c.json({ error: ApiErrorCode.InvalidRequest }, HttpStatus.BadRequest);
 
     const result = saveScreeningResultSchema.parse(
-      await recheckScreening(db, cipher, userId, body.data),
+      await recheckScreening(db, cipher, userId, body.data, now()),
     );
     return c.json(
       result,
