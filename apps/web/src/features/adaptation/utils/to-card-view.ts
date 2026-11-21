@@ -1,5 +1,5 @@
 import type { Adaptation } from '@stamina/contracts';
-import type { Weekday } from '@stamina/domain';
+import { AdaptationRule, type Weekday } from '@stamina/domain';
 import type { AdaptationCardState } from '../enums/adaptation-card-state.ts';
 import type { AdaptationCardView } from '../types.ts';
 import { toChangeMessage } from './to-change-message.ts';
@@ -15,5 +15,6 @@ export function toCardView(
     state,
     change: toChangeMessage(adaptation.change, weekdayLabel),
     reason: toReasonMessage(adaptation),
+    canChoose: adaptation.ruleId === AdaptationRule.UnplannedActivity,
   };
 }

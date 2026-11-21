@@ -80,3 +80,39 @@ test('Undo on the change card puts the week back as it was', async ({ page }, te
   expect(await page.getByTestId('session-card').allInnerTexts()).toEqual(sessionsBefore);
   await expect(page.getByTestId('week-list')).toContainText('Load');
 });
+
+test('"Choose another way" asks how far, maps a typed idea to a change, and gives the safe reply for pain', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(JOURNEY_TIMEOUT_MS);
+  await signUpToReveal(page, testInfo.title, { flexibleWeek: true });
+  await page.getByTestId('reveal-continue').click();
+  await expect(page).toHaveURL(/\/today$/);
+
+  await page.getByTestId('played-open').click();
+  await page.getByTestId('played-save').click();
+  await expect(page.getByTestId('adaptation-card')).toHaveCount(1);
+
+  await page.getByTestId('adaptation-choose').click();
+  const sheet = page.getByTestId('change-flow');
+  await expect(sheet).toBeVisible();
+  await expect(sheet).toContainText('How far should this change reach?');
+  await expectNoAccessibilityViolations(page);
+
+  // Pain wording gets the fixed safe reply and never an Option.
+  await page.getByTestId('change-flow-idea').fill('my knee hurts');
+  await page.getByTestId('change-flow-read').click();
+  await expect(page.getByTestId('change-flow-notice')).toContainText(
+    'speak to a health professional',
+  );
+  await expect(page.getByTestId('change-flow-confirm')).toBeDisabled();
+
+  // A lighter-day idea is matched to a change the person confirms.
+  await page.getByTestId('change-flow-idea').fill('make it lighter');
+  await page.getByTestId('change-flow-read').click();
+  await expect(page.getByRole('radio', { checked: true })).toHaveCount(2);
+  await page.getByTestId('change-flow-confirm').click();
+
+  await expect(page.getByTestId('adaptation-card')).toHaveCount(0);
+  await expect(page.getByTestId('adaptation-changed')).toContainText('Your plan was changed.');
+});

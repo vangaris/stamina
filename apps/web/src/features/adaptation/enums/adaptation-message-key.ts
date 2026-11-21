@@ -3,6 +3,8 @@ export enum AdaptationMessageKey {
   Title = 'adaptation.title',
   Accept = 'adaptation.accept',
   Decline = 'adaptation.decline',
+  /** Opens the Change flow: choose how to make the change. */
+  Choose = 'adaptation.choose',
   /** The plan changed since the suggestion was shown. */
   Stale = 'adaptation.stale',
   /** The decision is on this phone and goes out when the person is back online. */
