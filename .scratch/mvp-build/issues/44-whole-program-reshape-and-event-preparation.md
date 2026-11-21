@@ -4,7 +4,7 @@
 
 **Blocked by:** 34: Multi-week generator, 38: Change set, undo and Check-in correction, 49: Change questions flow, 40: Events as planned Activities
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 **Phase:** A (owner-only; nothing here needs a payment method)
 
