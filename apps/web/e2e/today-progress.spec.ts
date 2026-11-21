@@ -39,8 +39,8 @@ test('Today lists the Session in its timeline with Start, the wind-down closes t
   await expect(page).toHaveURL(/\/session\/[0-9a-f-]{36}$/);
   await moveSessionToToday(page.url().split('/').pop()!);
 
-  await page.goto('/today');
-  await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible();
+  await page.goto('/calendar');
+  await expect(page.getByRole('heading', { level: 1, name: 'Calendar' })).toBeVisible();
   await expect(page.getByTestId('today-date')).toBeVisible();
   await expect(page.getByTestId('today-load-this-week')).toContainText(/Load \d+/);
 

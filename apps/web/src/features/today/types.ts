@@ -69,6 +69,13 @@ export interface TodayHeaderProps {
   locale: Locale;
   /** This week's Load and the person's usual, once the week is known. */
   summary: LoadSummaryView | undefined;
+  /** Shown inside the Calendar's Day view, whose own heading names the page: no `h1` here. */
+  embedded?: boolean;
+}
+
+export interface TodayContainerProps {
+  /** Shown inside the Calendar's Day view: the page already has its `h1`, so Today adds none. */
+  embedded?: boolean;
 }
 
 export interface TodayTimelineProps {

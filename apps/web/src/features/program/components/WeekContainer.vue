@@ -44,6 +44,6 @@ onMounted(load);
       </p>
     </Card>
     <ProgramGate v-else :phase="phase" :message-key="messageKey" @retry="load" />
-    <Button block @click="router.push(RoutePath.Today)">{{ t('week.backToToday') }}</Button>
+    <Button block @click="router.push(RoutePath.Calendar)">{{ t('week.backToToday') }}</Button>
   </section>
 </template>

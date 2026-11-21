@@ -119,13 +119,13 @@ export const START_ERROR_KEYS: Partial<Record<AppErrorCode, StartMessageKey>> = 
 /** Where each way of leaving the screens goes. */
 export const ROUTE_FOR_EXIT: Record<OnboardingExit, RouteLocationRaw> = {
   [OnboardingExit.SignedOut]: RoutePath.Start,
-  [OnboardingExit.ProfileExists]: RoutePath.Today,
+  [OnboardingExit.ProfileExists]: RoutePath.Calendar,
   [OnboardingExit.InviteNeeded]: RoutePath.Start,
   [OnboardingExit.InviteRejected]: {
     path: RoutePath.Start,
     query: { [NOTICE_QUERY_KEY]: StartNotice.InviteRejected },
   },
-  [OnboardingExit.Finished]: RoutePath.Today,
+  [OnboardingExit.Finished]: RoutePath.Calendar,
 };
 export const ROUTE_FOR_START_EXIT: Record<StartExit, RouteLocationRaw> = {
   [StartExit.SignIn]: RoutePath.SignIn,

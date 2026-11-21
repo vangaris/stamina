@@ -47,7 +47,6 @@ async function consentAndScreen(services: Services, yes: ScreeningQuestion[]) {
 describe('the safety guard', () => {
   it('gates every route that is not on the ungated list: the tabs, a Session, Settings and the Program screens', () => {
     expect(GATED_ROUTES).toEqual([
-      RouteName.Today,
       RouteName.Calendar,
       RouteName.SessionDetail,
       RouteName.Meals,
@@ -76,7 +75,7 @@ describe('the safety guard', () => {
     const { services, go } = await setup({ onboarded: false });
     await grantBothConsents(services);
 
-    expect(await go(RouteName.Today)).toBe(RoutePath.Onboarding);
+    expect(await go(RouteName.Calendar)).toBe(RoutePath.Onboarding);
   });
 
   it.each(GATED_ROUTES)(
@@ -92,7 +91,7 @@ describe('the safety guard', () => {
     const { services, go } = await setup();
     await grantBothConsents(services);
 
-    expect(await go(RouteName.Today)).toBe(RoutePath.Screening);
+    expect(await go(RouteName.Calendar)).toBe(RoutePath.Screening);
   });
 
   it('sends a Referred person to the referral screen from every gated route', async () => {
@@ -119,7 +118,7 @@ describe('the safety guard', () => {
 
       await services.api.confirmDoctorSeen({ flags: [flag] });
 
-      expect(await go(RouteName.Today)).toBe(true);
+      expect(await go(RouteName.Calendar)).toBe(true);
     },
   );
 
@@ -131,8 +130,8 @@ describe('the safety guard', () => {
     await consentAndScreen(pain.services, []);
     await report(pain.services, StopFlag.NewPain, BodyArea.Knee);
 
-    expect(await fever.go(RouteName.Today)).toBe(true);
-    expect(await pain.go(RouteName.Today)).toBe(true);
+    expect(await fever.go(RouteName.Calendar)).toBe(true);
+    expect(await pain.go(RouteName.Calendar)).toBe(true);
   });
 
   it('sends the Session route to Today on the day of a fever, and opens every other route', async () => {
@@ -140,7 +139,7 @@ describe('the safety guard', () => {
     await consentAndScreen(services, []);
     await report(services, StopFlag.Fever);
 
-    expect(await go(RouteName.SessionDetail)).toBe(RoutePath.Today);
+    expect(await go(RouteName.SessionDetail)).toBe(RoutePath.Calendar);
     for (const name of GATED_ROUTES.filter((route) => route !== RouteName.SessionDetail)) {
       expect(await go(name)).toBe(true);
     }
@@ -171,7 +170,7 @@ describe('the safety guard', () => {
     await consentAndScreen(services, [ScreeningQuestion.HeartCondition]);
     await report(services, StopFlag.ChestPain);
 
-    expect(await go(RouteName.Today)).toBe(RoutePath.Referred);
+    expect(await go(RouteName.Calendar)).toBe(RoutePath.Referred);
   });
 
   it('lets a cleared person in, and a Referred person who stated a doctor said they can train', async () => {
@@ -181,7 +180,7 @@ describe('the safety guard', () => {
     await consentAndScreen(limited.services, [ScreeningQuestion.Fainting]);
     await limited.services.api.recordDoctorOk();
 
-    expect(await cleared.go(RouteName.Today)).toBe(true);
+    expect(await cleared.go(RouteName.Calendar)).toBe(true);
     expect(await limited.go(RouteName.Meals)).toBe(true);
   });
 
@@ -201,7 +200,7 @@ describe('the safety guard', () => {
   it('sends an Unauthorized answer to the start screen: a lapsed session looks like no session', async () => {
     const { go } = await setup({ signedIn: false });
 
-    expect(await go(RouteName.Today)).toBe(RoutePath.Start);
+    expect(await go(RouteName.Calendar)).toBe(RoutePath.Start);
   });
 
   it('falls back to the Screening screen, which can retry, when the question cannot be answered', async () => {
@@ -209,6 +208,6 @@ describe('the safety guard', () => {
       api: () => ({ getSafety: () => Promise.reject(new ApiError(500)) }),
     });
 
-    expect(await go(RouteName.Today)).toBe(RoutePath.Screening);
+    expect(await go(RouteName.Calendar)).toBe(RoutePath.Screening);
   });
 });

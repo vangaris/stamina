@@ -13,10 +13,12 @@ describe('toRouteAfterReveal', () => {
   it('sends an installed iPhone straight to Today', () => {
     expect(
       toRouteAfterReveal(makeHost({ userAgent: IPHONE_USER_AGENT, navigatorStandalone: true })),
-    ).toBe(RoutePath.Today);
+    ).toBe(RoutePath.Calendar);
   });
 
   it('sends everyone else straight to Today', () => {
-    expect(toRouteAfterReveal(makeHost({ userAgent: DESKTOP_USER_AGENT }))).toBe(RoutePath.Today);
+    expect(toRouteAfterReveal(makeHost({ userAgent: DESKTOP_USER_AGENT }))).toBe(
+      RoutePath.Calendar,
+    );
   });
 });

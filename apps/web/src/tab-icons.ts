@@ -6,7 +6,6 @@ import { TabId } from './enums/tab-id.ts';
  * loads those through Node, which cannot load a UI package.
  */
 export const TAB_ICONS: Readonly<Record<TabId, IconName>> = {
-  [TabId.Today]: IconName.Today,
   [TabId.Calendar]: IconName.Calendar,
   [TabId.Meals]: IconName.Meals,
   [TabId.Progress]: IconName.Progress,

@@ -15,7 +15,7 @@ describe('toRouteAfterReport', () => {
   it.each([StopOutcomeKind.Rest, StopOutcomeKind.AreaExcluded])(
     'leaves the Session for Today and stays put outside one (%s)',
     (kind) => {
-      expect(toRouteAfterReport(kind, true)).toBe(RoutePath.Today);
+      expect(toRouteAfterReport(kind, true)).toBe(RoutePath.Calendar);
       expect(toRouteAfterReport(kind, false)).toBeUndefined();
     },
   );

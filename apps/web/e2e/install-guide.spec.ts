@@ -29,7 +29,7 @@ test.describe('an iPhone in a browser tab', () => {
     await expectNoAccessibilityViolations(page);
 
     await page.getByTestId('install-skip').click();
-    await expect(page).toHaveURL(/\/today$/);
+    await expect(page).toHaveURL(/\/calendar$/);
   });
 
   test('"Done" goes on to Today too', async ({ page }, testInfo) => {
@@ -40,7 +40,7 @@ test.describe('an iPhone in a browser tab', () => {
 
     await page.getByTestId('install-done').click();
 
-    await expect(page).toHaveURL(/\/today$/);
+    await expect(page).toHaveURL(/\/calendar$/);
   });
 });
 
@@ -50,5 +50,5 @@ test('everyone else goes straight from the reveal to Today', async ({ page }, te
 
   await page.getByTestId('reveal-continue').click();
 
-  await expect(page).toHaveURL(/\/today$/);
+  await expect(page).toHaveURL(/\/calendar$/);
 });

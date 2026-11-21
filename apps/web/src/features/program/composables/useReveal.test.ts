@@ -132,7 +132,7 @@ describe('useReveal', () => {
 
     flow.continueOn();
 
-    expect(onNavigate).toHaveBeenCalledWith(RoutePath.Today);
+    expect(onNavigate).toHaveBeenCalledWith(RoutePath.Calendar);
   });
 
   it('continues to the install guide on an iPhone in a browser tab', async () => {
@@ -148,6 +148,6 @@ describe('useReveal', () => {
 
     flow.continueOn();
 
-    expect(onNavigate).toHaveBeenCalledWith(RoutePath.Today);
+    expect(onNavigate).toHaveBeenCalledWith(RoutePath.Calendar);
   });
 });

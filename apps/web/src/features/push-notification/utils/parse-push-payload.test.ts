@@ -11,13 +11,13 @@ describe('parsePushPayload', () => {
     const raw = JSON.stringify({
       title: 'Stamina',
       body: 'Time for your daily Check-in',
-      url: '/today',
+      url: '/calendar',
     });
 
     expect(parsePushPayload(raw, 'en')).toEqual({
       title: 'Stamina',
       body: 'Time for your daily Check-in',
-      url: '/today',
+      url: '/calendar',
     });
   });
 

@@ -14,7 +14,7 @@ export const INSTALL_GUIDE_REASONS: readonly InstallGuideReason[] = [
 ];
 
 /** Where the guide leaves to, whether it was followed or skipped. */
-export const ROUTE_AFTER_INSTALL_GUIDE = RoutePath.Today;
+export const ROUTE_AFTER_INSTALL_GUIDE = RoutePath.Calendar;
 
 /** The icon of the Share button, drawn in the guide: a square open at the top with an arrow rising from it. */
 export const SHARE_ICON_PATHS = {

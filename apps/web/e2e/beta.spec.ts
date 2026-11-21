@@ -14,7 +14,7 @@ test('feedback is one tap away on Today and Progress, and invites open up after 
   test.setTimeout(JOURNEY_TIMEOUT_MS);
   await signUpToReveal(page, testInfo.title);
   await page.getByTestId('reveal-continue').click();
-  await expect(page).toHaveURL(/\/today$/);
+  await expect(page).toHaveURL(/\/calendar$/);
 
   // Feedback from Today.
   await page.getByTestId('feedback-open').click();
@@ -35,7 +35,7 @@ test('feedback is one tap away on Today and Progress, and invites open up after 
   await expect(page.getByTestId('invite-row')).toHaveCount(0);
 
   // The first Check-in makes them active: three codes appear and stay the same on reload.
-  await page.goto('/today');
+  await page.goto('/calendar');
   await page.getByTestId('checkin-score-4').click();
   await page.getByTestId('checkin-score-2').click();
   await page.getByTestId('checkin-score-3').click();

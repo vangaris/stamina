@@ -15,7 +15,7 @@ test('"I played" hard the day before a heavy Session suggests a change; acceptin
   // always falls inside its recovery window, whatever day the test runs on.
   await signUpToReveal(page, testInfo.title, { flexibleWeek: true });
   await page.getByTestId('reveal-continue').click();
-  await expect(page).toHaveURL(/\/today$/);
+  await expect(page).toHaveURL(/\/calendar$/);
   await expect(page.getByTestId('adaptation-card')).toHaveCount(0);
 
   // One tap: hard effort, from what the person said about their sport.
@@ -52,7 +52,7 @@ test('Undo on the change card puts the week back as it was', async ({ page }, te
   test.setTimeout(JOURNEY_TIMEOUT_MS);
   await signUpToReveal(page, testInfo.title, { flexibleWeek: true });
   await page.getByTestId('reveal-continue').click();
-  await expect(page).toHaveURL(/\/today$/);
+  await expect(page).toHaveURL(/\/calendar$/);
 
   await page.getByTestId('week-link').click();
   await expect(page.getByTestId('week-list')).toBeVisible();
@@ -87,7 +87,7 @@ test('"Choose another way" asks how far, maps a typed idea to a change, and give
   test.setTimeout(JOURNEY_TIMEOUT_MS);
   await signUpToReveal(page, testInfo.title, { flexibleWeek: true });
   await page.getByTestId('reveal-continue').click();
-  await expect(page).toHaveURL(/\/today$/);
+  await expect(page).toHaveURL(/\/calendar$/);
 
   await page.getByTestId('played-open').click();
   await page.getByTestId('played-save').click();

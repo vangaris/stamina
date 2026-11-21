@@ -60,7 +60,7 @@ describe('the paused screen', () => {
 
     await flow.load();
 
-    expect(onNavigate).toHaveBeenCalledWith(RoutePath.Today);
+    expect(onNavigate).toHaveBeenCalledWith(RoutePath.Calendar);
   });
 
   it('confirms a doctor has seen the person, asks where they stand again and goes to Today', async () => {
@@ -74,7 +74,7 @@ describe('the paused screen', () => {
       RequestType.ConfirmDoctorSeen,
       RequestType.GetSafety,
     ]);
-    expect(onNavigate).toHaveBeenCalledWith(RoutePath.Today);
+    expect(onNavigate).toHaveBeenCalledWith(RoutePath.Calendar);
     expect(flow.busy.value).toBe(false);
   });
 
@@ -163,7 +163,7 @@ describe('the questions a report owes', () => {
     const { flow, onNavigate } = await confirmed([StopFlag.Fainting], [StopFlag.HeadKnock]);
 
     expect(flow.step.value).toBe(PausedStep.Confirm);
-    expect(onNavigate).toHaveBeenCalledWith(RoutePath.Today);
+    expect(onNavigate).toHaveBeenCalledWith(RoutePath.Calendar);
   });
 
   it('sends only those answers, settles what was owed and goes to Today', async () => {
@@ -183,7 +183,7 @@ describe('the questions a report owes', () => {
       RequestType.RecheckScreening,
       RequestType.GetSafety,
     ]);
-    expect(onNavigate).toHaveBeenCalledWith(RoutePath.Today);
+    expect(onNavigate).toHaveBeenCalledWith(RoutePath.Calendar);
   });
 
   it('does not send while a question is unanswered', async () => {

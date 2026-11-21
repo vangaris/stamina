@@ -28,7 +28,8 @@ export async function expectNoTruncation(page: Page) {
       if (el.matches('.sr-only')) continue;
       const style = getComputedStyle(el);
       if (style.display === 'none' || style.visibility === 'hidden') continue;
-      const hidesX = ['hidden', 'clip'].includes(style.overflowX) || style.textOverflow === 'ellipsis';
+      const hidesX =
+        ['hidden', 'clip'].includes(style.overflowX) || style.textOverflow === 'ellipsis';
       const clampsY = style.webkitLineClamp !== 'none' && style.webkitLineClamp !== '';
       const cutX = hidesX && el.scrollWidth > el.clientWidth + 1;
       const cutY = clampsY && el.scrollHeight > el.clientHeight + 1;

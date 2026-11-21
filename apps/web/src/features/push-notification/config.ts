@@ -2,7 +2,7 @@ import { PushLanguage } from './enums/push-language.ts';
 import type { PushFallbackCopy } from './types.ts';
 
 /** Where a tap on a reminder goes when the push names no usable path. */
-export const PUSH_DEFAULT_URL = '/today';
+export const PUSH_DEFAULT_URL = '/calendar';
 
 /** The app icon and the small monochrome badge a notification shows (both are in the precache). */
 export const NOTIFICATION_ICON = '/pwa-192x192.png';

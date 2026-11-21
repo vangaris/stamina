@@ -73,6 +73,6 @@ export async function signUpToToday(page: Page, testTitle: string, email?: strin
   await answerScreening(page);
   await page.getByRole('button', { name: 'Continue' }).click();
   await continueFromOutcome(page);
-  await expect(page).toHaveURL(/\/today$/);
-  await expect(page.getByRole('heading', { name: 'Today' })).toBeVisible();
+  await expect(page).toHaveURL(/\/calendar$/);
+  await expect(page.getByRole('heading', { name: 'Calendar' })).toBeVisible();
 }

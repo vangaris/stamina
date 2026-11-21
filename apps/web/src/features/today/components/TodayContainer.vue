@@ -19,11 +19,13 @@ import { Week4PromptContainer } from '../../week4-prompt/index.ts';
 import { useAskAboutReminder } from '../composables/useAskAboutReminder.ts';
 import { useToday } from '../composables/useToday.ts';
 import { TodayStatus } from '../enums/today-status.ts';
+import type { TodayContainerProps } from '../types.ts';
 import { toTimelineExtras } from '../utils/to-timeline-extras.ts';
 import TodayHeader from './TodayHeader.vue';
 import TodayTimeline from './TodayTimeline.vue';
 import TodayWaterBar from './TodayWaterBar.vue';
 
+const props = withDefaults(defineProps<TodayContainerProps>(), { embedded: false });
 const { t } = useI18n();
 const { locale } = i18n.global;
 const router = useRouter();
@@ -66,7 +68,7 @@ onMounted(() => {
 
 <template>
   <section class="flex flex-col gap-4">
-    <TodayHeader :date="date" :locale="locale" :summary="summary" />
+    <TodayHeader :date="date" :locale="locale" :summary="summary" :embedded="props.embedded" />
     <div class="flex flex-col gap-4">
       <AdaptationContainer :refresh-key="suggestionsKey" />
       <RestNoticeContainer />

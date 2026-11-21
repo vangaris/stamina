@@ -17,7 +17,7 @@ test('"I played" shows its Load before saving, then the Activity and the week Lo
   test.setTimeout(JOURNEY_TIMEOUT_MS);
   await signUpToReveal(page, testInfo.title);
   await page.getByTestId('reveal-continue').click();
-  await expect(page).toHaveURL(/\/today$/);
+  await expect(page).toHaveURL(/\/calendar$/);
 
   // One tap opens the sheet, filled in from what the person said about their sport.
   await page.getByTestId('played-open').click();

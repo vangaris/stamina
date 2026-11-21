@@ -6,8 +6,8 @@ import { CalendarView } from './enums/calendar-view.ts';
 
 export const ROUTE_WHEN_SIGNED_OUT = RoutePath.Start;
 
-/** The view the Calendar opens on. */
-export const DEFAULT_CALENDAR_VIEW = CalendarView.Week;
+/** The view the Calendar opens on: the Day view of today, which holds what Today held. */
+export const DEFAULT_CALENDAR_VIEW = CalendarView.Day;
 
 /** What a request that failed shows: the message for its error code, else the generic one. */
 export const LOAD_ERROR_KEYS: Partial<Record<AppErrorCode, CalendarMessageKey>> = {

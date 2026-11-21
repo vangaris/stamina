@@ -53,7 +53,7 @@ describe('useReferred: arriving', () => {
   it('sends a cleared person on to Today and someone without a Screening to Screening', async () => {
     const cleared = await setup([]);
     await cleared.flow.load();
-    expect(cleared.onNavigate).toHaveBeenCalledWith(RoutePath.Today);
+    expect(cleared.onNavigate).toHaveBeenCalledWith(RoutePath.Calendar);
 
     const none = await setup(null);
     await none.flow.load();

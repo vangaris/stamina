@@ -6,7 +6,7 @@ const dataOf = (url: unknown) => ({ url });
 
 describe('resolveNotificationUrl', () => {
   it('opens a path on this origin', () => {
-    expect(resolveNotificationUrl(dataOf('/today'), ORIGIN)).toBe(`${ORIGIN}/today`);
+    expect(resolveNotificationUrl(dataOf('/calendar'), ORIGIN)).toBe(`${ORIGIN}/calendar`);
     expect(resolveNotificationUrl(dataOf('/settings/reminders?x=1'), ORIGIN)).toBe(
       `${ORIGIN}/settings/reminders?x=1`,
     );
@@ -17,20 +17,20 @@ describe('resolveNotificationUrl', () => {
   });
 
   it.each([
-    'https://evil.example/today',
-    '//evil.example/today',
-    'http://app.stamina.example/today',
+    'https://evil.example/calendar',
+    '//evil.example/calendar',
+    'http://app.stamina.example/calendar',
     'javascript:alert(1)',
     'http://',
     '',
-  ])('falls back to Today for a URL that is not on this origin: "%s"', (url) => {
-    expect(resolveNotificationUrl(dataOf(url), ORIGIN)).toBe(`${ORIGIN}/today`);
+  ])('falls back to the Calendar for a URL that is not on this origin: "%s"', (url) => {
+    expect(resolveNotificationUrl(dataOf(url), ORIGIN)).toBe(`${ORIGIN}/calendar`);
   });
 
   it.each([undefined, null, 'text', 7, {}, { url: 7 }, { url: null }])(
-    'falls back to Today when the notification carries no url: %j',
+    'falls back to the Calendar when the notification carries no url: %j',
     (data) => {
-      expect(resolveNotificationUrl(data, ORIGIN)).toBe(`${ORIGIN}/today`);
+      expect(resolveNotificationUrl(data, ORIGIN)).toBe(`${ORIGIN}/calendar`);
     },
   );
 });

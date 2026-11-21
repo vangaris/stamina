@@ -27,8 +27,8 @@ test('a browser error reaches Sentry without the user data around it', async ({
     });
   });
 
-  await page.goto(`/today?note=${SENTINELS.query}`);
-  await expect(page.getByRole('heading', { name: 'Today' })).toBeVisible();
+  await page.goto(`/calendar?note=${SENTINELS.query}`);
+  await expect(page.getByRole('heading', { name: 'Calendar' })).toBeVisible();
   await page.evaluate((s) => {
     localStorage.setItem('profile', s.storage);
     console.log(s.console);

@@ -35,6 +35,9 @@ test('the Calendar opens Week, Month and Day from the read model, and a Session 
 
   await page.goto('/calendar');
   await expect(page.getByRole('heading', { level: 1, name: 'Calendar' })).toBeVisible();
+  // The Calendar opens on the Day view of today; the Week view is one tab away.
+  await expect(page.getByTestId('calendar-day')).toBeVisible();
+  await page.getByRole('tab', { name: 'Week', exact: true }).click();
 
   // Week: seven days, today marked.
   await expect(page.getByTestId('calendar-week')).toBeVisible();
@@ -67,6 +70,7 @@ test.describe('in Greek', () => {
 
     await page.goto('/calendar');
     await checkGreekScreen(page, 'nav.calendar', ['calendar.today', 'calendar.view.month']);
+    await page.getByRole('tab', exact('calendar.view.week')).click();
     await expect(page.getByTestId('calendar-week')).toBeVisible();
 
     const sessionDay = await findSessionDayInMonth(
@@ -109,6 +113,7 @@ test('adding an Event opens the Change flow, and the Event can be cancelled from
   await expect(flow).toBeHidden();
 
   // The Event is on today's cell and in the Day view, where it can be cancelled.
+  await page.getByRole('tab', { name: 'Week', exact: true }).click();
   await expect(page.getByTestId('calendar-week')).toContainText('1 Activity');
   await page.getByRole('tab', { name: 'Day', exact: true }).click();
   await expect(page.getByTestId('event-row')).toHaveCount(1);
@@ -134,7 +139,8 @@ test('a tournament two weeks ahead can be prepared for: the draft is shown, acce
   await page.getByTestId('event-save').click();
   await expect(page.getByTestId('event-sheet')).toBeHidden();
 
-  // Two weeks on, open that day, and prepare.
+  // Two weeks on, open that day from the Week view, and prepare.
+  await page.getByRole('tab', { name: 'Week', exact: true }).click();
   await page.getByTestId('calendar-next').click();
   await page.getByTestId('calendar-next').click();
   await page.getByTestId(`calendar-day-${day}`).click();

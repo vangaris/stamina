@@ -196,7 +196,7 @@ describe('the other outcomes', () => {
 
     flow.continueFromOutcome();
 
-    expect(onNavigate).toHaveBeenCalledWith(RoutePath.Today);
+    expect(onNavigate).toHaveBeenCalledWith(RoutePath.Calendar);
     expect(onDone).toHaveBeenCalledOnce();
   });
 });

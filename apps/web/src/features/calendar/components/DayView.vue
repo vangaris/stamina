@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { EventList } from '../../calendar-event/index.ts';
 import { SessionFocusTag } from '../../program/index.ts';
+import { TodayContainer } from '../../today/index.ts';
 import { AdviceTopicKind } from '@stamina/contracts';
 import { Button, ButtonVariant } from '@stamina/ui-button';
 import { Card } from '@stamina/ui-card';
@@ -29,7 +30,9 @@ const { t } = useI18n();
         @changed="$emit('changed')"
       />
     </div>
-    <Card v-if="cell.session" data-testid="calendar-day-session">
+    <!-- Today holds the Check-in, water, suggestions, the timeline and "I played"; other days show the plan as the Calendar read it. -->
+    <TodayContainer v-if="cell.date === today" embedded />
+    <Card v-else-if="cell.session" data-testid="calendar-day-session">
       <div class="flex flex-col gap-3">
         <div class="flex items-start justify-between gap-2">
           <div class="flex flex-col">

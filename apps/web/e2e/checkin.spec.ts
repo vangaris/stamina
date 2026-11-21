@@ -22,7 +22,7 @@ test('three taps answer the Check-in on Today, then "Something unusual" lists th
   test.setTimeout(JOURNEY_TIMEOUT_MS);
   await signUpToReveal(page, testInfo.title);
   await page.getByTestId('reveal-continue').click();
-  await expect(page).toHaveURL(/\/today$/);
+  await expect(page).toHaveURL(/\/calendar$/);
 
   // One question per screen: sleep, soreness, energy. The third answer sends it.
   const heading = page.getByTestId('checkin-heading');
@@ -66,7 +66,7 @@ test('"Change my answers" asks the three questions again and the new answers cou
   test.setTimeout(JOURNEY_TIMEOUT_MS);
   await signUpToReveal(page, testInfo.title);
   await page.getByTestId('reveal-continue').click();
-  await expect(page).toHaveURL(/\/today$/);
+  await expect(page).toHaveURL(/\/calendar$/);
 
   await page.getByTestId('checkin-score-4').click();
   await page.getByTestId('checkin-score-2').click();

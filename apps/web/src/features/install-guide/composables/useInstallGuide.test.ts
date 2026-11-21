@@ -26,7 +26,7 @@ describe('useInstallGuide', () => {
 
     flow.done();
 
-    expect(onNavigate).toHaveBeenCalledWith(RoutePath.Today);
+    expect(onNavigate).toHaveBeenCalledWith(RoutePath.Calendar);
   });
 
   it('goes on to Today with Skip', () => {
@@ -34,7 +34,7 @@ describe('useInstallGuide', () => {
 
     flow.skip();
 
-    expect(onNavigate).toHaveBeenCalledWith(RoutePath.Today);
+    expect(onNavigate).toHaveBeenCalledWith(RoutePath.Calendar);
   });
 
   it.each([
@@ -47,7 +47,7 @@ describe('useInstallGuide', () => {
 
       flow.check();
 
-      expect(onNavigate).toHaveBeenCalledWith(RoutePath.Today);
+      expect(onNavigate).toHaveBeenCalledWith(RoutePath.Calendar);
     },
   );
 });
