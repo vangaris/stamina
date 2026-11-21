@@ -15,6 +15,22 @@ export interface UseAddEventOptions {
   now?: () => Date;
 }
 
+export interface UseEventPrepOptions {
+  onNavigate: (path: RoutePath) => void;
+  /** Called after the plan changed (the reshape accepted or undone): read the Calendar again. */
+  onChanged: () => void;
+  mediator?: Mediator;
+}
+
+export interface EventPrepSheetProps {
+  /** The tournament to prepare for. */
+  activityId: string;
+}
+
+export interface EventPrepSheetEmits {
+  (event: 'changed'): void;
+}
+
 export interface UseCancelEventOptions {
   onNavigate: (path: RoutePath) => void;
   /** Called after an Event was cancelled: read the calendar again. */

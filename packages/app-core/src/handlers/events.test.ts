@@ -1,4 +1,10 @@
-import { ActivityRejection, RecordStatus, SportKind, type AddEvent } from '@stamina/contracts';
+import {
+  ActivityRejection,
+  EventPrepRefusal,
+  RecordStatus,
+  SportKind,
+  type AddEvent,
+} from '@stamina/contracts';
 import { ActivitySource, addDays, EventKind, Intensity, LaunchSport } from '@stamina/domain';
 import { newId } from '@stamina/ids';
 import { describe, expect, it } from 'vitest';
@@ -6,7 +12,17 @@ import { QUEUED_RESULT } from '../config.ts';
 import { createAppSync } from '../create-app-sync.ts';
 import { createServices } from '../create-services.ts';
 import { ServicesMode } from '../enums/services-mode.ts';
-import { addEvent, cancelEvent, exportData, getCalendar, isQueued, logActivity } from '../index.ts';
+import {
+  AppErrorCode,
+  acceptEventPrep,
+  addEvent,
+  cancelEvent,
+  exportData,
+  getCalendar,
+  getEventPrep,
+  isQueued,
+  logActivity,
+} from '../index.ts';
 import { signedUp } from '../testing/signed-up.ts';
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -123,5 +139,38 @@ describe('Events through the mediator', () => {
     expect((await mediator.send(exportData())).activityCancels).toEqual([
       expect.objectContaining({ activityId: event.id, reason: 'played' }),
     ]);
+  });
+});
+
+describe('preparing for a tournament through the mediator', () => {
+  it('says there is nothing to change for a tournament the fake has no Sessions around', async () => {
+    const { mediator } = await setup();
+    const event = eventOn(addDays(today(), 20), { kind: EventKind.Tournament });
+    await mediator.send(addEvent(event));
+
+    expect(await mediator.send(getEventPrep(event.id))).toEqual({
+      refusal: EventPrepRefusal.NothingToChange,
+      changes: [],
+    });
+    expect(await mediator.send(acceptEventPrep(event.id))).toEqual({
+      status: RecordStatus.Rejected,
+      reason: EventPrepRefusal.NothingToChange,
+    });
+  });
+
+  it('finds only a planned tournament, and needs the server', async () => {
+    const { mediator, network } = await setup();
+    const padel = eventOn(addDays(today(), 5));
+    await mediator.send(addEvent(padel));
+
+    await expect(mediator.send(getEventPrep(padel.id))).rejects.toBeDefined();
+    await expect(mediator.send(acceptEventPrep(newId()))).rejects.toBeDefined();
+    network.online = false;
+    await expect(mediator.send(getEventPrep(padel.id))).rejects.toMatchObject({
+      code: AppErrorCode.Offline,
+    });
+    await expect(mediator.send(acceptEventPrep(padel.id))).rejects.toMatchObject({
+      code: AppErrorCode.Offline,
+    });
   });
 });

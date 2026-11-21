@@ -26,6 +26,8 @@ export enum RequestType {
   GetChangeOptions = 'GetChangeOptions',
   AddEvent = 'AddEvent',
   CancelEvent = 'CancelEvent',
+  GetEventPrep = 'GetEventPrep',
+  AcceptEventPrep = 'AcceptEventPrep',
   InterpretIdea = 'InterpretIdea',
   SaveTrainingStyle = 'SaveTrainingStyle',
   CreateProgram = 'CreateProgram',

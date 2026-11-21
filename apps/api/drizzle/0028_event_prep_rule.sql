@@ -1,0 +1,4 @@
+ALTER TABLE "adaptation" DROP CONSTRAINT "adaptation_rule_valid";--> statement-breakpoint
+ALTER TABLE "change_set" DROP CONSTRAINT "change_set_trigger_valid";--> statement-breakpoint
+ALTER TABLE "adaptation" ADD CONSTRAINT "adaptation_rule_valid" CHECK ("adaptation"."rule_id" in ('unplanned-activity', 'poor-checkin', 'sore-area', 'low-sleep', 'low-energy', 'deload-load', 'deload-checkins', 'deload-effort', 'repeat-week', 'restart-block', 'event-prep'));--> statement-breakpoint
+ALTER TABLE "change_set" ADD CONSTRAINT "change_set_trigger_valid" CHECK ("change_set"."trigger" in ('unplanned-activity', 'poor-checkin', 'sore-area', 'low-sleep', 'low-energy', 'deload-load', 'deload-checkins', 'deload-effort', 'repeat-week', 'restart-block', 'event-prep'));

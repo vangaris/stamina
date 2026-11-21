@@ -16,6 +16,7 @@ const PARAMS: Record<AdaptationRule, string[]> = {
   [AdaptationRule.DeloadEffort]: ['sessions', 'margin'],
   [AdaptationRule.RepeatWeek]: ['missed', 'weekInBlock'],
   [AdaptationRule.RestartBlock]: ['daysOff'],
+  [AdaptationRule.EventPrep]: [],
 };
 
 describe('toReasonMessage', () => {

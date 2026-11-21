@@ -554,6 +554,8 @@ Style values: simple gym, CrossFit, calisthenics, weightlifting, Hyrox. Lead-in 
     *   [ ] Added load never exceeds `EVENT_PREP_LOAD_CAP`. A stop flag, Limited mode, Screening or Nutrition-off blocks it.
     *   [ ] Accept writes one change set across the weeks, and undo restores them.
 
+> **As built (ticket 44).** `planEventPrep` eases off the three days before a tournament and may add one set to main lifts in the fourteen days before that, up to `EVENT_PREP_LOAD_CAP` (a 10% placeholder awaiting Vang and a physio) of each week's planned sets. The reshape is a Prepare sheet on the Event row with `GET` and `POST /activities/{id}/prep`, one Change set (rule `event-prep`, scope `program`), migration `0028`. See the ticket notes for the deviations.
+
 #### 1. `packages/domain/src/config.ts` (Modify), `utils/plan-event-prep.ts` and `.test.ts` (Create)
 
 *   **Proposed Changes**: `EVENT_PREP_LOAD_CAP` is set by Vang and a physio before this ticket merges. The pure function reshapes affected weeks with a Deload-variant taper, within the cap.

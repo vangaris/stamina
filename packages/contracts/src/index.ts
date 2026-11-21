@@ -130,7 +130,7 @@ export {
 export { recheckScreeningSchema } from './recheck-screening-schema.ts';
 export { ActivityRejection } from './enums/activity-rejection.ts';
 export { ActivitySubpath } from './enums/activity-subpath.ts';
-export { activityPath, cancelEventPath } from './utils/activity-path.ts';
+export { activityPath, cancelEventPath, eventPrepPath } from './utils/activity-path.ts';
 export {
   addEventResultSchema,
   addEventSchema,
@@ -301,7 +301,10 @@ export type {
   StopStateResponse,
   SubmitCheckin,
   SubmitCheckinResult,
+  AcceptEventPrepResult,
   AddEvent,
+  EventPrepChange as EventPrepChangeView,
+  EventPrepDraft,
   AddEventResult,
   CancelEventResult,
   LoggedActivity,
@@ -351,3 +354,9 @@ export {
   typedIdeaResultSchema,
   typedIdeaSchema,
 } from './change-flow-schema.ts';
+export { EventPrepRefusal } from './enums/event-prep-refusal.ts';
+export {
+  acceptEventPrepResultSchema,
+  eventPrepChangeSchema,
+  eventPrepDraftSchema,
+} from './event-prep-schema.ts';

@@ -54,6 +54,19 @@ describe('useCalendar', () => {
     expect(flow.cells.value.filter(({ session }) => session !== null)).toHaveLength(1);
   });
 
+  it('reads again without the loading state on refresh, so what is open over the day keeps its place', async () => {
+    const { flow, state } = setup();
+    await flow.load();
+    state.days.set('2026-11-10', sessionCell('2026-11-10'));
+
+    const refreshing = flow.refresh();
+    expect(flow.status.value).toBe(CalendarStatus.Ready);
+    await refreshing;
+
+    expect(flow.status.value).toBe(CalendarStatus.Ready);
+    expect(flow.cells.value.filter(({ session }) => session !== null)).toHaveLength(1);
+  });
+
   it('asks for one day, the whole month grid, or the week as the view changes', async () => {
     const { flow, asked } = setup();
 

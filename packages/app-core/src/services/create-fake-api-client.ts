@@ -3,6 +3,7 @@ import {
   ApiError,
   DatabaseStatus,
   DoctorOkRejection,
+  EventPrepRefusal,
   HealthStatus,
   HttpStatus,
   ProfileRejection,
@@ -45,6 +46,7 @@ import {
   summariseProgress,
   toChangeScope,
   type TrainingStyle,
+  EventKind,
   IdeaOutcome,
   detectHealthWording,
   matchTypedIdea,
@@ -116,6 +118,13 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
   /** Per user: the "Other" sport asked for (the fake has no approvals). */
   const sportRequests = new Map<string, UserExport['sportRequests'][number]>();
   const programs = new Map<string, FakeWeek>();
+  /** The user's planned tournament with this id, or the server's `404`. */
+  const requireTournament = (userId: string, id: string): void => {
+    const found = activityLog
+      .events(userId)
+      .some((event) => event.id === id && event.eventKind === EventKind.Tournament);
+    if (!found) throw new ApiError(HttpStatus.NotFound);
+  };
   /** A Session id a revision replaced, and the id of its current row: the old id still opens the Session, like the server's. */
   const supersededBy = new Map<string, string>();
   const readProgram = (userId: string): ProgramWeek | null => {
@@ -549,6 +558,16 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
       const result = activityLog.cancelEvent(await requireUserId(), id);
       if (result === null) throw new ApiError(HttpStatus.NotFound);
       return result;
+    },
+    // The fake keeps one stored week, so it never has Sessions to ease off or build: a tournament
+    // is a known one or not found, and the rules' answer is always "nothing to change".
+    getEventPrep: async (id) => {
+      requireTournament(await requireUserId(), id);
+      return { refusal: EventPrepRefusal.NothingToChange, changes: [] };
+    },
+    acceptEventPrep: async (id) => {
+      requireTournament(await requireUserId(), id);
+      return { status: RecordStatus.Rejected, reason: EventPrepRefusal.NothingToChange };
     },
     getWeekLoad: async () => {
       const context = await activityContext();

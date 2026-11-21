@@ -37,6 +37,11 @@ import type {
   typedIdeaResultSchema,
   typedIdeaSchema,
 } from './change-flow-schema.ts';
+import type {
+  acceptEventPrepResultSchema,
+  eventPrepChangeSchema,
+  eventPrepDraftSchema,
+} from './event-prep-schema.ts';
 import type { exerciseLikesSchema } from './exercise-likes-schema.ts';
 import type { trainingStyleSchema } from './training-style-schema.ts';
 import type {
@@ -245,6 +250,9 @@ export type SessionResponse = z.infer<typeof sessionResponseSchema>;
 export type LogSetResult = z.infer<typeof logSetResultSchema>;
 export type FinishSessionResult = z.infer<typeof finishSessionResultSchema>;
 export type LogActivity = z.infer<typeof logActivitySchema>;
+export type EventPrepChange = z.infer<typeof eventPrepChangeSchema>;
+export type EventPrepDraft = z.infer<typeof eventPrepDraftSchema>;
+export type AcceptEventPrepResult = z.infer<typeof acceptEventPrepResultSchema>;
 export type AddEvent = z.infer<typeof addEventSchema>;
 export type AddEventResult = z.infer<typeof addEventResultSchema>;
 export type CancelEventResult = z.infer<typeof cancelEventResultSchema>;
@@ -374,6 +382,8 @@ export interface ApiClient {
   logActivity(activity: LogActivity): Promise<LogActivityResult>;
   addEvent(event: AddEvent): Promise<AddEventResult>;
   cancelEvent(activityId: string): Promise<CancelEventResult>;
+  getEventPrep(activityId: string): Promise<EventPrepDraft>;
+  acceptEventPrep(activityId: string): Promise<AcceptEventPrepResult>;
   /** The week that holds today: its Load, the average of the weeks before, and its Activities. */
   getWeekLoad(): Promise<WeekLoad>;
   /** One cell per day from `from` to `to` (`YYYY-MM-DD`, both included, at most 42 days); a longer range is an `ApiError` 400. */

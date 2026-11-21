@@ -768,7 +768,8 @@
       "repeat-week": "You missed {missed, plural, one {# Session} other {# Sessions}} in week {weekInBlock}.",
       "restart-block": "It has been {daysOff} days since your last Session.",
       "low-sleep": "Your sleep was {sleep} out of 5 in today's Check-in, and a heavy Session is planned.",
-      "low-energy": "Your energy was {energy} out of 5 in today's Check-in, and a heavy Session is planned."
+      "low-energy": "Your energy was {energy} out of 5 in today's Check-in, and a heavy Session is planned.",
+      "event-prep": "You are preparing for a tournament."
     },
     "changed": "Your plan was changed.",
     "undo": "Undo",
@@ -836,6 +837,34 @@
       "cancel": "Cancel event",
       "cancelLabel": "Cancel {event}",
       "cancelFailed": "We couldn't cancel that. Please try again."
+    }
+  },
+  "eventPrep": {
+    "title": "Prepare for this tournament",
+    "close": "Close",
+    "intro": "We can ease off the days before the tournament, and add a little work in the weeks before that. Nothing changes until you accept, and you can undo it afterwards.",
+    "loading": "Looking at your weeks…",
+    "loadFailed": "We couldn't look at your weeks.",
+    "retry": "Try again",
+    "prepare": "Prepare",
+    "accept": "Change my plan",
+    "notNow": "Not now",
+    "done": "Done",
+    "undo": "Undo",
+    "accepted": "Your plan is ready for the tournament.",
+    "undone": "Your plan is back as it was.",
+    "failed": "That didn't work. Your plan is as it was.",
+    "change": {
+      "taper": "{day}: easier, {before} sets → {after}, one more rep in reserve",
+      "build": "{day}: a little more, {before} sets → {after}"
+    },
+    "refusal": {
+      "limited": "Your plan is already kept gentle, so we don't add or change anything for this tournament.",
+      "nutrition-off": "Because of your Screening answers we keep your plan as it is for this tournament.",
+      "paused": "Training is paused right now, so we can't change your plan.",
+      "too-late": "This tournament is today or past, so there is nothing to prepare.",
+      "already-prepared": "Your plan is already prepared for this tournament. Undo it first if you want to look again.",
+      "nothing-to-change": "Your weeks need no change for this tournament."
     }
   },
   "today": {

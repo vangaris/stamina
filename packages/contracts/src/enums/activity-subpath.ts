@@ -6,4 +6,6 @@ export enum ActivitySubpath {
   Events = 'events',
   /** `POST /activities/{id}/cancel` takes an Event off the calendar. */
   Cancel = 'cancel',
+  /** `GET /activities/{id}/prep` drafts the reshape toward a tournament; `POST` accepts it. */
+  Prep = 'prep',
 }

@@ -48,7 +48,7 @@ onMounted(flow.load);
     <div class="flex items-center justify-between gap-2">
       <h1 class="text-xl font-semibold">{{ t('nav.calendar') }}</h1>
       <div class="flex items-center gap-2">
-        <AddEventSheet @changed="flow.load" />
+        <AddEventSheet @changed="flow.refresh" />
         <AdviceButton :topic="{ kind: AdviceTopicKind.Plan }" :label="t('advice.topic.plan')" />
       </div>
     </div>
@@ -105,7 +105,7 @@ onMounted(flow.load);
               :today="flow.today()"
               :locale="locale"
               @open-session="openSession"
-              @changed="flow.load"
+              @changed="flow.refresh"
             />
             <div
               v-else-if="id === CalendarView.Week && cells[0]"
@@ -115,7 +115,7 @@ onMounted(flow.load);
               <AdviceButton
                 :topic="{ kind: AdviceTopicKind.Week, startsOn: cells[0].date }"
                 :label="heading"
-                @changed="flow.load"
+                @changed="flow.refresh"
               />
             </div>
             <WeekView
