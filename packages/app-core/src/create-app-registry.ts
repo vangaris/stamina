@@ -32,6 +32,8 @@ import { logWeighInDefinition } from './handlers/log-weigh-in.ts';
 import { anotherIdeaDefinition } from './handlers/another-idea.ts';
 import { adviseDefinition } from './handlers/advise.ts';
 import { getExerciseDislikesDefinition } from './handlers/get-exercise-dislikes.ts';
+import { getChangeOptionsDefinition } from './handlers/get-change-options.ts';
+import { interpretIdeaDefinition } from './handlers/interpret-idea.ts';
 import { getExerciseLikesDefinition } from './handlers/get-exercise-likes.ts';
 import { getTrainingStyleDefinition } from './handlers/get-training-style.ts';
 import { listExercisesDefinition } from './handlers/list-exercises.ts';
@@ -88,6 +90,8 @@ export function createAppRegistry(): RequestRegistry<Services, Stores> {
     [RequestType.GetExerciseLikes]: getExerciseLikesDefinition,
     [RequestType.SaveExerciseLikes]: saveExerciseLikesDefinition,
     [RequestType.GetTrainingStyle]: getTrainingStyleDefinition,
+    [RequestType.GetChangeOptions]: getChangeOptionsDefinition,
+    [RequestType.InterpretIdea]: interpretIdeaDefinition,
     [RequestType.SaveTrainingStyle]: saveTrainingStyleDefinition,
     [RequestType.CreateProgram]: createProgramDefinition,
     [RequestType.GetSessionDetail]: getSessionDetailDefinition,

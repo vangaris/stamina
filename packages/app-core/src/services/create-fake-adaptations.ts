@@ -10,7 +10,13 @@ import {
   type ExportedAdaptation,
   type ProgramWeek,
 } from '@stamina/contracts';
-import { AdaptationStatus } from '@stamina/domain';
+import {
+  AdaptationChangeKind,
+  AdaptationRule,
+  AdaptationStatus,
+  ChangeScope,
+  type ChangeOption,
+} from '@stamina/domain';
 import type { FakeWeek } from '../types.ts';
 import { applyFakeAdaptation } from '../utils/apply-fake-adaptation.ts';
 
@@ -78,7 +84,49 @@ export function createFakeAdaptations() {
       b.some((other) => other.sessionId === sessionId && other.revision === revision),
     );
 
+  /**
+   * The Options the fake offers for an undecided unplanned-Activity suggestion: the Recovery swap
+   * and the dropped set on the Session's day, and the move when the suggestion itself is a move.
+   * The real rules decide this on the server; the fake only has to be consistent with itself.
+   */
+  const optionsOf = (row: StoredAdaptation): ChangeOption[] => {
+    const { adaptation } = row;
+    const sessionId = adaptation.basis[0]?.sessionId;
+    if (
+      row.decision !== null ||
+      adaptation.ruleId !== AdaptationRule.UnplannedActivity ||
+      sessionId === undefined
+    ) {
+      return [];
+    }
+    return [
+      {
+        id: 'recovery',
+        scope: ChangeScope.Day,
+        change: { kind: AdaptationChangeKind.SwapToRecovery, sessionId },
+      },
+      {
+        id: 'drop-set',
+        scope: ChangeScope.Day,
+        change: { kind: AdaptationChangeKind.DropSet, sessionId },
+      },
+      ...(adaptation.change.kind === AdaptationChangeKind.MoveSession
+        ? [
+            {
+              id: `move:${adaptation.change.to}`,
+              scope: ChangeScope.Week,
+              change: adaptation.change,
+            },
+          ]
+        : []),
+    ];
+  };
+
   return {
+    /** The Options for one of the user's suggestions; throws `NotFound` for another's. */
+    options(userId: string, id: string): ChangeOption[] {
+      return optionsOf(find(userId, id));
+    },
     /** Stores a pending suggestion for the user (a test or Dev fixture); the fake raises none itself. */
     seed(userId: string, adaptation: Adaptation): void {
       stored.set(userId, [
@@ -114,7 +162,7 @@ export function createFakeAdaptations() {
     accept(
       context: FakeAdaptationContext,
       id: string,
-      { basis }: AcceptAdaptation,
+      { basis, optionId }: AcceptAdaptation,
     ): AcceptAdaptationResult {
       const row = find(context.userId, id);
       if (row.decision?.status === AdaptationStatus.Accepted) {
@@ -140,7 +188,16 @@ export function createFakeAdaptations() {
       });
       if (!context.week || !sameBasis(basis, row.adaptation.basis)) return stale();
       if (!basisHolds(row.adaptation.basis, context)) return stale();
-      const applied = applyFakeAdaptation(context.week, row.adaptation.change, context.isUntouched);
+      const option =
+        optionId === undefined
+          ? undefined
+          : optionsOf(row).find(({ id: found }) => found === optionId);
+      if (optionId !== undefined && option === undefined) return stale();
+      const applied = applyFakeAdaptation(
+        context.week,
+        option?.change ?? row.adaptation.change,
+        context.isUntouched,
+      );
       if (!applied) return stale();
       context.commit(applied.week, applied.superseded);
       row.decision = { status: AdaptationStatus.Accepted, at: new Date().toISOString() };

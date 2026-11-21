@@ -21,7 +21,9 @@ import {
   createProgram,
   declineAdaptation,
   getAdaptations,
+  getChangeOptions,
   getSessionDetail,
+  interpretIdea,
   isQueued,
 } from '../index.ts';
 import { createFakeApiClient } from '../services/create-fake-api-client.ts';
@@ -352,5 +354,65 @@ describe('the log-safe pipeline for Adaptations', () => {
     expect(text).not.toContain(adaptation.id);
     expect(text).not.toContain(first.id);
     expect(text).not.toContain(SessionFocus.Lower);
+  });
+});
+
+describe('the Change flow through the mediator', () => {
+  it('offers Options for a suggestion and accepts the one the person chose', async () => {
+    const { mediator, seed, currentWeek, first } = await setup();
+    const adaptation = await seed({
+      ruleId: AdaptationRule.UnplannedActivity,
+      change: { kind: AdaptationChangeKind.SwapToRecovery, sessionId: first.id },
+    });
+
+    const { options } = await mediator.send(getChangeOptions(adaptation.id));
+    expect(options.map(({ id }) => id)).toEqual(['recovery', 'drop-set']);
+
+    const result = await mediator.send(acceptAdaptation(adaptation, 'drop-set'));
+    expect(isQueued(result)).toBe(false);
+    const week = await currentWeek();
+    expect(week.sessions.find(({ date }) => date === first.date)!.focus).toBe(first.focus);
+  });
+
+  it('turns a typed idea into an Option, pick one, or the safe reply, and refuses offline', async () => {
+    const { mediator, seed, network, first } = await setup();
+    const adaptation = await seed({
+      ruleId: AdaptationRule.UnplannedActivity,
+      change: { kind: AdaptationChangeKind.SwapToRecovery, sessionId: first.id },
+    });
+
+    expect(await mediator.send(interpretIdea(adaptation.id, 'make it lighter'))).toEqual({
+      outcome: 'option',
+      optionId: 'recovery',
+    });
+    expect(await mediator.send(interpretIdea(adaptation.id, 'surprise me'))).toEqual({
+      outcome: 'pick-one',
+    });
+    expect(await mediator.send(interpretIdea(adaptation.id, 'my knee hurts'))).toEqual({
+      outcome: 'safe',
+    });
+
+    network.online = false;
+    await expect(mediator.send(interpretIdea(adaptation.id, 'lighter'))).rejects.toMatchObject({
+      code: AppErrorCode.Offline,
+    });
+    await expect(mediator.send(getChangeOptions(adaptation.id))).rejects.toMatchObject({
+      code: AppErrorCode.Offline,
+    });
+  });
+
+  it('refuses an Option the suggestion does not offer, as a stale accept', async () => {
+    const { mediator, seed, first } = await setup();
+    const adaptation = await seed({
+      ruleId: AdaptationRule.UnplannedActivity,
+      change: { kind: AdaptationChangeKind.SwapToRecovery, sessionId: first.id },
+    });
+
+    const result = await mediator.send(acceptAdaptation(adaptation, 'move:2030-01-01'));
+
+    expect(result).toMatchObject({
+      status: RecordStatus.Rejected,
+      reason: AdaptationRejection.Stale,
+    });
   });
 });

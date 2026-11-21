@@ -6,10 +6,14 @@ import { RequestType } from '../enums/request-type.ts';
 import type { AcceptAdaptationRequest, Services, Stores } from '../types.ts';
 import { removeCachedAdaptation } from '../utils/remove-cached-adaptation.ts';
 
-/** The suggestion as the card showed it: its `basis` goes to the server, which refuses it when the Program moved on. */
-export const acceptAdaptation = (adaptation: Adaptation): AcceptAdaptationRequest => ({
+/** The suggestion as the card showed it (and, for the Change flow, the Option the person chose): its `basis` goes to the server, which refuses it when the Program moved on. */
+export const acceptAdaptation = (
+  adaptation: Adaptation,
+  optionId?: string,
+): AcceptAdaptationRequest => ({
   type: RequestType.AcceptAdaptation,
   adaptation,
+  ...(optionId === undefined ? {} : { optionId }),
 });
 
 /**
@@ -27,12 +31,16 @@ export const acceptAdaptationDefinition = defineRequest<AcceptAdaptationRequest,
   schema: z.object({
     type: z.literal(RequestType.AcceptAdaptation),
     adaptation: adaptationSchema,
+    optionId: z.string().min(1).optional(),
   }),
   offline: OfflinePolicy.Queue,
   writeLocal: ({ adaptation }, services) =>
     removeCachedAdaptation(services.planCache, adaptation.id),
-  handler: async ({ adaptation }, { services }) => {
-    const result = await services.api.acceptAdaptation(adaptation.id, { basis: adaptation.basis });
+  handler: async ({ adaptation, optionId }, { services }) => {
+    const result = await services.api.acceptAdaptation(adaptation.id, {
+      basis: adaptation.basis,
+      ...(optionId === undefined ? {} : { optionId }),
+    });
     if (result.program) {
       await services.planCache.saveProgram(result.program);
       await Promise.all(
