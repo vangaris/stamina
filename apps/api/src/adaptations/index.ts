@@ -1,5 +1,7 @@
 export { acceptAdaptation } from './accept-adaptation.ts';
 export { declineAdaptation } from './decline-adaptation.ts';
+export { interpretIdea } from './interpret-idea.ts';
+export { readChangeOptions } from './read-change-options.ts';
 export { listAdaptations } from './list-adaptations.ts';
 export { readAdaptationRows } from './read-adaptation-rows.ts';
 export { refreshAdaptations } from './refresh-adaptations.ts';

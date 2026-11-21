@@ -9,6 +9,7 @@ import {
   AdaptationStatus,
   RESTART_RIR_STEP,
   applyAdaptation,
+  changeOptions,
   isAdaptationSupported,
   isBasisCurrent,
   toChangeScope,
@@ -49,7 +50,7 @@ export async function acceptAdaptation(
   db: Db,
   userId: string,
   adaptationId: string,
-  { basis }: AcceptAdaptation,
+  { basis, optionId }: AcceptAdaptation,
   now: Date,
 ): Promise<AcceptAdaptationResult | null> {
   const today = now.toISOString().slice(0, 10);
@@ -92,7 +93,14 @@ export async function acceptAdaptation(
     ) {
       return stale();
     }
-    const applied = applyAdaptation(row.change, context);
+    // A chosen Option replaces the suggestion's own change, but only while the rules still offer it.
+    const option =
+      optionId === undefined
+        ? undefined
+        : changeOptions(context, row).find(({ id }) => id === optionId);
+    if (optionId !== undefined && option === undefined) return stale();
+    const change = option?.change ?? row.change;
+    const applied = applyAdaptation(change, context);
     if (applied === null) return stale();
 
     const madeIds =
@@ -103,13 +111,13 @@ export async function acceptAdaptation(
             userId,
             applied,
             context.generation,
-            row.change.kind === AdaptationChangeKind.RestartBlock ? RESTART_RIR_STEP : 0,
+            change.kind === AdaptationChangeKind.RestartBlock ? RESTART_RIR_STEP : 0,
           );
     const changeSetId = await writeChangeSet(
       tx,
       userId,
       row,
-      toChangeScope(row.change.kind),
+      option?.scope ?? toChangeScope(change.kind),
       madeIds,
       now,
     );

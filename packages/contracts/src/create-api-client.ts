@@ -29,6 +29,7 @@ import { activityPath } from './utils/activity-path.ts';
 import { adviceResultSchema } from './advice-schema.ts';
 import { ApiPath } from './enums/api-path.ts';
 import { NutritionIdeas } from './enums/nutrition-ideas.ts';
+import { changeOptionsSchema, typedIdeaResultSchema } from './change-flow-schema.ts';
 import { exerciseDislikesSchema } from './exercise-dislikes-schema.ts';
 import { exerciseLikesSchema } from './exercise-likes-schema.ts';
 import { trainingStyleSchema } from './training-style-schema.ts';
@@ -331,6 +332,14 @@ export function createApiClient({
         [HttpStatus.UnprocessableEntity],
       );
       return acceptAdaptationResultSchema.parse(await response.json());
+    },
+    async getChangeOptions(adaptationId) {
+      const response = await send(adaptationPath(adaptationId, AdaptationSubpath.Options), {});
+      return changeOptionsSchema.parse(await response.json());
+    },
+    async interpretIdea(adaptationId, idea) {
+      const response = await postJson(adaptationPath(adaptationId, AdaptationSubpath.Idea), idea);
+      return typedIdeaResultSchema.parse(await response.json());
     },
     async declineAdaptation(adaptationId) {
       const response = await postEmpty(adaptationPath(adaptationId, AdaptationSubpath.Decline), [

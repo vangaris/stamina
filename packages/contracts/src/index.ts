@@ -264,7 +264,11 @@ export type {
   AdviceTopic,
   ExerciseChoice,
   ExerciseDislikes,
+  ChangeOptions,
+  ChangeOptionView,
   ExerciseLikes,
+  TypedIdea,
+  TypedIdeaResultView,
   TrainingStyleChoice,
   ExportedStopFlag,
   LatestCheckinResponse,
@@ -334,3 +338,9 @@ export type {
   SportSource,
   UserExport,
 } from './types.ts';
+export {
+  changeOptionSchema,
+  changeOptionsSchema,
+  typedIdeaResultSchema,
+  typedIdeaSchema,
+} from './change-flow-schema.ts';

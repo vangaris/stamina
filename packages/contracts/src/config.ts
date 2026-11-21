@@ -29,5 +29,11 @@ export const EXERCISE_ID_MAX_LENGTH = 100;
 /** The longest Advice answer, in characters: a short plain reply, never an essay. */
 export const ADVICE_ANSWER_MAX_LENGTH = 500;
 
+/** The longest typed idea the Change flow reads; it is never stored. */
+export const TYPED_IDEA_MAX_LENGTH = 200;
+
+/** The longest Option id (`move:YYYY-MM-DD` is the longest the rules make). */
+export const CHANGE_OPTION_ID_MAX_LENGTH = 40;
+
 /** The most ingredient ids one meal topic names (a meal has two to ten portions). */
 export const MAX_ADVICE_MEAL_INGREDIENTS = 10;

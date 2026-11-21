@@ -1,5 +1,6 @@
 import { AdaptationChangeKind, AdaptationRule, AdaptationStatus, BodyArea } from '@stamina/domain';
 import { z } from 'zod';
+import { CHANGE_OPTION_ID_MAX_LENGTH } from './config.ts';
 import { AdaptationRejection } from './enums/adaptation-rejection.ts';
 import { RecordStatus } from './enums/record-status.ts';
 import { programWeekSchema } from './program-schema.ts';
@@ -67,7 +68,11 @@ export const adaptationSchema = z.object({
 export const adaptationListSchema = z.object({ adaptations: z.array(adaptationSchema) });
 
 /** `POST /adaptations/{id}/accept`: the revisions the person saw, as the suggestion listed them in `basis`. */
-export const acceptAdaptationSchema = z.object({ basis: z.array(sessionRevisionRefSchema) });
+export const acceptAdaptationSchema = z.object({
+  basis: z.array(sessionRevisionRefSchema),
+  /** An Option the person chose instead of the suggestion's own change; the server checks the rules still offer it. */
+  optionId: z.string().min(1).max(CHANGE_OPTION_ID_MAX_LENGTH).optional(),
+});
 
 /**
  * `POST /adaptations/{id}/accept` answers `200` with `Saved` (the decided suggestion and the
