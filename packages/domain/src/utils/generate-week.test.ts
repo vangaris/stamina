@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_RIR } from '../config.ts';
+import { MAX_RIR, MIN_STYLE_POOL, OLYMPIC_LIFT_IDS } from '../config.ts';
 import { Emphasis } from '../enums/emphasis.ts';
+import { MovementPattern } from '../enums/movement-pattern.ts';
+import { SessionSlot } from '../enums/session-slot.ts';
 import { TrainingMode } from '../enums/training-mode.ts';
+import { TrainingStyle } from '../enums/training-style.ts';
 import { PADEL_GENERATION, WEEK_START } from '../testing/adaptation-fixtures.ts';
 import { generateWeek } from './generate-week.ts';
 
@@ -97,5 +100,88 @@ describe('generateWeek likes', () => {
     })!;
     const ids = liked.sessions.flatMap((s) => s.exercises.map((e) => e.exerciseId));
     expect(ids).not.toContain(unplanned.id);
+  });
+});
+
+describe('generateWeek training style', () => {
+  const mainStrength = PADEL_GENERATION.library.filter((e) =>
+    e.slots.includes(SessionSlot.MainStrength),
+  );
+  const tagged = (ids: ReadonlySet<string>) =>
+    PADEL_GENERATION.library.map((e) =>
+      ids.has(e.id) ? { ...e, styles: [TrainingStyle.Calisthenics] } : e,
+    );
+  const plan = (library: typeof PADEL_GENERATION.library, style?: TrainingStyle) =>
+    generateWeek({
+      ...PADEL_GENERATION,
+      library,
+      weekInBlock: 1,
+      startsOn: WEEK_START,
+      ...(style ? { trainingStyle: style } : {}),
+    })!;
+  const mainIds = (generated: ReturnType<typeof plan>) =>
+    generated.sessions.flatMap((s) =>
+      s.exercises.filter((e) => e.slot === SessionSlot.MainStrength).map((e) => e.exerciseId),
+    );
+
+  it('plans main-strength exercises of the style when enough exist', () => {
+    const styled = new Set(mainStrength.map((e) => e.id));
+    const generated = plan(tagged(styled), TrainingStyle.Calisthenics);
+    expect(generated.styleFallback).toBe(false);
+    expect(mainIds(generated).every((id) => styled.has(id))).toBe(true);
+  });
+
+  it('falls back to the unstyled pool, and says so, when the styled pool is thin', () => {
+    const thin = new Set(mainStrength.slice(0, MIN_STYLE_POOL - 1).map((e) => e.id));
+    const generated = plan(tagged(thin), TrainingStyle.Calisthenics);
+    expect(generated.styleFallback).toBe(true);
+    expect(generated.sessions).toHaveLength(plain().sessions.length);
+  });
+
+  it('changes nothing without a style', () => {
+    const generated = plan(PADEL_GENERATION.library);
+    expect(generated).toEqual(plain());
+    expect(generated.styleFallback).toBe(false);
+  });
+
+  function plain() {
+    return week(1);
+  }
+});
+
+describe('generateWeek Olympic lifts', () => {
+  const lift = {
+    id: OLYMPIC_LIFT_IDS[0]!,
+    movementPattern: MovementPattern.Hinge,
+    rirSuitable: false,
+    equipment: [],
+    locations: PADEL_GENERATION.library[0]!.locations,
+    slots: [SessionSlot.MainStrength],
+    highLoadAreas: [],
+    styles: [TrainingStyle.Weightlifting],
+  };
+  const library = [
+    ...PADEL_GENERATION.library.filter(
+      (e) =>
+        !e.slots.includes(SessionSlot.MainStrength) || e.movementPattern !== MovementPattern.Hinge,
+    ),
+    lift,
+  ];
+  const ids = (limited: boolean) =>
+    generateWeek({
+      ...PADEL_GENERATION,
+      library,
+      mode: limited ? TrainingMode.Limited : TrainingMode.Full,
+      weekInBlock: 1,
+      startsOn: WEEK_START,
+      trainingStyle: TrainingStyle.Weightlifting,
+    })!.sessions.flatMap((s) => s.exercises.map((e) => e.exerciseId));
+
+  it('plans a lift in a lower Session of a weightlifting Program', () => {
+    expect(ids(false)).toContain(lift.id);
+  });
+
+  it('never plans one in Limited mode', () => {
+    expect(ids(true)).not.toContain(lift.id);
   });
 });

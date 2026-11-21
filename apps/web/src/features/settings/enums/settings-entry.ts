@@ -8,6 +8,8 @@ export enum SettingsEntry {
   Exercises = 'exercises',
   /** The exercises the person likes, which new plans prefer. */
   Likes = 'likes',
+  /** How the person likes to train, which shapes the main lifts of new plans. */
+  Style = 'style',
   Safety = 'safety',
   Data = 'data',
   Invites = 'invites',

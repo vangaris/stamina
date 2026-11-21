@@ -21,6 +21,7 @@ test('Settings groups its screens, every one is in view at phone size and one ta
   await expect(page.getByRole('heading', { level: 2 })).toHaveText([
     'Every day',
     'My preferences',
+    'How I train',
     'Safety and privacy',
     'About Stamina',
     'Beta',
@@ -88,6 +89,25 @@ test('Settings -> Exercises I like saves a pick and keeps it after a reload', as
   await expect(page.getByTestId('exercises-count')).toContainText('1 of 30 picked');
   await page.getByTestId('exercise-search').fill(name);
   await expect(page.getByTestId('exercise-list').getByRole('checkbox').first()).toBeChecked();
+});
+
+test('Settings -> How I train saves a style and keeps it after a reload', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(JOURNEY_TIMEOUT_MS);
+  await signUpToReveal(page, testInfo.title);
+  await page.getByTestId('reveal-continue').click();
+  await page.getByTestId('settings-link').click();
+  await page.getByTestId('settings-style-link').click();
+  await expect(page).toHaveURL(/\/settings\/style$/);
+  await expectNoAccessibilityViolations(page);
+
+  await page.getByLabel('Training style').selectOption('calisthenics');
+  await page.getByTestId('style-save').click();
+  await expect(page.getByTestId('style-saved')).toBeVisible();
+
+  await page.reload();
+  await expect(page.getByLabel('Training style')).toHaveValue('calisthenics');
 });
 
 test('Exercises picked in onboarding are saved once the person has consented', async ({

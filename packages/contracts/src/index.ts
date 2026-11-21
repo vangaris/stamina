@@ -36,6 +36,7 @@ export {
 } from './nutrition-schema.ts';
 export { exerciseDislikesSchema } from './exercise-dislikes-schema.ts';
 export { exerciseLikesSchema } from './exercise-likes-schema.ts';
+export { trainingStyleSchema } from './training-style-schema.ts';
 export { exportedWaterLogSchema, logWaterResultSchema, logWaterSchema } from './water-schema.ts';
 export { exportedMealLogSchema, logMealResultSchema, logMealSchema } from './meal-log-schema.ts';
 export {
@@ -264,6 +265,7 @@ export type {
   ExerciseChoice,
   ExerciseDislikes,
   ExerciseLikes,
+  TrainingStyleChoice,
   ExportedStopFlag,
   LatestCheckinResponse,
   ExportedWaterLog,

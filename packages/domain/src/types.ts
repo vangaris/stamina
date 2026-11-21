@@ -1,3 +1,4 @@
+import type { TrainingStyle } from './enums/training-style.ts';
 import type { Allergen } from './enums/allergen.ts';
 import type { Origin } from './enums/origin.ts';
 import type { BodyDirection } from './enums/body-direction.ts';
@@ -161,6 +162,8 @@ export interface PlannableExercise extends ExerciseTags {
   movementPattern: MovementPattern;
   /** Safe to prescribe by reps in reserve. */
   rirSuitable: boolean;
+  /** The training styles whose Programs this exercise belongs to; absent or empty means none. */
+  styles?: readonly TrainingStyle[];
 }
 
 /** One day of the generated week. */
@@ -231,6 +234,8 @@ export interface PickExercisesInput {
   usedInWeek: ReadonlySet<string>;
   /** Exercise ids the person likes; a soft tie-breaker after the sport preference, never a filter. */
   likedIds?: ReadonlySet<string>;
+  /** The person's training style: main-strength slots take its exercises when enough exist. */
+  style?: TrainingStyle;
 }
 
 /** What `planFocuses` needs: the library and the person's limits, and how many Sessions. */
@@ -377,6 +382,8 @@ export interface GenerateWeekInput extends PlayPattern {
   library: readonly PlannableExercise[];
   /** Exercise ids the person likes: preferred among otherwise equal candidates. Absent means none. */
   likedExerciseIds?: readonly string[];
+  /** The person's training style; absent means none. */
+  trainingStyle?: TrainingStyle;
   /** 1 to 4. */
   weekInBlock: number;
   /** The first day of the week, `YYYY-MM-DD` UTC. */
@@ -415,6 +422,8 @@ export interface GeneratedWeek {
   weekInBlock: number;
   limited: boolean;
   sessions: GeneratedSession[];
+  /** A style was asked for but a main-strength slot had too few styled exercises, so it used the unstyled pool. */
+  styleFallback: boolean;
 }
 
 /** `GenerateWeekInput` for the first week to make, plus how many consecutive weeks to make; no picks (rules only). */

@@ -8,6 +8,7 @@ import {
   ImageLicence,
   MovementPattern,
   SessionSlot,
+  TrainingStyle,
 } from '@stamina/domain';
 import { z } from 'zod';
 
@@ -53,6 +54,8 @@ export const exerciseSchema = z.object({
   /** Every body area the exercise loads heavily; an excluded area removes the exercise. */
   highLoadAreas: z.array(z.enum(BodyArea)),
   slots: z.array(z.enum(SessionSlot)).min(1).max(2),
+  /** The training styles whose Programs include this exercise; empty means none. */
+  styles: z.array(z.enum(TrainingStyle)).default([]),
   /** Safe to prescribe by reps in reserve: not ballistic, not a stretch. */
   rirSuitable: z.boolean(),
   easierId: z.string().regex(SLUG).nullable(),

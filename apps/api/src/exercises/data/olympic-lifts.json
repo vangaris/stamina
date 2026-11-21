@@ -1,0 +1,206 @@
+[
+  {
+    "id": "hang-power-clean",
+    "source": "stamina",
+    "sourceId": "hang-power-clean",
+    "licence": "own",
+    "name": {
+      "en": "Hang power clean",
+      "el": "Hang power clean (άρση από το γόνατο)"
+    },
+    "instructions": {
+      "en": [
+        "Stand with the barbell at mid-thigh, hands just outside your legs, chest up and back flat.",
+        "Push your hips back, slide the bar to just above the knee, then drive your hips forward and jump the bar up.",
+        "Pull your elbows high and around the bar, drop under it and catch it on your front shoulders in a quarter squat.",
+        "Stand tall, then lower the bar back to mid-thigh with control. Start light and ask a coach to check your technique."
+      ],
+      "el": [
+        "Στάσου με τη μπάρα στη μέση του μηρού, με τα χέρια λίγο πιο έξω από τα πόδια, στήθος ψηλά και πλάτη ίσια.",
+        "Πήγαινε τη λεκάνη πίσω, σύρε τη μπάρα λίγο πάνω από το γόνατο και μετά ώθησε τη λεκάνη μπροστά και πήδα, φέρνοντας τη μπάρα ψηλά.",
+        "Τράβηξε τους αγκώνες ψηλά και γύρω από τη μπάρα, κατέβα κάτω από αυτήν και δέξου τη στους μπροστινούς ώμους σε ένα μικρό κάθισμα.",
+        "Σήκωσε το σώμα και κατέβασε τη μπάρα ελεγχόμενα στη μέση του μηρού. Ξεκίνα με ελαφρύ βάρος και ζήτα από προπονητή να ελέγξει την τεχνική σου."
+      ]
+    },
+    "equipment": ["barbell"],
+    "locations": ["gym"],
+    "movementPattern": "hinge",
+    "highLoadAreas": ["lower-back", "wrist", "shoulder", "knee"],
+    "slots": ["main-strength"],
+    "styles": ["weightlifting", "crossfit"],
+    "rirSuitable": false,
+    "easierId": "barbell-deadlift",
+    "harderId": null,
+    "image": null
+  },
+  {
+    "id": "clean-and-jerk",
+    "source": "stamina",
+    "sourceId": "clean-and-jerk",
+    "licence": "own",
+    "name": {
+      "en": "Clean and jerk",
+      "el": "Clean and jerk (άρση και ώθηση)"
+    },
+    "instructions": {
+      "en": [
+        "Stand with the barbell over your mid-foot, grip just outside your knees, back flat.",
+        "Lift the bar past the knees, jump and catch it on your front shoulders in a squat, then stand.",
+        "Dip your knees a little, drive up and push the bar overhead, splitting your feet to land stable.",
+        "Bring your feet together, hold the bar still overhead, then lower it to your shoulders and to the floor with control. Learn it with a coach and an empty bar first."
+      ],
+      "el": [
+        "Στάσου με τη μπάρα πάνω από το μέσο του πέλματος, πιάσιμο λίγο πιο έξω από τα γόνατα, πλάτη ίσια.",
+        "Σήκωσε τη μπάρα πάνω από τα γόνατα, πήδα και δέξου τη στους μπροστινούς ώμους σε κάθισμα και μετά σήκω.",
+        "Λύγισε λίγο τα γόνατα, ώθησε προς τα πάνω και σπρώξε τη μπάρα πάνω από το κεφάλι, ανοίγοντας τα πόδια για να προσγειωθείς σταθερά.",
+        "Φέρε τα πόδια μαζί, κράτα τη μπάρα ακίνητη πάνω από το κεφάλι και μετά κατέβασέ την στους ώμους και στο πάτωμα ελεγχόμενα. Μάθε την πρώτα με προπονητή και άδεια μπάρα."
+      ]
+    },
+    "equipment": ["barbell"],
+    "locations": ["gym"],
+    "movementPattern": "overhead",
+    "highLoadAreas": ["lower-back", "shoulder", "wrist", "elbow", "knee"],
+    "slots": ["main-strength"],
+    "styles": ["weightlifting", "crossfit"],
+    "rirSuitable": false,
+    "easierId": "push-press",
+    "harderId": null,
+    "image": null
+  },
+  {
+    "id": "hang-power-snatch",
+    "source": "stamina",
+    "sourceId": "hang-power-snatch",
+    "licence": "own",
+    "name": {
+      "en": "Hang power snatch",
+      "el": "Hang power snatch (τράβηγμα από το γόνατο)"
+    },
+    "instructions": {
+      "en": [
+        "Stand with the barbell at mid-thigh in a wide snatch grip, chest up and back flat.",
+        "Push your hips back, slide the bar to just above the knee, then drive your hips forward and jump.",
+        "Keep the bar close, punch under it and catch it overhead with straight arms in a quarter squat.",
+        "Stand tall, then lower the bar to mid-thigh with control. Start with a light bar or a stick and ask a coach to check your technique."
+      ],
+      "el": [
+        "Στάσου με τη μπάρα στη μέση του μηρού, με φαρδύ πιάσιμο snatch, στήθος ψηλά και πλάτη ίσια.",
+        "Πήγαινε τη λεκάνη πίσω, σύρε τη μπάρα λίγο πάνω από το γόνατο και μετά ώθησε τη λεκάνη μπροστά και πήδα.",
+        "Κράτα τη μπάρα κοντά, μπες κάτω από αυτήν και δέξου τη πάνω από το κεφάλι με τεντωμένα χέρια σε ένα μικρό κάθισμα.",
+        "Σήκωσε το σώμα και κατέβασε τη μπάρα ελεγχόμενα στη μέση του μηρού. Ξεκίνα με ελαφριά μπάρα ή ξύλο και ζήτα από προπονητή να ελέγξει την τεχνική σου."
+      ]
+    },
+    "equipment": ["barbell"],
+    "locations": ["gym"],
+    "movementPattern": "hinge",
+    "highLoadAreas": ["lower-back", "shoulder", "wrist", "elbow", "knee"],
+    "slots": ["main-strength"],
+    "styles": ["weightlifting", "crossfit"],
+    "rirSuitable": false,
+    "easierId": "hang-power-clean",
+    "harderId": null,
+    "image": null
+  },
+  {
+    "id": "snatch",
+    "source": "stamina",
+    "sourceId": "snatch",
+    "licence": "own",
+    "name": {
+      "en": "Snatch",
+      "el": "Snatch (άρση με ένα κίνημα)"
+    },
+    "instructions": {
+      "en": [
+        "Stand with the barbell over your mid-foot in a wide grip, back flat and chest up.",
+        "Pull the bar past the knees, jump and drop under it, catching it overhead with straight arms in a deep squat.",
+        "Stand up with the bar steady overhead, then lower it to the floor with control.",
+        "Learn it with a coach and an empty bar before adding weight."
+      ],
+      "el": [
+        "Στάσου με τη μπάρα πάνω από το μέσο του πέλματος με φαρδύ πιάσιμο, πλάτη ίσια και στήθος ψηλά.",
+        "Τράβηξε τη μπάρα πάνω από τα γόνατα, πήδα και μπες κάτω από αυτήν, δεχόμενος τη πάνω από το κεφάλι με τεντωμένα χέρια σε βαθύ κάθισμα.",
+        "Σήκω με τη μπάρα σταθερή πάνω από το κεφάλι και μετά κατέβασέ την στο πάτωμα ελεγχόμενα.",
+        "Μάθε την με προπονητή και άδεια μπάρα πριν προσθέσεις βάρος."
+      ]
+    },
+    "equipment": ["barbell"],
+    "locations": ["gym"],
+    "movementPattern": "overhead",
+    "highLoadAreas": ["lower-back", "shoulder", "wrist", "elbow", "knee", "hip"],
+    "slots": ["main-strength"],
+    "styles": ["weightlifting"],
+    "rirSuitable": false,
+    "easierId": null,
+    "harderId": null,
+    "image": null
+  },
+  {
+    "id": "push-press",
+    "source": "stamina",
+    "sourceId": "push-press",
+    "licence": "own",
+    "name": {
+      "en": "Push press",
+      "el": "Push press (ώθηση με πόδια)"
+    },
+    "instructions": {
+      "en": [
+        "Hold the barbell on your front shoulders, elbows slightly forward, feet hip-width.",
+        "Dip a little at the knees, keeping your torso upright.",
+        "Drive up through your legs and press the bar overhead until your arms are straight.",
+        "Lower the bar back to your shoulders with control and reset."
+      ],
+      "el": [
+        "Κράτα τη μπάρα στους μπροστινούς ώμους, με τους αγκώνες λίγο μπροστά και τα πόδια στο πλάτος της λεκάνης.",
+        "Λύγισε λίγο τα γόνατα, κρατώντας τον κορμό όρθιο.",
+        "Ώθησε προς τα πάνω με τα πόδια και σπρώξε τη μπάρα πάνω από το κεφάλι ως τα χέρια να τεντωθούν.",
+        "Κατέβασε τη μπάρα στους ώμους ελεγχόμενα και ξαναρχίζεις."
+      ]
+    },
+    "equipment": ["barbell"],
+    "locations": ["gym"],
+    "movementPattern": "overhead",
+    "highLoadAreas": ["shoulder", "wrist", "elbow", "lower-back"],
+    "slots": ["main-strength"],
+    "styles": ["weightlifting", "crossfit"],
+    "rirSuitable": false,
+    "easierId": "standing-military-press",
+    "harderId": "clean-and-jerk",
+    "image": null
+  },
+  {
+    "id": "overhead-squat",
+    "source": "stamina",
+    "sourceId": "overhead-squat",
+    "licence": "own",
+    "name": {
+      "en": "Overhead squat",
+      "el": "Overhead squat (βαθύ κάθισμα με μπάρα ψηλά)"
+    },
+    "instructions": {
+      "en": [
+        "Hold the barbell overhead in a wide grip with straight arms, feet shoulder-width.",
+        "Keep your chest up and the bar over your mid-foot as you sit down between your hips.",
+        "Go only as deep as you can keep your back flat and the bar steady, then stand up.",
+        "Start with an empty bar or a stick and ask a coach to check your technique."
+      ],
+      "el": [
+        "Κράτα τη μπάρα πάνω από το κεφάλι με φαρδύ πιάσιμο και τεντωμένα χέρια, τα πόδια στο πλάτος των ώμων.",
+        "Κράτα το στήθος ψηλά και τη μπάρα πάνω από το μέσο του πέλματος καθώς κάθεσαι ανάμεσα στους γοφούς σου.",
+        "Κατέβα μόνο όσο μπορείς να κρατάς την πλάτη ίσια και τη μπάρα σταθερή και μετά σήκω.",
+        "Ξεκίνα με άδεια μπάρα ή ξύλο και ζήτα από προπονητή να ελέγξει την τεχνική σου."
+      ]
+    },
+    "equipment": ["barbell"],
+    "locations": ["gym"],
+    "movementPattern": "squat",
+    "highLoadAreas": ["shoulder", "wrist", "elbow", "knee", "hip", "lower-back"],
+    "slots": ["main-strength"],
+    "styles": ["weightlifting", "crossfit"],
+    "rirSuitable": false,
+    "easierId": "front-barbell-squat",
+    "harderId": null,
+    "image": null
+  }
+]

@@ -15,6 +15,7 @@ export function toExercise(row: ExerciseRow): Exercise {
     movementPattern: row.movementPattern,
     highLoadAreas: row.highLoadAreas,
     slots: row.slots,
+    styles: row.styles,
     rirSuitable: row.rirSuitable,
     easierId: row.easierId,
     harderId: row.harderId,

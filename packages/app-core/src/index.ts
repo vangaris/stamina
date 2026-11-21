@@ -52,9 +52,11 @@ export { logMeal } from './handlers/log-meal.ts';
 export { advise } from './handlers/advise.ts';
 export { getExerciseDislikes } from './handlers/get-exercise-dislikes.ts';
 export { getExerciseLikes } from './handlers/get-exercise-likes.ts';
+export { getTrainingStyle } from './handlers/get-training-style.ts';
 export { listExercises } from './handlers/list-exercises.ts';
 export { saveExerciseDislikes } from './handlers/save-exercise-dislikes.ts';
 export { saveExerciseLikes } from './handlers/save-exercise-likes.ts';
+export { saveTrainingStyle } from './handlers/save-training-style.ts';
 export { saveFoodDislikes } from './handlers/save-food-dislikes.ts';
 export { saveNutritionSetup } from './handlers/save-nutrition-setup.ts';
 export { logActivity } from './handlers/log-activity.ts';
@@ -154,9 +156,11 @@ export type {
   AdviseRequest,
   GetExerciseDislikesRequest,
   GetExerciseLikesRequest,
+  GetTrainingStyleRequest,
   ListExercisesRequest,
   SaveExerciseDislikesRequest,
   SaveExerciseLikesRequest,
+  SaveTrainingStyleRequest,
   SaveFoodDislikesRequest,
   SaveNutritionSetupRequest,
   RecheckScreeningRequest,

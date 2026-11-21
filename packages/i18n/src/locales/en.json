@@ -1205,6 +1205,7 @@
     "groups": {
       "daily": "Every day",
       "preferences": "My preferences",
+      "training": "How I train",
       "privacy": "Safety and privacy",
       "about": "About Stamina",
       "beta": "Beta"
@@ -1278,6 +1279,30 @@
       "errors": {
         "offline": "You're offline. Connect and try again.",
         "failed": "We couldn't save your list. Try again."
+      }
+    },
+    "style": {
+      "link": "How I train",
+      "title": "How I train",
+      "intro": "Pick the way you like to train. New plans lean on movements from that style. A safety rule always comes first, your dislikes still apply, and a plan you already have stays as it is.",
+      "loading": "Loading your style…",
+      "loadFailed": "We couldn't load your style.",
+      "retry": "Try again",
+      "label": "Training style",
+      "none": "No style",
+      "hint": "You can change or clear this any time.",
+      "save": "Save",
+      "saved": "Saved. Your next plan leans on this style.",
+      "styles": {
+        "simple-gym": "Simple gym",
+        "crossfit": "CrossFit",
+        "calisthenics": "Calisthenics",
+        "weightlifting": "Weightlifting",
+        "hyrox": "Hyrox"
+      },
+      "errors": {
+        "offline": "You're offline. Connect and try again.",
+        "failed": "We couldn't save your style. Try again."
       }
     },
     "how": {

@@ -20,6 +20,7 @@ import { exportedMealIdeaDaySchema } from './meal-idea-schema.ts';
 import { exportedWaterLogSchema } from './water-schema.ts';
 import { exerciseDislikesSchema } from './exercise-dislikes-schema.ts';
 import { exerciseLikesSchema } from './exercise-likes-schema.ts';
+import { trainingStyleSchema } from './training-style-schema.ts';
 import { exportedReminderSchema } from './reminder-schema.ts';
 
 /**
@@ -79,6 +80,7 @@ export const userExportSchema = z.object({
   /** The exercises the person marked as disliked, as library ids, sorted. */
   exerciseDislikes: exerciseDislikesSchema.shape.exerciseIds,
   exerciseLikes: exerciseLikesSchema.shape.exerciseIds,
+  trainingStyle: trainingStyleSchema.shape.style,
   /** Every note and week-4 answer the person sent, oldest first. */
   feedback: z.array(exportedFeedbackSchema),
   /** Every invite code the person issued, oldest first; whether it was used, never by whom. */

@@ -44,6 +44,7 @@ import {
   type LoadEntry,
   summariseProgress,
   toChangeScope,
+  type TrainingStyle,
 } from '@stamina/domain';
 import {
   FAKE_ADVICE_TEXT,
@@ -172,6 +173,7 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
   /** The exercises each user does not want, sorted. */
   const exerciseDislikes = new Map<string, string[]>();
   const exerciseLikes = new Map<string, string[]>();
+  const trainingStyles = new Map<string, TrainingStyle | null>();
   const stopFlags = createFakeStopFlags();
 
   const activityLog = createFakeActivityLog();
@@ -458,6 +460,7 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
         mealIdeaDays: [],
         exerciseDislikes: exerciseDislikes.get(userId) ?? [],
         exerciseLikes: exerciseLikes.get(userId) ?? [],
+        trainingStyle: trainingStyles.get(userId) ?? null,
         consents: [...(consents.get(userId) ?? [])],
         sportRequests: sportRequests.has(userId) ? [sportRequests.get(userId)!] : [],
         adaptations: adaptations.all(userId),
@@ -489,6 +492,7 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
       nutrition.forget(userId);
       exerciseDislikes.delete(userId);
       exerciseLikes.delete(userId);
+      trainingStyles.delete(userId);
     },
     advise: async (request) => {
       await requireUserId();
@@ -508,6 +512,13 @@ export function createFakeApiClient(getToken: () => Promise<string | undefined>)
         (exerciseLikes.get(userId) ?? []).filter((id) => !exerciseIds.includes(id)),
       );
       return { exerciseIds: [...exerciseIds].sort() };
+    },
+    getTrainingStyle: async () => ({
+      style: trainingStyles.get(await requireUserId()) ?? null,
+    }),
+    saveTrainingStyle: async ({ style }) => {
+      trainingStyles.set(await requireUserId(), style);
+      return { style };
     },
     getExerciseLikes: async () => ({
       exerciseIds: [...(exerciseLikes.get(await requireUserId()) ?? [])].sort(),

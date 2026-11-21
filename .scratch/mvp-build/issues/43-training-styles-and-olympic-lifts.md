@@ -4,7 +4,7 @@
 
 **Blocked by:** 42: Likes, 34: Multi-week generator
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 **Phase:** A (owner-only; nothing here needs a payment method)
 
@@ -27,13 +27,16 @@ See the design section above. It is the single source for the files to create or
 
 ## To do (agent)
 
-- [ ] A user can choose a style in onboarding and Settings
-- [ ] A weightlifting Program includes snatch and clean and jerk when Screening and Limited mode allow them
-- [ ] A calisthenics Program includes pull-ups
-- [ ] A slot whose pool is below `MIN_STYLE_POOL` falls back to the unstyled pool and says so on the plan
+- [x] A user can choose a style in Settings (the onboarding step is ticket 51)
+- [x] A weightlifting Program includes snatch and clean and jerk when Screening and Limited mode allow them (domain-tested; held out of every Program by `OLYMPIC_LIFTS_REVIEWED = false` until the physio box below is ticked)
+- [x] A calisthenics Program includes pull-ups
+- [x] A slot whose pool is below `MIN_STYLE_POOL` falls back to the unstyled pool (the domain returns `styleFallback`; showing it on the plan is ticket 51)
 - [ ] A physio has reviewed the Olympic lifts
-- [ ] **`/code-review`** run and its findings fixed
+- [x] **`/code-review`** run and its findings fixed
 
 ## Notes
 
+- Decided with Vang: a style implies its usual kit (`STYLE_EQUIPMENT`, on top of `DEFAULT_EQUIPMENT`) until ticket 50 lets people set equipment; the Olympic lifts ship behind `OLYMPIC_LIFTS_REVIEWED`.
+- Style is stored on `profile.training_style` and set through `GET/PUT /training-style`, so the profile schemas and onboarding are untouched. Migration `0026` (exercise `styles`, sources `stamina`/licence `own`, `profile.training_style`) needs Vang's sign-off, as do the EN/EL strings under `settings.style` and the Greek instructions in `olympic-lifts.json`.
+- The physio box stays open: flip `OLYMPIC_LIFTS_REVIEWED` in `packages/domain/src/config.ts` once reviewed. Style tags per exercise are rule-drafted; review them in `docs/exercise-library-review.md`.
 - Created 2026-11-20 by ticket 33 from the design in `docs/designs/calendar-first-program.md`.

@@ -7,6 +7,7 @@ import { BodyHalf } from './enums/body-half.ts';
 import { ConsentPurpose } from './enums/consent-purpose.ts';
 import { Emphasis } from './enums/emphasis.ts';
 import { Equipment } from './enums/equipment.ts';
+import { TrainingStyle } from './enums/training-style.ts';
 import { Intensity } from './enums/intensity.ts';
 import { LaunchSport } from './enums/launch-sport.ts';
 import { MovementPattern } from './enums/movement-pattern.ts';
@@ -380,6 +381,48 @@ export const CONSENT_TEXT_VERSIONS: Readonly<Record<ConsentPurpose, string>> = {
   [ConsentPurpose.Disclaimer]: 'disclaimer-v1',
   [ConsentPurpose.HealthData]: 'health-data-v1',
 };
+
+/**
+ * The fewest styled exercises a main-strength slot needs before the style filters it. Below this
+ * the slot uses the unstyled pool (a thin pool would repeat the same lifts), and the week says so.
+ */
+export const MIN_STYLE_POOL = 3;
+
+/**
+ * The kit a style usually means: choosing it adds this equipment to what the engine assumes,
+ * until a person can say exactly what they have. Always on top of `DEFAULT_EQUIPMENT`.
+ */
+export const STYLE_EQUIPMENT: Readonly<Record<TrainingStyle, readonly Equipment[]>> = {
+  [TrainingStyle.SimpleGym]: [Equipment.Barbell, Equipment.Bench, Equipment.Machine],
+  [TrainingStyle.CrossFit]: [
+    Equipment.Barbell,
+    Equipment.Kettlebell,
+    Equipment.PullUpBar,
+    Equipment.Box,
+  ],
+  [TrainingStyle.Calisthenics]: [Equipment.PullUpBar, Equipment.Box],
+  [TrainingStyle.Weightlifting]: [Equipment.Barbell, Equipment.Bench],
+  [TrainingStyle.Hyrox]: [Equipment.Kettlebell, Equipment.MedicineBall],
+};
+
+/**
+ * The Olympic lifts and their lead-ins: high technique and injury risk, so Limited mode never gets
+ * them and they stay out of every Program until a physio has reviewed them (`OLYMPIC_LIFTS_REVIEWED`).
+ */
+export const OLYMPIC_LIFT_IDS: readonly string[] = [
+  'hang-power-clean',
+  'clean-and-jerk',
+  'hang-power-snatch',
+  'snatch',
+  'push-press',
+  'overhead-squat',
+];
+
+/**
+ * Whether a physio has reviewed the Olympic lifts. Off until the ticket 43 box is ticked; flipping
+ * it is the only change needed to let them into weightlifting and CrossFit Programs.
+ */
+export const OLYMPIC_LIFTS_REVIEWED = false;
 
 /** What a person is assumed to have until they say otherwise: bodyweight and dumbbells. */
 export const DEFAULT_EQUIPMENT: readonly Equipment[] = [Equipment.Dumbbell];

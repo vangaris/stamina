@@ -26,15 +26,15 @@ What to review, in this order:
 
 Record the outcome of the review in the pull request.
 
-153 exercises, 24 with an image.
+159 exercises, 24 with an image.
 
-Slots: warm-up 28, main-strength 56, sport-support 30, accessories-core 58, cool-down 18.
+Slots: warm-up 28, main-strength 62, sport-support 30, accessories-core 58, cool-down 18.
 
-Locations: gym 153, home 121, court 73, beach 65.
+Locations: gym 159, home 121, court 73, beach 65.
 
 Bodyweight only: 61.
 
-## squat (17)
+## squat (18)
 
 | Id | Name | Slots | Equipment | Locations | High-load areas | RIR | Easier | Harder | Image |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -50,13 +50,14 @@ Bodyweight only: 61.
 | `hack-squat` | Hack Squat | main-strength, accessories-core | machine | gym | knee, hip, lower-back, ankle | yes | - | - | - |
 | `leg-extensions` | Leg Extensions | accessories-core | machine | gym | knee | yes | - | - | <a href="https://wger.de/en/exercise/369/view/"><img src="https://wger.de/media/exercise-images/369/78c915d1-e46d-4d30-8124-65d68664c3ef.png" width="96" alt="Leg Extensions"></a><br>Franpol, [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en) |
 | `leg-press` | Leg Press | main-strength, accessories-core | machine | gym | knee, hip, lower-back, ankle | yes | - | - | - |
+| `overhead-squat` | Overhead squat | main-strength | barbell | gym | shoulder, wrist, elbow, knee, hip, lower-back | no | Front Barbell Squat | - | - |
 | `plie-dumbbell-squat` | Plie Dumbbell Squat | main-strength, accessories-core | dumbbell | gym, home | knee, hip, lower-back, ankle | yes | Bodyweight Squat | - | - |
 | `sit-squats` | Sit Squats | warm-up, accessories-core | bodyweight | gym, home, court, beach | knee, hip, ankle | no | - | Bodyweight Squat | - |
 | `smith-machine-squat` | Smith Machine Squat | main-strength | machine | gym | knee, hip, lower-back, upper-back, shoulder, ankle, neck | yes | - | Barbell Squat | - |
 | `squats-with-bands` | Squats with Bands | main-strength, warm-up | resistance-band | gym, home, court, beach | knee, hip, lower-back, ankle, shoulder | yes | Bodyweight Squat | Goblet Squat | - |
 | `standing-dumbbell-calf-raise` | Standing Dumbbell Calf Raise | accessories-core | dumbbell, box | gym, home | ankle | yes | Calf Raises with Bands | - | - |
 
-## hinge (16)
+## hinge (18)
 
 | Id | Name | Slots | Equipment | Locations | High-load areas | RIR | Easier | Harder | Image |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -66,6 +67,8 @@ Bodyweight only: 61.
 | `butt-lift-bridge` | Glute Bridge | warm-up, accessories-core | bodyweight | gym, home, court, beach | hip, lower-back, knee | yes | - | Single Leg Glute Bridge | - |
 | `floor-glute-ham-raise` | Floor Glute-Ham Raise | main-strength, accessories-core | bodyweight | gym, home | knee, hip, lower-back, shoulder, wrist | yes | - | - | - |
 | `glute-kickback` | Glute Kickback | accessories-core, warm-up | bodyweight | gym, home, court, beach | hip, knee, lower-back, shoulder, wrist | yes | - | - | - |
+| `hang-power-clean` | Hang power clean | main-strength | barbell | gym | lower-back, wrist, shoulder, knee | no | Barbell Deadlift | - | - |
+| `hang-power-snatch` | Hang power snatch | main-strength | barbell | gym | lower-back, shoulder, wrist, elbow, knee | no | Hang power clean | - | - |
 | `hip-extension-with-bands` | Hip Extension with Bands | accessories-core | resistance-band | gym, home | hip, lower-back, knee | yes | - | - | - |
 | `hip-lift-with-band` | Hip Lift with Band | main-strength, accessories-core | resistance-band | gym | hip, lower-back, knee | yes | Glute Bridge | Barbell Hip Thrust | - |
 | `kettlebell-one-legged-deadlift` | Kettlebell One-Legged Deadlift | main-strength, accessories-core | kettlebell | gym, home | hip, lower-back, knee, ankle | yes | Stiff-Legged Dumbbell Deadlift | - | <a href="https://wger.de/en/exercise/1641/view/"><img src="https://wger.de/media/exercise-images/1641/68d9488d-2596-420f-be0f-52aa70732c83.webp" width="96" alt="Kettlebell One-Legged Deadlift"></a><br>AlucardEvil40, [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en) |
@@ -135,16 +138,19 @@ Bodyweight only: 61.
 | `seated-cable-rows` | Seated Cable Rows | main-strength | machine | gym | shoulder, upper-back, elbow, wrist, lower-back, hip | yes | - | - | - |
 | `wide-grip-lat-pulldown` | Wide-Grip Lat Pulldown | main-strength | machine | gym | shoulder, elbow, wrist, upper-back | yes | - | - | - |
 
-## overhead (10)
+## overhead (13)
 
 | Id | Name | Slots | Equipment | Locations | High-load areas | RIR | Easier | Harder | Image |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `arnold-dumbbell-press` | Arnold Dumbbell Press | main-strength | dumbbell, bench | gym, home | shoulder, elbow, wrist, upper-back, lower-back | yes | Standing Dumbbell Press | - | - |
+| `clean-and-jerk` | Clean and jerk | main-strength | barbell | gym | lower-back, shoulder, wrist, elbow, knee | no | Push press | - | - |
 | `dumbbell-one-arm-shoulder-press` | Dumbbell One-Arm Shoulder Press | main-strength | dumbbell | gym, home | shoulder, elbow, wrist, upper-back, lower-back | yes | Standing Dumbbell Press | - | - |
 | `front-dumbbell-raise` | Front Dumbbell Raise | accessories-core | dumbbell | gym, home | shoulder | yes | - | - | - |
 | `lateral-raise-with-bands` | Lateral Raise - With Bands | accessories-core | resistance-band | gym, home, court, beach | shoulder | yes | - | Side Lateral Raise | - |
+| `push-press` | Push press | main-strength | barbell | gym | shoulder, wrist, elbow, lower-back | no | Standing Military Press | Clean and jerk | - |
 | `shoulder-press-with-bands` | Shoulder Press - With Bands | main-strength | resistance-band | gym, home, court, beach | shoulder, elbow, wrist, lower-back | yes | - | Standing Dumbbell Press | - |
 | `side-lateral-raise` | Side Lateral Raise | accessories-core | dumbbell | gym, home | shoulder | yes | Lateral Raise - With Bands | - | <a href="https://wger.de/en/exercise/348/view/"><img src="https://wger.de/media/exercise-images/148/lateral-dumbbell-raises-large-2.png" width="96" alt="Side Lateral Raise"></a><br>Everkinetic, [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.en) |
+| `snatch` | Snatch | main-strength | barbell | gym | lower-back, shoulder, wrist, elbow, knee, hip | no | - | - | - |
 | `standing-dumbbell-press` | Standing Dumbbell Press | main-strength | dumbbell | gym, home | shoulder, elbow, wrist, upper-back, lower-back | yes | Shoulder Press - With Bands | Dumbbell One-Arm Shoulder Press | - |
 | `standing-dumbbell-triceps-extension` | Standing Dumbbell Triceps Extension | accessories-core | dumbbell | gym, home | shoulder, elbow, wrist, lower-back | yes | - | - | - |
 | `standing-military-press` | Standing Military Press | main-strength | barbell | gym | shoulder, elbow, wrist, upper-back, lower-back, neck | yes | Standing Dumbbell Press | - | - |

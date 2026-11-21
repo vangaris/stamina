@@ -237,6 +237,7 @@ export async function exportUserData(
     reminder: toExportedReminder(reminderRow),
     exerciseDislikes: exerciseDislikeIds,
     exerciseLikes: exerciseLikeIds,
+    trainingStyle: profileRow?.trainingStyle ?? null,
     feedback: feedbackRows.map(toExportedFeedback),
     invitesIssued: issuedInvites,
     sportRequests: sportRequestRows.map((row) => ({

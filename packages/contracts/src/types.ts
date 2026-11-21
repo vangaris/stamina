@@ -32,6 +32,7 @@ import type {
 } from './advice-schema.ts';
 import type { exerciseDislikesSchema } from './exercise-dislikes-schema.ts';
 import type { exerciseLikesSchema } from './exercise-likes-schema.ts';
+import type { trainingStyleSchema } from './training-style-schema.ts';
 import type {
   exportedReminderSchema,
   pushSubscriptionSchema,
@@ -208,6 +209,7 @@ export type PushSubscriptionJson = z.infer<typeof pushSubscriptionSchema>;
 export type ReminderState = z.infer<typeof reminderStateSchema>;
 export type ExerciseDislikes = z.infer<typeof exerciseDislikesSchema>;
 export type ExerciseLikes = z.infer<typeof exerciseLikesSchema>;
+export type TrainingStyleChoice = z.infer<typeof trainingStyleSchema>;
 export type ExportedReminder = z.infer<typeof exportedReminderSchema>;
 export type ReportStopFlag = z.infer<typeof reportStopFlagSchema>;
 export type StopStateResponse = z.infer<typeof stopStateSchema>;
@@ -340,6 +342,8 @@ export interface ApiClient {
   saveExerciseDislikes(dislikes: ExerciseDislikes): Promise<ExerciseDislikes>;
   getExerciseLikes(): Promise<ExerciseLikes>;
   saveExerciseLikes(likes: ExerciseLikes): Promise<ExerciseLikes>;
+  getTrainingStyle(): Promise<TrainingStyleChoice>;
+  saveTrainingStyle(choice: TrainingStyleChoice): Promise<TrainingStyleChoice>;
   /** The first week of the signed-in user's Program, or `null` before one is created. */
   getProgram(): Promise<ProgramWeek | null>;
   /** Creates the Program if there is none (a repeat returns the stored one); `422` is a `Rejected` result, not an error. */
