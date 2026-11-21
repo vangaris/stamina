@@ -5,7 +5,7 @@ import { useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { RouterLink } from 'vue-router';
 import { RouteName } from '../../../enums/route-name.ts';
-import { SessionProgress } from '../../program/index.ts';
+import { SessionFocusTag, SessionProgress } from '../../program/index.ts';
 import type { TimelineSessionEntryProps } from '../types.ts';
 
 defineProps<TimelineSessionEntryProps>();
@@ -19,7 +19,7 @@ const headingId = useId();
     <div class="flex flex-col gap-3">
       <header class="flex flex-col gap-1">
         <h2 :id="headingId" class="text-base font-semibold">
-          {{ t(`program.focus.${session.focus}`) }}
+          <SessionFocusTag :focus="session.focus" />
         </h2>
         <p class="text-sm text-text-muted">
           {{ t('program.session.minutes', { minutes: session.minutes }) }}

@@ -60,6 +60,15 @@
   --color-on-danger: var(--st-color-on-danger);
   --color-danger-soft: var(--st-color-danger-soft);
   --color-on-danger-soft: var(--st-color-on-danger-soft);
+  --color-session-lower: var(--st-color-session-lower);
+  --color-session-lower-soft: var(--st-color-session-lower-soft);
+  --color-on-session-lower-soft: var(--st-color-on-session-lower-soft);
+  --color-session-upper: var(--st-color-session-upper);
+  --color-session-upper-soft: var(--st-color-session-upper-soft);
+  --color-on-session-upper-soft: var(--st-color-on-session-upper-soft);
+  --color-session-recovery: var(--st-color-session-recovery);
+  --color-session-recovery-soft: var(--st-color-session-recovery-soft);
+  --color-on-session-recovery-soft: var(--st-color-on-session-recovery-soft);
   --color-focus: var(--st-color-focus);
   --color-scrim: var(--st-color-scrim);
 }
@@ -136,6 +145,15 @@
   --st-color-on-danger: #ffffff;
   --st-color-danger-soft: #fdecec;
   --st-color-on-danger-soft: #a31f1f;
+  --st-color-session-lower: #0f766e;
+  --st-color-session-lower-soft: #e3f5f3;
+  --st-color-on-session-lower-soft: #0f4f4a;
+  --st-color-session-upper: #5b3bc0;
+  --st-color-session-upper-soft: #efeafc;
+  --st-color-on-session-upper-soft: #3f2a85;
+  --st-color-session-recovery: #17703f;
+  --st-color-session-recovery-soft: #e8f6ee;
+  --st-color-on-session-recovery-soft: #145a35;
   --st-color-focus: #1f66c2;
   --st-color-scrim: #0f111080;
 }
@@ -166,6 +184,15 @@
     --st-color-on-danger: #0f1110;
     --st-color-danger-soft: #5c1212;
     --st-color-on-danger-soft: #f28b82;
+    --st-color-session-lower: #5ccfc4;
+    --st-color-session-lower-soft: #0b3633;
+    --st-color-on-session-lower-soft: #cdeeea;
+    --st-color-session-upper: #b49cf2;
+    --st-color-session-upper-soft: #2b1d5c;
+    --st-color-on-session-upper-soft: #e4dbfb;
+    --st-color-session-recovery: #4cc07f;
+    --st-color-session-recovery-soft: #0f3f26;
+    --st-color-on-session-recovery-soft: #cdeedb;
     --st-color-focus: #8ab9f1;
     --st-color-scrim: #0f111080;
   }
@@ -196,6 +223,15 @@
   --st-color-on-danger: #0f1110;
   --st-color-danger-soft: #5c1212;
   --st-color-on-danger-soft: #f28b82;
+  --st-color-session-lower: #5ccfc4;
+  --st-color-session-lower-soft: #0b3633;
+  --st-color-on-session-lower-soft: #cdeeea;
+  --st-color-session-upper: #b49cf2;
+  --st-color-session-upper-soft: #2b1d5c;
+  --st-color-on-session-upper-soft: #e4dbfb;
+  --st-color-session-recovery: #4cc07f;
+  --st-color-session-recovery-soft: #0f3f26;
+  --st-color-on-session-recovery-soft: #cdeedb;
   --st-color-focus: #8ab9f1;
   --st-color-scrim: #0f111080;
 }

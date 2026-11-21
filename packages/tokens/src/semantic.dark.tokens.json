@@ -25,6 +25,15 @@
     "on-danger": { "$value": "{color.neutral.950}" },
     "danger-soft": { "$value": "{color.red.900}" },
     "on-danger-soft": { "$value": "{color.red.300}" },
+    "session-lower": { "$value": "{color.teal.300}" },
+    "session-lower-soft": { "$value": "{color.teal.900}" },
+    "on-session-lower-soft": { "$value": "{color.teal.100}" },
+    "session-upper": { "$value": "{color.violet.300}" },
+    "session-upper-soft": { "$value": "{color.violet.900}" },
+    "on-session-upper-soft": { "$value": "{color.violet.100}" },
+    "session-recovery": { "$value": "{color.green.400}" },
+    "session-recovery-soft": { "$value": "{color.green.900}" },
+    "on-session-recovery-soft": { "$value": "{color.green.100}" },
     "focus": { "$value": "{color.blue.300}" },
     "scrim": { "$value": "{color.black-50}" }
   }

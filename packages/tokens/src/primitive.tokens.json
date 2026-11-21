@@ -30,6 +30,22 @@
       "600": { "$value": "#1f66c2" },
       "900": { "$value": "#0f2f5c" }
     },
+    "teal": {
+      "50": { "$value": "#e3f5f3" },
+      "100": { "$value": "#cdeeea" },
+      "300": { "$value": "#5ccfc4" },
+      "700": { "$value": "#0f766e" },
+      "800": { "$value": "#0f4f4a" },
+      "900": { "$value": "#0b3633" }
+    },
+    "violet": {
+      "50": { "$value": "#efeafc" },
+      "100": { "$value": "#e4dbfb" },
+      "300": { "$value": "#b49cf2" },
+      "700": { "$value": "#5b3bc0" },
+      "800": { "$value": "#3f2a85" },
+      "900": { "$value": "#2b1d5c" }
+    },
     "amber": {
       "50": { "$value": "#fff4d6" },
       "300": { "$value": "#fbc943" },

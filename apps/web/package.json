@@ -50,6 +50,7 @@
     "@stamina/ui-stepper": "workspace:^",
     "@stamina/ui-suggestion-card": "workspace:^",
     "@stamina/ui-tabs": "workspace:^",
+    "@stamina/ui-tag": "workspace:^",
     "@stamina/ui-text-field": "workspace:^",
     "@stamina/ui-textarea": "workspace:^",
     "@stamina/ui-toast": "workspace:^",

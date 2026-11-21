@@ -1,5 +1,5 @@
 {
-  "$description": "Semantic colour roles, light theme. Green accent, blue for Load, amber for suggestions.",
+  "$description": "Semantic colour roles, light theme. Green accent, blue for Load, amber for suggestions, teal, violet and green for Session types.",
   "color": {
     "$type": "color",
     "bg": { "$value": "{color.neutral.50}" },
@@ -25,6 +25,15 @@
     "on-danger": { "$value": "{color.neutral.0}" },
     "danger-soft": { "$value": "{color.red.50}" },
     "on-danger-soft": { "$value": "{color.red.700}" },
+    "session-lower": { "$value": "{color.teal.700}" },
+    "session-lower-soft": { "$value": "{color.teal.50}" },
+    "on-session-lower-soft": { "$value": "{color.teal.800}" },
+    "session-upper": { "$value": "{color.violet.700}" },
+    "session-upper-soft": { "$value": "{color.violet.50}" },
+    "on-session-upper-soft": { "$value": "{color.violet.800}" },
+    "session-recovery": { "$value": "{color.green.700}" },
+    "session-recovery-soft": { "$value": "{color.green.50}" },
+    "on-session-recovery-soft": { "$value": "{color.green.800}" },
     "focus": { "$value": "{color.blue.600}" },
     "scrim": { "$value": "{color.black-50}" }
   }
