@@ -27,6 +27,7 @@ export function mergeLocalActivities(week: WeekLoad, local: readonly LocalActivi
       load: activityLoad(activity.intensity, activity.minutes),
       planned: plannedDates.has(activity.date),
       source: ActivitySource.Manual,
+      eventKind: null,
       loggedAt: recordedAt,
     });
   }

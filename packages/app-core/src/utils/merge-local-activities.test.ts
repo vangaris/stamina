@@ -56,6 +56,7 @@ describe('mergeLocalActivities', () => {
         load: HARD_HOUR,
         planned: true,
         source: ActivitySource.Manual,
+        eventKind: null,
         loggedAt: '2026-11-04T10:00:00Z',
       }),
     ]);
@@ -95,6 +96,7 @@ describe('mergeLocalActivities', () => {
       load: HARD_HOUR,
       planned: true,
       source: ActivitySource.Manual,
+      eventKind: null,
       loggedAt: '2026-11-04T09:00:00Z',
     };
     const server = week({

@@ -51,6 +51,8 @@ export { logWater } from './handlers/log-water.ts';
 export { logMeal } from './handlers/log-meal.ts';
 export { advise } from './handlers/advise.ts';
 export { getExerciseDislikes } from './handlers/get-exercise-dislikes.ts';
+export { addEvent } from './handlers/add-event.ts';
+export { cancelEvent } from './handlers/cancel-event.ts';
 export { getChangeOptions } from './handlers/get-change-options.ts';
 export { interpretIdea } from './handlers/interpret-idea.ts';
 export { getExerciseLikes } from './handlers/get-exercise-likes.ts';
@@ -157,6 +159,8 @@ export type {
   LogWeighInRequest,
   AdviseRequest,
   GetExerciseDislikesRequest,
+  AddEventRequest,
+  CancelEventRequest,
   GetChangeOptionsRequest,
   GetExerciseLikesRequest,
   InterpretIdeaRequest,
