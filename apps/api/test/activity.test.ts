@@ -85,6 +85,7 @@ describe('Activities and Load', () => {
             load: ACTIVITY_RPE_BY_INTENSITY[intensity] * 50,
             planned: true,
             source: ActivitySource.Manual,
+            eventKind: null,
             loggedAt: expect.any(String),
           },
         });
