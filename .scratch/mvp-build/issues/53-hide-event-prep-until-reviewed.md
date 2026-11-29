@@ -4,7 +4,7 @@
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 **Phase:** before the friends test (ticket 46); nothing here needs a payment method
 
