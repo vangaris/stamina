@@ -27,6 +27,6 @@ Spec: `docs/designs/stamina-app-redesign.md`. Visual reference: `docs/design/sta
 - Done 2026-11-29. Archivo from `@fontsource-variable/archivo` 5.3.0 (two variable woff2 files and the OFL licence, 72 KB), downloaded with Vang's approval.
 - The Calendar title uses `type-heading`: at title size the Greek name and the header's two buttons do not fit a phone. Ticket 61 can take the design's header once "Add an event" has moved (tickets 57 and 59). Kickers exist as a utility; screens use them as their own tickets restyle them.
 - Found and fixed: the screen-reader table of the load bars stretched the Greek Progress page to 589px, and `expectNoTruncation` could never report a sideways scroll on a phone (it compared with `innerWidth`, which grows with the page).
-- In one full journey run the offline Session test failed; it passed on its own four times and in the other full runs, apart from runs before these fixes. The cause was not found.
+- The offline Session journey failed once, in the last full run (111 others passed, 1 skipped). It did not fail in the earlier runs, and passed four times run on its own. The cause was not found.
 - The Linux screenshot baselines are removed so the CI run writes new ones; add them back from its `playwright-report-journeys` artifact.
 
