@@ -4,9 +4,9 @@
 
 **Blocked by:** 02: Release, infrastructure and ops pipeline
 
-**Status:** deferred
+**Status:** ready-for-agent
 
-**Phase:** production (deferred by Vang on 2026-11-13: the owner-only and friends phases run without backups, on Neon's own restore window; this ticket must be done before real users, and ticket 23 stays blocked on it)
+**Phase:** before the friends test (ticket 46). Deferred on 2026-11-13; Vang brought it back on 2026-11-29: backups come before the first friend. Needs no card. Ticket 23 stays blocked on it
 
 **Roadmap week:** 1
 
