@@ -1,3 +1,4 @@
+import { EVENT_PREP_REVIEWED } from '@stamina/domain';
 import { expect, test, type Page } from '@playwright/test';
 import { checkGreekScreen, signUpToRevealInGreek } from './support/greek-flow.ts';
 import { el, exact } from './support/greek-text.ts';
@@ -118,6 +119,7 @@ test('adding an Event opens the Change flow, and the Event can be cancelled from
   await page.getByRole('tab', { name: 'Day', exact: true }).click();
   await expect(page.getByTestId('event-row')).toHaveCount(1);
   await expect(page.getByTestId('event-row')).toContainText('Tournament');
+  await expect(page.getByTestId('event-prepare')).toHaveCount(EVENT_PREP_REVIEWED ? 1 : 0);
   await page.getByTestId('event-cancel').click();
   await expect(page.getByTestId('event-row')).toHaveCount(0);
 });
@@ -125,6 +127,8 @@ test('adding an Event opens the Change flow, and the Event can be cancelled from
 test('a tournament two weeks ahead can be prepared for: the draft is shown, accepted into the plan, and undone', async ({
   page,
 }, testInfo) => {
+  // Held back until a physio has reviewed it (ticket 53); the journey runs again with the flag on.
+  test.skip(!EVENT_PREP_REVIEWED, 'tournament preparation is not reviewed yet');
   test.setTimeout(JOURNEY_TIMEOUT_MS);
   await signUpToReveal(page, testInfo.title, { flexibleWeek: true });
   await page.getByTestId('reveal-continue').click();

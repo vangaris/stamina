@@ -35,6 +35,8 @@ export interface TestApiOptions {
   aiLimits?: Partial<AiLimits>;
   /** Replaces the fake AI provider (for example the unavailable one of Phase A). */
   aiProvider?: AiProvider;
+  /** Turns tournament preparation on or off; omitted means the rules' own flag. */
+  eventPrepReviewed?: AppDeps['eventPrepReviewed'];
   /** The key `GET /reminders` offers a browser to subscribe with; omitted means push is not configured. */
   vapidPublicKey?: AppDeps['vapidPublicKey'];
   /** Replaces the fake push channel (for example the unavailable one). */
@@ -72,6 +74,9 @@ export async function startTestApi(options: TestApiOptions = {}) {
     log: options.log ?? (() => {}),
     ...(options.errorReporter ? { errorReporter: options.errorReporter } : {}),
     ...(options.now ? { now: options.now } : {}),
+    ...(options.eventPrepReviewed === undefined
+      ? {}
+      : { eventPrepReviewed: options.eventPrepReviewed }),
     ...(options.vapidPublicKey ? { vapidPublicKey: options.vapidPublicKey } : {}),
   });
 
