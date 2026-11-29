@@ -254,7 +254,9 @@ Stamina is a mobile-first web app (PWA) and an AI coach that plans my training, 
 
 **Phase A, owner-only (now).** Vang is the only user. **Nothing may need a payment method**: every service is on a free tier that asks for no card, and the AI runs in rules-only mode (the "unavailable" provider: rules-picked Sessions, fixed meal templates). Tickets 01-20 and 25.
 
-**Phase B, launch.** Other users, real data, payment methods. Tickets 21-24: beta operations, Greek completion, launch hardening and Backblaze B2 backups (ticket 24 needs no card, but Vang deferred it to the production phase on 2026-11-13: until then the only safety net is Neon's 6-hour restore window), plus the items that need a card: Anthropic with its monthly cap, an EU-guaranteed API host, subscriptions. Vang adds production data and payments after Phase A, and only if the app earns a launch.
+**Friends test, between A and B (decided 2026-11-29, ticket 46).** 2 to 5 close friends, adults in the EU/EEA, on the Phase A services: still nothing that needs a payment method, and the AI stays off. It needs nightly backups and a passed restore test (ticket 24) and tournament preparation hidden until reviewed (ticket 53) before the first invite. It is not the launch: ticket 23 and the card items stay in Phase B. The free API host does not guarantee EU processing, and the friends are told so; the GDPR items still open are decided in ticket 46.
+
+**Phase B, launch.** Other users, real data, payment methods. Tickets 21-24: beta operations, Greek completion, launch hardening and Backblaze B2 backups (ticket 24 needs no card; deferred on 2026-11-13 and brought forward to the friends test on 2026-11-29: until it is done the only safety net is Neon's 6-hour restore window), plus the items that need a card: Anthropic with its monthly cap, an EU-guaranteed API host, subscriptions. Vang adds production data and payments after Phase A, and only if the app earns a launch.
 
 Rule for Phase A work: never add a dependency or a service that needs a card. If one is unavoidable, stop and record it as a Phase B item.
 
@@ -298,7 +300,7 @@ Design: `docs/designs/calendar-first-program.md`. The Calendar becomes the main 
 - Automatic triggers (PoorCheckin, and a single sleep or energy value at or below 2) raise only an optional suggestion; only adding an Event starts the Change questions. Prompts open in a bottom sheet.
 - A Training style is separate from Sport Profile; Likes weight selection and never override dislikes or safety. Olympic lifts ship with the styles, after physio review.
 - The Session slider is removed and Today becomes the Calendar's Day view.
-- Beta users are a separate Phase B ticket with no dependency.
+- Beta users are a separate ticket (46), scoped on 2026-11-29 as the friends test (see Phases).
 
 ## Out of Scope
 
