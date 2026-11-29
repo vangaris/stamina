@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { Tag, TagTone } from '@stamina/ui-tag';
+import { Tag } from '@stamina/ui-tag';
 </script>
 
 <template>
   <div class="flex flex-wrap gap-2">
-    <Tag :tone="TagTone.Lower">Lower body</Tag>
-    <Tag :tone="TagTone.Upper">Upper body</Tag>
-    <Tag :tone="TagTone.Recovery">Recovery</Tag>
+    <Tag>Lower body</Tag>
+    <Tag>Upper body</Tag>
+    <Tag>Recovery</Tag>
   </div>
 </template>

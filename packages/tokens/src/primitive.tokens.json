@@ -1,66 +1,65 @@
 {
-  "$description": "Raw values (tier 1). A brand theme replaces this file only; components never see these directly.",
+  "$description": "Raw values (tier 1), from the Modernist design (docs/design/stamina-app). A brand theme replaces this file only; components never see these directly.",
   "color": {
     "$type": "color",
     "neutral": {
-      "0": { "$value": "#ffffff" },
-      "50": { "$value": "#f6f7f6" },
-      "100": { "$value": "#eceeed" },
-      "200": { "$value": "#dcdfde" },
-      "300": { "$value": "#c3c8c6" },
-      "500": { "$value": "#6b7370" },
-      "600": { "$value": "#565d5a" },
-      "700": { "$value": "#3f4543" },
-      "800": { "$value": "#2a2f2d" },
-      "900": { "$value": "#1a1d1c" },
-      "950": { "$value": "#0f1110" }
-    },
-    "green": {
-      "50": { "$value": "#e8f6ee" },
-      "100": { "$value": "#cdeedb" },
-      "400": { "$value": "#4cc07f" },
-      "700": { "$value": "#17703f" },
-      "800": { "$value": "#145a35" },
-      "900": { "$value": "#0f3f26" }
-    },
-    "blue": {
-      "50": { "$value": "#e8f1fc" },
-      "300": { "$value": "#8ab9f1" },
-      "400": { "$value": "#5a9be8" },
-      "600": { "$value": "#1f66c2" },
-      "900": { "$value": "#0f2f5c" }
-    },
-    "teal": {
-      "50": { "$value": "#e3f5f3" },
-      "100": { "$value": "#cdeeea" },
-      "300": { "$value": "#5ccfc4" },
-      "700": { "$value": "#0f766e" },
-      "800": { "$value": "#0f4f4a" },
-      "900": { "$value": "#0b3633" }
-    },
-    "violet": {
-      "50": { "$value": "#efeafc" },
-      "100": { "$value": "#e4dbfb" },
-      "300": { "$value": "#b49cf2" },
-      "700": { "$value": "#5b3bc0" },
-      "800": { "$value": "#3f2a85" },
-      "900": { "$value": "#2b1d5c" }
-    },
-    "amber": {
-      "50": { "$value": "#fff4d6" },
-      "300": { "$value": "#fbc943" },
-      "400": { "$value": "#f5b820" },
-      "800": { "$value": "#6b4500" },
-      "900": { "$value": "#4a3000" }
+      "0": {
+        "$value": "#ffffff"
+      },
+      "50": {
+        "$value": "#f3f2f2"
+      },
+      "100": {
+        "$value": "#eae9e9"
+      },
+      "200": {
+        "$value": "#e0dede"
+      },
+      "300": {
+        "$value": "#d7d3d3"
+      },
+      "400": {
+        "$value": "#bab6b6"
+      },
+      "500": {
+        "$value": "#7d7979"
+      },
+      "700": {
+        "$value": "#605d5d"
+      },
+      "800": {
+        "$value": "#444141"
+      },
+      "900": {
+        "$value": "#201e1d"
+      }
     },
     "red": {
-      "50": { "$value": "#fdecec" },
-      "300": { "$value": "#f28b82" },
-      "600": { "$value": "#c62828" },
-      "700": { "$value": "#a31f1f" },
-      "900": { "$value": "#5c1212" }
+      "50": {
+        "$value": "#fff2ef"
+      },
+      "100": {
+        "$value": "#ffe0d9"
+      },
+      "200": {
+        "$value": "#ffc4b8"
+      },
+      "500": {
+        "$value": "#ec3013"
+      },
+      "700": {
+        "$value": "#ae1800"
+      },
+      "800": {
+        "$value": "#7c1405"
+      },
+      "900": {
+        "$value": "#4d170e"
+      }
     },
-    "black-50": { "$value": "#0f111080" }
+    "black-50": {
+      "$value": "#201e1d80"
+    }
   },
   "font": {
     "family": {
@@ -79,44 +78,93 @@
     },
     "size": {
       "$type": "dimension",
-      "12": { "$value": "0.75rem" },
-      "14": { "$value": "0.875rem" },
-      "16": { "$value": "1rem" },
-      "20": { "$value": "1.25rem" },
-      "24": { "$value": "1.5rem" },
-      "32": { "$value": "2rem" },
-      "48": { "$value": "3rem" }
+      "12": {
+        "$value": "0.75rem"
+      },
+      "14": {
+        "$value": "0.875rem"
+      },
+      "16": {
+        "$value": "1rem"
+      },
+      "20": {
+        "$value": "1.25rem"
+      },
+      "24": {
+        "$value": "1.5rem"
+      },
+      "32": {
+        "$value": "2rem"
+      },
+      "48": {
+        "$value": "3rem"
+      }
     },
     "leading": {
       "$type": "number",
-      "tight": { "$value": 1.15 },
-      "snug": { "$value": 1.3 },
-      "normal": { "$value": 1.5 }
+      "tight": {
+        "$value": 1.15
+      },
+      "snug": {
+        "$value": 1.3
+      },
+      "normal": {
+        "$value": 1.5
+      }
     }
   },
   "space": {
     "$type": "dimension",
-    "0": { "$value": "0rem" },
-    "4": { "$value": "0.25rem" },
-    "8": { "$value": "0.5rem" },
-    "12": { "$value": "0.75rem" },
-    "16": { "$value": "1rem" },
-    "24": { "$value": "1.5rem" },
-    "32": { "$value": "2rem" }
+    "0": {
+      "$value": "0rem"
+    },
+    "4": {
+      "$value": "0.25rem"
+    },
+    "8": {
+      "$value": "0.5rem"
+    },
+    "12": {
+      "$value": "0.75rem"
+    },
+    "16": {
+      "$value": "1rem"
+    },
+    "24": {
+      "$value": "1.5rem"
+    },
+    "32": {
+      "$value": "2rem"
+    }
   },
   "radius": {
     "$type": "dimension",
-    "8": { "$value": "0.5rem" },
-    "16": { "$value": "1rem" },
-    "pill": { "$value": "9999px" }
+    "0": {
+      "$value": "0rem"
+    }
   },
   "size": {
     "$type": "dimension",
-    "44": { "$value": "2.75rem" }
+    "44": {
+      "$value": "2.75rem"
+    }
   },
   "duration": {
     "$type": "duration",
-    "150": { "$value": "150ms" },
-    "250": { "$value": "250ms" }
+    "150": {
+      "$value": "150ms"
+    },
+    "250": {
+      "$value": "250ms"
+    }
+  },
+  "rule": {
+    "$type": "dimension",
+    "1": {
+      "$value": "1px"
+    },
+    "2": {
+      "$value": "2px"
+    }
   }
 }

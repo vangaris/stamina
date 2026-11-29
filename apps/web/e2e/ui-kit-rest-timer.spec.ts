@@ -6,7 +6,7 @@ import { expect, test, type Page } from '@playwright/test';
  * top layer, so the full-screen cover, theme inside the top layer, focus handling and contrast of
  * the open state are proven here against the dev page in Chromium.
  */
-const THEMES = ['light', 'dark'] as const;
+const THEMES = ['light'] as const;
 
 async function setup(page: Page, theme: (typeof THEMES)[number]) {
   await page.goto('/dev/ui');

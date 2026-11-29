@@ -15,7 +15,6 @@ const TABS = [
   { name: 'meals', path: '/meals' },
   { name: 'progress', path: '/progress' },
 ] as const;
-const SCHEMES = ['light', 'dark'] as const;
 
 /** "Thursday, November 19": a Session's day, as the Today card, the slides and the week show it. */
 const LONG_DATE = /^[A-Za-z]+day, [A-Za-z]+ \d{1,2}$/;
@@ -32,7 +31,7 @@ const changing = (page: Page) => [
 ];
 
 /**
- * A layout guard: the four tabs at phone width in light and dark, compared with the stored
+ * A layout guard: the three tabs at phone width, compared with the stored
  * screenshots, so a layout change is seen before it merges. Baselines are per platform: `*-darwin.png`
  * from Chromium on macOS (refresh with `pnpm --filter @stamina/web exec playwright test
  * e2e/visual.spec.ts --project=phone --update-snapshots`), and `*-linux.png` from the CI job
@@ -41,7 +40,7 @@ const changing = (page: Page) => [
  * artifact of that run, copy the `*-actual.png` files under its `test-results` folder over the Linux baselines as
  * `<name>-phone-linux.png`, and review the images in the diff.
  */
-test('the three tabs keep their layout at phone width, in light and dark', async ({
+test('the three tabs keep their layout at phone width', async ({
   page,
 }, testInfo) => {
   test.setTimeout(JOURNEY_TIMEOUT_MS);
@@ -49,17 +48,15 @@ test('the three tabs keep their layout at phone width, in light and dark', async
   await page.getByTestId('reveal-continue').click();
   await expect(page).toHaveURL(/\/calendar$/);
 
-  for (const scheme of SCHEMES) {
-    await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
-    for (const { name, path } of TABS) {
-      await page.goto(path);
-      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-      await page.waitForLoadState('networkidle');
-      await expect(page).toHaveScreenshot(`${name}-${scheme}.png`, {
-        mask: changing(page),
-        animations: 'disabled',
-        maxDiffPixelRatio: MAX_DIFF_PIXEL_RATIO,
-      });
-    }
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const { name, path } of TABS) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await page.waitForLoadState('networkidle');
+    await expect(page).toHaveScreenshot(`${name}-light.png`, {
+      mask: changing(page),
+      animations: 'disabled',
+      maxDiffPixelRatio: MAX_DIFF_PIXEL_RATIO,
+    });
   }
 });

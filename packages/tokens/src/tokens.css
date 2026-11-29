@@ -48,6 +48,8 @@
   --color-on-accent: var(--st-color-on-accent);
   --color-accent-soft: var(--st-color-accent-soft);
   --color-on-accent-soft: var(--st-color-on-accent-soft);
+  --color-accent-bright: var(--st-color-accent-bright);
+  --color-on-accent-bright: var(--st-color-on-accent-bright);
   --color-load: var(--st-color-load);
   --color-on-load: var(--st-color-on-load);
   --color-load-soft: var(--st-color-load-soft);
@@ -60,15 +62,6 @@
   --color-on-danger: var(--st-color-on-danger);
   --color-danger-soft: var(--st-color-danger-soft);
   --color-on-danger-soft: var(--st-color-on-danger-soft);
-  --color-session-lower: var(--st-color-session-lower);
-  --color-session-lower-soft: var(--st-color-session-lower-soft);
-  --color-on-session-lower-soft: var(--st-color-on-session-lower-soft);
-  --color-session-upper: var(--st-color-session-upper);
-  --color-session-upper-soft: var(--st-color-session-upper-soft);
-  --color-on-session-upper-soft: var(--st-color-on-session-upper-soft);
-  --color-session-recovery: var(--st-color-session-recovery);
-  --color-session-recovery-soft: var(--st-color-session-recovery-soft);
-  --color-on-session-recovery-soft: var(--st-color-on-session-recovery-soft);
   --color-focus: var(--st-color-focus);
   --color-scrim: var(--st-color-scrim);
 }
@@ -112,128 +105,44 @@
   --st-space-6: 1.5rem;
   --st-space-8: 2rem;
   --st-space-tap: 2.75rem;
-  --st-radius-md: 0.5rem;
-  --st-radius-lg: 1rem;
-  --st-radius-pill: 9999px;
+  --st-radius-md: 0rem;
+  --st-radius-lg: 0rem;
+  --st-radius-pill: 0rem;
   --st-duration-fast: 150ms;
   --st-duration-base: 250ms;
+  --st-rule-hairline: 1px;
+  --st-rule-strong: 2px;
 }
 
-:root,
-[data-theme='light'] {
+:root {
   color-scheme: light;
-  --st-color-bg: #f6f7f6;
-  --st-color-surface: #ffffff;
-  --st-color-surface-sunken: #eceeed;
-  --st-color-text: #1a1d1c;
-  --st-color-text-muted: #565d5a;
-  --st-color-border: #c3c8c6;
-  --st-color-border-strong: #6b7370;
-  --st-color-accent: #17703f;
-  --st-color-on-accent: #ffffff;
-  --st-color-accent-soft: #e8f6ee;
-  --st-color-on-accent-soft: #145a35;
-  --st-color-load: #1f66c2;
-  --st-color-on-load: #ffffff;
-  --st-color-load-soft: #e8f1fc;
-  --st-color-on-load-soft: #0f2f5c;
-  --st-color-suggest: #f5b820;
-  --st-color-on-suggest: #1a1d1c;
-  --st-color-suggest-soft: #fff4d6;
-  --st-color-on-suggest-soft: #6b4500;
-  --st-color-danger: #c62828;
+  --st-color-bg: #f3f2f2;
+  --st-color-surface: #eae9e9;
+  --st-color-surface-sunken: #e0dede;
+  --st-color-text: #201e1d;
+  --st-color-text-muted: #605d5d;
+  --st-color-border: #bab6b6;
+  --st-color-border-strong: #7d7979;
+  --st-color-accent: #ae1800;
+  --st-color-on-accent: #f3f2f2;
+  --st-color-accent-soft: #fff2ef;
+  --st-color-on-accent-soft: #7c1405;
+  --st-color-accent-bright: #ec3013;
+  --st-color-on-accent-bright: #ffffff;
+  --st-color-load: #201e1d;
+  --st-color-on-load: #f3f2f2;
+  --st-color-load-soft: #e0dede;
+  --st-color-on-load-soft: #201e1d;
+  --st-color-suggest: #ffc4b8;
+  --st-color-on-suggest: #201e1d;
+  --st-color-suggest-soft: #fff2ef;
+  --st-color-on-suggest-soft: #4d170e;
+  --st-color-danger: #7c1405;
   --st-color-on-danger: #ffffff;
-  --st-color-danger-soft: #fdecec;
-  --st-color-on-danger-soft: #a31f1f;
-  --st-color-session-lower: #0f766e;
-  --st-color-session-lower-soft: #e3f5f3;
-  --st-color-on-session-lower-soft: #0f4f4a;
-  --st-color-session-upper: #5b3bc0;
-  --st-color-session-upper-soft: #efeafc;
-  --st-color-on-session-upper-soft: #3f2a85;
-  --st-color-session-recovery: #17703f;
-  --st-color-session-recovery-soft: #e8f6ee;
-  --st-color-on-session-recovery-soft: #145a35;
-  --st-color-focus: #1f66c2;
-  --st-color-scrim: #0f111080;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    color-scheme: dark;
-    --st-color-bg: #0f1110;
-    --st-color-surface: #1a1d1c;
-    --st-color-surface-sunken: #2a2f2d;
-    --st-color-text: #f6f7f6;
-    --st-color-text-muted: #c3c8c6;
-    --st-color-border: #3f4543;
-    --st-color-border-strong: #6b7370;
-    --st-color-accent: #4cc07f;
-    --st-color-on-accent: #0f1110;
-    --st-color-accent-soft: #0f3f26;
-    --st-color-on-accent-soft: #cdeedb;
-    --st-color-load: #5a9be8;
-    --st-color-on-load: #0f1110;
-    --st-color-load-soft: #0f2f5c;
-    --st-color-on-load-soft: #e8f1fc;
-    --st-color-suggest: #f5b820;
-    --st-color-on-suggest: #1a1d1c;
-    --st-color-suggest-soft: #4a3000;
-    --st-color-on-suggest-soft: #fbc943;
-    --st-color-danger: #f28b82;
-    --st-color-on-danger: #0f1110;
-    --st-color-danger-soft: #5c1212;
-    --st-color-on-danger-soft: #f28b82;
-    --st-color-session-lower: #5ccfc4;
-    --st-color-session-lower-soft: #0b3633;
-    --st-color-on-session-lower-soft: #cdeeea;
-    --st-color-session-upper: #b49cf2;
-    --st-color-session-upper-soft: #2b1d5c;
-    --st-color-on-session-upper-soft: #e4dbfb;
-    --st-color-session-recovery: #4cc07f;
-    --st-color-session-recovery-soft: #0f3f26;
-    --st-color-on-session-recovery-soft: #cdeedb;
-    --st-color-focus: #8ab9f1;
-    --st-color-scrim: #0f111080;
-  }
-}
-
-[data-theme='dark'] {
-  color-scheme: dark;
-  --st-color-bg: #0f1110;
-  --st-color-surface: #1a1d1c;
-  --st-color-surface-sunken: #2a2f2d;
-  --st-color-text: #f6f7f6;
-  --st-color-text-muted: #c3c8c6;
-  --st-color-border: #3f4543;
-  --st-color-border-strong: #6b7370;
-  --st-color-accent: #4cc07f;
-  --st-color-on-accent: #0f1110;
-  --st-color-accent-soft: #0f3f26;
-  --st-color-on-accent-soft: #cdeedb;
-  --st-color-load: #5a9be8;
-  --st-color-on-load: #0f1110;
-  --st-color-load-soft: #0f2f5c;
-  --st-color-on-load-soft: #e8f1fc;
-  --st-color-suggest: #f5b820;
-  --st-color-on-suggest: #1a1d1c;
-  --st-color-suggest-soft: #4a3000;
-  --st-color-on-suggest-soft: #fbc943;
-  --st-color-danger: #f28b82;
-  --st-color-on-danger: #0f1110;
-  --st-color-danger-soft: #5c1212;
-  --st-color-on-danger-soft: #f28b82;
-  --st-color-session-lower: #5ccfc4;
-  --st-color-session-lower-soft: #0b3633;
-  --st-color-on-session-lower-soft: #cdeeea;
-  --st-color-session-upper: #b49cf2;
-  --st-color-session-upper-soft: #2b1d5c;
-  --st-color-on-session-upper-soft: #e4dbfb;
-  --st-color-session-recovery: #4cc07f;
-  --st-color-session-recovery-soft: #0f3f26;
-  --st-color-on-session-recovery-soft: #cdeedb;
-  --st-color-focus: #8ab9f1;
-  --st-color-scrim: #0f111080;
+  --st-color-danger-soft: #ffe0d9;
+  --st-color-on-danger-soft: #4d170e;
+  --st-color-focus: #ae1800;
+  --st-color-scrim: #201e1d80;
 }
 
 /* Reduced motion: every transition and animation collapses, so no component needs its own switch. */

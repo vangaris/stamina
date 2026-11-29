@@ -2,11 +2,11 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 /**
- * The dev-only UI kit page renders every component in both themes. Checks that need real layout
+ * The dev-only UI kit page renders every component. Checks that need real layout
  * and painting live here (jsdom has neither): colour contrast, 44 px tap targets, focus visible,
  * reduced motion. Structure (roles, names, keyboard behaviour) is in each package's own tests.
  */
-const THEMES = ['light', 'dark'] as const;
+const THEMES = ['light'] as const;
 
 const INTERACTIVE = [
   'button',
@@ -30,7 +30,7 @@ async function openKit(page: Page) {
   await expect(page.getByRole('heading', { name: 'UI kit' })).toBeVisible();
 }
 
-test('renders every component in both themes', async ({ page }) => {
+test('renders every component', async ({ page }) => {
   await openKit(page);
   const demos = await page
     .locator('[data-testid="theme-light"] [data-demo]')
@@ -55,8 +55,16 @@ test('renders every component in both themes', async ({ page }) => {
       'Toast',
     ]),
   );
-  const dark = await page.locator('[data-testid="theme-dark"] [data-demo]').count();
-  expect(dark).toBe(demos.length);
+});
+
+test('stays light on a device set to dark', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await openKit(page);
+  const look = await page.evaluate(() => ({
+    background: getComputedStyle(document.body).backgroundColor,
+    scheme: getComputedStyle(document.documentElement).colorScheme,
+  }));
+  expect(look).toEqual({ background: 'rgb(243, 242, 242)', scheme: 'light' });
 });
 
 for (const theme of THEMES) {

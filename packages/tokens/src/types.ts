@@ -3,11 +3,10 @@ export type TokenTree = { [key: string]: unknown };
 export interface TokenSources {
   /** Tier 1: raw values. The only file a brand theme replaces. */
   primitive: TokenTree;
-  /** Tier 2, theme-independent: type, spacing, radius, motion. */
+  /** Tier 2 without colour: type, spacing, radius, rules, motion. */
   base: TokenTree;
-  /** Tier 2 colour roles per theme. */
-  light: TokenTree;
-  dark: TokenTree;
+  /** Tier 2 colour roles. The app is light only. */
+  colors: TokenTree;
 }
 
 export interface Token {

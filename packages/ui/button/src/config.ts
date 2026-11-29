@@ -5,5 +5,6 @@ export const BUTTON_VARIANT_CLASSES: Record<ButtonVariant, string> = {
   [ButtonVariant.Secondary]:
     'border border-border-strong bg-surface text-text hover:bg-surface-sunken',
   [ButtonVariant.Ghost]: 'bg-transparent text-accent hover:bg-accent-soft',
-  [ButtonVariant.Danger]: 'bg-danger text-on-danger hover:bg-danger/90',
+  // Outlined, not filled: a destructive action never looks like the primary one.
+  [ButtonVariant.Danger]: 'border-2 border-danger bg-bg text-danger hover:bg-danger-soft',
 };
