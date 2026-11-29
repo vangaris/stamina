@@ -20,6 +20,8 @@ import { withUser } from '../db/with-user.ts';
 import { redeemInvite } from '../invites/redeem-invite.ts';
 import { releaseSportRequest, requestSport, TooManySportRequestsError } from '../sports/index.ts';
 import { readLatestScreening } from '../safety/read-latest-screening.ts';
+import { remakeLaterWeeks } from '../program/remake-later-weeks.ts';
+import { engineInputsChanged } from './engine-inputs-changed.ts';
 import { toProfileValues } from './to-profile-values.ts';
 import { toSavedProfile } from './to-saved-profile.ts';
 
@@ -36,12 +38,14 @@ const rejected = (reason: ProfileRejection): SaveProfileResult => ({
  * that the latest Screening has made unavailable (body composition while Nutrition is off) is
  * turned away before anything is stored or redeemed. When the sport is "Other", the same
  * transaction asks for it (`requestSport`: one draft sport per normalized name, shared by everyone
- * who asked).
+ * who asked). A change to what the engine plans from remakes the stored weeks after the current
+ * one (`remakeLaterWeeks`).
  */
 export async function saveProfile(
   db: Db,
   userId: string,
   { inviteCode, ...answers }: ProfileSubmission,
+  now: Date,
 ): Promise<SaveProfileResult> {
   const turnedAway = profileRejectionFor(
     checkEligibility({
@@ -64,10 +68,7 @@ export async function saveProfile(
       return ProfileRejection.GoalUnavailable;
     }
 
-    const [existing] = await tx
-      .select({ userId: profile.userId, otherSportName: profile.otherSportName })
-      .from(profile)
-      .where(eq(profile.userId, userId));
+    const [existing] = await tx.select().from(profile).where(eq(profile.userId, userId));
     if (!existing) {
       const code = normalizeInviteCode(inviteCode);
       if (code === undefined || !(await redeemInvite(tx, code, userId))) {
@@ -80,6 +81,10 @@ export async function saveProfile(
       .values({ userId, ...values })
       .onConflictDoUpdate({ target: profile.userId, set: { ...values, updatedAt: sql`now()` } })
       .returning();
+
+    // A changed schedule, goal, play pattern or sport reaches the weeks after this one: they are
+    // made again from the new inputs (nothing happens without a Program).
+    if (existing && engineInputsChanged(existing, row!)) await remakeLaterWeeks(tx, userId, now);
 
     // Same transaction as the profile, so a save that is rejected or fails asks for nothing. A
     // changed sport gives the earlier request up (when nobody else asked for it and nothing was

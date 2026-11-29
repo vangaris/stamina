@@ -4,7 +4,7 @@
 
 **Blocked by:** 47: Regenerate unstarted future weeks
 
-**Status:** ready-for-agent
+**Status:** done
 
 **Phase:** A (owner-only; nothing here needs a payment method)
 
@@ -27,13 +27,16 @@ Ticket 47 rewrites later weeks for a newly excluded area, which pairs each revis
 
 ## To do (agent)
 
-- [ ] **Design note:** the unpaired-Session rule
-- [ ] A training-week change remakes unstarted future weeks
-- [ ] A switch to Limited mode removes Limited-excluded work from unstarted weeks
-- [ ] Started and past weeks are never changed
-- [ ] API-seam tests cover both
-- [ ] **`/code-review`** run and its findings fixed
+- [x] **Design note:** the unpaired-Session rule (a new Block replaces the old weeks; see the notes)
+- [x] A training-week change remakes unstarted future weeks
+- [x] A switch to Limited mode removes Limited-excluded work from unstarted weeks
+- [x] Started and past weeks are never changed
+- [x] API-seam tests cover both
+- [x] **`/code-review`** run and its findings fixed
 
 ## Notes
 
+- The unpaired-Session rule: nothing is deleted or paired. `remakeLaterWeeks` generates the weeks after the current one by rules from the person's inputs now into a **new Block** that starts on the first of them, and `readStoredWeeks` already lets a later Block replace an earlier Block's weeks from that day on (the rule RepeatWeek and RestartBlock use); the old rows stay as history. So the number of Sessions may differ freely. The current week is never touched, and a week with a Session already started or finished, and every week before it, is left as it is: only the weeks after the last such week are made again.
+- Triggers: a profile save that changes what the engine plans from (goal, play pattern, sport, training week: `engineInputsChanged`); a Screening that changes the Training mode (full to or from Limited); the first "a doctor has said I can train" (Referred to Limited). Nothing is made without a Program or when the engine cannot run for the person. A save that changes only locale, nutrition and so on leaves the weeks alone.
+- Side effects to know: an event-prep Change set or other change that revised a week that is later remade can no longer be undone to any visible effect (its Sessions are history); remaking replaces that week's plan from the current inputs.
 - Split out of ticket 47 on 2026-11-21.

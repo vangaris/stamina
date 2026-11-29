@@ -6,11 +6,9 @@ import {
   addDays,
   currentWeekStart,
   generateWeeksAhead,
-  type Emphasis,
 } from '@stamina/domain';
-import { and, eq } from 'drizzle-orm';
-import { block } from '../db/schema.ts';
 import type { UserTx } from '../db/types.ts';
+import { findOrCreateBlock } from './find-or-create-block.ts';
 import { ProgramInputsStatus } from './enums/program-inputs-status.ts';
 import { hashInputs } from './hash-inputs.ts';
 import { insertWeekSessions } from './insert-week-sessions.ts';
@@ -87,25 +85,4 @@ export async function generateAhead(tx: UserTx, userId: string, now: Date): Prom
     });
   }
   return made.length;
-}
-
-async function findOrCreateBlock(
-  tx: UserTx,
-  userId: string,
-  programId: string,
-  position: number,
-  emphasis: Emphasis,
-  startsOn: string,
-): Promise<string> {
-  const [created] = await tx
-    .insert(block)
-    .values({ userId, programId, position, emphasis, startsOn })
-    .onConflictDoNothing()
-    .returning({ id: block.id });
-  if (created !== undefined) return created.id;
-  const [existing] = await tx
-    .select({ id: block.id })
-    .from(block)
-    .where(and(eq(block.programId, programId), eq(block.position, position)));
-  return existing!.id;
 }
