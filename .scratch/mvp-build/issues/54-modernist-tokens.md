@@ -29,6 +29,6 @@ Spec: `docs/designs/stamina-app-redesign.md`. Visual reference: `docs/design/sta
 - Done 2026-11-29. New role `accent-bright` for large text and decoration only (held to 3:1); no screen uses it yet. `load` is now the ink and suggestions a pale red.
 - Danger without colour: danger cards are framed all round, destructive buttons are outlined, and error and stop screens already say what is wrong in words. No icons were added.
 - Month and Week marks differ by shape or fill: filled square, outlined square, filled diamond, outlined diamond.
-- The Linux screenshot baselines for the three tabs still show the old look: CI fails on them until they are replaced from that run's `playwright-report-journeys` artifact (`apps/web/e2e/visual.spec.ts`).
+- The Linux screenshot baselines for the three tabs were replaced from the CI run's `playwright-report-journeys` artifact on 2026-11-29 and checked by eye.
 - The app icons (`apps/web/public`) still use the old colour; no ticket covers them yet.
 
