@@ -424,6 +424,13 @@ export const OLYMPIC_LIFT_IDS: readonly string[] = [
  */
 export const OLYMPIC_LIFTS_REVIEWED = false;
 
+/**
+ * Whether a physio has reviewed tournament preparation: its load cap (`EVENT_PREP_LOAD_CAP`) and
+ * its taper. Off until then, so it is neither offered nor applied; Events can still be added, and
+ * preparation already stored stays. Flipping it is the only change needed to turn it back on.
+ */
+export const EVENT_PREP_REVIEWED: boolean = false;
+
 /** What a person is assumed to have until they say otherwise: bodyweight and dumbbells. */
 export const DEFAULT_EQUIPMENT: readonly Equipment[] = [Equipment.Dumbbell];
 /** An exercise image must be served by wger itself, unmodified. */

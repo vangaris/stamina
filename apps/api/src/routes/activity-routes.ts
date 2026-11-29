@@ -30,7 +30,7 @@ import {
 /**
  * Activities: `GET /activities/{id}/prep` drafts the reshape of the weeks toward a planned tournament
  * (nothing stored) and `POST` accepts it as one Change set (`200`, or `422` with why not; `404` for
- * anything that is not the person's own tournament); `POST /activities/events` plans an Event ahead (`200` `Saved` with the suggestion it
+ * anything that is not the person's own tournament, and for both while `eventPrepReviewed` is off); `POST /activities/events` plans an Event ahead (`200` `Saved` with the suggestion it
  * raised, `422` for a day out of range) and `POST /activities/{id}/cancel` takes it off the calendar
  * (`404` for anything that is not the person's own Event); `POST /activities` (one "I played": `200` `Saved`, `422` `Rejected` for a day out of
  * range, `409` when the id belongs to someone else) and `GET /activities/week` (the week that
@@ -42,10 +42,12 @@ export function activityRoutes({
   db,
   auth,
   now,
+  eventPrepReviewed,
 }: {
   db: Db;
   auth: TokenVerifier;
   now: () => Date;
+  eventPrepReviewed: boolean;
 }) {
   const routes = new Hono<AppEnv>();
 
@@ -100,7 +102,9 @@ export function activityRoutes({
 
   routes.get(`/:id/${ActivitySubpath.Prep}`, authenticate(auth), async (c) => {
     const id = z.uuid().safeParse(c.req.param('id'));
-    if (!id.success) return c.json({ error: ApiErrorCode.NotFound }, HttpStatus.NotFound);
+    if (!eventPrepReviewed || !id.success) {
+      return c.json({ error: ApiErrorCode.NotFound }, HttpStatus.NotFound);
+    }
 
     const draft = await readEventPrep(db, requireUserId(c), id.data, now());
     if (draft === null) return c.json({ error: ApiErrorCode.NotFound }, HttpStatus.NotFound);
@@ -109,7 +113,9 @@ export function activityRoutes({
 
   routes.post(`/:id/${ActivitySubpath.Prep}`, authenticate(auth), async (c) => {
     const id = z.uuid().safeParse(c.req.param('id'));
-    if (!id.success) return c.json({ error: ApiErrorCode.NotFound }, HttpStatus.NotFound);
+    if (!eventPrepReviewed || !id.success) {
+      return c.json({ error: ApiErrorCode.NotFound }, HttpStatus.NotFound);
+    }
 
     const result = await acceptEventPrep(db, requireUserId(c), id.data, now());
     if (result === null) return c.json({ error: ApiErrorCode.NotFound }, HttpStatus.NotFound);

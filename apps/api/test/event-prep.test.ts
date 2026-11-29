@@ -56,7 +56,12 @@ describe('preparing for a tournament', () => {
 
   beforeAll(async () => {
     scratch = await createScratchDatabase(EXERCISE_DATA_DIR);
-    api = await startTestApi({ databaseUrl: scratch.url, now: () => PROGRAM_NOW });
+    api = await startTestApi({
+      databaseUrl: scratch.url,
+      now: () => PROGRAM_NOW,
+      // The behaviour behind the flag; the flag's own default is tested below.
+      eventPrepReviewed: true,
+    });
     await approveSport(api, LaunchSport.Padel);
   });
   afterAll(async () => {
@@ -271,6 +276,49 @@ describe('preparing for a tournament', () => {
       changes: [],
     });
     expect((await accept(user, id)).status).toBe(HttpStatus.UnprocessableEntity);
+  });
+
+  describe('until a physio has reviewed it', () => {
+    let held: TestApi;
+    beforeAll(async () => {
+      held = await startTestApi({ databaseUrl: scratch.url, now: () => PROGRAM_NOW });
+    });
+    afterAll(() => held.close());
+
+    it('drafts and applies nothing, and still takes the Event', async () => {
+      const user = await programUser(held, { submission: padelPersona() });
+      await postProgram(user);
+      const id = await planEvent(user);
+      const planned = await getProgram(user);
+
+      expect((await user.call(HttpMethod.Get, eventPrepPath(id))).status).toBe(HttpStatus.NotFound);
+      // A late accept, such as one from an app that was open before the flag.
+      expect((await user.call(HttpMethod.Post, eventPrepPath(id))).status).toBe(
+        HttpStatus.NotFound,
+      );
+
+      expect(await getProgram(user)).toEqual(planned);
+      expect(planned).not.toBeNull();
+      expect(
+        await held.db
+          .select()
+          .from(changeSet)
+          .where(
+            and(eq(changeSet.userId, user.userId), eq(changeSet.trigger, AdaptationRule.EventPrep)),
+          ),
+      ).toEqual([]);
+    });
+
+    it('still asks for a token', async () => {
+      const user = await programUser(held, { submission: padelPersona() });
+      const response = await user.call(
+        HttpMethod.Post,
+        eventPrepPath(crypto.randomUUID()),
+        undefined,
+        false,
+      );
+      expect(response.status).toBe(HttpStatus.Unauthorized);
+    });
   });
 
   it('answers 401 without a token', async () => {

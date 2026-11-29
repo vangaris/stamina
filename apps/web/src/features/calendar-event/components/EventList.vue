@@ -4,9 +4,10 @@ import { Button, ButtonVariant } from '@stamina/ui-button';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { AdviceButton } from '../../advice/index.ts';
-import { EventKind } from '@stamina/domain';
+import { EVENT_PREP_REVIEWED } from '@stamina/domain';
 import { ref } from 'vue';
 import { useCancelEvent } from '../composables/useCancelEvent.ts';
+import { canPrepareFor } from '../utils/can-prepare-for.ts';
 import EventPrepSheet from './EventPrepSheet.vue';
 import type { EventListEmits, EventListProps } from '../types.ts';
 
@@ -43,7 +44,7 @@ const flow = useCancelEvent({
         @changed="emit('changed')"
       />
       <Button
-        v-if="event.kind === EventKind.Tournament"
+        v-if="canPrepareFor(event.kind, EVENT_PREP_REVIEWED)"
         :variant="ButtonVariant.Secondary"
         data-testid="event-prepare"
         @click="prepare(event.id)"

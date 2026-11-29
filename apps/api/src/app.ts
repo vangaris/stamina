@@ -1,3 +1,4 @@
+import { EVENT_PREP_REVIEWED } from '@stamina/domain';
 import {
   ApiPath,
   DatabaseStatus,
@@ -66,6 +67,8 @@ export interface AppDeps {
   errorReporter?: ErrorReporter;
   /** The clock; a Program starts the day after it. Defaults to the system clock. */
   now?: () => Date;
+  /** Whether tournament preparation is offered and applied. Defaults to the rules' own flag. */
+  eventPrepReviewed?: boolean;
   /** What a browser subscribes to push with (the VAPID public key); omitted when push is not configured. */
   vapidPublicKey?: string;
 }
@@ -80,6 +83,7 @@ export function createApp({
   errorReporter,
   now = () => new Date(),
   vapidPublicKey,
+  eventPrepReviewed = EVENT_PREP_REVIEWED,
 }: AppDeps) {
   const app = new Hono<AppEnv>();
 
@@ -123,7 +127,7 @@ export function createApp({
   app.route(ApiPath.Calendar, calendarRoutes({ db, auth }));
   app.route(ApiPath.ChangeSets, changeSetRoutes({ db, auth, now }));
   app.route(ApiPath.Sessions, sessionRoutes({ db, auth, now }));
-  app.route(ApiPath.Activities, activityRoutes({ db, auth, now }));
+  app.route(ApiPath.Activities, activityRoutes({ db, auth, now, eventPrepReviewed }));
   app.route(ApiPath.Adaptations, adaptationRoutes({ db, auth, now }));
   app.route(ApiPath.Progress, progressRoutes({ db, auth, now }));
   app.route(ApiPath.WeighIns, weighInRoutes({ db, auth, now }));
