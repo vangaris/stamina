@@ -4,7 +4,7 @@
 
 **Blocked by:** 54: Redesign tokens: the Modernist light theme
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 **Phase:** redesign (no payment method needed; does not block the friends test)
 
