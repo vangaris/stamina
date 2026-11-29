@@ -19,6 +19,7 @@ const week = {
     startsOn: '2026-11-07',
     weekInBlock: FAKE_PROGRAM.weekInBlock,
     limited: false,
+    styleFallback: false,
     beta: false,
   },
   sessions: [testFakeSession],

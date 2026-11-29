@@ -24,6 +24,7 @@ export function regenerateWeek(
       startsOn: week.startsOn,
       weekInBlock: week.weekInBlock,
       limited: week.limited,
+      styleFallback: week.styleFallback,
     },
     supersedes: replaced.map(({ id }) => id),
     sessions: week.sessions.map((session) => ({ ...session, supersedes: null })),

@@ -25,6 +25,7 @@ export function toProgramWeek({
       startsOn,
       weekInBlock: first.weekInBlock,
       limited: first.limited,
+      styleFallback: first.styleFallback,
       beta: first.beta,
     },
     sessions: [...sessions]

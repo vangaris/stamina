@@ -21,6 +21,7 @@ export function createDraft(languages: readonly string[]): OnboardingDraft {
     sessionsPerWeek: DEFAULT_SESSIONS_PER_WEEK,
     sessionMinutes: undefined,
     availableDays: [],
+    trainingStyle: undefined,
     avoidExerciseIds: [],
   };
 }

@@ -78,6 +78,7 @@ export async function startBlockWeek(
       minutes: planned.minutes,
       status: SessionStatus.Planned,
       limited: week.limited,
+      styleFallback: week.styleFallback,
       beta: replaced[0]?.beta ?? false,
       revision: replaced[index] === undefined ? FIRST_REVISION : replaced[index].revision + 1,
       supersedesId: replaced[index]?.id ?? null,

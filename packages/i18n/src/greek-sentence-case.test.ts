@@ -8,6 +8,7 @@ import { flattenMessages } from './utils/flatten-messages.ts';
 // Domain nouns (προπόνηση, πρόγραμμα, στόχος, φορτίο, γεύματα, ...) stay lowercase mid-sentence.
 const PROPER_NAMES: Record<string, true> = {
   Σήμερα: true,
+  Ημερολόγιο: true,
   Ρυθμίσεις: true,
   Οθόνη: true,
   Αφετηρίας: true,

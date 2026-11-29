@@ -63,6 +63,7 @@ export async function reviseSessions(
       minutes: revision.minutes,
       status: SessionStatus.Planned,
       limited: old.limited,
+      styleFallback: old.styleFallback,
       beta: old.beta,
       revision: number,
       supersedesId: old.id,

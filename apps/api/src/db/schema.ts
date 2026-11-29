@@ -669,6 +669,8 @@ export const session = pgTable(
     status: text('status').$type<SessionStatus>().notNull(),
     /** Limited mode caps were applied to this week. */
     limited: boolean('limited').notNull(),
+    /** The person's training style had too few exercises for part of this week, so the usual ones were used. */
+    styleFallback: boolean('style_fallback').notNull().default(false),
     /** The person's sport is a requested one that is not approved yet. */
     beta: boolean('beta').notNull(),
     revision: integer('revision').notNull(),

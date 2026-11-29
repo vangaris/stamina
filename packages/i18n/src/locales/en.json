@@ -237,6 +237,11 @@
         "label": "Which days can you train?"
       }
     },
+    "style": {
+      "title": "How you like to train",
+      "intro": "Optional. Pick a style and new plans lean on its movements. A safety rule always comes first, and so do the exercises you skip.",
+      "skip": "Not sure? Just continue. You can change this any time in Settings."
+    },
     "weekdays": {
       "mon": "Mon",
       "tue": "Tue",
@@ -401,6 +406,7 @@
         "strength-endurance": "These weeks build strength you can keep using for longer, with higher reps and steady effort."
       },
       "limited": "Limited mode is on. Effort stays moderate, you always stop with at least {rir} reps in reserve, and there are no jumping or explosive exercises.",
+      "styleFallback": "Your training style doesn't have enough exercises for part of this week, so we picked some main exercises from the full list.",
       "beta": "Your sport is new to Stamina. This Program uses general sport demands until we have looked at it (beta).",
       "equipment": "Until you tell us otherwise, Sessions assume bodyweight and dumbbells."
     },

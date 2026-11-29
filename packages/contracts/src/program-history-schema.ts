@@ -39,6 +39,7 @@ export const exportedProgramSessionSchema = z.object({
   minutes: z.number().int(),
   status: z.enum(SessionStatus),
   limited: z.boolean(),
+  styleFallback: z.boolean(),
   beta: z.boolean(),
   rulesVersion: z.number().int().min(1),
   /** `null` while no AI picked the exercises. */

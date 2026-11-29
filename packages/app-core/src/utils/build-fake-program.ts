@@ -124,6 +124,7 @@ export function buildFakeProgram(input: FakeProgramInput): Omit<ProgramWeek, 'ha
       startsOn,
       weekInBlock: FAKE_PROGRAM.weekInBlock,
       limited: input.limited,
+      styleFallback: false,
       beta: false,
     },
     sessions: days.map(sessionFor),

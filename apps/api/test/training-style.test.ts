@@ -8,11 +8,13 @@ import {
   type ProgramWeek,
 } from '@stamina/contracts';
 import { LaunchSport, OLYMPIC_LIFT_IDS, TrainingStyle } from '@stamina/domain';
+import { sql } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { ApiErrorCode } from '../src/enums/api-error-code.ts';
 import { EXERCISE_DATA_DIR } from '../src/exercises/node.ts';
 import {
   approveSport,
+  getProgram,
   libraryById,
   padelPersona,
   postProgram,
@@ -141,10 +143,41 @@ describe('training style', () => {
       expect(OLYMPIC_LIFT_IDS.every((id) => library.has(id))).toBe(true);
     });
 
+    it('says nothing when the style could be used, or none was chosen', async () => {
+      const styled = await programUser(api, { submission: padelPersona() });
+      await put(styled, { style: TrainingStyle.SimpleGym });
+      expect((await generate(styled)).block.styleFallback).toBe(false);
+      const plain = await programUser(api, { submission: padelPersona() });
+      expect((await generate(plain)).block.styleFallback).toBe(false);
+    });
+
     it('is the same week with no style as before any style existed', async () => {
       const a = await generate(await programUser(api, { submission: padelPersona() }));
       const b = await generate(await programUser(api, { submission: padelPersona() }));
       expect(mainStrength(a)).toEqual(mainStrength(b));
+    });
+  });
+
+  // Last: it removes a style's tags from this scratch library, so its pools are thin.
+  describe('when the style has too few exercises', () => {
+    beforeAll(async () => {
+      await api.db.execute(
+        sql`update exercise set styles = array_remove(styles, ${TrainingStyle.Hyrox})`,
+      );
+    });
+
+    it('flags the week, keeps the flag when read again, and exports it', async () => {
+      const user = await programUser(api, { submission: padelPersona() });
+      await put(user, { style: TrainingStyle.Hyrox });
+
+      expect((await generate(user)).block.styleFallback).toBe(true);
+      expect((await getProgram(user))!.block.styleFallback).toBe(true);
+      const exported = userExportSchema.parse(
+        await (await user.call(HttpMethod.Get, ApiPath.MeExport)).json(),
+      );
+      const sessions = exported.programHistory.flatMap((p) => p.blocks.flatMap((b) => b.sessions));
+      expect(sessions.length).toBeGreaterThan(0);
+      expect(sessions.every((s) => s.styleFallback)).toBe(true);
     });
   });
 });

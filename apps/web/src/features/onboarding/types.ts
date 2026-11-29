@@ -1,6 +1,14 @@
 import type { Mediator } from '@stamina/app-core';
 import type { ProfileRejection, SportKind } from '@stamina/contracts';
-import type { Goal, Intensity, LaunchSport, Need, Units, Weekday } from '@stamina/domain';
+import type {
+  Goal,
+  Intensity,
+  LaunchSport,
+  Need,
+  TrainingStyle,
+  Units,
+  Weekday,
+} from '@stamina/domain';
 import type { Locale } from '@stamina/i18n';
 import type { PendingPicksStore } from '../exercise-dislikes/index.ts';
 import type { OnboardingExit } from './enums/onboarding-exit.ts';
@@ -35,6 +43,8 @@ export interface OnboardingDraft {
   sessionsPerWeek: number;
   sessionMinutes: number | undefined;
   availableDays: Weekday[];
+  /** How the person likes to train, if they chose; saved after the profile, never part of it. */
+  trainingStyle: TrainingStyle | undefined;
   /** Library ids of exercises to leave out; saved after the profile, never part of it. */
   avoidExerciseIds: string[];
 }

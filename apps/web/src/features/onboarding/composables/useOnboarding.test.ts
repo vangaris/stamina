@@ -8,7 +8,7 @@ import {
   type Services,
 } from '@stamina/app-core';
 import { ProfileRejection, SaveProfileStatus, SportKind, type ApiClient } from '@stamina/contracts';
-import { Goal, Intensity, LaunchSport, Need, Weekday } from '@stamina/domain';
+import { Goal, Intensity, LaunchSport, Need, TrainingStyle, Weekday } from '@stamina/domain';
 import { Locale } from '@stamina/i18n';
 import { describe, expect, it, vi } from 'vitest';
 import type { PendingPicksStore } from '../../exercise-dislikes/index.ts';
@@ -119,7 +119,10 @@ async function reachLastScreen(flow: Flow, needs = Need.Both, throughWeek = true
   await flow.next();
   if (needs === Need.Food) return;
   answerWeek(flow);
-  if (throughWeek) await flow.next();
+  if (!throughWeek) return;
+  await flow.next();
+  // The training style is skippable: Continue with nothing picked.
+  await flow.next();
 }
 
 describe('useOnboarding: arriving', () => {
@@ -260,7 +263,7 @@ describe('useOnboarding: the screens', () => {
     const { flow, onExit } = await setup();
 
     answerAbout(flow);
-    expect([flow.stepNumber.value, flow.stepCount.value]).toEqual([1, 6]);
+    expect([flow.stepNumber.value, flow.stepCount.value]).toEqual([1, 7]);
     await flow.next();
     expect(flow.step.value).toBe(OnboardingStep.Sport);
     answerSport(flow);
@@ -274,6 +277,8 @@ describe('useOnboarding: the screens', () => {
     expect(flow.step.value).toBe(OnboardingStep.Week);
     expect(onExit).not.toHaveBeenCalled();
     answerWeek(flow);
+    await flow.next();
+    expect(flow.step.value).toBe(OnboardingStep.Style);
     await flow.next();
     expect(flow.step.value).toBe(OnboardingStep.Avoid);
     expect(onExit).not.toHaveBeenCalled();
@@ -330,6 +335,69 @@ describe('useOnboarding: the screens', () => {
     });
   });
 
+  describe('the training style', () => {
+    /** Records the order of the two saves, delegating to the fake API. */
+    const recording =
+      (calls: string[], failStyle = false) =>
+      (base: ApiClient): Partial<ApiClient> => ({
+        saveProfile: async (submission) => {
+          calls.push('profile');
+          return base.saveProfile(submission);
+        },
+        saveTrainingStyle: async (choice) => {
+          calls.push(`style:${choice.style}`);
+          if (failStyle) throw new Error('no connection');
+          return base.saveTrainingStyle(choice);
+        },
+      });
+
+    it('is saved after the profile', async () => {
+      const calls: string[] = [];
+      const { flow, onExit, services } = await setup({ api: recording(calls) });
+      await reachLastScreen(flow);
+      flow.update({ field: 'trainingStyle', value: TrainingStyle.Hyrox });
+
+      await flow.next();
+
+      expect(calls).toEqual(['profile', `style:${TrainingStyle.Hyrox}`]);
+      expect(await services.api.getTrainingStyle()).toEqual({ style: TrainingStyle.Hyrox });
+      expect(onExit).toHaveBeenCalledWith(OnboardingExit.Finished);
+    });
+
+    it('is skippable: nothing picked saves no style', async () => {
+      const calls: string[] = [];
+      const { flow } = await setup({ api: recording(calls) });
+      await reachLastScreen(flow);
+
+      await flow.next();
+
+      expect(calls).toEqual(['profile']);
+    });
+
+    it('is not saved for food only, which never sees the screen', async () => {
+      const calls: string[] = [];
+      const { flow } = await setup({ api: recording(calls) });
+      await reachLastScreen(flow, Need.Food);
+      flow.update({ field: 'trainingStyle', value: TrainingStyle.Hyrox });
+
+      await flow.next();
+
+      expect(calls).toEqual(['profile']);
+    });
+
+    it('does not hold anyone back when saving it fails: Settings can set it later', async () => {
+      const calls: string[] = [];
+      const { flow, onExit } = await setup({ api: recording(calls, true) });
+      await reachLastScreen(flow);
+      flow.update({ field: 'trainingStyle', value: TrainingStyle.Hyrox });
+
+      await flow.next();
+
+      expect(calls).toEqual(['profile', `style:${TrainingStyle.Hyrox}`]);
+      expect(onExit).toHaveBeenCalledExactlyOnceWith(OnboardingExit.Finished);
+    });
+  });
+
   it('skips the training week and saves after the Goal for food only', async () => {
     const { flow, onExit } = await setup();
 
@@ -373,6 +441,8 @@ describe('useOnboarding: the screens', () => {
 
     set(flow, { field: 'sessionsPerWeek', value: 2 });
     expect(flow.errors.value.availableDays).toBeUndefined();
+    await flow.next();
+    expect(flow.step.value).toBe(OnboardingStep.Style);
     await flow.next();
     expect(flow.step.value).toBe(OnboardingStep.Avoid);
     await flow.next();

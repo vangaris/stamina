@@ -1,0 +1,1 @@
+ALTER TABLE "session" ADD COLUMN "style_fallback" boolean DEFAULT false NOT NULL;

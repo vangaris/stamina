@@ -5,6 +5,7 @@ import {
   getSession,
   ProfileStatus,
   saveProfile,
+  saveTrainingStyle,
   SessionStatus,
 } from '@stamina/app-core';
 import { ProfileRejection, profileRejectionFor, SaveProfileStatus } from '@stamina/contracts';
@@ -124,6 +125,21 @@ export function useOnboarding(options: UseOnboardingOptions) {
     pendingPicks.save(draft.value.needs === Need.Food ? [] : exerciseIds);
   }
 
+  /**
+   * The style picked on the skippable screen, saved now that the profile exists (a preference,
+   * not health data, so it does not wait for consent). A failed save never keeps anyone in
+   * onboarding, which cannot run again once the profile exists: Settings can set it later.
+   */
+  async function saveChosenStyle() {
+    const { needs, trainingStyle } = draft.value;
+    if (needs === Need.Food || trainingStyle === undefined) return;
+    try {
+      await mediator.send(saveTrainingStyle({ style: trainingStyle }));
+    } catch {
+      // Nothing to show: the plan is made without a style until one is saved.
+    }
+  }
+
   async function submit() {
     const answers = toProfileAnswers(draft.value);
     if (!answers) {
@@ -136,6 +152,7 @@ export function useOnboarding(options: UseOnboardingOptions) {
       const result = await mediator.send(saveProfile(answers));
       if (result.status === SaveProfileStatus.Saved) {
         holdAvoidedExercises();
+        await saveChosenStyle();
         return options.onExit(OnboardingExit.Finished);
       }
       if (result.reason === ProfileRejection.InviteInvalid) {
