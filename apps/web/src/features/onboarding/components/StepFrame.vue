@@ -51,12 +51,7 @@ onMounted(() => heading.value?.focus());
           </ProgressBar>
         </div>
       </div>
-      <h1
-        :id="headingId"
-        ref="heading"
-        tabindex="-1"
-        class="text-2xl font-medium text-text outline-none"
-      >
+      <h1 :id="headingId" ref="heading" tabindex="-1" class="type-title text-text outline-none">
         {{ title }}
       </h1>
       <slot />

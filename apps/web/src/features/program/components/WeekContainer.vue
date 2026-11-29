@@ -25,7 +25,7 @@ onMounted(load);
 
 <template>
   <section class="flex flex-col gap-6">
-    <h1 class="text-xl font-semibold">{{ t('week.title') }}</h1>
+    <h1 class="type-title">{{ t('week.title') }}</h1>
     <template v-if="phase === ProgramPhase.Ready && program">
       <BlockSummary :block="program.block" />
       <LoadSummary v-if="loadSummary" :summary="loadSummary" :locale="locale" />

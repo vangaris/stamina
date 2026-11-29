@@ -19,7 +19,7 @@ onMounted(() => heading.value?.focus());
 <template>
   <Card :as="CardElement.Section" :labelled-by="headingId">
     <div class="flex flex-col gap-4">
-      <h1 :id="headingId" ref="heading" tabindex="-1" class="text-xl font-semibold outline-none">
+      <h1 :id="headingId" ref="heading" tabindex="-1" class="type-title outline-none">
         {{ t(STOP_MESSAGES[reason].title) }}
       </h1>
       <p class="text-base text-text">{{ t(STOP_MESSAGES[reason].body) }}</p>

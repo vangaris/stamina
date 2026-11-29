@@ -27,7 +27,7 @@ onMounted(flow.load);
 
 <template>
   <section class="flex flex-col gap-4">
-    <h1 :id="headingId" class="text-xl font-semibold">{{ t('settings.exercises.title') }}</h1>
+    <h1 :id="headingId" class="type-title">{{ t('settings.exercises.title') }}</h1>
     <p class="text-base text-text-muted">{{ t('settings.exercises.intro') }}</p>
     <p
       v-if="status === ExerciseDislikesStatus.Loading"

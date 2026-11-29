@@ -15,7 +15,7 @@ onMounted(() => heading.value?.focus());
 <template>
   <Card :as="CardElement.Section" :labelled-by="headingId">
     <div class="flex flex-col gap-6">
-      <h1 :id="headingId" ref="heading" tabindex="-1" class="text-xl font-semibold outline-none">
+      <h1 :id="headingId" ref="heading" tabindex="-1" class="type-title outline-none">
         {{ title }}
       </h1>
       <slot />

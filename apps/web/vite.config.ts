@@ -55,7 +55,7 @@ export default defineConfig(({ mode }) => {
         // The worker is ours (src/sw.ts) so it can show the push reminder; the plugin only injects
         // the precache list. The app-shell fallback and the auth-proxy denylist live there.
         injectManifest: {
-          globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
+          globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest,woff2}'],
         },
       }),
     ],

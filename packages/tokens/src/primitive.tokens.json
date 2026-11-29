@@ -64,8 +64,9 @@
   "font": {
     "family": {
       "$type": "fontFamily",
-      "system": {
+      "archivo": {
         "$value": [
+          "Archivo",
           "system-ui",
           "-apple-system",
           "Segoe UI",
@@ -73,7 +74,8 @@
           "Helvetica Neue",
           "Arial",
           "sans-serif"
-        ]
+        ],
+        "$description": "Archivo (self-hosted by the app) has Latin only; Greek falls through to the device's own font."
       }
     },
     "size": {
@@ -98,6 +100,9 @@
       },
       "48": {
         "$value": "3rem"
+      },
+      "40": {
+        "$value": "2.5rem"
       }
     },
     "leading": {
@@ -110,6 +115,27 @@
       },
       "normal": {
         "$value": 1.5
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "600": {
+        "$value": 600
+      },
+      "800": {
+        "$value": 800
+      }
+    },
+    "tracking": {
+      "$type": "dimension",
+      "tighter": {
+        "$value": "-0.03em"
+      },
+      "tight": {
+        "$value": "-0.015em"
+      },
+      "wide": {
+        "$value": "0.1em"
       }
     }
   },

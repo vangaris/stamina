@@ -53,7 +53,7 @@ onMounted(async () => {
     data-testid="paused"
   >
     <div class="flex flex-col gap-6">
-      <h1 :id="headingId" ref="heading" tabindex="-1" class="text-xl font-semibold outline-none">
+      <h1 :id="headingId" ref="heading" tabindex="-1" class="type-title outline-none">
         {{ t('stopFlag.paused.title') }}
       </h1>
       <template v-if="step === PausedStep.Confirm">

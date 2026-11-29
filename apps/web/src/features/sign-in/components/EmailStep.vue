@@ -17,7 +17,7 @@ const error = computed(() => (props.errorKey ? t(props.errorKey) : undefined));
 <template>
   <section :aria-labelledby="headingId">
     <form class="flex flex-col gap-6" novalidate @submit.prevent="emit('submit')">
-      <h1 :id="headingId" class="text-2xl font-medium text-text">{{ t('signIn.email.title') }}</h1>
+      <h1 :id="headingId" class="type-title text-text">{{ t('signIn.email.title') }}</h1>
       <TextField
         :model-value="email"
         :label="t('signIn.email.label')"

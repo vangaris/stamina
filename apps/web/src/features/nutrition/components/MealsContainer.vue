@@ -51,7 +51,7 @@ onMounted(() => {
 <template>
   <section class="flex flex-col gap-4">
     <div class="flex items-center justify-between gap-2">
-      <h1 class="text-xl font-semibold">{{ t('nav.meals') }}</h1>
+      <h1 class="type-title">{{ t('nav.meals') }}</h1>
       <AdviceButton :topic="{ kind: AdviceTopicKind.Plan }" :label="t('advice.topic.plan')" />
     </div>
     <Card v-if="status === NutritionLoadStatus.Loading" data-testid="meals-loading">

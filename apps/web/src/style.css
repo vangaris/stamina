@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './fonts.css';
 /* Semantic tokens: CSS variables (light only), and the only colours/sizes Tailwind may generate. */
 @import '@stamina/tokens/tokens.css';
 

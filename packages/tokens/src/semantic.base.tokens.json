@@ -4,7 +4,7 @@
     "family": {
       "$type": "fontFamily",
       "sans": {
-        "$value": "{font.family.system}"
+        "$value": "{font.family.archivo}"
       }
     },
     "size": {
@@ -29,6 +29,10 @@
       },
       "3xl": {
         "$value": "{font.size.48}"
+      },
+      "title": {
+        "$value": "{font.size.40}",
+        "$description": "A screen’s title."
       }
     },
     "leading": {
@@ -53,6 +57,27 @@
       },
       "3xl": {
         "$value": "{font.leading.tight}"
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "heading": {
+        "$value": "{font.weight.800}"
+      },
+      "kicker": {
+        "$value": "{font.weight.600}"
+      }
+    },
+    "tracking": {
+      "$type": "dimension",
+      "title": {
+        "$value": "{font.tracking.tighter}"
+      },
+      "heading": {
+        "$value": "{font.tracking.tight}"
+      },
+      "kicker": {
+        "$value": "{font.tracking.wide}"
       }
     }
   },

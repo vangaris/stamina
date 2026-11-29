@@ -13,7 +13,7 @@ const titleId = useId();
 
 <template>
   <section class="flex flex-col gap-4" :aria-labelledby="titleId" data-testid="overview-view">
-    <h1 :id="titleId" class="text-xl font-semibold">{{ t('session.overview.title') }}</h1>
+    <h1 :id="titleId" class="type-title">{{ t('session.overview.title') }}</h1>
     <table class="w-full border-collapse text-left">
       <caption class="sr-only">
         {{

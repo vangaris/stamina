@@ -14,12 +14,15 @@ interface Clipped {
  * readers only (`sr-only`) are left out.
  */
 export async function expectNoTruncation(page: Page) {
-  const clipped = await page.evaluate((): Clipped[] => {
+  // The phone's own width: on a phone `window.innerWidth` grows with a page that overflows, so
+  // comparing the page with it would never fail.
+  const screenWidth = page.viewportSize()!.width;
+  const clipped = await page.evaluate((width): Clipped[] => {
     const found: Clipped[] = [];
     const describe = (el: Element) =>
       `${el.tagName.toLowerCase()}${el.getAttribute('data-testid') ? `[${el.getAttribute('data-testid')}]` : ''}`;
     const root = document.documentElement;
-    if (root.scrollWidth > window.innerWidth + 1) {
+    if (root.scrollWidth > width + 1) {
       found.push({ element: 'page', text: `scrolls sideways (${root.scrollWidth}px)` });
     }
     for (const el of document.body.querySelectorAll('*')) {
@@ -38,6 +41,6 @@ export async function expectNoTruncation(page: Page) {
       }
     }
     return found;
-  });
+  }, screenWidth);
   expect(clipped, 'text that is cut off').toEqual([]);
 }

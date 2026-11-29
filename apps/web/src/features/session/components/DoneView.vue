@@ -14,7 +14,7 @@ const titleId = useId();
 
 <template>
   <section class="flex flex-col gap-4" :aria-labelledby="titleId" data-testid="done-view">
-    <h1 :id="titleId" class="text-xl font-semibold">{{ t('session.done.title') }}</h1>
+    <h1 :id="titleId" class="type-title">{{ t('session.done.title') }}</h1>
     <Card :tone="CardTone.Load">
       <div class="flex flex-col gap-2">
         <p class="text-3xl font-semibold tabular-nums" data-testid="done-load">

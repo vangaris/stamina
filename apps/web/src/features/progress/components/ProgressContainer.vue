@@ -28,7 +28,7 @@ onMounted(flow.load);
 
 <template>
   <section class="flex flex-col gap-4">
-    <h1 class="text-xl font-semibold">{{ t('nav.progress') }}</h1>
+    <h1 class="type-title">{{ t('nav.progress') }}</h1>
     <p v-if="status === ProgressStatus.Loading" role="status" class="text-base text-text-muted">
       {{ t('progress.loading') }}
     </p>

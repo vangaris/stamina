@@ -45,8 +45,10 @@ onMounted(flow.load);
 
 <template>
   <section class="flex flex-col gap-4">
-    <div class="flex items-center justify-between gap-2">
-      <h1 class="text-xl font-semibold">{{ t('nav.calendar') }}</h1>
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <!-- The smaller heading until "Add an event" leaves this row (tickets 57 and 59): at title
+           size the Greek name and both buttons do not fit a phone. -->
+      <h1 class="type-heading">{{ t('nav.calendar') }}</h1>
       <div class="flex items-center gap-2">
         <AddEventSheet @changed="flow.refresh" />
         <AdviceButton :topic="{ kind: AdviceTopicKind.Plan }" :label="t('advice.topic.plan')" />

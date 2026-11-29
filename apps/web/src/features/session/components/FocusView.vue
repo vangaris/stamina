@@ -42,7 +42,7 @@ const rpeOptions = toOptions(SET_RPE_VALUES, String);
         }}
       </p>
       <div class="flex items-start justify-between gap-2">
-        <h1 :id="titleId" class="min-w-0 text-2xl font-semibold">{{ focus.name }}</h1>
+        <h1 :id="titleId" class="min-w-0 type-heading">{{ focus.name }}</h1>
         <AdviceButton
           :topic="{ kind: AdviceTopicKind.Exercise, exerciseId: focus.exerciseId }"
           :label="focus.name"

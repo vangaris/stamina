@@ -30,7 +30,7 @@ onMounted(load);
     <template v-if="phase === ProgramPhase.Ready && program">
       <Card :as="CardElement.Section" :labelled-by="headingId">
         <div class="flex flex-col gap-4">
-          <h1 :id="headingId" class="text-xl font-semibold">{{ t('program.reveal.title') }}</h1>
+          <h1 :id="headingId" class="type-title">{{ t('program.reveal.title') }}</h1>
           <BlockSummary :block="program.block" />
         </div>
       </Card>
@@ -46,7 +46,7 @@ onMounted(load);
     </template>
     <Card v-else-if="phase === ProgramPhase.Unavailable">
       <div class="flex flex-col gap-4">
-        <h1 class="text-xl font-semibold">{{ t('program.unavailable.title') }}</h1>
+        <h1 class="type-title">{{ t('program.unavailable.title') }}</h1>
         <p class="text-base text-text" data-testid="reveal-unavailable">
           {{ messageKey ? t(messageKey) : '' }}
         </p>

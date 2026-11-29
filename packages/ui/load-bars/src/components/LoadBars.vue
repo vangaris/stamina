@@ -21,7 +21,10 @@ const plotStyle = { height: `${LOAD_BARS_CHART_HEIGHT_REM}rem` };
 <template>
   <div class="flex w-full flex-col gap-2">
     <div aria-hidden="true" class="flex flex-col gap-1">
-      <div class="relative flex items-stretch gap-2 border-b border-border-strong" :style="plotStyle">
+      <div
+        class="relative flex items-stretch gap-2 border-b border-border-strong"
+        :style="plotStyle"
+      >
         <div
           v-for="({ week, bar }, i) in rows"
           :key="i"
@@ -59,30 +62,33 @@ const plotStyle = { height: `${LOAD_BARS_CHART_HEIGHT_REM}rem` };
         >
       </div>
     </div>
-    <table class="sr-only">
-      <caption>
-        {{
-          label
-        }}
-      </caption>
-      <thead>
-        <tr>
-          <th scope="col">{{ weekLabel }}</th>
-          <th scope="col">{{ doneLabel }}</th>
-          <th scope="col">{{ plannedLabel }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="({ week }, i) in rows" :key="i">
-          <th scope="row">{{ toWeekRowLabel(week, currentLabel) }}</th>
-          <td>{{ formatLoadBarsNumber(week.done, locale) }}</td>
-          <td>{{ formatLoadBarsNumber(week.planned, locale) }}</td>
-        </tr>
-        <tr v-if="average !== null">
-          <th scope="row">{{ averageLabel }}</th>
-          <td colspan="2">{{ formatLoadBarsNumber(average, locale) }}</td>
-        </tr>
-      </tbody>
-    </table>
+    <!-- The wrapper hides it: a table ignores the 1px width of `sr-only` and would stretch the page. -->
+    <div class="sr-only">
+      <table>
+        <caption>
+          {{
+            label
+          }}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ weekLabel }}</th>
+            <th scope="col">{{ doneLabel }}</th>
+            <th scope="col">{{ plannedLabel }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="({ week }, i) in rows" :key="i">
+            <th scope="row">{{ toWeekRowLabel(week, currentLabel) }}</th>
+            <td>{{ formatLoadBarsNumber(week.done, locale) }}</td>
+            <td>{{ formatLoadBarsNumber(week.planned, locale) }}</td>
+          </tr>
+          <tr v-if="average !== null">
+            <th scope="row">{{ averageLabel }}</th>
+            <td colspan="2">{{ formatLoadBarsNumber(average, locale) }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </template>
