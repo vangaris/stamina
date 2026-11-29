@@ -18,6 +18,13 @@ const { t } = useI18n();
     <p v-if="block.limited" class="rounded-md bg-surface-muted p-3 text-base text-text">
       {{ t('program.block.limited', { rir: LIMITED_RIR_FLOOR }) }}
     </p>
+    <p
+      v-if="block.styleFallback"
+      class="rounded-md bg-surface-muted p-3 text-base text-text"
+      data-testid="block-style-fallback"
+    >
+      {{ t('program.block.styleFallback') }}
+    </p>
     <p v-if="block.beta" class="rounded-md bg-surface-muted p-3 text-base text-text">
       {{ t('program.block.beta') }}
     </p>

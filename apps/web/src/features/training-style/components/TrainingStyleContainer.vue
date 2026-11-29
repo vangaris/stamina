@@ -18,7 +18,10 @@ const flow = useTrainingStyle({ onNavigate: (path) => void router.replace(path) 
 const { status, messageKey, saving, editable } = flow;
 
 const options = computed(() =>
-  toStyleOptions((style: TrainingStyle) => t(`settings.style.styles.${style}`)),
+  toStyleOptions(
+    (style: TrainingStyle) => t(`settings.style.styles.${style}`),
+    t('settings.style.none'),
+  ),
 );
 const choice = computed({
   get: () => flow.choice.value,

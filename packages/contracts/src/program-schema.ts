@@ -64,6 +64,8 @@ export const programBlockSchema = z.object({
   weekInBlock: z.number().int().min(1).max(WEEKS_IN_BLOCK),
   /** Limited mode caps applied: RPE at most 7, no power or plyometric work. */
   limited: z.boolean(),
+  /** The training style had too few exercises for part of this week, so the usual ones were used. */
+  styleFallback: z.boolean(),
   /** The sport is a requested one the person's Program uses before it is approved. */
   beta: z.boolean(),
 });

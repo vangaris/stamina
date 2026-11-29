@@ -41,7 +41,7 @@ export async function signUpToReveal(
   await answerSport(page, { playVaries: flexibleWeek });
   await answerGoal(page, 'Get stronger', 'Continue');
 
-  await expect(page.getByText('Step 5 of 6')).toBeVisible();
+  await expect(page.getByText('Step 5 of 7')).toBeVisible();
   await page.getByRole('radio', { name: '45 min', exact: true }).click();
   const trainingDays = flexibleWeek ? ALL_WEEKDAYS : ['Mon', 'Thu'];
   for (const day of trainingDays) {
@@ -49,8 +49,10 @@ export async function signUpToReveal(
   }
   await page.getByRole('spinbutton', { name: 'Sessions per week' }).press('ArrowDown');
   await page.getByRole('button', { name: 'Continue' }).click();
-  // The exercises to skip are optional: nothing picked.
-  await expect(page.getByText('Step 6 of 6')).toBeVisible();
+  // The training style and the exercises to skip are optional: nothing picked.
+  await expect(page.getByText('Step 6 of 7')).toBeVisible();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.getByText('Step 7 of 7')).toBeVisible();
   if (avoidFirstExercise) {
     await page.getByTestId('exercise-list').getByRole('checkbox').first().click();
   }

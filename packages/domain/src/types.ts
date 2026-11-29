@@ -638,6 +638,7 @@ export interface AppliedAdaptation {
     startsOn: string;
     weekInBlock: number;
     limited: boolean;
+    styleFallback: boolean;
   } | null;
   supersedes: string[];
   sessions: RevisedSession[];

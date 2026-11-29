@@ -1,4 +1,4 @@
-/** The onboarding screens, in order. `Week` is skipped for people who only want food. */
+/** The onboarding screens, in order. `Week`, `Style` and `Avoid` are skipped for food only. */
 export enum OnboardingStep {
   About = 'about',
   Sport = 'sport',
@@ -6,6 +6,8 @@ export enum OnboardingStep {
   Play = 'play',
   Goal = 'goal',
   Week = 'week',
+  /** How they like to train; skippable. Only for people who train. */
+  Style = 'style',
   /** Exercises to leave out of the plan; skippable. Only for people who train. */
   Avoid = 'avoid',
 }

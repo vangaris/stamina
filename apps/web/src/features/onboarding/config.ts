@@ -61,6 +61,7 @@ export const STEPS_WITH_TRAINING: readonly OnboardingStep[] = [
   OnboardingStep.Play,
   OnboardingStep.Goal,
   OnboardingStep.Week,
+  OnboardingStep.Style,
   OnboardingStep.Avoid,
 ];
 export const STEPS_FOOD_ONLY: readonly OnboardingStep[] = [

@@ -159,6 +159,7 @@ async function restoreSessions(
         minutes: before.minutes,
         status: SessionStatus.Planned,
         limited: before.limited,
+        styleFallback: before.styleFallback,
         beta: before.beta,
         revision: step.revision,
         supersedesId: step.replaces,

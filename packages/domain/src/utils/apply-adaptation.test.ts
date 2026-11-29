@@ -398,6 +398,7 @@ describe('applyAdaptation', () => {
         startsOn: '2026-11-07',
         weekInBlock: 2,
         limited: false,
+        styleFallback: false,
       });
       expect(applied.supersedes).toEqual(['s2', 's3']);
       const expected: GeneratedSession[] = week.sessions;

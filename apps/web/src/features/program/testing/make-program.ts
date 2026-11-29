@@ -60,6 +60,7 @@ export function makeProgram(overrides: Partial<ProgramWeek> = {}): ProgramWeek {
       startsOn: '2026-11-06',
       weekInBlock: 1,
       limited: false,
+      styleFallback: false,
       beta: false,
     },
     sessions: [makeSession()],

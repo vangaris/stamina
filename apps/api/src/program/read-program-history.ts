@@ -52,6 +52,7 @@ export async function readProgramHistory(
             minutes: sessionRow.minutes,
             status: sessionRow.status,
             limited: sessionRow.limited,
+            styleFallback: sessionRow.styleFallback,
             beta: sessionRow.beta,
             rulesVersion: sessionRow.rulesVersion,
             model: sessionRow.model,

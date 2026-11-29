@@ -33,6 +33,7 @@ export async function insertWeekSessions(
         minutes: planned.minutes,
         status: SessionStatus.Planned,
         limited: week.limited,
+        styleFallback: week.styleFallback,
         beta,
         revision: FIRST_REVISION,
         supersedesId: null,

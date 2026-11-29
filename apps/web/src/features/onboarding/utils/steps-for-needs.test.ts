@@ -14,6 +14,10 @@ describe('stepsForNeeds', () => {
   });
 
   it.each([[Need.Training], [Need.Both], [undefined]])('asks the training week for %s', (needs) => {
-    expect(stepsForNeeds(needs).slice(-2)).toEqual([OnboardingStep.Week, OnboardingStep.Avoid]);
+    expect(stepsForNeeds(needs).slice(-3)).toEqual([
+      OnboardingStep.Week,
+      OnboardingStep.Style,
+      OnboardingStep.Avoid,
+    ]);
   });
 });
