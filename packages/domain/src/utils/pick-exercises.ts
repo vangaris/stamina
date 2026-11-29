@@ -9,9 +9,8 @@ import { SessionFocus } from '../enums/session-focus.ts';
 import { SessionSlot } from '../enums/session-slot.ts';
 import type { PickedExercise, PickExercisesInput, PlannableExercise } from '../types.ts';
 import { compareText } from './compare-text.ts';
-import { slotCandidates } from './slot-candidates.ts';
 import { slotCount } from './slot-count.ts';
-import { stylePool } from './style-pool.ts';
+import { styleSlotPool } from './style-slot-pool.ts';
 import { slotsOf } from './slots-of.ts';
 
 /**
@@ -27,7 +26,7 @@ import { slotsOf } from './slots-of.ts';
  * - Among otherwise equal candidates an exercise the person likes comes first (`likedIds`); a like
  *   never admits an exercise the filters dropped.
  * - A main-strength slot takes the exercises of the person's training style when at least
- *   `MIN_STYLE_POOL` pass the filters (`stylePool`), else the unstyled pool.
+ *   `MIN_STYLE_POOL` pass the filters (`styleSlotPool`), else the unstyled pool.
  * - An exercise already planned earlier in the week is passed over while another candidate
  *   remains; one exercise appears at most once in a Session.
  * - A Recovery Session's accessories take core and mobility exercises first and any other
@@ -37,7 +36,7 @@ import { slotsOf } from './slots-of.ts';
  *   that slot would have had go to accessories-core so the Session length is still filled.
  */
 export function pickExercises(input: PickExercisesInput): PickedExercise[] | null {
-  const { focus, likedIds, limited, minutes, sport, style, usedInWeek } = input;
+  const { focus, likedIds, limited, minutes, sport, usedInWeek } = input;
   if (SLOT_COUNTS_BY_MINUTES[minutes] === undefined) return null;
 
   const supportPatterns = new Set<MovementPattern>(
@@ -50,12 +49,7 @@ export function pickExercises(input: PickExercisesInput): PickedExercise[] | nul
   const picked: PickedExercise[] = [];
 
   for (const slot of slots) {
-    const slotPool = slotCandidates(input, slot, inSession);
-    // A style only shapes the heavy lifts; warm-up, support and accessories stay as they are.
-    const candidates =
-      slot === SessionSlot.MainStrength && focus !== SessionFocus.Recovery
-        ? stylePool(slotPool, style).pool
-        : slotPool;
+    const candidates = styleSlotPool(input, slot, inSession).pool;
     /** Recovery accessories: core and mobility first, anything else that passes only after them. */
     const isFallback = (exercise: PlannableExercise): boolean =>
       slot === SessionSlot.AccessoriesCore &&

@@ -1,5 +1,4 @@
 import { DEFAULT_RECOVERY_WINDOW_HOURS } from '../config.ts';
-import { SessionFocus } from '../enums/session-focus.ts';
 import { SessionSlot } from '../enums/session-slot.ts';
 import { TrainingMode } from '../enums/training-mode.ts';
 import type {
@@ -17,8 +16,7 @@ import { pickExercises } from './pick-exercises.ts';
 import { placeSessions } from './place-sessions.ts';
 import { planFocuses } from './plan-focuses.ts';
 import { prescribe } from './prescribe.ts';
-import { slotCandidates } from './slot-candidates.ts';
-import { stylePool } from './style-pool.ts';
+import { styleSlotPool } from './style-slot-pool.ts';
 import { validatePicks } from './validate-picks.ts';
 import { weekDates } from './week-dates.ts';
 
@@ -124,7 +122,5 @@ function chosenPicks(
 
 /** Whether a style was asked for and this Session's main-strength pool was too thin to use it. */
 function mainStrengthFellBack(input: PickExercisesInput): boolean {
-  if (input.style === undefined || input.focus === SessionFocus.Recovery) return false;
-  return stylePool(slotCandidates(input, SessionSlot.MainStrength, new Set()), input.style)
-    .fellBack;
+  return styleSlotPool(input, SessionSlot.MainStrength, new Set()).fellBack;
 }

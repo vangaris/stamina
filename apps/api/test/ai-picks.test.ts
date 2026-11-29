@@ -1,6 +1,7 @@
 import {
   ApiPath,
   HttpMethod,
+  HttpStatus,
   RecordStatus,
   type Exercise,
   type ProgramWeek,
@@ -13,6 +14,7 @@ import {
   PickProblem,
   ScreeningQuestion,
   SessionSlot,
+  TrainingStyle,
 } from '@stamina/domain';
 import { and, eq, inArray } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -227,6 +229,78 @@ describe('AI exercise picks', () => {
       expect(asked).toEqual([]);
       expect(again).toEqual(week);
       expect(await getProgram(user)).toEqual(week);
+    });
+  });
+
+  describe('with a training style', () => {
+    const styledPlayer = async () => {
+      const user = await padelPlayer();
+      const saved = await user.call(HttpMethod.Put, ApiPath.TrainingStyle, {
+        style: TrainingStyle.Calisthenics,
+      });
+      expect(saved.status).toBe(HttpStatus.Ok);
+      return user;
+    };
+    const isStyled = (library: Map<string, Exercise>) => (id: string) =>
+      library.get(id)!.styles.includes(TrainingStyle.Calisthenics);
+    const mainStrengthOf = (week: ProgramWeek) =>
+      week.sessions.flatMap(({ exercises }) =>
+        exercises
+          .filter(({ slot }) => slot === SessionSlot.MainStrength)
+          .map(({ exerciseId }) => exerciseId),
+      );
+
+    it('offers the model only the style’s main lifts, and keeps what it picks', async () => {
+      const user = await styledPlayer();
+      const { week, requests } = await generateWith(user, lastCandidates);
+      const styled = isStyled(await libraryById(user));
+
+      const offered = requests.flatMap((request) =>
+        dataOf(request)
+          .slots.filter(({ slot }) => slot === SessionSlot.MainStrength)
+          .flatMap(({ candidates }) => candidates),
+      );
+      expect(offered.length).toBeGreaterThan(0);
+      expect(offered.filter((id) => !styled(id))).toEqual([]);
+      expect(mainStrengthOf(week).filter((id) => !styled(id))).toEqual([]);
+      expect(requests).toHaveLength(week.sessions.length);
+      expect(allSuggested(week)).toBe(true);
+    });
+
+    it('refuses a main lift outside the style, and the rules pick a styled one', async () => {
+      const user = await styledPlayer();
+      const library = await libraryById(user);
+      const styled = isStyled(library);
+      // The unstyled player's prompts show which main lifts exist besides the style's.
+      const { requests: unstyled } = await generateWith(await padelPlayer(), lastCandidates);
+      // A Session without a main-strength slot (Recovery) has no lift to swap.
+      const offStyle = unstyled.map((request) => {
+        const main = dataOf(request).slots.find(({ slot }) => slot === SessionSlot.MainStrength);
+        return main?.candidates.filter((id) => !styled(id)).slice(0, main.count) ?? [];
+      });
+      expect(offStyle.some((lifts) => lifts.length > 0)).toBe(true);
+      // A retry repeats its Session's prompt, so distinct prompts count the Sessions.
+      const prompts: string[] = [];
+      const { week } = await generateWith(user, (request) => {
+        if (!prompts.includes(request.prompt)) prompts.push(request.prompt);
+        const lifts = [...offStyle[prompts.indexOf(request.prompt)]!];
+        const { picks } = lastCandidates(request);
+        return {
+          picks: picks.map((pick) =>
+            pick.slot === SessionSlot.MainStrength ? { ...pick, exerciseId: lifts.shift()! } : pick,
+          ),
+        };
+      });
+
+      expect(mainStrengthOf(week).filter((id) => !styled(id))).toEqual([]);
+      week.sessions.forEach((planned, index) => {
+        expect(planned.exercises.every((exercise) => exercise.suggestedByAi)).toBe(
+          offStyle[index]!.length === 0,
+        );
+      });
+      const rejected = (await callsOf(user)).filter((call) => call.outcome === LlmOutcome.Rejected);
+      expect(rejected.length).toBeGreaterThan(0);
+      expect(rejected.every((call) => call.detail === PickProblem.NotACandidate)).toBe(true);
     });
   });
 
