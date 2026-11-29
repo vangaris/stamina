@@ -14,7 +14,7 @@ Spec: `docs/designs/stamina-app-redesign.md`. Visual reference: `docs/design/sta
 
 ## To do (agent)
 
-- [ ] Vang has chosen how Greek is set (spec row 1: Archivo has no Greek)
+- [ ] Latin is set in Archivo and Greek in the device's font (decided 2026-11-29), checked side by side on a phone width
 - [ ] Fonts are self-hosted with their licence file; no request goes to Google, and the app still works offline
 - [ ] The heading scale and uppercase kickers are tokens; Greek uppercase is correct with the page language set to Greek
 - [ ] Greek and English headings fit at phone width without truncation

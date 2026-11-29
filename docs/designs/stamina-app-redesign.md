@@ -15,6 +15,9 @@ The stylesheet was retyped when the files were saved and has not been compared b
 | Navigation | Today, Calendar, Meals, Add. Progress is reached from Today's weekly load. **This reverses ticket 48** |
 | Red contrast | Light text on `#ec3013` measures 3.76:1. Buttons and small text use `#ae1800` (6.41:1 on the page colour); the bright red stays for large headlines and decoration |
 | Dark mode | Light only. The dark theme is removed |
+| Greek type | Archivo for Latin, the device's font for Greek |
+| Check-in | Keeps the three scores |
+| Session types | Words in a neutral tag; the per-type colours go |
 | Kept although the prototype leaves them out | Invite and sign-in, consent, Screening, Greek, numbers from the domain rules |
 
 ## The look
@@ -52,10 +55,10 @@ The "Plan" column is what the tickets assume. Rows marked **ask** were not put t
 
 | # | Prototype | App today | Plan |
 |---|---|---|---|
-| 1 | Archivo everywhere, English only | English and Greek | **ask (ticket 55).** Archivo's official metadata lists latin, latin-ext and vietnamese: **no Greek**. Proposed: Archivo for Latin, the system font for Greek, checked on screen; or pick one family that has both |
+| 1 | Archivo everywhere, English only | English and Greek | **Decided:** Archivo for Latin, the device's own font for Greek, checked on screen. (Archivo's official metadata lists latin, latin-ext and vietnamese: no Greek) |
 | 2 | Font loaded from Google Fonts | System font | Self-host. No request to Google from a person's device |
-| 3 | One-tap Check-in: Ready, A bit flat, Run down | Sleep, muscles, energy, each 1 to 5 | **ask.** Keep three scores: the rules and the Glossary depend on them. Restyle only. "Anything unusual?" stays |
-| 4 | Fuel and Meals show kcal eaten; "Something else" counts as eaten | Meal Logs record Ate it, Something else, Skipped | **ask.** Show meals logged, not kcal eaten: the app does not know what "something else" was |
+| 3 | One-tap Check-in: Ready, A bit flat, Run down | Sleep, muscles, energy, each 1 to 5 | **Decided:** keep three scores: the rules and the Glossary depend on them. Restyle only. "Anything unusual?" stays |
+| 4 | Fuel and Meals show kcal eaten; "Something else" counts as eaten | Meal Logs record Ate it, Something else, Skipped | **ask again before tickets 58 and 63.** Vang answered "follow design with mt extra funcyionsality" on 2026-11-29; what it asks for is not yet confirmed. Until then no kcal eaten is shown or invented |
 | 5 | Events and Activities have a start time; a pre-play meal is timed from it | An Event has a kind, day, length and sport | **ask.** No start time in this redesign. Adding it needs a migration and its own ticket |
 | 6 | "I played" is missing | The main way to Log an Activity and its Load | Keep it, under Add |
 | 7 | Change: pick Scope, then an Option such as Swap for mobility, Move, Keep both; "This week" also eases the next hard Session | The rules make the Options (Recovery Session, drop a set, move) and each has its Scope; the person can type an idea or keep the plan | Restyle as two steps. **Options, their Scope and their text stay the rules'.** No new change rule |
@@ -64,7 +67,7 @@ The "Plan" column is what the tickets assume. Rows marked **ask** were not put t
 | 10 | Ten sports; 30, 45, 60 or 75 minutes; at least two training days | Eleven launch sports and "Other"; 30, 45 or 60; 2 to 4 Sessions a week | Keep the domain's lists and limits |
 | 11 | A "building your plan" bar on a timer, with four steps ticking | The Program reveal | No invented progress. A building state shows only while the app is really working |
 | 12 | Day tags: Sport day, Training day, Recovery day, Rest day | Day type: rest, Session, Activity, hard Activity | Keep the domain's Day types and their words |
-| 13 | Sessions in one red; no colour per type | Ticket 45 colours Sessions by type | **ask.** Show the type as words in a neutral tag and drop the type colours |
+| 13 | Sessions in one red; no colour per type | Ticket 45 colours Sessions by type | **Decided:** the type is words in a neutral tag; the type colours are dropped |
 | 14 | Month marks: done, planned, missed, Activity | Also hard Activity and low Check-in | Keep every mark the app has. "Missed" appears only if the read model says so |
 | 15 | Three dashboard heroes and two week layouts (prototype "tweaks") | | Use the defaults: **Poster** and **Rows** |
 | 16 | Weekly load as bars with a verdict | Load per week and "your usual" on Progress | Same numbers and wording as Progress, no "Example values" |
