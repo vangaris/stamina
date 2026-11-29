@@ -32,5 +32,5 @@
     "vue-eslint-parser": "^10.4.2",
     "wrangler": "4"
   },
-  "version": "1.7.0"
+  "version": "1.8.0"
 }

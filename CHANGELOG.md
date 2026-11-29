@@ -1,5 +1,31 @@
 # Changelog
 
+## [1.8.0](https://github.com/vangaris/stamina/compare/v1.7.0...v1.8.0) (2026-11-29)
+
+
+### Features
+
+* 34 multi-week generator ([#101](https://github.com/vangaris/stamina/issues/101)) ([1c77426](https://github.com/vangaris/stamina/commit/1c774268e2428d1d6ec3c6b7e908d5b316c6826a))
+* 35 calendar read model and route ([#102](https://github.com/vangaris/stamina/issues/102)) ([1f869a7](https://github.com/vangaris/stamina/commit/1f869a78764d2a6c969123e36efe57ea532dee24))
+* 36 calendar screens: day, week and month ([#103](https://github.com/vangaris/stamina/issues/103)) ([d99a3d1](https://github.com/vangaris/stamina/commit/d99a3d172301a5ff0362c0b69bd32695c46c310c))
+* 37 remove the session slider and its tab ([#104](https://github.com/vangaris/stamina/issues/104)) ([eae9daa](https://github.com/vangaris/stamina/commit/eae9daa7ad1fb3bab6d95ba0f7744d841be7f514))
+* 38 change sets, undo and check-in correction ([#105](https://github.com/vangaris/stamina/issues/105)) ([bd0c2c3](https://github.com/vangaris/stamina/commit/bd0c2c39acb606de08a374844e03309ce73b050c))
+* 39 low sleep and low energy suggestions ([#106](https://github.com/vangaris/stamina/issues/106)) ([1577dd4](https://github.com/vangaris/stamina/commit/1577dd44f406c4da6ac42e3bd9a2b5e296571312))
+* 40 Events as planned Activities ([#112](https://github.com/vangaris/stamina/issues/112)) ([dbe862f](https://github.com/vangaris/stamina/commit/dbe862fdc0a5b8c2624ba6c862719d6a41ba5856))
+* 41 Advice about a day, a week and an Event ([#113](https://github.com/vangaris/stamina/issues/113)) ([bb4dcee](https://github.com/vangaris/stamina/commit/bb4dcee7411b27902f34b1d7c188f4dbfde11ce6))
+* 42 Likes ([#107](https://github.com/vangaris/stamina/issues/107)) ([4736850](https://github.com/vangaris/stamina/commit/47368509731132e204b225df4ff675a9aa10595b))
+* 43 Training styles and Olympic lifts ([#108](https://github.com/vangaris/stamina/issues/108)) ([a290e21](https://github.com/vangaris/stamina/commit/a290e21c6b15aeff813f90e9e0925559f87976fd))
+* 44 Prepare for a tournament ([#114](https://github.com/vangaris/stamina/issues/114)) ([4effad6](https://github.com/vangaris/stamina/commit/4effad659ee617a831d0ef3bdeee6bc1fc8861e9))
+* 45 Colour Sessions by type through new tokens ([#109](https://github.com/vangaris/stamina/issues/109)) ([52047c4](https://github.com/vangaris/stamina/commit/52047c442b96b57ad31a063e2a253cd340a5bf24))
+* 47 Rewrite later stored weeks that load a newly excluded area ([#110](https://github.com/vangaris/stamina/issues/110)) ([bed94cb](https://github.com/vangaris/stamina/commit/bed94cb22b673b4d3215a14d80938da3300cd018))
+* 48 Merge Today into the Calendar's Day view ([#115](https://github.com/vangaris/stamina/issues/115)) ([032f285](https://github.com/vangaris/stamina/commit/032f285e208dc1ebe0d299ef71f92451ba67e8df))
+* 49 Change questions flow ([#111](https://github.com/vangaris/stamina/issues/111)) ([3464cd6](https://github.com/vangaris/stamina/commit/3464cd6e51bc05ce58b1b8adf586ae619b7ad6bc))
+* 50 Foods I like and My equipment ([#116](https://github.com/vangaris/stamina/issues/116)) ([8a669da](https://github.com/vangaris/stamina/commit/8a669dab5ac0bb7812d3f4ff1eff0fdaed12de79))
+* 51 Training style in onboarding, and the fallback note on the plan ([#120](https://github.com/vangaris/stamina/issues/120)) ([afa8004](https://github.com/vangaris/stamina/commit/afa800427b58ef1a7e081742ff7294fd732a79ff))
+* 52 Remake the weeks after this one for a changed schedule or mode ([#118](https://github.com/vangaris/stamina/issues/118)) ([efdb695](https://github.com/vangaris/stamina/commit/efdb6958623ee1cf0c024ba8bc44b7d18bbbe317))
+* 53 Hide tournament preparation until it is reviewed ([#123](https://github.com/vangaris/stamina/issues/123)) ([b976907](https://github.com/vangaris/stamina/commit/b976907c91cea6b5636e644affeaf86e7c62f1da))
+* 54 Redesign tokens: the Modernist light theme ([#127](https://github.com/vangaris/stamina/issues/127)) ([fa6e6f1](https://github.com/vangaris/stamina/commit/fa6e6f198c6fcc16a722e25ea8532b45668d0627))
+
 ## [1.7.0](https://github.com/vangaris/stamina/compare/v1.6.0...v1.7.0) (2026-11-18)
 
 
