@@ -47,6 +47,7 @@ export async function pickWeek(
       limited: rulesWeek.limited,
       sport: input.sport,
       usedInWeek,
+      ...(input.trainingStyle === undefined ? {} : { style: input.trainingStyle }),
     });
     const picked =
       spec === null
