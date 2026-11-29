@@ -1,9 +1,8 @@
 /**
- * Compiles the DTCG token files into one CSS file: CSS variables for light and dark, plus the
+ * Compiles the DTCG token files into one CSS file: CSS variables (light only), plus the
  * Tailwind v4 `@theme` mapping that makes semantic roles the only colours, sizes and spacing
  * Tailwind can generate. Pure: no file access, so tests and the build script share it.
  */
-import { Theme } from './enums/theme.ts';
 import {
   FOCUS_RING_LINES,
   HEADER_COMMENT,
@@ -12,7 +11,6 @@ import {
   THEME_COMMENT,
 } from './config.ts';
 import type { TokenSources } from './types.ts';
-import { assertSameRoles } from './utils/assert-same-roles.ts';
 import { cssName } from './utils/css-name.ts';
 import { declarations } from './utils/declarations.ts';
 import { flatten } from './utils/flatten.ts';
@@ -22,11 +20,9 @@ import { tailwindName } from './utils/tailwind-name.ts';
 export function compileTokens(src: TokenSources): string {
   const primitives = new Map(flatten(src.primitive).map((t) => [t.path.join('.'), t]));
   const base = resolveAll(src.base, primitives);
-  const light = resolveAll(src.light, primitives);
-  const dark = resolveAll(src.dark, primitives);
-  assertSameRoles(light, dark);
+  const colors = resolveAll(src.colors, primitives);
 
-  const themeLines = [...base, ...light].flatMap((t) => {
+  const themeLines = [...base, ...colors].flatMap((t) => {
     const name = tailwindName(t.path);
     return name ? [`  ${name}: var(${cssName(t.path)});`] : [];
   });
@@ -46,21 +42,10 @@ export function compileTokens(src: TokenSources): string {
     declarations(base, '  '),
     '}',
     '',
-    `:root,\n[data-theme='${Theme.Light}'] {`,
-    `  color-scheme: ${Theme.Light};`,
-    declarations(light, '  '),
-    '}',
-    '',
-    '@media (prefers-color-scheme: dark) {',
-    `  :root:not([data-theme='${Theme.Light}']) {`,
-    `    color-scheme: ${Theme.Dark};`,
-    declarations(dark, '    '),
-    '  }',
-    '}',
-    '',
-    `[data-theme='${Theme.Dark}'] {`,
-    `  color-scheme: ${Theme.Dark};`,
-    declarations(dark, '  '),
+    // `color-scheme: light` keeps form controls and scrollbars light on a device set to dark.
+    ':root {',
+    '  color-scheme: light;',
+    declarations(colors, '  '),
     '}',
     '',
     ...REDUCED_MOTION_LINES,

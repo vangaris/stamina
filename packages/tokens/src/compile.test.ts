@@ -2,10 +2,10 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { compileTokens } from './compile.ts';
 import { sources } from './sources.ts';
-import type { TokenSources, TokenTree } from './types.ts';
+import type { TokenSources } from './types.ts';
 import { flatten } from './utils/flatten.ts';
 
-const roleNames = (theme: 'light' | 'dark') => flatten(sources[theme]).map((t) => t.path.join('.'));
+const roleNames = () => flatten(sources.colors).map((t) => t.path.join('.'));
 
 describe('compiled CSS', () => {
   const css = compileTokens(sources);
@@ -30,9 +30,11 @@ describe('compiled CSS', () => {
       '--st-space-4: 1rem;',
       '--st-space-6: 1.5rem;',
       '--st-space-8: 2rem;',
-      '--st-radius-md: 0.5rem;',
-      '--st-radius-lg: 1rem;',
-      '--st-radius-pill: 9999px;',
+      '--st-radius-md: 0rem;',
+      '--st-radius-lg: 0rem;',
+      '--st-radius-pill: 0rem;',
+      '--st-rule-hairline: 1px;',
+      '--st-rule-strong: 2px;',
       '--st-space-tap: 2.75rem;',
     ]) {
       expect(css).toContain(line);
@@ -40,16 +42,13 @@ describe('compiled CSS', () => {
     expect(css).toMatch(/--st-font-family-sans: system-ui,/);
   });
 
-  it('defines every role in light, in the OS dark query and in forced dark', () => {
-    const lightRoles = roleNames('light').map((k) => `--st-${k.replaceAll('.', '-')}:`);
-    const [rootAndLight, osDark, forcedDark] = [
-      css.slice(css.indexOf(':root,\n[data-theme')),
-      css.slice(css.indexOf('@media (prefers-color-scheme: dark)')),
-      css.slice(css.indexOf("[data-theme='dark']")),
-    ];
-    for (const role of lightRoles) {
-      for (const block of [rootAndLight, osDark, forcedDark]) expect(block).toContain(role);
+  it('defines every colour role once, for a light page whatever the device is set to', () => {
+    for (const role of roleNames()) {
+      const name = `--st-${role.replaceAll('.', '-')}:`;
+      expect(css.split(name)).toHaveLength(2);
     }
+    expect(css).toContain('color-scheme: light;');
+    expect(css).not.toMatch(/dark|prefers-color-scheme/);
   });
 
   it('defines the shared focus style once, as an outside and an inside variant', () => {
@@ -65,21 +64,15 @@ describe('compiled CSS', () => {
 describe('compiler errors', () => {
   const clone = (): TokenSources => structuredClone(sources);
 
-  it('rejects a dark theme that lacks a light role', () => {
-    const broken = clone();
-    delete (broken.dark.color as TokenTree).focus;
-    expect(() => compileTokens(broken)).toThrow(/same roles.*focus/);
-  });
-
   it('rejects an alias to a token that does not exist', () => {
     const broken = clone();
-    (broken.light.color as { bg: { $value: string } }).bg.$value = '{color.neutral.12345}';
+    (broken.colors.color as { bg: { $value: string } }).bg.$value = '{color.neutral.12345}';
     expect(() => compileTokens(broken)).toThrow(/does not exist/);
   });
 
   it('rejects a semantic token that holds a raw value', () => {
     const broken = clone();
-    (broken.light.color as { bg: { $value: string } }).bg.$value = '#ffffff';
+    (broken.colors.color as { bg: { $value: string } }).bg.$value = '#ffffff';
     expect(() => compileTokens(broken)).toThrow(/must alias a primitive/);
   });
 });

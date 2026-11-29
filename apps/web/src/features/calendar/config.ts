@@ -1,5 +1,4 @@
 import { AppErrorCode } from '@stamina/app-core';
-import { SessionFocus } from '@stamina/domain';
 import { RoutePath } from '../../enums/route-path.ts';
 import { CalendarMessageKey } from './enums/calendar-message-key.ts';
 import { CalendarView } from './enums/calendar-view.ts';
@@ -34,10 +33,3 @@ export const SHORT_DAY_FORMAT: Intl.DateTimeFormatOptions = {
 
 /** Weeks start on Monday. `Date#getUTCDay` counts Sunday as 0, so a day is this many days after its Monday. */
 export const DAYS_AFTER_MONDAY_OFFSET = 6;
-
-/** The Session dot's fill by Session focus: the colour of that focus's tag, so Month matches Week. */
-export const SESSION_DOT_CLASSES: Record<SessionFocus, string> = {
-  [SessionFocus.Lower]: 'bg-session-lower',
-  [SessionFocus.Upper]: 'bg-session-upper',
-  [SessionFocus.Recovery]: 'bg-session-recovery',
-};

@@ -1,0 +1,88 @@
+{
+  "$description": "Semantic colour roles. Light only. `accent-bright` is for large text (24px, or 18.66px bold) and decoration; small text and buttons use `accent`.",
+  "color": {
+    "$type": "color",
+    "bg": {
+      "$value": "{color.neutral.50}"
+    },
+    "surface": {
+      "$value": "{color.neutral.100}"
+    },
+    "surface-sunken": {
+      "$value": "{color.neutral.200}"
+    },
+    "text": {
+      "$value": "{color.neutral.900}"
+    },
+    "text-muted": {
+      "$value": "{color.neutral.700}"
+    },
+    "border": {
+      "$value": "{color.neutral.400}"
+    },
+    "border-strong": {
+      "$value": "{color.neutral.500}"
+    },
+    "accent": {
+      "$value": "{color.red.700}"
+    },
+    "on-accent": {
+      "$value": "{color.neutral.50}"
+    },
+    "accent-soft": {
+      "$value": "{color.red.50}"
+    },
+    "on-accent-soft": {
+      "$value": "{color.red.800}"
+    },
+    "accent-bright": {
+      "$value": "{color.red.500}",
+      "$description": "Large text and decoration only."
+    },
+    "on-accent-bright": {
+      "$value": "{color.neutral.0}"
+    },
+    "load": {
+      "$value": "{color.neutral.900}"
+    },
+    "on-load": {
+      "$value": "{color.neutral.50}"
+    },
+    "load-soft": {
+      "$value": "{color.neutral.200}"
+    },
+    "on-load-soft": {
+      "$value": "{color.neutral.900}"
+    },
+    "suggest": {
+      "$value": "{color.red.200}"
+    },
+    "on-suggest": {
+      "$value": "{color.neutral.900}"
+    },
+    "suggest-soft": {
+      "$value": "{color.red.50}"
+    },
+    "on-suggest-soft": {
+      "$value": "{color.red.900}"
+    },
+    "danger": {
+      "$value": "{color.red.800}"
+    },
+    "on-danger": {
+      "$value": "{color.neutral.0}"
+    },
+    "danger-soft": {
+      "$value": "{color.red.100}"
+    },
+    "on-danger-soft": {
+      "$value": "{color.red.900}"
+    },
+    "focus": {
+      "$value": "{color.red.700}"
+    },
+    "scrim": {
+      "$value": "{color.black-50}"
+    }
+  }
+}

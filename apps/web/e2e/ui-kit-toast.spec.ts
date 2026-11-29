@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 
 test.use({ viewport: { width: 412, height: 900 } });
 
-for (const theme of ['light', 'dark'] as const) {
+for (const theme of ['light'] as const) {
   test(`${theme}: every tone is legible, 44 px to act on, and stays inside its box`, async ({
     page,
   }) => {

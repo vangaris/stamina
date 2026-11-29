@@ -8,7 +8,8 @@ export const CARD_TONE_CLASSES: Record<CardTone, string> = {
   [CardTone.Load]: 'border-border border-l-4 border-l-load bg-load-soft text-on-load-soft',
   [CardTone.Suggest]:
     'border-border border-l-4 border-l-suggest bg-suggest-soft text-on-suggest-soft',
-  [CardTone.Danger]: 'border-border border-l-4 border-l-danger bg-danger-soft text-on-danger-soft',
+  // Danger is also framed all round, so it stands apart from the other tones without colour.
+  [CardTone.Danger]: 'border-2 border-l-4 border-danger bg-danger-soft text-on-danger-soft',
 };
 
 export const CARD_PADDING_CLASSES: Record<CardPadding, string> = {

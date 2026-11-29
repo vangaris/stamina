@@ -41,7 +41,6 @@ const { t } = useI18n();
                 v-for="dot in toCellDots(cell)"
                 :key="dot"
                 :dot="dot"
-                :focus="cell.session?.focus"
               />
             </span>
           </div>

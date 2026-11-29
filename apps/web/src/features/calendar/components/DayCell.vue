@@ -39,7 +39,7 @@ const label = computed(() => {
   >
     <span class="text-sm">{{ dayNumber }}</span>
     <span class="flex h-2 items-center gap-1">
-      <CalendarDotMark v-for="dot in dots" :key="dot" :dot="dot" :focus="cell.session?.focus" />
+      <CalendarDotMark v-for="dot in dots" :key="dot" :dot="dot" />
     </span>
   </button>
 </template>

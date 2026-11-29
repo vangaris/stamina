@@ -6,7 +6,7 @@ import { expect, test, type Page } from '@playwright/test';
  * that matter (trap, focus return, scroll lock, position at the bottom, theme inside the top
  * layer, contrast of the open sheet) are proven here against the dev page in Chromium.
  */
-const THEMES = ['light', 'dark'] as const;
+const THEMES = ['light'] as const;
 
 async function setup(page: Page, theme: (typeof THEMES)[number]) {
   await page.goto('/dev/ui');

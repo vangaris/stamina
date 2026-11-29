@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-/* Semantic tokens: light and dark CSS variables, and the only colours/sizes Tailwind may generate. */
+/* Semantic tokens: CSS variables (light only), and the only colours/sizes Tailwind may generate. */
 @import '@stamina/tokens/tokens.css';
 
 /* Utility classes used inside workspace UI packages must be compiled too. */

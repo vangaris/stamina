@@ -6,6 +6,5 @@ export { SessionProgress } from './enums/session-progress.ts';
 export { formatDate } from './utils/format-date.ts';
 export { formatRepRange } from './utils/format-rep-range.ts';
 export { localizedName } from './utils/localized-name.ts';
-export { toFocusTone } from './utils/to-focus-tone.ts';
 export { toLoadView } from './utils/to-load-view.ts';
 export { toSessionProgress } from './utils/to-session-progress.ts';
