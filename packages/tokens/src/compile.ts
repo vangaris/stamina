@@ -9,6 +9,7 @@ import {
   REDUCED_MOTION_LINES,
   RESET,
   THEME_COMMENT,
+  TYPE_UTILITY_LINES,
 } from './config.ts';
 import type { TokenSources } from './types.ts';
 import { cssName } from './utils/css-name.ts';
@@ -37,6 +38,8 @@ export function compileTokens(src: TokenSources): string {
     '}',
     '',
     ...FOCUS_RING_LINES,
+    '',
+    ...TYPE_UTILITY_LINES,
     '',
     ':root {',
     declarations(base, '  '),

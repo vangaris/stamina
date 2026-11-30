@@ -20,7 +20,7 @@ onMounted(guide.check);
   <div class="flex flex-col gap-6">
     <Card :as="CardElement.Section" :labelled-by="headingId" data-testid="install-guide">
       <div class="flex flex-col gap-4">
-        <h1 :id="headingId" class="text-xl font-semibold">{{ t('installGuide.title') }}</h1>
+        <h1 :id="headingId" class="type-title">{{ t('installGuide.title') }}</h1>
         <p class="text-base text-text">{{ t('installGuide.intro') }}</p>
         <ul class="list-disc pl-6 text-base text-text">
           <li v-for="reason in INSTALL_GUIDE_REASONS" :key="reason" class="mb-1">

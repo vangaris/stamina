@@ -22,7 +22,7 @@ const rpeOptions = toOptions(SESSION_RPE_VALUES, String);
 
 <template>
   <section class="flex flex-col gap-4" :aria-labelledby="titleId" data-testid="finish-view">
-    <h1 :id="titleId" class="text-xl font-semibold">{{ t('session.finish.title') }}</h1>
+    <h1 :id="titleId" class="type-title">{{ t('session.finish.title') }}</h1>
     <div class="flex flex-col gap-1">
       <ChipGroup
         :model-value="rpe ?? null"

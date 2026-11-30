@@ -14,7 +14,7 @@ const emergencyId = useId();
 
 <template>
   <section class="flex flex-col gap-4">
-    <h1 class="text-xl font-semibold">{{ t('settings.safety.title') }}</h1>
+    <h1 class="type-title">{{ t('settings.safety.title') }}</h1>
     <p class="text-base text-text-muted">{{ t('settings.safety.intro') }}</p>
     <Card :as="CardElement.Section" :labelled-by="disclaimerId" data-testid="safety-disclaimer">
       <div class="flex flex-col gap-3">

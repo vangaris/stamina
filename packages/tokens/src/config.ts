@@ -39,6 +39,34 @@ export const FOCUS_RING_LINES = [
   '}',
 ];
 
+export const TYPE_UTILITY_LINES = [
+  '/* The type roles: a screen title, a section heading and the small uppercase line above them.',
+  '   Greek capitals lose their accents by themselves where the page language says Greek. */',
+  '@utility type-title {',
+  '  font-size: var(--st-font-size-title);',
+  '  line-height: 1.05;',
+  '  font-weight: var(--st-font-weight-heading);',
+  '  letter-spacing: var(--st-font-tracking-title);',
+  '  overflow-wrap: break-word;',
+  '}',
+  '',
+  '@utility type-heading {',
+  '  font-size: var(--st-font-size-xl);',
+  '  line-height: var(--st-font-leading-2xl);',
+  '  font-weight: var(--st-font-weight-heading);',
+  '  letter-spacing: var(--st-font-tracking-heading);',
+  '  overflow-wrap: break-word;',
+  '}',
+  '',
+  '@utility type-kicker {',
+  '  font-size: var(--st-font-size-xs);',
+  '  line-height: var(--st-font-leading-xs);',
+  '  font-weight: var(--st-font-weight-kicker);',
+  '  letter-spacing: var(--st-font-tracking-kicker);',
+  '  text-transform: uppercase;',
+  '}',
+];
+
 export const REDUCED_MOTION_LINES = [
   '/* Reduced motion: every transition and animation collapses, so no component needs its own switch. */',
   '@media (prefers-reduced-motion: reduce) {',

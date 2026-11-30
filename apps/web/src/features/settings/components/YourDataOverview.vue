@@ -15,7 +15,7 @@ const { t } = useI18n();
 
 <template>
   <section class="flex flex-col gap-4">
-    <h1 class="text-xl font-semibold">
+    <h1 class="type-title">
       {{ t(titleKey) }}
     </h1>
     <p class="text-base text-text-muted">

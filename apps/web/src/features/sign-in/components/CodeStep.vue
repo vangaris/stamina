@@ -23,7 +23,7 @@ onMounted(() => field.value?.focus());
   <section :aria-labelledby="headingId">
     <form class="flex flex-col gap-6" novalidate @submit.prevent="emit('submit')">
       <div class="flex flex-col gap-1">
-        <h1 :id="headingId" class="text-2xl font-medium text-text">{{ t('signIn.code.title') }}</h1>
+        <h1 :id="headingId" class="type-title text-text">{{ t('signIn.code.title') }}</h1>
         <p class="text-base text-text-muted">{{ t('signIn.code.description', { email }) }}</p>
       </div>
       <TextField

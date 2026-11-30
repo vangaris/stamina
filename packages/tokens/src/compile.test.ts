@@ -39,7 +39,25 @@ describe('compiled CSS', () => {
     ]) {
       expect(css).toContain(line);
     }
-    expect(css).toMatch(/--st-font-family-sans: system-ui,/);
+    // Archivo for Latin; it has no Greek, so Greek falls through to the device's own font.
+    expect(css).toMatch(/--st-font-family-sans: Archivo, system-ui,/);
+  });
+
+  it('carries the heading scale and the uppercase kicker as utilities built from tokens', () => {
+    expect(css).toMatch(/@utility type-title \{[^}]*font-size: var\(--st-font-size-title\);/s);
+    expect(css).toMatch(/@utility type-title \{[^}]*overflow-wrap: break-word;/s);
+    expect(css).toMatch(/@utility type-heading \{[^}]*font-size: var\(--st-font-size-xl\);/s);
+    expect(css).toMatch(/@utility type-kicker \{[^}]*text-transform: uppercase;/s);
+    for (const line of [
+      '--st-font-size-title: 2.5rem;',
+      '--st-font-weight-heading: 800;',
+      '--st-font-weight-kicker: 600;',
+      '--st-font-tracking-title: -0.03em;',
+      '--st-font-tracking-heading: -0.015em;',
+      '--st-font-tracking-kicker: 0.1em;',
+    ]) {
+      expect(css).toContain(line);
+    }
   });
 
   it('defines every colour role once, for a light page whatever the device is set to', () => {

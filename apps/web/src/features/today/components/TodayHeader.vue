@@ -11,7 +11,7 @@ const { t } = useI18n();
 
 <template>
   <header class="flex flex-col gap-1">
-    <h1 v-if="!embedded" class="text-xl font-semibold">{{ t('nav.today') }}</h1>
+    <h1 v-if="!embedded" class="type-title">{{ t('nav.today') }}</h1>
     <p class="text-base text-text" data-testid="today-date">{{ formatDate(date, locale) }}</p>
     <p v-if="summary" class="text-base font-semibold text-text" data-testid="today-load">
       <span data-testid="today-load-this-week">
