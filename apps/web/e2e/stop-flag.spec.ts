@@ -62,11 +62,25 @@ test('the Stop button stops training until a doctor has seen the person, and the
   await page.getByTestId('session-start').first().click();
   await expect(page.getByTestId('focus-view')).toBeVisible();
   await page.getByTestId('stop-open').click();
+  // The report is held back until the sheet is closed: a slow network must not lose the question.
+  let answerReport = () => {};
+  const held = new Promise<void>((resolve) => (answerReport = resolve));
+  await page.route('**/safety/stop-flags', async (route) => {
+    if (route.request().method() === 'POST') await held;
+    await route.continue();
+  });
+  const reported = page.waitForResponse(
+    (response) =>
+      new URL(response.url()).pathname === '/safety/stop-flags' &&
+      response.request().method() === 'POST',
+  );
   await page.getByTestId('stop-option-head-knock').click();
   await expect(page.getByTestId('stop-outcome')).toContainText(
     'Training is paused until a doctor has cleared you.',
   );
   await page.getByRole('button', { name: 'Close', exact: true }).click();
+  answerReport();
+  await reported;
 
   // Paused: a head knock is cleared by a doctor, and the owed question is asked after the confirmation.
   await expect(page).toHaveURL(/\/paused$/);

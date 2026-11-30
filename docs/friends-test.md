@@ -6,6 +6,7 @@ For ticket 46: 2 to 5 adult friends in the EU/EEA, no payment method, AI off. **
 
 - [ ] Every decision in [friends-test-open-items.md](legal/friends-test-open-items.md) is recorded, and nothing says no-go
 - [ ] Ticket 24 is done: a nightly backup has run and a restore test passed ([backups.md](backups.md))
+- [ ] The stop-flag fix is released: a follow-up safety question is kept when the sheet is closed while the report is sending. Known gap, to decide first: after a **new pain** report, closing the sheet before answering means its question is never asked again
 - [ ] Ticket 53 is merged; Vang's sign-offs are given; the release is live; `AI_PROVIDER` is not set on `stamina-api`
 - [ ] The friends notice has no brackets, marks or draft box, and Vang approved it
 - [ ] Vang went from invite to first week with a second email, then exported and deleted that account
