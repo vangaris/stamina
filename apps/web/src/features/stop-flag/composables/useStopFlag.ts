@@ -32,9 +32,9 @@ const NO_QUESTIONS: readonly ScreeningQuestion[] = [];
  * already pauses training. Then the Screening questions the flag asks again are put to the
  * person. A report that asks questions again notes on the phone that they are owed until the
  * server has them (or refuses them by a rule), so the paused screen can ask them if the sheet is
- * closed first. A referral leaves for the Referred screen, a pause for the paused screen, and a
- * stop made in a Session leaves the Session for Today. Nothing here is logged: a report is health
- * data.
+ * closed first. The note is made before the report is sent and taken back only if it fails. A
+ * referral leaves for the Referred screen, a pause for the paused screen, and a stop made in a
+ * Session leaves the Session for Today. Nothing here is logged: a report is health data.
  */
 export function useStopFlag(options: UseStopFlagOptions) {
   const mediator = options.mediator ?? useMediator();
@@ -102,12 +102,19 @@ export function useStopFlag(options: UseStopFlagOptions) {
       ...(area.value ? { bodyArea: area.value } : {}),
       ...(sessionId ? { sessionId } : {}),
     };
+    // Noted before sending: the sheet can be closed, or the page reloaded, while the report is
+    // still on its way, and the questions must not be lost with it.
+    const asks = stopFlagEffect(picked).recheck.length > 0;
+    const owedBefore = recheckOwed.owed().includes(picked);
+    if (asks) recheckOwed.owe(picked);
     try {
       const result = await mediator.send(reportStopFlag(report));
       if (attemptId !== id) return;
-      if (stopFlagEffect(picked).recheck.length > 0) recheckOwed.owe(picked);
       reportStatus.value = isQueued(result) ? ReportStatus.Queued : ReportStatus.Saved;
     } catch (error) {
+      // The report did not get through, so this try owes nothing, whether or not the sheet is
+      // still open. A note an earlier report left stays.
+      if (asks && !owedBefore) recheckOwed.settle(picked);
       if (attemptId !== id) return;
       reportStatus.value = ReportStatus.Failed;
       if (error instanceof AppError && error.code === AppErrorCode.Unauthorized) {

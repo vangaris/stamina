@@ -407,6 +407,48 @@ describe('the questions a report owes', () => {
     expect(failed.storage.data.has(StopFlagStorageKey.RecheckOwed)).toBe(false);
   });
 
+  /** A report the network has not answered yet; `release` answers it. */
+  function slowReport() {
+    const setUp = setup();
+    let release = () => {};
+    setUp.state.gate = new Promise<void>((resolve) => (release = resolve));
+    return { ...setUp, release: () => release() };
+  }
+
+  it('notes them before the server answers, so closing the sheet while it sends loses nothing', async () => {
+    const { flow, recheckOwed, release } = slowReport();
+
+    const picking = flow.pick(StopFlag.HeadKnock);
+    expect(recheckOwed.owed()).toEqual([StopFlag.HeadKnock]);
+    flow.dismiss();
+    release();
+    await picking;
+
+    expect(recheckOwed.owed()).toEqual([StopFlag.HeadKnock]);
+  });
+
+  it('takes the note back when a report fails, also after the sheet was closed', async () => {
+    const { flow, state, recheckOwed, release } = slowReport();
+    state.report = new AppError(AppErrorCode.Unknown);
+
+    const picking = flow.pick(StopFlag.HeadKnock);
+    flow.dismiss();
+    release();
+    await picking;
+
+    expect(recheckOwed.owed()).toEqual([]);
+  });
+
+  it('keeps a note from an earlier report when a later one of the same flag fails', async () => {
+    const { flow, state, recheckOwed } = setup();
+    recheckOwed.owe(StopFlag.HeadKnock);
+    state.report = new AppError(AppErrorCode.Unknown);
+
+    await flow.pick(StopFlag.HeadKnock);
+
+    expect(recheckOwed.owed()).toEqual([StopFlag.HeadKnock]);
+  });
+
   it('keeps them owed when the sheet is closed before the questions are answered', async () => {
     const { flow, recheckOwed } = setup();
     await flow.pick(StopFlag.ChestPain);
