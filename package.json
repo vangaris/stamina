@@ -17,19 +17,19 @@
     "format:check": "prettier --check ."
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.2.4",
-    "@commitlint/config-conventional": "^21.2.4",
-    "@nx/eslint-plugin": "24.0.5",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@nx/eslint-plugin": "24.1.1",
     "@types/node": "22",
     "eslint": "10",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-vue": "^10.12.1",
-    "nx": "24.0.5",
-    "prettier": "^3.9.10",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-vue": "^10.13.0",
+    "nx": "24.1.1",
+    "prettier": "^3.10.2",
     "typescript": "6.0.3",
     "typescript-eslint": "8",
-    "vitest": "^5.1.0",
-    "vue-eslint-parser": "^10.4.2",
+    "vitest": "^5.1.2",
+    "vue-eslint-parser": "^10.5.1",
     "wrangler": "4"
   },
   "version": "1.7.0"

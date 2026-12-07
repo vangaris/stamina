@@ -23,9 +23,9 @@
   "devDependencies": {
     "@stamina/a11y": "workspace:^",
     "@stamina/ui-test": "workspace:^",
-    "@vue/test-utils": "^2.5.1",
-    "vitest": "^5.1.0",
-    "vue": "^3.5.45",
+    "@vue/test-utils": "^2.6.0",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.47",
     "vue-tsc": "^3.3.14"
   },
   "dependencies": {
